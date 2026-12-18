@@ -1,0 +1,917 @@
+{
+  "id": "muslim",
+  "name": "Sahih Muslim",
+  "arabic": "صحيح مسلم",
+  "urdu": "صحیح مسلم",
+  "author": "Imam Muslim ibn al-Hajjaj",
+  "totalHadiths": 7535,
+  "uniqueMatnCount": 7412,
+  "repeatedCount": 123,
+  "totalBooks": 57,
+  "arabicCount": 7535,
+  "englishCount": 7360,
+  "urduCount": 7433,
+  "narratorCount": 175,
+  "gradedCount": 7535,
+  "ungradedCount": 0,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 7443,
+    "hasan": 0,
+    "daif": 0,
+    "other": 92
+  },
+  "edition": "Hadith.to + fawazahmed0/hadith-api",
+  "sourceUrl": "https://www.hadith.to/ & https://github.com/fawazahmed0/hadith-api",
+  "translationAttribution": "Hadith.to (Arabic & Chapters) + fawazahmed0/hadith-api (Urdu, English & Gradings)",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 7563,
+  "knownLimitations": "Complete Arabic (7,535) with 7,433 verified Urdu translations from open editions.",
+  "source": "Hadith.to + fawazahmed0/hadith-api + HadeethEnc.com",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json",
+    "chunk-7.json",
+    "chunk-8.json",
+    "chunk-9.json",
+    "chunk-10.json",
+    "chunk-11.json",
+    "chunk-12.json"
+  ],
+  "chapters": [
+    {
+      "id": "muslim-0",
+      "bookNumber": 0,
+      "name": "Introduction",
+      "arabic": "المقدمة",
+      "urdu": "المقدمة",
+      "hadithCount": 92,
+      "firstHadith": 1,
+      "lastHadith": 92,
+      "urduCount": 55,
+      "englishCount": 3,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "muslim-1",
+      "bookNumber": 1,
+      "name": "The Book of Faith",
+      "arabic": "كتاب الْإِيمَانِ",
+      "urdu": "ایمان کا بیان",
+      "hadithCount": 437,
+      "firstHadith": 93,
+      "lastHadith": 533,
+      "urduCount": 437,
+      "englishCount": 436,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "muslim-2",
+      "bookNumber": 2,
+      "name": "The Book of Purification",
+      "arabic": "كتاب الطَّهَارَةِ",
+      "urdu": "پاکی کا بیان",
+      "hadithCount": 145,
+      "firstHadith": 534,
+      "lastHadith": 678,
+      "urduCount": 145,
+      "englishCount": 143,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "muslim-3",
+      "bookNumber": 3,
+      "name": "The Book of Menstruation",
+      "arabic": "كتاب الْحَيْضِ",
+      "urdu": "حیض کا معنی و مفہوم",
+      "hadithCount": 157,
+      "firstHadith": 679,
+      "lastHadith": 836,
+      "urduCount": 157,
+      "englishCount": 157,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "muslim-4",
+      "bookNumber": 4,
+      "name": "The Book of Prayers",
+      "arabic": "كتاب الصَّلَاةِ",
+      "urdu": "نماز کے احکام و مسائل",
+      "hadithCount": 324,
+      "firstHadith": 837,
+      "lastHadith": 1160,
+      "urduCount": 324,
+      "englishCount": 321,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "muslim-5",
+      "bookNumber": 5,
+      "name": "The Book of Mosques and Places of Prayer",
+      "arabic": "كتاب الْمَسَاجِدِ وَمَوَاضِعِ الصَّلَاة",
+      "urdu": "مسجدیں اور نماز کی جگہیں",
+      "hadithCount": 404,
+      "firstHadith": 1161,
+      "lastHadith": 1569,
+      "urduCount": 404,
+      "englishCount": 400,
+      "chunkFiles": [
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "muslim-6",
+      "bookNumber": 6,
+      "name": "The Book of Prayer - Travellers",
+      "arabic": "كتاب صَلَاةِ الْمُسَافِرِينَ وَقَصْرِهَا",
+      "urdu": "مسافرو ں کی نماز قصر کا بیان",
+      "hadithCount": 379,
+      "firstHadith": 1570,
+      "lastHadith": 1950,
+      "urduCount": 379,
+      "englishCount": 378,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "muslim-7",
+      "bookNumber": 7,
+      "name": "The Book of Prayer - Friday",
+      "arabic": "كتاب الْجُمُعَةِ",
+      "urdu": "جمعہ کے احکام و مسائل",
+      "hadithCount": 93,
+      "firstHadith": 1951,
+      "lastHadith": 2043,
+      "urduCount": 93,
+      "englishCount": 93,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "muslim-8",
+      "bookNumber": 8,
+      "name": "The Book of Prayer - Two Eids",
+      "arabic": "كتاب صَلَاةِ الْعِيدَيْنِ",
+      "urdu": "نماز عیدین کے احکام و مسائل",
+      "hadithCount": 26,
+      "firstHadith": 2044,
+      "lastHadith": 2069,
+      "urduCount": 26,
+      "englishCount": 26,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "muslim-9",
+      "bookNumber": 9,
+      "name": "The Book of Prayer - Rain",
+      "arabic": "كتاب صَلَاةِ الِاسْتِسْقَاءِ",
+      "urdu": "بارش طلب کرنے کی نماز",
+      "hadithCount": 19,
+      "firstHadith": 2070,
+      "lastHadith": 2088,
+      "urduCount": 19,
+      "englishCount": 19,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "muslim-10",
+      "bookNumber": 10,
+      "name": "The Book of Prayer - Eclipses",
+      "arabic": "كتاب الْكُسُوفِ",
+      "urdu": "سورج اور چاند گرہن کے احکام",
+      "hadithCount": 34,
+      "firstHadith": 2089,
+      "lastHadith": 2122,
+      "urduCount": 34,
+      "englishCount": 34,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "muslim-11",
+      "bookNumber": 11,
+      "name": "The Book of Prayer - Funerals",
+      "arabic": "كتاب الْجَنَائِزِ",
+      "urdu": "جنازے کے احکام و مسائل",
+      "hadithCount": 140,
+      "firstHadith": 2123,
+      "lastHadith": 2262,
+      "urduCount": 140,
+      "englishCount": 140,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "muslim-12",
+      "bookNumber": 12,
+      "name": "The Book of Zakat",
+      "arabic": "كتاب الزَّكَاةِ",
+      "urdu": "زکوٰۃ کے احکام و مسائل",
+      "hadithCount": 231,
+      "firstHadith": 2263,
+      "lastHadith": 2494,
+      "urduCount": 231,
+      "englishCount": 229,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "muslim-13",
+      "bookNumber": 13,
+      "name": "The Book of Fasting",
+      "arabic": "كتاب الصِّيَامِ",
+      "urdu": "روزے کے احکام و مسائل",
+      "hadithCount": 285,
+      "firstHadith": 2495,
+      "lastHadith": 2779,
+      "urduCount": 285,
+      "englishCount": 285,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "muslim-14",
+      "bookNumber": 14,
+      "name": "The Book of I'tikaf",
+      "arabic": "كتاب الاعتكاف",
+      "urdu": "اعتکاف کے احکام و مسائل",
+      "hadithCount": 11,
+      "firstHadith": 2780,
+      "lastHadith": 2790,
+      "urduCount": 11,
+      "englishCount": 11,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "muslim-15",
+      "bookNumber": 15,
+      "name": "The Book of Pilgrimage",
+      "arabic": "كتاب الْحَجِّ",
+      "urdu": "حج کے احکام و مسائل",
+      "hadithCount": 606,
+      "firstHadith": 2791,
+      "lastHadith": 3397,
+      "urduCount": 599,
+      "englishCount": 603,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "muslim-16",
+      "bookNumber": 16,
+      "name": "The Book of Marriage",
+      "arabic": "كتاب النِّكَاحِ",
+      "urdu": "نکاح کے احکام و مسائل",
+      "hadithCount": 168,
+      "firstHadith": 3398,
+      "lastHadith": 3567,
+      "urduCount": 168,
+      "englishCount": 168,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "muslim-17",
+      "bookNumber": 17,
+      "name": "The Book of Suckling",
+      "arabic": "كتاب الرِّضَاعِ",
+      "urdu": "رضاعت کے احکام و مسائل",
+      "hadithCount": 84,
+      "firstHadith": 3568,
+      "lastHadith": 3651,
+      "urduCount": 84,
+      "englishCount": 84,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-18",
+      "bookNumber": 18,
+      "name": "The Book of Divorce",
+      "arabic": "كتاب الطَّلَاقِ",
+      "urdu": "طلاق کے احکام و مسائل",
+      "hadithCount": 91,
+      "firstHadith": 3652,
+      "lastHadith": 3742,
+      "urduCount": 91,
+      "englishCount": 91,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-19",
+      "bookNumber": 19,
+      "name": "The Book of Invoking Curses",
+      "arabic": "كتاب اللِّعَانِ",
+      "urdu": "لعان کا بیان",
+      "hadithCount": 27,
+      "firstHadith": 3743,
+      "lastHadith": 3769,
+      "urduCount": 27,
+      "englishCount": 27,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-20",
+      "bookNumber": 20,
+      "name": "The Book of Emancipating Slaves",
+      "arabic": "كتاب الْعِتْقِ",
+      "urdu": "غلامی سے آزادی کا بیان",
+      "hadithCount": 31,
+      "firstHadith": 3770,
+      "lastHadith": 3800,
+      "urduCount": 31,
+      "englishCount": 31,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-21",
+      "bookNumber": 21,
+      "name": "The Book of Transactions",
+      "arabic": "كتاب الْبُيُوعِ",
+      "urdu": "لین دین کے مسائل",
+      "hadithCount": 159,
+      "firstHadith": 3801,
+      "lastHadith": 3961,
+      "urduCount": 159,
+      "englishCount": 158,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-22",
+      "bookNumber": 22,
+      "name": "The Book of Musaqah",
+      "arabic": "كتاب الْمُسَاقَاةِ",
+      "urdu": "سیرابی کے عوض پیدوار میں حصہ داری اور مزارعت",
+      "hadithCount": 178,
+      "firstHadith": 3962,
+      "lastHadith": 4139,
+      "urduCount": 178,
+      "englishCount": 178,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-23",
+      "bookNumber": 23,
+      "name": "The Book of the Rules of Inheritance",
+      "arabic": "كتاب الْفَرَائِضِ",
+      "urdu": "وراث کے مقررہ حصوں کا بیان",
+      "hadithCount": 23,
+      "firstHadith": 4140,
+      "lastHadith": 4162,
+      "urduCount": 23,
+      "englishCount": 23,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-24",
+      "bookNumber": 24,
+      "name": "The Book of Gifts",
+      "arabic": "كتاب الْهِبَاتِ",
+      "urdu": "عطیہ کی گئی چیزوں کا بیان",
+      "hadithCount": 41,
+      "firstHadith": 4163,
+      "lastHadith": 4203,
+      "urduCount": 41,
+      "englishCount": 41,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "muslim-25",
+      "bookNumber": 25,
+      "name": "The Book of Wills",
+      "arabic": "كتاب الْوَصِيَّةِ",
+      "urdu": "وصیت کے احکام و مسائل",
+      "hadithCount": 31,
+      "firstHadith": 4204,
+      "lastHadith": 4234,
+      "urduCount": 31,
+      "englishCount": 31,
+      "chunkFiles": [
+        "chunk-6.json",
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-26",
+      "bookNumber": 26,
+      "name": "The Book of Vows",
+      "arabic": "كتاب النَّذْرِ",
+      "urdu": "نذر(منت ماننے )کے احکام و مسائل",
+      "hadithCount": 19,
+      "firstHadith": 4235,
+      "lastHadith": 4253,
+      "urduCount": 19,
+      "englishCount": 19,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-27",
+      "bookNumber": 27,
+      "name": "The Book of Oaths",
+      "arabic": "كتاب الْأَيْمَانِ",
+      "urdu": "قسموں کا بیان",
+      "hadithCount": 88,
+      "firstHadith": 4254,
+      "lastHadith": 4341,
+      "urduCount": 88,
+      "englishCount": 88,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-28",
+      "bookNumber": 28,
+      "name": "The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)",
+      "arabic": "كتاب الْقَسَامَةِ وَالْمُحَارِبِينَ وَالْقِصَاصِ وَالدِّيَاتِ",
+      "urdu": "قتل کی ذمہ داری کے تعین کے لیے اجتماعی قسموں، لوٹ مار کرنے والوں (کی سزا)، قصاص اور دیت کے مسائل",
+      "hadithCount": 56,
+      "firstHadith": 4342,
+      "lastHadith": 4397,
+      "urduCount": 56,
+      "englishCount": 56,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-29",
+      "bookNumber": 29,
+      "name": "The Book of Legal Punishments",
+      "arabic": "كتاب الْحُدُودِ",
+      "urdu": "حدود کا بیان",
+      "hadithCount": 71,
+      "firstHadith": 4398,
+      "lastHadith": 4469,
+      "urduCount": 71,
+      "englishCount": 71,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-30",
+      "bookNumber": 30,
+      "name": "The Book of Judicial Decisions",
+      "arabic": "كتاب الْأَقْضِيَةِ",
+      "urdu": "جھگڑوں میں فیصلے کرنے کے طریقے اور آداب",
+      "hadithCount": 28,
+      "firstHadith": 4470,
+      "lastHadith": 4497,
+      "urduCount": 28,
+      "englishCount": 28,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-31",
+      "bookNumber": 31,
+      "name": "The Book of Lost Property",
+      "arabic": "كتاب اللُّقَطَةِ",
+      "urdu": "کسی کو ملنے والی چیز جس کے مالک کا پتہ نہ ہو",
+      "hadithCount": 21,
+      "firstHadith": 4498,
+      "lastHadith": 4518,
+      "urduCount": 21,
+      "englishCount": 21,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-32",
+      "bookNumber": 32,
+      "name": "The Book of Jihad and Expeditions",
+      "arabic": "كتاب الْجِهَادِ وَالسِّيَرِ",
+      "urdu": "جہاد اور اس کے دوران میں رسول اللہ صلی اللہ علیہ وسلم کے اختیار کردہ طریقے",
+      "hadithCount": 182,
+      "firstHadith": 4519,
+      "lastHadith": 4700,
+      "urduCount": 182,
+      "englishCount": 182,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "muslim-33",
+      "bookNumber": 33,
+      "name": "The Book on Government",
+      "arabic": "كتاب الإمارة",
+      "urdu": "امور حکومت کا بیان",
+      "hadithCount": 271,
+      "firstHadith": 4701,
+      "lastHadith": 4971,
+      "urduCount": 271,
+      "englishCount": 271,
+      "chunkFiles": [
+        "chunk-7.json",
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "muslim-34",
+      "bookNumber": 34,
+      "name": "The Book of Hunting, Slaughter, and what may be Eaten",
+      "arabic": "كتاب الصَّيْدِ وَالذَّبَائِحِ وَمَا يُؤْكَلُ مِنْ الْحَيَوَانِ",
+      "urdu": "شکار کرنے، ذبح کیے جانے والے اور ان جانوروں کا بیان جن کا گوشت کھایا جا سکتا ہے",
+      "hadithCount": 92,
+      "firstHadith": 4972,
+      "lastHadith": 5063,
+      "urduCount": 92,
+      "englishCount": 92,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "muslim-35",
+      "bookNumber": 35,
+      "name": "The Book of Sacrifices",
+      "arabic": "كتاب الْأَضَاحِيِّ",
+      "urdu": "قربانی کے احکام و مسائل",
+      "hadithCount": 63,
+      "firstHadith": 5064,
+      "lastHadith": 5126,
+      "urduCount": 63,
+      "englishCount": 61,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "muslim-36",
+      "bookNumber": 36,
+      "name": "The Book of Drinks",
+      "arabic": "كتاب الأشربة",
+      "urdu": "مشروبات کا بیان",
+      "hadithCount": 257,
+      "firstHadith": 5127,
+      "lastHadith": 5383,
+      "urduCount": 242,
+      "englishCount": 256,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "muslim-37",
+      "bookNumber": 37,
+      "name": "The Book of Clothes and Adornment",
+      "arabic": "كتاب اللِّبَاسِ وَالزِّينَةِ",
+      "urdu": "لباس اور زینت کے احکام",
+      "hadithCount": 201,
+      "firstHadith": 5385,
+      "lastHadith": 5585,
+      "urduCount": 196,
+      "englishCount": 195,
+      "chunkFiles": [
+        "chunk-8.json",
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "muslim-38",
+      "bookNumber": 38,
+      "name": "The Book of Manners and Etiquette",
+      "arabic": "كتاب الْآدَابِ",
+      "urdu": "معاشرتی آداب کا بیان",
+      "hadithCount": 59,
+      "firstHadith": 5586,
+      "lastHadith": 5645,
+      "urduCount": 59,
+      "englishCount": 59,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "muslim-39",
+      "bookNumber": 39,
+      "name": "The Book of Greetings",
+      "arabic": "كتاب السَّلَامِ",
+      "urdu": "سلامتی اور صحت کا بیان",
+      "hadithCount": 216,
+      "firstHadith": 5646,
+      "lastHadith": 5861,
+      "urduCount": 216,
+      "englishCount": 216,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "muslim-40",
+      "bookNumber": 40,
+      "name": "The Book Concerning the Use of Correct Words",
+      "arabic": "كتاب الْأَلْفَاظِ مِنْ الْأَدَبِ وَغَيْرِهَا",
+      "urdu": "ادب اور دوسری باتوں (عقیدے اور انسانی رویوں) سے متعلق الفاظ",
+      "hadithCount": 25,
+      "firstHadith": 5862,
+      "lastHadith": 5886,
+      "urduCount": 25,
+      "englishCount": 25,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "muslim-41",
+      "bookNumber": 41,
+      "name": "The Book of Poetry",
+      "arabic": "كتاب الشِّعْرِ",
+      "urdu": "شعر و شاعری کا بیان",
+      "hadithCount": 10,
+      "firstHadith": 5887,
+      "lastHadith": 5896,
+      "urduCount": 10,
+      "englishCount": 10,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "muslim-42",
+      "bookNumber": 42,
+      "name": "The Book of Dreams",
+      "arabic": "كتاب الرُّؤْيَا",
+      "urdu": "خواب کا بیان",
+      "hadithCount": 41,
+      "firstHadith": 5897,
+      "lastHadith": 5937,
+      "urduCount": 41,
+      "englishCount": 41,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "muslim-43",
+      "bookNumber": 43,
+      "name": "The Book of Virtues",
+      "arabic": "كتاب الْفَضَائِلِ",
+      "urdu": "انبیائے کرام علیہم السلام کے فضائل",
+      "hadithCount": 231,
+      "firstHadith": 5938,
+      "lastHadith": 6168,
+      "urduCount": 223,
+      "englishCount": 221,
+      "chunkFiles": [
+        "chunk-9.json",
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "muslim-44",
+      "bookNumber": 44,
+      "name": "The Book of the Merits of the Companions",
+      "arabic": "كتاب فَضَائِلِ الصَّحَابَةِ",
+      "urdu": "كتاب فَضَائِلِ الصَّحَابَةِ",
+      "hadithCount": 331,
+      "firstHadith": 6169,
+      "lastHadith": 6499,
+      "urduCount": 331,
+      "englishCount": 331,
+      "chunkFiles": [
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "muslim-45",
+      "bookNumber": 45,
+      "name": "The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship",
+      "arabic": "كتاب الْبِرِّ وَالصِّلَةِ وَالْآدَابِ",
+      "urdu": "حسن سلوک، صلہ رحمی اور ادب",
+      "hadithCount": 223,
+      "firstHadith": 6500,
+      "lastHadith": 6722,
+      "urduCount": 223,
+      "englishCount": 218,
+      "chunkFiles": [
+        "chunk-10.json",
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-46",
+      "bookNumber": 46,
+      "name": "The Book of Destiny",
+      "arabic": "كتاب الْقَدَرِ",
+      "urdu": "تقدیر کا بیان",
+      "hadithCount": 52,
+      "firstHadith": 6723,
+      "lastHadith": 6774,
+      "urduCount": 52,
+      "englishCount": 52,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-47",
+      "bookNumber": 47,
+      "name": "The Book of Knowledge",
+      "arabic": "كتاب الْعِلْمِ",
+      "urdu": "علم کا بیان",
+      "hadithCount": 30,
+      "firstHadith": 6775,
+      "lastHadith": 6804,
+      "urduCount": 30,
+      "englishCount": 29,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-48",
+      "bookNumber": 48,
+      "name": "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness",
+      "arabic": "كتاب الذِّكْرِ وَالدُّعَاءِ وَالتَّوْبَةِ وَالِاسْتِغْفَارِ",
+      "urdu": "ذکر الٰہی‘دعا ‘توبہ اور استغفار",
+      "hadithCount": 132,
+      "firstHadith": 6805,
+      "lastHadith": 6936,
+      "urduCount": 132,
+      "englishCount": 130,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-49",
+      "bookNumber": 49,
+      "name": "The Book of Heart-Melting Traditions",
+      "arabic": "كتاب الرقاق",
+      "urdu": "كتاب الرقاق",
+      "hadithCount": 15,
+      "firstHadith": 6937,
+      "lastHadith": 6951,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-50",
+      "bookNumber": 50,
+      "name": "The Book of Repentance",
+      "arabic": "كتاب التَّوْبَةِ",
+      "urdu": "توبہ کا بیان",
+      "hadithCount": 70,
+      "firstHadith": 6952,
+      "lastHadith": 7023,
+      "urduCount": 70,
+      "englishCount": 70,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-51",
+      "bookNumber": 51,
+      "name": "Characteristics of The Hypocrites And Rulings Concerning Them",
+      "arabic": "كتاب صِفَاتِ الْمُنَافِقِينَ وَأَحْكَامِهِمْ",
+      "urdu": "منافقین کی صفات اور ان کے بارے میں احکام",
+      "hadithCount": 21,
+      "firstHadith": 7024,
+      "lastHadith": 7044,
+      "urduCount": 21,
+      "englishCount": 21,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-52",
+      "bookNumber": 52,
+      "name": "Characteristics of the Day of Judgment, Paradise, and Hell",
+      "arabic": "كتاب صفة القيامة والجنة والنار",
+      "urdu": "كتاب صفة القيامة والجنة والنار",
+      "hadithCount": 85,
+      "firstHadith": 7045,
+      "lastHadith": 7129,
+      "urduCount": 85,
+      "englishCount": 85,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "muslim-53",
+      "bookNumber": 53,
+      "name": "The Book of Paradise, its Description, its Bounties and its Inhabitants",
+      "arabic": "كتاب الْجَنَّةِ وَصِفَةِ نَعِيمِهَا وَأَهْلِهَا",
+      "urdu": "جنت اس کی نعمتیں اور اہل جنت",
+      "hadithCount": 104,
+      "firstHadith": 7130,
+      "lastHadith": 7234,
+      "urduCount": 104,
+      "englishCount": 104,
+      "chunkFiles": [
+        "chunk-11.json",
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "muslim-54",
+      "bookNumber": 54,
+      "name": "The Book of Tribulations and Portents of the Last Hour",
+      "arabic": "كتاب الْفِتَنِ وَأَشْرَاطِ السَّاعَةِ",
+      "urdu": "فتنے اور علامات قیامت",
+      "hadithCount": 179,
+      "firstHadith": 7235,
+      "lastHadith": 7416,
+      "urduCount": 166,
+      "englishCount": 162,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "muslim-55",
+      "bookNumber": 55,
+      "name": "The Book of Zuhd and Softening of Hearts",
+      "arabic": "كتاب الزُّهْدِ وَالرَّقَائِقِ",
+      "urdu": "زہد اور رقت انگیز باتیں",
+      "hadithCount": 105,
+      "firstHadith": 7417,
+      "lastHadith": 7522,
+      "urduCount": 88,
+      "englishCount": 81,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "muslim-56",
+      "bookNumber": 56,
+      "name": "The Book of Commentary on the Qur'an",
+      "arabic": "كتاب التَّفْسِيرِ",
+      "urdu": "قرآن مجید کی تفسیر کا بیان",
+      "hadithCount": 41,
+      "firstHadith": 7523,
+      "lastHadith": 7563,
+      "urduCount": 41,
+      "englishCount": 40,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    }
+  ]
+}

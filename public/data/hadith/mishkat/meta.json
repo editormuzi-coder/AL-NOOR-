@@ -1,0 +1,493 @@
+{
+  "id": "mishkat",
+  "name": "Mishkat al-Masabih",
+  "arabic": "مشكاة المصابيح",
+  "urdu": "مشکوٰۃ المصابیح",
+  "author": "Imam al-Khatib al-Tabrizi",
+  "totalHadiths": 6294,
+  "uniqueMatnCount": 6278,
+  "repeatedCount": 16,
+  "totalBooks": 29,
+  "arabicCount": 6294,
+  "englishCount": 6293,
+  "urduCount": 6287,
+  "narratorCount": 47,
+  "gradedCount": 2927,
+  "ungradedCount": 3367,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 2768,
+    "hasan": 131,
+    "daif": 0,
+    "other": 3395
+  },
+  "edition": "Hadith.to (Published Urdu & Arabic)",
+  "sourceUrl": "https://www.hadith.to/mishkat",
+  "translationAttribution": "Hadith.to (Published Urdu & Arabic) + Mishkat Classical Takhrij",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 6294,
+  "knownLimitations": "Complete 6,294 Arabic narrations across 29 books with 6,287 verified Urdu translations.",
+  "source": "Hadith.to Mishkat Edition + Classical Takhrij + HadeethEnc.com",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json",
+    "chunk-7.json",
+    "chunk-8.json",
+    "chunk-9.json",
+    "chunk-10.json"
+  ],
+  "chapters": [
+    {
+      "id": "mishkat-1",
+      "bookNumber": 1,
+      "name": "Faith",
+      "arabic": "كتاب الإيمان",
+      "urdu": "كتاب الإيمان",
+      "hadithCount": 197,
+      "firstHadith": 1,
+      "lastHadith": 197,
+      "urduCount": 197,
+      "englishCount": 197,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "mishkat-2",
+      "bookNumber": 2,
+      "name": "Knowledge",
+      "arabic": "كتاب العلم",
+      "urdu": "كتاب العلم",
+      "hadithCount": 83,
+      "firstHadith": 198,
+      "lastHadith": 280,
+      "urduCount": 83,
+      "englishCount": 83,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "mishkat-3",
+      "bookNumber": 3,
+      "name": "Purification",
+      "arabic": "كتاب الطهارة",
+      "urdu": "كتاب الطهارة",
+      "hadithCount": 283,
+      "firstHadith": 281,
+      "lastHadith": 563,
+      "urduCount": 283,
+      "englishCount": 283,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "mishkat-4",
+      "bookNumber": 4,
+      "name": "Prayer",
+      "arabic": "كتاب الصلاة",
+      "urdu": "كتاب الصلاة",
+      "hadithCount": 959,
+      "firstHadith": 564,
+      "lastHadith": 1522,
+      "urduCount": 959,
+      "englishCount": 959,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "mishkat-5",
+      "bookNumber": 5,
+      "name": "Funerals",
+      "arabic": "كتاب الجنائز",
+      "urdu": "كتاب الجنائز",
+      "hadithCount": 249,
+      "firstHadith": 1523,
+      "lastHadith": 1771,
+      "urduCount": 249,
+      "englishCount": 249,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "mishkat-6",
+      "bookNumber": 6,
+      "name": "Zakat",
+      "arabic": "كتاب الزكاة",
+      "urdu": "كتاب الزكاة",
+      "hadithCount": 184,
+      "firstHadith": 1772,
+      "lastHadith": 1955,
+      "urduCount": 184,
+      "englishCount": 184,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "mishkat-7",
+      "bookNumber": 7,
+      "name": "Fasting",
+      "arabic": "كتاب الصوم",
+      "urdu": "كتاب الصوم",
+      "hadithCount": 153,
+      "firstHadith": 1956,
+      "lastHadith": 2108,
+      "urduCount": 153,
+      "englishCount": 153,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "mishkat-8",
+      "bookNumber": 8,
+      "name": "Virtues of the Qur'an",
+      "arabic": "كتاب فضائل القرآن",
+      "urdu": "كتاب فضائل القرآن",
+      "hadithCount": 114,
+      "firstHadith": 2109,
+      "lastHadith": 2222,
+      "urduCount": 114,
+      "englishCount": 114,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "mishkat-9",
+      "bookNumber": 9,
+      "name": "Supplications",
+      "arabic": "كتاب الدعوات",
+      "urdu": "كتاب الدعوات",
+      "hadithCount": 282,
+      "firstHadith": 2223,
+      "lastHadith": 2504,
+      "urduCount": 282,
+      "englishCount": 282,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "mishkat-10",
+      "bookNumber": 10,
+      "name": "Rites of Hajj",
+      "arabic": "كتاب المناسك",
+      "urdu": "كتاب المناسك",
+      "hadithCount": 254,
+      "firstHadith": 2505,
+      "lastHadith": 2758,
+      "urduCount": 254,
+      "englishCount": 254,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "mishkat-11",
+      "bookNumber": 11,
+      "name": "Business Transactions",
+      "arabic": "كتاب البيوع",
+      "urdu": "كتاب البيوع",
+      "hadithCount": 282,
+      "firstHadith": 2759,
+      "lastHadith": 3040,
+      "urduCount": 282,
+      "englishCount": 282,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "mishkat-12",
+      "bookNumber": 12,
+      "name": "Inheritance",
+      "arabic": "كتاب الفرائض والوصايا",
+      "urdu": "كتاب الفرائض والوصايا",
+      "hadithCount": 38,
+      "firstHadith": 3041,
+      "lastHadith": 3078,
+      "urduCount": 38,
+      "englishCount": 38,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "mishkat-13",
+      "bookNumber": 13,
+      "name": "Marriage",
+      "arabic": "كتاب النكاح",
+      "urdu": "كتاب النكاح",
+      "hadithCount": 303,
+      "firstHadith": 3079,
+      "lastHadith": 3381,
+      "urduCount": 303,
+      "englishCount": 303,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "mishkat-14",
+      "bookNumber": 14,
+      "name": "Emancipation of Slaves",
+      "arabic": "كتاب الإيمان والنذور",
+      "urdu": "كتاب الإيمان والنذور",
+      "hadithCount": 64,
+      "firstHadith": 3382,
+      "lastHadith": 3445,
+      "urduCount": 64,
+      "englishCount": 64,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "mishkat-15",
+      "bookNumber": 15,
+      "name": "Retaliation",
+      "arabic": "كتاب القصاص",
+      "urdu": "كتاب القصاص",
+      "hadithCount": 109,
+      "firstHadith": 3446,
+      "lastHadith": 3554,
+      "urduCount": 109,
+      "englishCount": 109,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "mishkat-16",
+      "bookNumber": 16,
+      "name": "Prescribed Punishments",
+      "arabic": "كتاب الحدود",
+      "urdu": "كتاب الحدود",
+      "hadithCount": 106,
+      "firstHadith": 3555,
+      "lastHadith": 3660,
+      "urduCount": 106,
+      "englishCount": 106,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "mishkat-17",
+      "bookNumber": 17,
+      "name": "Leadership and Judgement",
+      "arabic": "كتاب الإمارة والقضاء",
+      "urdu": "كتاب الإمارة والقضاء",
+      "hadithCount": 126,
+      "firstHadith": 3661,
+      "lastHadith": 3786,
+      "urduCount": 126,
+      "englishCount": 126,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "mishkat-18",
+      "bookNumber": 18,
+      "name": "Jihad",
+      "arabic": "كتاب الجهاد",
+      "urdu": "كتاب الجهاد",
+      "hadithCount": 277,
+      "firstHadith": 3787,
+      "lastHadith": 4063,
+      "urduCount": 277,
+      "englishCount": 277,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "mishkat-19",
+      "bookNumber": 19,
+      "name": "Hunting and Lawful Animals",
+      "arabic": "كتاب الصيد والذبائح",
+      "urdu": "كتاب الصيد والذبائح",
+      "hadithCount": 95,
+      "firstHadith": 4064,
+      "lastHadith": 4158,
+      "urduCount": 95,
+      "englishCount": 95,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "mishkat-20",
+      "bookNumber": 20,
+      "name": "Food",
+      "arabic": "كتاب الأطعمة",
+      "urdu": "كتاب الأطعمة",
+      "hadithCount": 145,
+      "firstHadith": 4159,
+      "lastHadith": 4303,
+      "urduCount": 145,
+      "englishCount": 145,
+      "chunkFiles": [
+        "chunk-6.json",
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "mishkat-21",
+      "bookNumber": 21,
+      "name": "Clothing",
+      "arabic": "كتاب اللباس",
+      "urdu": "كتاب اللباس",
+      "hadithCount": 210,
+      "firstHadith": 4304,
+      "lastHadith": 4513,
+      "urduCount": 209,
+      "englishCount": 210,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "mishkat-22",
+      "bookNumber": 22,
+      "name": "Medicine and Ruqyah",
+      "arabic": "كتاب الطب والرقى",
+      "urdu": "كتاب الطب والرقى",
+      "hadithCount": 92,
+      "firstHadith": 4514,
+      "lastHadith": 4605,
+      "urduCount": 92,
+      "englishCount": 92,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "mishkat-23",
+      "bookNumber": 23,
+      "name": "Dreams",
+      "arabic": "كتاب الرؤيا",
+      "urdu": "كتاب الرؤيا",
+      "hadithCount": 22,
+      "firstHadith": 4606,
+      "lastHadith": 4627,
+      "urduCount": 22,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "mishkat-24",
+      "bookNumber": 24,
+      "name": "Manners",
+      "arabic": "",
+      "urdu": "Manners",
+      "hadithCount": 527,
+      "firstHadith": 4628,
+      "lastHadith": 5154,
+      "urduCount": 523,
+      "englishCount": 527,
+      "chunkFiles": [
+        "chunk-7.json",
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "mishkat-25",
+      "bookNumber": 25,
+      "name": "Softening of Hearts",
+      "arabic": "",
+      "urdu": "Softening of Hearts",
+      "hadithCount": 224,
+      "firstHadith": 5155,
+      "lastHadith": 5378,
+      "urduCount": 222,
+      "englishCount": 224,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "mishkat-26",
+      "bookNumber": 26,
+      "name": "Tribulations",
+      "arabic": "",
+      "urdu": "Tribulations",
+      "hadithCount": 142,
+      "firstHadith": 5379,
+      "lastHadith": 5520,
+      "urduCount": 142,
+      "englishCount": 142,
+      "chunkFiles": [
+        "chunk-8.json",
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "mishkat-27",
+      "bookNumber": 27,
+      "name": "The Last Day and Resurrection",
+      "arabic": "",
+      "urdu": "The Last Day and Resurrection",
+      "hadithCount": 218,
+      "firstHadith": 5521,
+      "lastHadith": 5738,
+      "urduCount": 218,
+      "englishCount": 217,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "mishkat-28",
+      "bookNumber": 28,
+      "name": "Virtues and Qualities",
+      "arabic": "",
+      "urdu": "Virtues and Qualities",
+      "hadithCount": 240,
+      "firstHadith": 5739,
+      "lastHadith": 5978,
+      "urduCount": 240,
+      "englishCount": 240,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "mishkat-29",
+      "bookNumber": 29,
+      "name": "Virtues of People and Places",
+      "arabic": "",
+      "urdu": "Virtues of People and Places",
+      "hadithCount": 316,
+      "firstHadith": 5979,
+      "lastHadith": 6294,
+      "urduCount": 316,
+      "englishCount": 316,
+      "chunkFiles": [
+        "chunk-9.json",
+        "chunk-10.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "pre-prophethood",
+  "order": 1,
+  "tone": "emerald",
+  "arabic": "العهد المكي قبل البعثة",
+  "periodBadge": {
+    "en": "Until 610 CE · Up to Age 40",
+    "ur": "610ء تک · عمر 40 سال تک",
+    "roman": "610 CE tak · Umar 40 saal tak"
+  },
+  "titles": {
+    "en": "Pre-Prophethood",
+    "ur": "بعثت سے پہلے",
+    "roman": "Bi'that se Pehle"
+  },
+  "subtitles": {
+    "en": "Arabia before Islam, the Prophet's ﷺ lineage and early life",
+    "ur": "اسلام سے قبل عرب کے حالات، نسبِ مبارک اور ابتدائی حیاتِ طیبہ",
+    "roman": "Islam se qabl Arab ke haalaat, nasab-e-mubarak aur ibtidai hayat-e-tayyibah"
+  },
+  "descriptions": {
+    "en": "Explores the social, religious, and tribal world of pre-Islamic Arabia, the noble lineage of Prophet Muhammad ﷺ from Prophet Ibrahim and Isma'il (AS), the Year of the Elephant, his blessed birth, upbringing under Halimah as-Sa'diyah, Abu Talib's guardianship, marriage to Khadijah (RA), arbitration at the Ka'bah, and spiritual seclusion in Cave Hira.",
+    "ur": "اس جلد میں بعثتِ نبوی ﷺ سے قبل عرب کے معاشرتی و دینی حالات، آپ ﷺ کا نسبِ مبارک، واقعۂ فیل، ولادتِ باسعادت، رضاعتِ حلیمہؓ، کفالتِ عبدالمطلب و ابو طالب، حضرت خدیجہؓ سے نکاح، حجرِ اسود کی تنصیب اور غارِ حرا کی خلوتوں کا مستند بیان شامل ہے۔",
+    "roman": "Is jild mein Bi'that-e-Nabawi ﷺ se qabl Arab ke mu'asharati o deeni haalaat, Aap ﷺ ka nasab-e-mubarak, Waqiah-e-Feel, Wiladat-e-Basaadat, Riza'at-e-Halimah (RA), kifalat-e-Abdul-Muttalib o Abu Talib, Hazrat Khadijah (RA) se nikah, Hajar-e-Aswad ki tanseeb aur Ghar-e-Hira ki khalwaton ka mustanad bayan shamil hai."
+  },
+  "languages": {
+    "ur": {
+      "available": true,
+      "chapterCount": 5,
+      "dir": "rtl",
+      "sourceLabel": "رسولِ اسلام محمد ﷺ (IslamHouse) اور مستند زمانی سیرت کارپس"
+    },
+    "en": {
+      "available": true,
+      "chapterCount": 6,
+      "dir": "ltr",
+      "sourceLabel": "The Prophet's Biography (IslamHouse · Educational Public Domain Notice)"
+    },
+    "roman": {
+      "available": true,
+      "chapterCount": 5,
+      "dir": "ltr",
+      "sourceLabel": "Rasul-e-Islam ﷺ (IslamHouse) & Chronological Seerah Corpus (Roman Urdu)"
+    }
+  },
+  "toc": {
+    "ur": [
+      {
+        "id": "pre-prophethood-ur-01",
+        "chapterNumber": 1,
+        "title": "نسبِ مبارک، ولادتِ باسعادت اور رضاعت (571ء)",
+        "periodLabel": "بعثت سے پہلے · 610ء تک",
+        "dateLabel": "571 CE",
+        "hijriDate": "پیر، 9 ربیع الاول، عام الفیل",
+        "sectionCount": 5,
+        "paragraphCount": 9
+      },
+      {
+        "id": "pre-prophethood-ur-02",
+        "chapterNumber": 2,
+        "title": "شقِ صدر، بچپن اور والدہ و دادا کی کفالت (575–579ء)",
+        "periodLabel": "بعثت سے پہلے · 610ء تک",
+        "dateLabel": "575–579 CE",
+        "hijriDate": "تقریباً 49 قبل ہجرت (عمر 4 سال)",
+        "sectionCount": 5,
+        "paragraphCount": 9
+      },
+      {
+        "id": "pre-prophethood-ur-03",
+        "chapterNumber": 3,
+        "title": "شام کا سفر، حربِ فجار اور حلف الفضول",
+        "periodLabel": "بعثت سے پہلے · 610ء تک",
+        "dateLabel": "582–586 CE",
+        "hijriDate": "تقریباً 41 قبل ہجرت (عمر 12 سال)",
+        "sectionCount": 3,
+        "paragraphCount": 6
+      },
+      {
+        "id": "pre-prophethood-ur-04",
+        "chapterNumber": 4,
+        "title": "تجارتِ شام اور حضرت خدیجہؓ سے مبارک نکاح (595ء)",
+        "periodLabel": "بعثت سے پہلے · 610ء تک",
+        "dateLabel": "595 CE",
+        "hijriDate": "تقریباً 28 قبل ہجرت (عمر 25 سال)",
+        "sectionCount": 3,
+        "paragraphCount": 6
+      },
+      {
+        "id": "pre-prophethood-ur-05",
+        "chapterNumber": 5,
+        "title": "تعمیرِ کعبہ، حجرِ اسود کی تنصیب اور غارِ حرا میں خلوت (605–610ء)",
+        "periodLabel": "بعثت سے پہلے · 610ء تک",
+        "dateLabel": "605–607 CE",
+        "hijriDate": "تقریباً 18 قبل ہجرت (عمر 35 سال)",
+        "sectionCount": 2,
+        "paragraphCount": 5
+      }
+    ],
+    "en": [
+      {
+        "id": "pre-prophethood-en-01",
+        "chapterNumber": 1,
+        "title": "Social, Moral & Religious Conditions of the World Before Islam",
+        "periodLabel": "Pre-Prophethood · Until 610 CE",
+        "dateLabel": "Before 570 CE",
+        "hijriDate": "Pre-Islamic Era",
+        "sectionCount": 8,
+        "paragraphCount": 102
+      },
+      {
+        "id": "pre-prophethood-en-02",
+        "chapterNumber": 2,
+        "title": "The Arabian Peninsula: Land, Tribes & Ancient Prophets",
+        "periodLabel": "Pre-Prophethood · Until 610 CE",
+        "dateLabel": "Ancient Arabia",
+        "hijriDate": "Before 5th Century CE",
+        "sectionCount": 8,
+        "paragraphCount": 37
+      },
+      {
+        "id": "pre-prophethood-en-03",
+        "chapterNumber": 3,
+        "title": "Quraysh, Qusayy bin Kilab & Abraha’s Army of the Elephant",
+        "periodLabel": "Pre-Prophethood · Until 610 CE",
+        "dateLabel": "5th Century – 570 CE",
+        "hijriDate": "Up to Aamul-Feel",
+        "sectionCount": 6,
+        "paragraphCount": 30
+      },
+      {
+        "id": "pre-prophethood-en-04",
+        "chapterNumber": 4,
+        "title": "Makkah: The Metropolis, Economy, Moral & Religious Life",
+        "periodLabel": "Pre-Prophethood · Until 610 CE",
+        "dateLabel": "6th Century CE",
+        "hijriDate": "Pre-Prophethood Makkah",
+        "sectionCount": 11,
+        "paragraphCount": 51
+      },
+      {
+        "id": "pre-prophethood-en-05",
+        "chapterNumber": 5,
+        "title": "Abdullah & Amina, The Blessed Birth & Early Childhood",
+        "periodLabel": "Pre-Prophethood · Until 610 CE",
+        "dateLabel": "570 – 578 CE",
+        "hijriDate": "Aamul-Feel – Age 8",
+        "sectionCount": 3,
+        "paragraphCount": 12
+      },
+      {
+        "id": "pre-prophethood-en-06",
+        "chapterNumber": 6,
+        "title": "Guardianship of Abu Talib, Marriage with Khadijah (RA) & Hilful-Fudul",
+        "periodLabel": "Pre-Prophethood · Until 610 CE",
+        "dateLabel": "578 – 605 CE",
+        "hijriDate": "Age 8 – 35",
+        "sectionCount": 5,
+        "paragraphCount": 15
+      }
+    ],
+    "roman": [
+      {
+        "id": "pre-prophethood-roman-01",
+        "chapterNumber": 1,
+        "title": "Nasab-e-Mubarak, wiladat-e-Basaadat aur riza'at (571 CE)",
+        "periodLabel": "Bi'that se Pehle · 610 CE tak",
+        "dateLabel": "571 CE",
+        "hijriDate": "Peer, 9 Rabi-ul-Awwal, Aamul-Feel",
+        "sectionCount": 5,
+        "paragraphCount": 9
+      },
+      {
+        "id": "pre-prophethood-roman-02",
+        "chapterNumber": 2,
+        "title": "Shaq-e-sadr, bachpan aur walidah o dada ki kifalat (575–579 CE)",
+        "periodLabel": "Bi'that se Pehle · 610 CE tak",
+        "dateLabel": "575–579 CE",
+        "hijriDate": "Taqreeban 49 Qabl-e-Hijrat (Umar 4 saal)",
+        "sectionCount": 5,
+        "paragraphCount": 9
+      },
+      {
+        "id": "pre-prophethood-roman-03",
+        "chapterNumber": 3,
+        "title": "Shaam ka safar, Harb-e-Fijar aur Hilful-Fudul",
+        "periodLabel": "Bi'that se Pehle · 610 CE tak",
+        "dateLabel": "582–586 CE",
+        "hijriDate": "Taqreeban 41 Qabl-e-Hijrat (Umar 12 saal)",
+        "sectionCount": 3,
+        "paragraphCount": 6
+      },
+      {
+        "id": "pre-prophethood-roman-04",
+        "chapterNumber": 4,
+        "title": "Tjart-e-shaam aur Hazrat Khadijah (RA) se Mubarak nikah (595 CE)",
+        "periodLabel": "Bi'that se Pehle · 610 CE tak",
+        "dateLabel": "595 CE",
+        "hijriDate": "Taqreeban 28 Qabl-e-Hijrat (Umar 25 saal)",
+        "sectionCount": 3,
+        "paragraphCount": 6
+      },
+      {
+        "id": "pre-prophethood-roman-05",
+        "chapterNumber": 5,
+        "title": "Ta'meer-e-Ka'bah, Hajar-e-Aswad ki tnaseeb aur Ghar-e-Hira mein khalot (605–610 CE)",
+        "periodLabel": "Bi'that se Pehle · 610 CE tak",
+        "dateLabel": "605–607 CE",
+        "hijriDate": "Taqreeban 18 Qabl-e-Hijrat (Umar 35 saal)",
+        "sectionCount": 2,
+        "paragraphCount": 5
+      }
+    ]
+  },
+  "licenseSummary": {
+    "en": "Imported exclusively from verified open-licensed and non-copyrighted Islamic educational sources.",
+    "ur": "صرف مصدقہ اوپن لائسنس اور آزاد تعلیمی اسلامی مآخذ سے مرتب کردہ مستند مواد۔",
+    "roman": "Sirf musaddaqah open-license aur azaad taleemi Islami maakhiz se murattab kardah mustanad mawaad."
+  }
+}

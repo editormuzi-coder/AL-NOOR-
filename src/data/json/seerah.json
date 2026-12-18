@@ -1,0 +1,192 @@
+[
+  {
+    "id": "birth",
+    "year": "570 CE / عام الفیل",
+    "title": "The Blessed Birth",
+    "titleUr": "ولادتِ بابرکت",
+    "place": "Makkah",
+    "body": "The Prophet Muhammad ﷺ was born in Makkah in the Year of the Elephant. His father Abdullah had passed away before his birth, and he was entrusted to his grandfather Abdul Muttalib, then to his uncle Abu Talib.",
+    "bodyUr": "نبی کریم ﷺ مکہ مکرمہ میں عام الفیل کے سال پیدا ہوئے۔ آپ کے والد عبداللہ کا انتقال آپ کی ولادت سے پہلے ہو چکا تھا، پرورش پہلے دادا عبدالمطلب پھر چچا ابو طالب نے کی۔",
+    "icon": "ri-moon-line"
+  },
+  {
+    "id": "first-revelation",
+    "year": "610 CE",
+    "title": "First Revelation in Cave Hira",
+    "titleUr": "غارِ حرا میں پہلی وحی",
+    "place": "Jabal al-Noor, Makkah",
+    "body": "At the age of forty, while in retreat in the cave of Hira, the Prophet ﷺ received the first revelation through Jibril: \"Read in the name of your Lord who created.\"",
+    "bodyUr": "چالیس سال کی عمر میں غارِ حرا میں خلوت کے دوران حضرت جبریل ؑ نے پہلی وحی نازل کی: اقرأ باسم ربك الذي خلق۔",
+    "icon": "ri-book-open-line"
+  },
+  {
+    "id": "dawah",
+    "year": "610–613 CE",
+    "title": "The Secret Call to Islam",
+    "titleUr": "خفیہ دعوت کا آغاز",
+    "place": "Makkah",
+    "body": "For three years the message was shared quietly among family and close companions. Abu Bakr, Khadijah, Ali and Zayd were among the first believers.",
+    "bodyUr": "تین سال تک دعوت خفیہ طور پر اہلِ خانہ اور قریبی ساتھیوں تک پہنچائی گئی۔ حضرت ابو بکر، خدیجہ، علی اور زید ابتدائی مومنین میں شامل تھے۔",
+    "icon": "ri-user-voice-line"
+  },
+  {
+    "id": "open-dawah",
+    "year": "613 CE",
+    "title": "Open Preaching at Safa",
+    "titleUr": "کوہِ صفا پر اعلانیہ دعوت",
+    "place": "Makkah",
+    "body": "The Prophet ﷺ gathered the Quraysh at Mount Safa and publicly proclaimed the message of Tawheed, inviting them to abandon idolatry.",
+    "bodyUr": "نبی ﷺ نے قریش کو کوہِ صفا پر جمع کر کے توحید کا پیغام دیا اور بت پرستی چھوڑنے کی دعوت دی۔",
+    "icon": "ri-megaphone-line"
+  },
+  {
+    "id": "isra",
+    "year": "621 CE",
+    "title": "Al-Isra wal Mi'raj",
+    "titleUr": "معراج کا واقعہ",
+    "place": "Makkah to Jerusalem",
+    "body": "The Prophet ﷺ was taken from the Sacred Mosque to Masjid al-Aqsa and then ascended through the heavens, where the five daily prayers were ordained.",
+    "bodyUr": "نبی ﷺ کو مسجدِ حرام سے مسجدِ اقصیٰ لے جایا گیا اور پھر آسمانوں پر معراج ہوئی، جہاں پانچ نمازیں فرض کی گئیں۔",
+    "icon": "ri-flight-takeoff-line"
+  },
+  {
+    "id": "hijrah",
+    "year": "622 CE",
+    "title": "The Hijrah to Madinah",
+    "titleUr": "ہجرتِ مدینہ",
+    "place": "Makkah to Madinah",
+    "body": "Following severe persecution, the Prophet ﷺ migrated to Madinah with Abu Bakr. This journey marks the beginning of the Islamic calendar.",
+    "bodyUr": "شدید اذیت کے بعد نبی ﷺ حضرت ابو بکر کے ساتھ مدینہ ہجرت کر گئے۔ اسی سفر سے اسلامی تقویم کی ابتدا ہوئی۔",
+    "icon": "ri-route-line"
+  },
+  {
+    "id": "constitution",
+    "year": "622 CE",
+    "title": "The Constitution of Madinah",
+    "titleUr": "میثاقِ مدینہ",
+    "place": "Madinah",
+    "body": "A written agreement established rights and duties between the Muhajirun, the Ansar and the Jewish tribes of Madinah, forming one community.",
+    "bodyUr": "ایک تحریری معاہدہ ترتیب دیا گیا جس میں مہاجرین، انصار اور یہودی قبائل کے حقوق و فرائض طے کیے گئے اور ایک ہی معاشرہ قائم ہوا۔",
+    "icon": "ri-file-paper-line"
+  },
+  {
+    "id": "badr",
+    "year": "2 AH",
+    "title": "The Battle of Badr",
+    "titleUr": "غزوہ بدر",
+    "place": "Badr",
+    "body": "313 companions faced a much larger Quraysh army and were granted a decisive victory, remembered in the Quran as the Day of Distinction.",
+    "bodyUr": "۳۱۳ صحابہ نے قریش کی بہت بڑی فوج کا مقابلہ کیا اور فتح یاب ہوئے، قرآن میں اسے یومُ الفرقان کہا گیا۔",
+    "icon": "ri-shield-star-line"
+  },
+  {
+    "id": "hudaybiyah",
+    "year": "6 AH",
+    "title": "Treaty of Hudaybiyah",
+    "titleUr": "صلحِ حدیبیہ",
+    "place": "Hudaybiyah",
+    "body": "A ten-year peace agreement with Quraysh created the space for the message to spread widely, described in the Quran as a clear victory.",
+    "bodyUr": "قریش کے ساتھ دس سالہ امن معاہدہ ہوا جس نے پیغام کے پھیلاؤ کے لیے راستہ کھولا، قرآن نے اسے فتحِ مبین کہا۔",
+    "icon": "ri-file-paper-line"
+  },
+  {
+    "id": "conquest",
+    "year": "8 AH",
+    "title": "The Conquest of Makkah",
+    "titleUr": "فتحِ مکہ",
+    "place": "Makkah",
+    "body": "The Prophet ﷺ entered Makkah with a vast army and granted a general amnesty, declaring the city sacred and safe.",
+    "bodyUr": "نبی ﷺ ایک بڑی فوج کے ساتھ مکہ میں داخل ہوئے اور عام معافی کا اعلان کیا، شہر کو امن و احترام کا مرکز قرار دیا۔",
+    "icon": "ri-flag-line"
+  },
+  {
+    "id": "farewell",
+    "year": "10 AH",
+    "title": "The Farewell Pilgrimage",
+    "titleUr": "حجۃ الوداع",
+    "place": "Arafat, Makkah",
+    "body": "At Arafat the Prophet ﷺ delivered his final sermon, establishing the sanctity of life, property and honour, and the equality of all people.",
+    "bodyUr": "میدانِ عرفات میں نبی ﷺ نے آخری خطبہ دیا جس میں جان، مال اور عزت کی حرمت اور تمام انسانوں کی برابری بیان کی۔",
+    "icon": "ri-community-line"
+  },
+  {
+    "id": "passing",
+    "year": "11 AH",
+    "title": "The Passing of the Prophet ﷺ",
+    "titleUr": "وصالِ نبوی ﷺ",
+    "place": "Madinah",
+    "body": "After a brief illness the Prophet ﷺ passed away in Madinah at the age of sixty-three and was buried in the chamber of Aisha, now within Masjid an-Nabawi.",
+    "bodyUr": "مختصر علالت کے بعد نبی ﷺ نے تریسٹھ سال کی عمر میں مدینہ میں وصال فرمایا اور حضرت عائشہ کے حجرے میں دفن ہوئے، جو آج مسجدِ نبوی میں شامل ہے۔",
+    "icon": "ri-heart-3-line"
+  },
+  {
+    "id": "year-of-sorrow",
+    "year": "619 CE",
+    "title": "The Year of Sorrow",
+    "titleUr": "عام الحزن",
+    "place": "Makkah",
+    "body": "Both the Prophet's uncle Abu Talib and his wife Khadijah passed away in the same year. The Quraysh intensified their persecution, and he travelled to Ta'if seeking support.",
+    "bodyUr": "اسی سال نبی ﷺ کے چچا ابو طالب اور زوجہ حضرت خدیجہ ؓ دونوں کا انتقال ہوا۔ قریش کی اذیت بڑھ گئی تو آپ طائف تشریف لے گئے۔",
+    "icon": "ri-emotion-sad-line"
+  },
+  {
+    "id": "aqabah",
+    "year": "621 CE",
+    "title": "The Pledges of Aqabah",
+    "titleUr": "بیعتِ عقبہ",
+    "place": "Mina, Makkah",
+    "body": "Delegations from Yathrib accepted Islam and pledged to support the Prophet ﷺ, preparing the ground for the migration to Madinah.",
+    "bodyUr": "یثرب کے وفود نے اسلام قبول کیا اور نبی ﷺ کی حمایت کا عہد کیا، یوں مدینہ ہجرت کی راہ ہموار ہوئی۔",
+    "icon": "ri-hand-heart-line"
+  },
+  {
+    "id": "qiblah",
+    "year": "2 AH",
+    "title": "Change of the Qiblah",
+    "titleUr": "تبدیلی قبلہ",
+    "place": "Madinah",
+    "body": "The direction of prayer was changed from Masjid al-Aqsa to the Kaaba in Makkah, marking the Muslim community's independent identity.",
+    "bodyUr": "نماز کا رخ مسجد اقصیٰ سے کعبہ کی طرف تبدیل ہوا، جس سے مسلم امت کی الگ شناخت قائم ہوئی۔",
+    "icon": "ri-compass-3-line"
+  },
+  {
+    "id": "uhud",
+    "year": "3 AH",
+    "title": "The Battle of Uhud",
+    "titleUr": "غزوہ احد",
+    "place": "Mount Uhud, Madinah",
+    "body": "A hard test for the companions after archers left their positions. The Prophet ﷺ himself was injured, yet the community learned discipline and patience.",
+    "bodyUr": "تیر اندازوں کے مقام چھوڑنے کے بعد صحابہ کرام کا سخت امتحان ہوا۔ نبی ﷺ خود زخمی ہوئے، مگر امت نے نظم و صبر کا سبق سیکھا۔",
+    "icon": "ri-shield-star-line"
+  },
+  {
+    "id": "khandaq",
+    "year": "5 AH",
+    "title": "The Battle of the Trench",
+    "titleUr": "غزوہ خندق",
+    "place": "Madinah",
+    "body": "On Salman al-Farsi's advice a trench was dug around Madinah, and the confederate army was turned back after a long siege.",
+    "bodyUr": "حضرت سلمان فارسی کے مشورے پر مدینہ کے گرد خندق کھودی گئی، اور طویل محاصرے کے بعد اتحادی فوج پسپا ہو گئی۔",
+    "icon": "ri-building-2-line"
+  },
+  {
+    "id": "khaybar",
+    "year": "7 AH",
+    "title": "The Expedition of Khaybar",
+    "titleUr": "غزوہ خیبر",
+    "place": "Khaybar",
+    "body": "The fortified settlements of Khaybar were opened, and a treaty allowed the inhabitants to remain and cultivate the land.",
+    "bodyUr": "خیبر کے قلعے فتح ہوئے اور معاہدے کے تحت وہاں کے لوگوں کو زمین کاشت کرنے کی اجازت دی گئی۔",
+    "icon": "ri-plant-line"
+  },
+  {
+    "id": "tabuk",
+    "year": "9 AH",
+    "title": "The Expedition of Tabuk & Year of Delegations",
+    "titleUr": "غزوہ تبوک اور عام الوفود",
+    "place": "Tabuk",
+    "body": "The largest expedition of the Prophet's life reached Tabuk without battle, and afterwards delegations from across Arabia came to Madinah to accept Islam.",
+    "bodyUr": "نبی ﷺ کی سب سے بڑی مہم تبوک تک پہنچی، اور اس کے بعد عرب قبائل کے وفود مدینہ آ کر اسلام قبول کرنے لگے۔",
+    "icon": "ri-route-line"
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-11-23T23:47:49.301Z",
+  "periodModel": "Three Historical Periods (Pre-Prophethood, Makki Period, Madani Period)",
+  "books": [
+    {
+      "id": "pre-prophethood",
+      "order": 1,
+      "tone": "emerald",
+      "arabic": "العهد المكي قبل البعثة",
+      "periodBadge": {
+        "en": "Until 610 CE · Up to Age 40",
+        "ur": "610ء تک · عمر 40 سال تک",
+        "roman": "610 CE tak · Umar 40 saal tak"
+      },
+      "titles": {
+        "en": "Pre-Prophethood",
+        "ur": "بعثت سے پہلے",
+        "roman": "Bi'that se Pehle"
+      },
+      "subtitles": {
+        "en": "Arabia before Islam, the Prophet's ﷺ lineage and early life",
+        "ur": "اسلام سے قبل عرب کے حالات، نسبِ مبارک اور ابتدائی حیاتِ طیبہ",
+        "roman": "Islam se qabl Arab ke haalaat, nasab-e-mubarak aur ibtidai hayat-e-tayyibah"
+      },
+      "languages": {
+        "ur": {
+          "available": true,
+          "chapterCount": 5,
+          "dir": "rtl",
+          "sourceLabel": "رسولِ اسلام محمد ﷺ (IslamHouse) اور مستند زمانی سیرت کارپس"
+        },
+        "en": {
+          "available": true,
+          "chapterCount": 6,
+          "dir": "ltr",
+          "sourceLabel": "The Prophet's Biography (IslamHouse · Educational Public Domain Notice)"
+        },
+        "roman": {
+          "available": true,
+          "chapterCount": 5,
+          "dir": "ltr",
+          "sourceLabel": "Rasul-e-Islam ﷺ (IslamHouse) & Chronological Seerah Corpus (Roman Urdu)"
+        }
+      }
+    },
+    {
+      "id": "makki-period",
+      "order": 2,
+      "tone": "gold",
+      "arabic": "العهد المكي",
+      "periodBadge": {
+        "en": "610–622 CE · Age 40–53",
+        "ur": "610ء تا 622ء · عمر 40 تا 53 سال",
+        "roman": "610–622 CE · Umar 40–53 saal"
+      },
+      "titles": {
+        "en": "Makki Period",
+        "ur": "مکی دور",
+        "roman": "Makki Daur"
+      },
+      "subtitles": {
+        "en": "Revelation, the call in Makkah, hardships and Hijrah",
+        "ur": "نزولِ وحی، مکہ میں دعوتِ اسلام، مصائب اور ہجرتِ مدینہ",
+        "roman": "Nuzul-e-Wahi, Makkah mein dawat-e-Islam, masaaib aur Hijrat-e-Madinah"
+      },
+      "languages": {
+        "ur": {
+          "available": true,
+          "chapterCount": 8,
+          "dir": "rtl",
+          "sourceLabel": "رسولِ اسلام محمد ﷺ (IslamHouse) اور مستند زمانی سیرت کارپس"
+        },
+        "en": {
+          "available": true,
+          "chapterCount": 8,
+          "dir": "ltr",
+          "sourceLabel": "The Prophet's Biography (IslamHouse · Educational Public Domain Notice)"
+        },
+        "roman": {
+          "available": true,
+          "chapterCount": 8,
+          "dir": "ltr",
+          "sourceLabel": "Rasul-e-Islam ﷺ (IslamHouse) & Chronological Seerah Corpus (Roman Urdu)"
+        }
+      }
+    },
+    {
+      "id": "madani-period",
+      "order": 3,
+      "tone": "jade",
+      "arabic": "العهد المدني",
+      "periodBadge": {
+        "en": "622–632 CE · Age 53–63",
+        "ur": "622ء تا 632ء · عمر 53 تا 63 سال",
+        "roman": "622–632 CE · Umar 53–63 saal"
+      },
+      "titles": {
+        "en": "Madani Period",
+        "ur": "مدنی دور",
+        "roman": "Madani Daur"
+      },
+      "subtitles": {
+        "en": "Madinan community, treaties, conquest of Makkah and farewell",
+        "ur": "مدنی معاشرہ، معاہدات، غزوات، فتحِ مکہ اور حجۃ الوداع",
+        "roman": "Madani mu'asharah, mu'ahadaat, ghazwaat, Fath-e-Makkah aur Hajjatul-Wada"
+      },
+      "languages": {
+        "ur": {
+          "available": true,
+          "chapterCount": 17,
+          "dir": "rtl",
+          "sourceLabel": "رسولِ اسلام محمد ﷺ (IslamHouse) اور مستند زمانی سیرت کارپس"
+        },
+        "en": {
+          "available": true,
+          "chapterCount": 11,
+          "dir": "ltr",
+          "sourceLabel": "The Prophet's Biography (IslamHouse · Educational Public Domain Notice)"
+        },
+        "roman": {
+          "available": true,
+          "chapterCount": 17,
+          "dir": "ltr",
+          "sourceLabel": "Rasul-e-Islam ﷺ (IslamHouse) & Chronological Seerah Corpus (Roman Urdu)"
+        }
+      }
+    }
+  ]
+}

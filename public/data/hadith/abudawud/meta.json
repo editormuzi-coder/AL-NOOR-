@@ -1,0 +1,699 @@
+{
+  "id": "abudawud",
+  "name": "Sunan Abu Dawood",
+  "arabic": "سنن أبي داود",
+  "urdu": "سنن ابو داؤد",
+  "author": "Imam Abu Dawood al-Sijistani",
+  "totalHadiths": 5274,
+  "uniqueMatnCount": 5241,
+  "repeatedCount": 33,
+  "totalBooks": 43,
+  "arabicCount": 5274,
+  "englishCount": 5272,
+  "urduCount": 5273,
+  "narratorCount": 2953,
+  "gradedCount": 5274,
+  "ungradedCount": 0,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 3749,
+    "hasan": 450,
+    "daif": 1064,
+    "other": 11
+  },
+  "edition": "Hadith.to + fawazahmed0/hadith-api",
+  "sourceUrl": "https://www.hadith.to/ & https://github.com/fawazahmed0/hadith-api",
+  "translationAttribution": "Hadith.to (Arabic & Chapters) + fawazahmed0/hadith-api (Urdu, English & Gradings)",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 5274,
+  "knownLimitations": "Complete Arabic (5,274) with 5,273 verified Urdu translations from open editions.",
+  "source": "Hadith.to + fawazahmed0/hadith-api + HadeethEnc.com",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json",
+    "chunk-7.json",
+    "chunk-8.json"
+  ],
+  "chapters": [
+    {
+      "id": "abudawud-1",
+      "bookNumber": 1,
+      "name": "Purification (Kitab Al-Taharah)",
+      "arabic": "كتاب الطهارة",
+      "urdu": "طہارت کے مسائل",
+      "hadithCount": 390,
+      "firstHadith": 1,
+      "lastHadith": 390,
+      "urduCount": 390,
+      "englishCount": 390,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "abudawud-2",
+      "bookNumber": 2,
+      "name": "Prayer (Kitab Al-Salat)",
+      "arabic": "كتاب الصلاة",
+      "urdu": "نماز کے احکام و مسائل",
+      "hadithCount": 770,
+      "firstHadith": 391,
+      "lastHadith": 1160,
+      "urduCount": 770,
+      "englishCount": 769,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "abudawud-3",
+      "bookNumber": 3,
+      "name": "The Book Of The Prayer For Rain (Kitab al-Istisqa')",
+      "arabic": "كتاب الاستسقاء",
+      "urdu": "نماز استسقاء کے احکام ومسائل",
+      "hadithCount": 37,
+      "firstHadith": 1161,
+      "lastHadith": 1197,
+      "urduCount": 37,
+      "englishCount": 37,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "abudawud-4",
+      "bookNumber": 4,
+      "name": "Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey",
+      "arabic": "كتاب صلاة السفر",
+      "urdu": "نماز سفر کے احکام و مسائل",
+      "hadithCount": 52,
+      "firstHadith": 1198,
+      "lastHadith": 1249,
+      "urduCount": 52,
+      "englishCount": 52,
+      "chunkFiles": [
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-5",
+      "bookNumber": 5,
+      "name": "Prayer (Kitab Al-Salat): Voluntary Prayers",
+      "arabic": "كتاب التطوع",
+      "urdu": "نوافل اور سنتوں کے احکام و مسائل",
+      "hadithCount": 121,
+      "firstHadith": 1250,
+      "lastHadith": 1370,
+      "urduCount": 121,
+      "englishCount": 121,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-6",
+      "bookNumber": 6,
+      "name": "Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan",
+      "arabic": "كتاب شهر رمضان",
+      "urdu": "ماہ رمضان المبارک کے احکام و مسائل",
+      "hadithCount": 30,
+      "firstHadith": 1371,
+      "lastHadith": 1400,
+      "urduCount": 30,
+      "englishCount": 30,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-7",
+      "bookNumber": 7,
+      "name": "Prayer (Kitab Al-Salat): Prostration while reciting the Qur'an",
+      "arabic": "كتاب سجود القرآن",
+      "urdu": "سجدہ تلاوت کے احکام و مسائل",
+      "hadithCount": 15,
+      "firstHadith": 1401,
+      "lastHadith": 1415,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-8",
+      "bookNumber": 8,
+      "name": "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",
+      "arabic": "كتاب الوتر",
+      "urdu": "وتر کے فروعی احکام و مسائل",
+      "hadithCount": 140,
+      "firstHadith": 1416,
+      "lastHadith": 1555,
+      "urduCount": 140,
+      "englishCount": 140,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-9",
+      "bookNumber": 9,
+      "name": "Zakat (Kitab Al-Zakat)",
+      "arabic": "كتاب الزكاة",
+      "urdu": "زکوۃ کے احکام و مسائل",
+      "hadithCount": 145,
+      "firstHadith": 1556,
+      "lastHadith": 1700,
+      "urduCount": 145,
+      "englishCount": 145,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-10",
+      "bookNumber": 10,
+      "name": "The Book of Lost and Found Items",
+      "arabic": "كتاب اللقطة",
+      "urdu": "گری پڑی گمشدہ چیزوں سے متعلق مسائل",
+      "hadithCount": 20,
+      "firstHadith": 1701,
+      "lastHadith": 1720,
+      "urduCount": 20,
+      "englishCount": 20,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "abudawud-11",
+      "bookNumber": 11,
+      "name": "The Rites of Hajj (Kitab Al-Manasik Wa'l-Hajj)",
+      "arabic": "كتاب المناسك",
+      "urdu": "اعمال حج اور اس کے احکام و مسائل",
+      "hadithCount": 325,
+      "firstHadith": 1721,
+      "lastHadith": 2045,
+      "urduCount": 325,
+      "englishCount": 325,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "abudawud-12",
+      "bookNumber": 12,
+      "name": "Marriage (Kitab Al-Nikah)",
+      "arabic": "كتاب النكاح",
+      "urdu": "نکاح کے احکام و مسائل",
+      "hadithCount": 129,
+      "firstHadith": 2046,
+      "lastHadith": 2174,
+      "urduCount": 129,
+      "englishCount": 129,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "abudawud-13",
+      "bookNumber": 13,
+      "name": "Divorce (Kitab Al-Talaq)",
+      "arabic": "كتاب الطلاق",
+      "urdu": "طلاق کے فروعی احکام و مسائل",
+      "hadithCount": 138,
+      "firstHadith": 2175,
+      "lastHadith": 2312,
+      "urduCount": 138,
+      "englishCount": 138,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "abudawud-14",
+      "bookNumber": 14,
+      "name": "Fasting (Kitab Al-Siyam)",
+      "arabic": "كتاب الصوم",
+      "urdu": "روزوں کے احکام و مسائل",
+      "hadithCount": 164,
+      "firstHadith": 2313,
+      "lastHadith": 2476,
+      "urduCount": 164,
+      "englishCount": 164,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "abudawud-15",
+      "bookNumber": 15,
+      "name": "Jihad (Kitab Al-Jihad)",
+      "arabic": "كتاب الجهاد",
+      "urdu": "جہاد کے مسائل",
+      "hadithCount": 311,
+      "firstHadith": 2477,
+      "lastHadith": 2787,
+      "urduCount": 311,
+      "englishCount": 311,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "abudawud-16",
+      "bookNumber": 16,
+      "name": "Sacrifice (Kitab Al-Dahaya)",
+      "arabic": "كتاب الضحايا",
+      "urdu": "قربانی کے مسائل",
+      "hadithCount": 56,
+      "firstHadith": 2788,
+      "lastHadith": 2843,
+      "urduCount": 56,
+      "englishCount": 56,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "abudawud-17",
+      "bookNumber": 17,
+      "name": "Game (Kitab Al-Said)",
+      "arabic": "كتاب الصيد",
+      "urdu": "شکار کے احکام و مسائل",
+      "hadithCount": 18,
+      "firstHadith": 2844,
+      "lastHadith": 2861,
+      "urduCount": 18,
+      "englishCount": 18,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "abudawud-18",
+      "bookNumber": 18,
+      "name": "Wills (Kitab Al-Wasaya)",
+      "arabic": "كتاب الوصايا",
+      "urdu": "وصیت کے احکام و مسائل",
+      "hadithCount": 23,
+      "firstHadith": 2862,
+      "lastHadith": 2884,
+      "urduCount": 23,
+      "englishCount": 23,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "abudawud-19",
+      "bookNumber": 19,
+      "name": "Shares of Inheritance (Kitab Al-Fara'id)",
+      "arabic": "كتاب الفرائض",
+      "urdu": "وراثت کے احکام و مسائل",
+      "hadithCount": 43,
+      "firstHadith": 2885,
+      "lastHadith": 2927,
+      "urduCount": 43,
+      "englishCount": 43,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "abudawud-20",
+      "bookNumber": 20,
+      "name": "Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai' Wal-Imarah)",
+      "arabic": "كتاب الخراج والإمارة والفىء",
+      "urdu": "محصورات اراضی اور امارت سے متعلق احکام و مسائل",
+      "hadithCount": 161,
+      "firstHadith": 2928,
+      "lastHadith": 3088,
+      "urduCount": 161,
+      "englishCount": 161,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "abudawud-21",
+      "bookNumber": 21,
+      "name": "Funerals (Kitab Al-Jana'iz)",
+      "arabic": "كتاب الجنائز",
+      "urdu": "جنازے کے احکام و مسائل",
+      "hadithCount": 153,
+      "firstHadith": 3089,
+      "lastHadith": 3241,
+      "urduCount": 153,
+      "englishCount": 153,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "abudawud-22",
+      "bookNumber": 22,
+      "name": "Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur)",
+      "arabic": "كتاب الأيمان والنذور",
+      "urdu": "قسم کھانے اور نذر کے احکام و مسائل",
+      "hadithCount": 84,
+      "firstHadith": 3242,
+      "lastHadith": 3325,
+      "urduCount": 84,
+      "englishCount": 84,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "abudawud-23",
+      "bookNumber": 23,
+      "name": "Commercial Transactions (Kitab Al-Buyu)",
+      "arabic": "كتاب البيوع",
+      "urdu": "خرید و فروخت کے احکام و مسائل",
+      "hadithCount": 90,
+      "firstHadith": 3326,
+      "lastHadith": 3415,
+      "urduCount": 90,
+      "englishCount": 90,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "abudawud-24",
+      "bookNumber": 24,
+      "name": "Wages (Kitab Al-Ijarah)",
+      "arabic": "كتاب الإجارة",
+      "urdu": "اجارے کے احکام و مسائل",
+      "hadithCount": 155,
+      "firstHadith": 3416,
+      "lastHadith": 3570,
+      "urduCount": 155,
+      "englishCount": 155,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "abudawud-25",
+      "bookNumber": 25,
+      "name": "The Office of the Judge (Kitab Al-Aqdiyah)",
+      "arabic": "كتاب الأقضية",
+      "urdu": "قضاء کے متعلق احکام و مسائل",
+      "hadithCount": 70,
+      "firstHadith": 3571,
+      "lastHadith": 3640,
+      "urduCount": 70,
+      "englishCount": 70,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-26",
+      "bookNumber": 26,
+      "name": "Knowledge (Kitab Al-Ilm)",
+      "arabic": "كتاب العلم",
+      "urdu": "علم کے مسائل",
+      "hadithCount": 28,
+      "firstHadith": 3641,
+      "lastHadith": 3668,
+      "urduCount": 28,
+      "englishCount": 28,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-27",
+      "bookNumber": 27,
+      "name": "Drinks (Kitab Al-Ashribah)",
+      "arabic": "كتاب الأشربة",
+      "urdu": "مشروبات سے متعلق احکام و مسائل",
+      "hadithCount": 67,
+      "firstHadith": 3669,
+      "lastHadith": 3735,
+      "urduCount": 67,
+      "englishCount": 67,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-28",
+      "bookNumber": 28,
+      "name": "Foods (Kitab Al-At'imah)",
+      "arabic": "كتاب الأطعمة",
+      "urdu": "کھانے کے متعلق احکام و مسائل",
+      "hadithCount": 119,
+      "firstHadith": 3736,
+      "lastHadith": 3854,
+      "urduCount": 119,
+      "englishCount": 119,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-29",
+      "bookNumber": 29,
+      "name": "Medicine (Kitab Al-Tibb)",
+      "arabic": "كتاب الطب",
+      "urdu": "علاج کے احکام و مسائل",
+      "hadithCount": 49,
+      "firstHadith": 3855,
+      "lastHadith": 3903,
+      "urduCount": 49,
+      "englishCount": 49,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-30",
+      "bookNumber": 30,
+      "name": "Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur)",
+      "arabic": "كتاب الكهانة و التطير",
+      "urdu": "کہانت اور بدفالی سے متعلق احکام و مسائل",
+      "hadithCount": 22,
+      "firstHadith": 3904,
+      "lastHadith": 3925,
+      "urduCount": 22,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-31",
+      "bookNumber": 31,
+      "name": "The Book of Manumission of Slaves",
+      "arabic": "كتاب العتق",
+      "urdu": "غلاموں کی آزادی سے متعلق احکام و مسائل",
+      "hadithCount": 43,
+      "firstHadith": 3926,
+      "lastHadith": 3968,
+      "urduCount": 43,
+      "englishCount": 43,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-32",
+      "bookNumber": 32,
+      "name": "Dialects and Readings of the Qur'an (Kitab Al-Huruf Wa Al-Qira'at)",
+      "arabic": "كتاب الحروف والقراءات",
+      "urdu": "قرآن کریم کی بابت لہجوں اور قراتوں کا بیان",
+      "hadithCount": 40,
+      "firstHadith": 3969,
+      "lastHadith": 4008,
+      "urduCount": 40,
+      "englishCount": 40,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-33",
+      "bookNumber": 33,
+      "name": "Hot Baths (Kitab Al-Hammam)",
+      "arabic": "كتاب الحمَّام",
+      "urdu": "حمامات ( اجتماعی غسل خانوں) سے متعلق مسائل",
+      "hadithCount": 11,
+      "firstHadith": 4009,
+      "lastHadith": 4019,
+      "urduCount": 11,
+      "englishCount": 11,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-34",
+      "bookNumber": 34,
+      "name": "Clothing (Kitab Al-Libas)",
+      "arabic": "كتاب اللباس",
+      "urdu": "لباس سے متعلق احکام و مسائل",
+      "hadithCount": 139,
+      "firstHadith": 4020,
+      "lastHadith": 4158,
+      "urduCount": 139,
+      "englishCount": 139,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "abudawud-35",
+      "bookNumber": 35,
+      "name": "Combing the Hair (Kitab Al-Tarajjul)",
+      "arabic": "كتاب الترجل",
+      "urdu": "بالوں اور کنگھی چوٹی کے احکام و مسائل",
+      "hadithCount": 55,
+      "firstHadith": 4159,
+      "lastHadith": 4213,
+      "urduCount": 55,
+      "englishCount": 55,
+      "chunkFiles": [
+        "chunk-6.json",
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-36",
+      "bookNumber": 36,
+      "name": "Signet-Rings (Kitab Al-Khatam)",
+      "arabic": "كتاب الخاتم",
+      "urdu": "انگوٹھیوں سے متعلق احکام و مسائل",
+      "hadithCount": 26,
+      "firstHadith": 4214,
+      "lastHadith": 4239,
+      "urduCount": 26,
+      "englishCount": 26,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-37",
+      "bookNumber": 37,
+      "name": "Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim)",
+      "arabic": "كتاب الفتن والملاحم",
+      "urdu": "فتنوں اور جنگوں کا بیان",
+      "hadithCount": 39,
+      "firstHadith": 4240,
+      "lastHadith": 4278,
+      "urduCount": 39,
+      "englishCount": 39,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-38",
+      "bookNumber": 38,
+      "name": "The Promised Deliverer (Kitab Al-Mahdi)",
+      "arabic": "كتاب المهدى",
+      "urdu": "مہدی کا بیان",
+      "hadithCount": 12,
+      "firstHadith": 4279,
+      "lastHadith": 4290,
+      "urduCount": 12,
+      "englishCount": 11,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-39",
+      "bookNumber": 39,
+      "name": "Battles (Kitab Al-Malahim)",
+      "arabic": "كتاب الملاحم",
+      "urdu": "اہم معرکوں کا بیان جو امت میں ہونے والے ہیں",
+      "hadithCount": 60,
+      "firstHadith": 4291,
+      "lastHadith": 4350,
+      "urduCount": 60,
+      "englishCount": 60,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-40",
+      "bookNumber": 40,
+      "name": "Prescribed Punishments (Kitab Al-Hudud)",
+      "arabic": "كتاب الحدود",
+      "urdu": "حدود اور تعزیرات کا بیان",
+      "hadithCount": 143,
+      "firstHadith": 4351,
+      "lastHadith": 4493,
+      "urduCount": 143,
+      "englishCount": 143,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-41",
+      "bookNumber": 41,
+      "name": "Types of Blood-Wit (Kitab Al-Diyat)",
+      "arabic": "كتاب الديات",
+      "urdu": "دیتوں کا بیان",
+      "hadithCount": 102,
+      "firstHadith": 4494,
+      "lastHadith": 4595,
+      "urduCount": 102,
+      "englishCount": 102,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-42",
+      "bookNumber": 42,
+      "name": "Model Behavior of the Prophet (Kitab Al-Sunnah)",
+      "arabic": "كتاب السنة",
+      "urdu": "سنتوں کا بیان",
+      "hadithCount": 177,
+      "firstHadith": 4596,
+      "lastHadith": 4772,
+      "urduCount": 177,
+      "englishCount": 177,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "abudawud-43",
+      "bookNumber": 43,
+      "name": "General Behavior (Kitab Al-Adab)",
+      "arabic": "كتاب الأدب",
+      "urdu": "آداب و اخلاق کا بیان",
+      "hadithCount": 502,
+      "firstHadith": 4773,
+      "lastHadith": 5274,
+      "urduCount": 501,
+      "englishCount": 502,
+      "chunkFiles": [
+        "chunk-7.json",
+        "chunk-8.json"
+      ]
+    }
+  ]
+}

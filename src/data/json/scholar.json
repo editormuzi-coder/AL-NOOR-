@@ -1,0 +1,132 @@
+{
+  "categories": [
+    {
+      "id": "aqeedah",
+      "name": "Aqeedah & Beliefs",
+      "nameUr": "عقائد",
+      "icon": "ri-shield-star-line",
+      "count": "3,120",
+      "blurb": "Tawheed, the names and attributes of Allah, angels, prophets and the unseen.",
+      "blurbUr": "توحید، اسماء و صفات، فرشتے، انبیاء اور غیب سے متعلق مسائل۔"
+    },
+    {
+      "id": "worship",
+      "name": "Daily Worship & Taharah",
+      "nameUr": "عبادات و طہارت",
+      "icon": "ri-user-heart-line",
+      "count": "4,480",
+      "blurb": "Wudu, ghusal, prayer timings, missed prayers, fasting and Hajj rulings.",
+      "blurbUr": "وضو، غسل، نماز کے اوقات، قضا نماز، روزے اور حج کے احکام۔"
+    },
+    {
+      "id": "finance",
+      "name": "Transactions & Islamic Finance",
+      "nameUr": "معاملات و اسلامی مالیات",
+      "icon": "ri-hand-coin-line",
+      "count": "2,260",
+      "blurb": "Zakat, riba, trade, partnerships, inheritance and modern contracts.",
+      "blurbUr": "زکوۃ، سود، تجارت، شرکت، وراثت اور جدید معاہدات۔"
+    },
+    {
+      "id": "family",
+      "name": "Family Law & Relationship Rulings",
+      "nameUr": "خاندانی مسائل",
+      "icon": "ri-community-line",
+      "count": "2,140",
+      "blurb": "Marriage, divorce, custody, rights of parents and children.",
+      "blurbUr": "نکاح، طلاق، حضانت، والدین اور اولاد کے حقوق۔"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "f1",
+      "cat": "aqeedah",
+      "q": "What is the first obligation upon a Muslim?",
+      "qUr": "مسلمان پر سب سے پہلی ذمہ داری کیا ہے؟",
+      "a": "Knowing Allah through Tawheed — affirming that He alone is the Creator, Sustainer and only One worthy of worship, as every Prophet called to."
+    },
+    {
+      "id": "f2",
+      "cat": "aqeedah",
+      "q": "Can we describe Allah with created attributes?",
+      "qUr": "کیا اللہ کو مخلوق کی صفات سے بیان کیا جا سکتا ہے؟",
+      "a": "No. Allah says \"There is nothing like Him\". His names and attributes are affirmed as they came, without resemblance to creation."
+    },
+    {
+      "id": "f3",
+      "cat": "worship",
+      "q": "What are the obligatory acts of wudu?",
+      "qUr": "وضو کے فرائض کیا ہیں؟",
+      "a": "Washing the face, the arms including elbows, masah of the head, and washing the feet including the ankles. Intention and Bismillah are Sunnah."
+    },
+    {
+      "id": "f4",
+      "cat": "worship",
+      "q": "How do I make up a missed prayer?",
+      "qUr": "قضا نماز کیسے پڑھی جائے؟",
+      "a": "Make it up as soon as you remember, in its original form, without delaying further. There is no expiation beyond the prayer itself."
+    },
+    {
+      "id": "f5",
+      "cat": "worship",
+      "q": "Does passing wind break wudu?",
+      "qUr": "ہوا خارج ہونے سے وضو ٹوٹ جاتا ہے؟",
+      "a": "Yes. Anything exiting from the front or back invalidates wudu, and wudu must be repeated before prayer or touching the Quran."
+    },
+    {
+      "id": "f6",
+      "cat": "worship",
+      "q": "Is it allowed to combine prayers while travelling?",
+      "qUr": "سفر میں نمازوں کو جمع کرنا جائز ہے؟",
+      "a": "Yes, a traveller may shorten the four-rakah prayers to two and combine Dhuhr with Asr and Maghrib with Isha, according to the Sunnah."
+    },
+    {
+      "id": "f7",
+      "cat": "finance",
+      "q": "What is the Nisab for Zakat?",
+      "qUr": "زکوۃ کا نصاب کتنا ہے؟",
+      "a": "The value of 7.5 tola of gold or 52.5 tola of silver. Most scholars prefer the silver Nisab so that more of the poor benefit."
+    },
+    {
+      "id": "f8",
+      "cat": "finance",
+      "q": "Is bank interest permitted?",
+      "qUr": "بینک کا سود جائز ہے؟",
+      "a": "Riba is explicitly prohibited in the Quran and Sunnah. Avoid interest-bearing accounts and loans; Islamic alternatives exist for saving and financing."
+    },
+    {
+      "id": "f9",
+      "cat": "finance",
+      "q": "Is Zakat due on a house I live in?",
+      "qUr": "رہائشی مکان پر زکوۃ ہے؟",
+      "a": "No. Personal residence, personal vehicle and household items in use are not subject to Zakat. Only wealth that grows or is saved is counted."
+    },
+    {
+      "id": "f10",
+      "cat": "finance",
+      "q": "Can Zakat be given to parents?",
+      "qUr": "کیا زکوۃ والدین کو دی جا سکتی ہے؟",
+      "a": "No. Zakat cannot be given to parents, children or a spouse, because maintaining them is already an obligation upon you."
+    },
+    {
+      "id": "f11",
+      "cat": "family",
+      "q": "What is the mahr and is it obligatory?",
+      "qUr": "مہر کیا ہے اور کیا یہ لازم ہے؟",
+      "a": "Mahr is a right the wife receives from the husband at marriage. It is obligatory, though its amount is agreed by both parties."
+    },
+    {
+      "id": "f12",
+      "cat": "family",
+      "q": "What are the rights of parents in Islam?",
+      "qUr": "اسلام میں والدین کے حقوق کیا ہیں؟",
+      "a": "Kindness, obedience in what is lawful, financial care when needed, and supplication. The Quran places their rights immediately after Tawheed."
+    }
+  ],
+  "prompts": [
+    "How do I perform wudu step by step?",
+    "What is the Nisab for Zakat on gold?",
+    "Which Surahs are recommended before sleep?",
+    "Can I combine prayers when travelling?"
+  ]
+}

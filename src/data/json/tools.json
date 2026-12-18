@@ -1,0 +1,307 @@
+{
+  "halalProducts": [
+    {
+      "barcode": "8964000112345",
+      "name": "Date & Honey Energy Bar",
+      "nameUr": "کھجور و شہد انرجی بار",
+      "brand": "Noor Foods",
+      "status": "halal",
+      "ingredients": "Dates, oats, honey, almonds, sunflower lecithin (E322), sea salt.",
+      "ingredientsUr": "کھجور، جو، شہد، بادام، سورج مکھی لیسِتھن (E322)، سمندری نمک۔",
+      "note": "No animal-derived additives. Halal certified by the local authority.",
+      "noteUr": "کوئی حیوانی جزو نہیں۔ مقامی ادارے سے حلال تصدیق شدہ۔"
+    },
+    {
+      "barcode": "8964000112346",
+      "name": "Strawberry Chewy Candy",
+      "nameUr": "اسٹرابیری چیوی کینڈی",
+      "brand": "SweetLine",
+      "status": "doubtful",
+      "ingredients": "Sugar, glucose syrup, gelatin (E441), citric acid, carmine colour (E120), flavouring.",
+      "ingredientsUr": "چینی، گلوکوز شربت، جیلیٹن (E441)، سٹرک ایسڈ، کارمائن رنگ (E120)، خوشبو۔",
+      "note": "Gelatin and carmine may be pork or insect derived. Confirm the source with the maker.",
+      "noteUr": "جیلیٹن اور کارمائن کی اصل واضح نہیں — ادارے سے تصدیق کریں۔"
+    },
+    {
+      "barcode": "8964000112347",
+      "name": "Chicken Instant Noodles",
+      "nameUr": "چکن انسٹنٹ نوڈلز",
+      "brand": "Eastern Kitchen",
+      "status": "halal",
+      "ingredients": "Wheat flour, palm oil, chicken powder, salt, E621, E322 (soy).",
+      "ingredientsUr": "گندم کا آٹا، پام آئل، چکن پاؤڈر، نمک، E621، E322 (سویا)۔",
+      "note": "Chicken powder is from a halal-certified supplier.",
+      "noteUr": "چکن پاؤڈر حلال تصدیق شدہ سپلائر سے ہے۔"
+    },
+    {
+      "barcode": "8964000112348",
+      "name": "Premium Chocolate Truffle",
+      "nameUr": "پریمیم چاکلیٹ ٹرفل",
+      "brand": "Cacao House",
+      "status": "haram",
+      "ingredients": "Cocoa mass, sugar, cocoa butter, milk fat, rum flavouring (alcohol), E471.",
+      "ingredientsUr": "کوکو ماس، چینی، کوکو بٹر، ملک فیٹ، رم فلیورنگ (الکحل)، E471۔",
+      "note": "Contains alcohol flavouring — avoid.",
+      "noteUr": "الکحل والی خوشبو شامل ہے — پرہیز کریں۔"
+    },
+    {
+      "barcode": "8964000112349",
+      "name": "Vanilla Bean Ice Cream",
+      "nameUr": "وینیلا بین آئس کریم",
+      "brand": "CoolCream",
+      "status": "doubtful",
+      "ingredients": "Milk, cream, sugar, vanilla, mono & diglycerides (E471), guar gum (E412).",
+      "ingredientsUr": "دودھ، کریم، چینی، وینیلا، مونو و ڈائی گلیسرائیڈز (E471)، گوار گم (E412)۔",
+      "note": "E471 may be plant or animal derived. Prefer a certified brand.",
+      "noteUr": "E471 پودوں یا جانوروں سے ہو سکتا ہے — تصدیق شدہ برانڈ منتخب کریں۔"
+    },
+    {
+      "barcode": "8964000112350",
+      "name": "Mango Fruit Juice",
+      "nameUr": "آم کا جوس",
+      "brand": "Bagh Orchards",
+      "status": "halal",
+      "ingredients": "Mango pulp, water, cane sugar, vitamin C, E440 (pectin).",
+      "ingredientsUr": "آم کا گودا، پانی، گنے کی چینی، وٹامن سی، E440 (پیکٹن)۔",
+      "note": "All additives are plant based.",
+      "noteUr": "تمام اضافی اجزاء پودوں سے ہیں۔"
+    },
+    {
+      "barcode": "8964000112351",
+      "name": "Cheese & Onion Crisps",
+      "nameUr": "چیز اینڈ آنین کرسپس",
+      "brand": "Crunch Co",
+      "status": "doubtful",
+      "ingredients": "Potato, sunflower oil, cheese powder, whey powder, E904 (shellac glaze).",
+      "ingredientsUr": "آلو، سورج مکھی تیل، چیز پاؤڈر، وہی پاؤڈر، E904 (شیلک گلیز)۔",
+      "note": "Rennet in the cheese and the shellac glaze need verification.",
+      "noteUr": "چیز میں رینٹ اور شیلک کوٹنگ کی تصدیق ضروری ہے۔"
+    },
+    {
+      "barcode": "8964000112352",
+      "name": "Mixed Fruit Gummy Bears",
+      "nameUr": "مکسڈ فروٹ گمی بیئرز",
+      "brand": "SweetLine",
+      "status": "haram",
+      "ingredients": "Glucose syrup, sugar, beef gelatin (porcine-free claim unverified), E120, E102.",
+      "ingredientsUr": "گلوکوز شربت، چینی، جیلیٹن، E120، E102۔",
+      "note": "Gelatin source could not be verified as halal — treat as haram.",
+      "noteUr": "جیلیٹن کی حلال ہونے کی تصدیق نہیں ہو سکی — حرام سمجھیں۔"
+    }
+  ],
+  "eCodes": [
+    {
+      "code": "E120",
+      "name": "Carmine / Cochineal",
+      "nameUr": "کارمائن (کیڑے سے)",
+      "status": "doubtful"
+    },
+    {
+      "code": "E322",
+      "name": "Lecithin (usually soy)",
+      "nameUr": "لیسِتھن (عام طور پر سویا)",
+      "status": "halal"
+    },
+    {
+      "code": "E412",
+      "name": "Guar gum",
+      "nameUr": "گوار گم",
+      "status": "halal"
+    },
+    {
+      "code": "E440",
+      "name": "Pectin",
+      "nameUr": "پیکٹن",
+      "status": "halal"
+    },
+    {
+      "code": "E441",
+      "name": "Gelatin",
+      "nameUr": "جیلیٹن",
+      "status": "doubtful"
+    },
+    {
+      "code": "E471",
+      "name": "Mono & diglycerides",
+      "nameUr": "مونو و ڈائی گلیسرائیڈز",
+      "status": "doubtful"
+    },
+    {
+      "code": "E904",
+      "name": "Shellac",
+      "nameUr": "شیلک",
+      "status": "doubtful"
+    },
+    {
+      "code": "E920",
+      "name": "L-cysteine",
+      "nameUr": "ایل سسٹین",
+      "status": "doubtful"
+    },
+    {
+      "code": "E102",
+      "name": "Tartrazine",
+      "nameUr": "ٹارٹرازین",
+      "status": "halal"
+    },
+    {
+      "code": "E951",
+      "name": "Aspartame",
+      "nameUr": "اسپارٹیم",
+      "status": "halal"
+    }
+  ],
+  "tasbeehDhikr": [
+    {
+      "id": "subhanallah",
+      "ar": "سُبْحَانَ اللَّهِ",
+      "translit": "SubhanAllah",
+      "ur": "اللہ پاک ہے",
+      "target": 33
+    },
+    {
+      "id": "alhamdulillah",
+      "ar": "الْحَمْدُ لِلَّهِ",
+      "translit": "Alhamdulillah",
+      "ur": "سب تعریف اللہ کے لیے",
+      "target": 33
+    },
+    {
+      "id": "allahuakbar",
+      "ar": "اللَّهُ أَكْبَرُ",
+      "translit": "Allahu Akbar",
+      "ur": "اللہ سب سے بڑا ہے",
+      "target": 34
+    },
+    {
+      "id": "tahlil",
+      "ar": "لَا إِلَهَ إِلَّا اللَّهُ",
+      "translit": "La ilaha illallah",
+      "ur": "اللہ کے سوا کوئی معبود نہیں",
+      "target": 100
+    },
+    {
+      "id": "istighfar",
+      "ar": "أَسْتَغْفِرُ اللَّهَ",
+      "translit": "Astaghfirullah",
+      "ur": "میں اللہ سے معافی مانگتا ہوں",
+      "target": 100
+    },
+    {
+      "id": "salawat",
+      "ar": "صَلَّى اللَّهُ عَلَى مُحَمَّدٍ",
+      "translit": "Salawat",
+      "ur": "محمد ﷺ پر درود",
+      "target": 100
+    }
+  ],
+  "prayerOrder": [
+    "fajr",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+  ],
+  "mosques": [
+    {
+      "id": "m1",
+      "name": "Masjid-e-Tooba",
+      "nameUr": "مسجدِ طوبیٰ",
+      "area": "DHA Phase 2",
+      "areaUr": "ڈی ایچ اے فیز ۲",
+      "lat": 24.8006,
+      "lng": 67.0625,
+      "jamaat": "Asr 4:45 PM",
+      "capacity": "1,500",
+      "women": true
+    },
+    {
+      "id": "m2",
+      "name": "Jamia Masjid Binori Town",
+      "nameUr": "جامعہ مسجد بنوری ٹاؤن",
+      "area": "Gulshan-e-Iqbal",
+      "areaUr": "گلشنِ اقبال",
+      "lat": 24.9008,
+      "lng": 67.0338,
+      "jamaat": "Asr 4:40 PM",
+      "capacity": "3,000",
+      "women": true
+    },
+    {
+      "id": "m3",
+      "name": "Masjid-e-Aqsa",
+      "nameUr": "مسجدِ اقصیٰ",
+      "area": "Gulshan Block 3",
+      "areaUr": "گلشن بلاک ۳",
+      "lat": 24.9141,
+      "lng": 67.0971,
+      "jamaat": "Asr 4:35 PM",
+      "capacity": "900",
+      "women": false
+    },
+    {
+      "id": "m4",
+      "name": "Masjid Khizra",
+      "nameUr": "مسجد خضراء",
+      "area": "Nazimabad",
+      "areaUr": "ناظم آباد",
+      "lat": 24.9203,
+      "lng": 67.0302,
+      "jamaat": "Asr 4:42 PM",
+      "capacity": "1,200",
+      "women": true
+    },
+    {
+      "id": "m5",
+      "name": "Jamia Masjid Gulzar-e-Habib",
+      "nameUr": "جامع مسجد گلزارِ حبیب",
+      "area": "Gulberg",
+      "areaUr": "گلبرگ",
+      "lat": 24.9401,
+      "lng": 67.0702,
+      "jamaat": "Asr 4:38 PM",
+      "capacity": "2,500",
+      "women": true
+    },
+    {
+      "id": "m6",
+      "name": "Masjid-e-Noor",
+      "nameUr": "مسجدِ نور",
+      "area": "Clifton Block 2",
+      "areaUr": "کلفٹن بلاک ۲",
+      "lat": 24.814,
+      "lng": 67.0301,
+      "jamaat": "Asr 4:50 PM",
+      "capacity": "700",
+      "women": false
+    },
+    {
+      "id": "m7",
+      "name": "Masjid Al-Falah",
+      "nameUr": "مسجد الفلاح",
+      "area": "Bahadurabad",
+      "areaUr": "بہادرآباد",
+      "lat": 24.8798,
+      "lng": 67.0701,
+      "jamaat": "Asr 4:44 PM",
+      "capacity": "1,100",
+      "women": true
+    },
+    {
+      "id": "m8",
+      "name": "Masjid Rahman",
+      "nameUr": "مسجد رحمٰن",
+      "area": "Federal B Area",
+      "areaUr": "فیڈرل بی ایریا",
+      "lat": 24.9412,
+      "lng": 67.0562,
+      "jamaat": "Asr 4:39 PM",
+      "capacity": "850",
+      "women": false
+    }
+  ],
+  "defaultCoords": {
+    "lat": 24.8607,
+    "lng": 67.0011
+  }
+}

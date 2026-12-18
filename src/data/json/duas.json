@@ -1,0 +1,2726 @@
+{
+  "categories": [
+    {
+      "id": "duas-importance",
+      "name": "Dua's Importance",
+      "nameUr": "دعا کی اہمیت"
+    },
+    {
+      "id": "duas-excellence",
+      "name": "Dua's Excellence",
+      "nameUr": "دعا کی فضیلت"
+    },
+    {
+      "id": "time-of-dua",
+      "name": "Time of Dua",
+      "nameUr": "دعا کا وقت"
+    },
+    {
+      "id": "dua-acceptance",
+      "name": "Dua Acceptance",
+      "nameUr": "قبولیت دعا"
+    },
+    {
+      "id": "morning-and-evening",
+      "name": "Morning & Evening",
+      "nameUr": "صبح و شام"
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "nameUr": "نیند"
+    },
+    {
+      "id": "cloths",
+      "name": "Cloths",
+      "nameUr": "لباس"
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "nameUr": "گھر"
+    },
+    {
+      "id": "toilet",
+      "name": "Toilet",
+      "nameUr": "بیت الخلا"
+    },
+    {
+      "id": "adhaan-and-iqamah",
+      "name": "Adhaan & Iqamah",
+      "nameUr": "اذان و اقامت"
+    },
+    {
+      "id": "ablution-and-bath",
+      "name": "Ablution & Bath",
+      "nameUr": "وضو و غسل"
+    },
+    {
+      "id": "mosque",
+      "name": "Mosque",
+      "nameUr": "مسجد"
+    },
+    {
+      "id": "salah",
+      "name": "Salah",
+      "nameUr": "نماز"
+    },
+    {
+      "id": "witr-and-other",
+      "name": "Witr & Other",
+      "nameUr": "وتر و دیگر"
+    },
+    {
+      "id": "grave-funeral",
+      "name": "Grave / Funeral",
+      "nameUr": "قبر / جنازہ"
+    },
+    {
+      "id": "fasting",
+      "name": "Fasting",
+      "nameUr": "روزہ"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "nameUr": "سفر"
+    },
+    {
+      "id": "hajj-and-umrah",
+      "name": "Hajj & Umrah",
+      "nameUr": "حج و عمرہ"
+    },
+    {
+      "id": "sacrifice",
+      "name": "Sacrifice",
+      "nameUr": "قربانی"
+    },
+    {
+      "id": "evil-protection",
+      "name": "Evil Protection",
+      "nameUr": "برائی سے بچاؤ"
+    },
+    {
+      "id": "forgiveness",
+      "name": "Forgiveness",
+      "nameUr": "استغفار"
+    },
+    {
+      "id": "marriage",
+      "name": "Marriage",
+      "nameUr": "نکاح / شادی"
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "nameUr": "خاندان / فیملی"
+    },
+    {
+      "id": "debt",
+      "name": "Debt",
+      "nameUr": "قرض"
+    },
+    {
+      "id": "anxiety",
+      "name": "Anxiety",
+      "nameUr": "پریشانی"
+    },
+    {
+      "id": "danger",
+      "name": "Danger",
+      "nameUr": "خطرہ"
+    },
+    {
+      "id": "condemnationpraise",
+      "name": "Condemnation/Praise",
+      "nameUr": "مذمت / تعریف"
+    },
+    {
+      "id": "manners",
+      "name": "Manners",
+      "nameUr": "آداب"
+    },
+    {
+      "id": "gathering",
+      "name": "Gathering",
+      "nameUr": "مجلس"
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "nameUr": "کھانا پینا"
+    },
+    {
+      "id": "animals",
+      "name": "Animals",
+      "nameUr": "جانور"
+    },
+    {
+      "id": "rainnature",
+      "name": "Rain/Nature",
+      "nameUr": "بارش / قدرت"
+    },
+    {
+      "id": "sickness",
+      "name": "Sickness",
+      "nameUr": "بیماری"
+    },
+    {
+      "id": "jinndiseases",
+      "name": "Jinn/Diseases",
+      "nameUr": "جن / امراض"
+    },
+    {
+      "id": "quranic-dua",
+      "name": "Quranic Dua",
+      "nameUr": "قرآنی دعائیں"
+    },
+    {
+      "id": "greatest-name-of-allah",
+      "name": "Greatest Name of Allah",
+      "nameUr": "اسم اعظم"
+    },
+    {
+      "id": "prophets-dua",
+      "name": "Prophet's Dua",
+      "nameUr": "انبیاء کی دعائیں"
+    },
+    {
+      "id": "duas-of-hadith",
+      "name": "Duas of Hadith",
+      "nameUr": "حدیث کی دعائیں"
+    },
+    {
+      "id": "duas-of-sahaba",
+      "name": "Duas of Sahaba",
+      "nameUr": "صحابہ کی دعائیں"
+    },
+    {
+      "id": "masnun-duas",
+      "name": "Masnun Duas",
+      "nameUr": "مسنون دعائیں"
+    },
+    {
+      "id": "other-duas",
+      "name": "Other Duas",
+      "nameUr": "متفرق دعائیں"
+    },
+    {
+      "id": "when-to-say-what",
+      "name": "When to say what",
+      "nameUr": "کب کیا کہنا ہے"
+    },
+    {
+      "id": "eid",
+      "name": "Eid",
+      "nameUr": "عید"
+    },
+    {
+      "id": "40-rabbana-duas",
+      "name": "40 Rabbana Duas",
+      "nameUr": "40 ربنا دعائیں"
+    }
+  ],
+  "subcategories": [
+    {
+      "id": 1,
+      "category": "duas-importance",
+      "name": "The servant is dependent on his Lord",
+      "nameUr": "بندہ اپنے رب کا محتاج ہے",
+      "duaIds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "category": "duas-importance",
+      "name": "The most important thing to ask Allah for",
+      "nameUr": "سب سے اہم چیز جو اللہ سے مانگی جائے",
+      "duaIds": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": 3,
+      "category": "duas-importance",
+      "name": "Ask for paradise & protection from fire",
+      "nameUr": "جنت کی طلب اور جہنم سے پناہ",
+      "duaIds": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": 4,
+      "category": "duas-importance",
+      "name": "Dua to remain steadfast on the religion",
+      "nameUr": "دین پر ثابت قدم رہنے کی دعا",
+      "duaIds": [
+        15,
+        16,
+        922
+      ]
+    },
+    {
+      "id": 5,
+      "category": "duas-importance",
+      "name": "Dua of good outcome in all deeds",
+      "nameUr": "تمام کاموں میں اچھے انجام کی دعا",
+      "duaIds": [
+        17
+      ]
+    },
+    {
+      "id": 6,
+      "category": "duas-importance",
+      "name": "Seeking whatever good Allah can bestow",
+      "nameUr": "اللہ کی ہر بھلائی کی طلب",
+      "duaIds": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": 7,
+      "category": "duas-importance",
+      "name": "Shelter from horror, misery, evil consequences and rejoicing of the enemy",
+      "nameUr": "خوف، مصیبت، برے انجام اور دشمنوں کی خوشی سے پناہ",
+      "duaIds": [
+        20
+      ]
+    },
+    {
+      "id": 8,
+      "category": "duas-excellence",
+      "name": "Excellence of doing Tasbeeh, Tahmid, Tahlil, Takbeer",
+      "nameUr": "تسبیح، تحمید، تہلیل اور تکبیر کی فضیلت",
+      "duaIds": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": 9,
+      "category": "time-of-dua",
+      "name": "Times and places when dua will be accepted",
+      "nameUr": "دعا قبول ہونے کے اوقات اور مقامات",
+      "duaIds": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": 10,
+      "category": "dua-acceptance",
+      "name": "Those whose duas are accepted",
+      "nameUr": "وہ لوگ جن کی دعائیں قبول ہوتی ہیں",
+      "duaIds": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "id": 11,
+      "category": "morning-and-evening",
+      "name": "Excellence of dua in the morning & evening",
+      "nameUr": "صبح و شام کی دعاؤں کی فضیلت",
+      "duaIds": [
+        77
+      ]
+    },
+    {
+      "id": 12,
+      "category": "morning-and-evening",
+      "name": "Morning & Evening Adhkar",
+      "nameUr": "صبح و شام کے اذکار",
+      "duaIds": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        862,
+        864,
+        866,
+        1001
+      ]
+    },
+    {
+      "id": 13,
+      "category": "morning-and-evening",
+      "name": "Dhikr in busy state",
+      "nameUr": "مصروفیت کی حالت میں ذکر",
+      "duaIds": [
+        111,
+        112,
+        113,
+        114,
+        863,
+        865,
+        867
+      ]
+    },
+    {
+      "id": 14,
+      "category": "sleep",
+      "name": "Before sleep",
+      "nameUr": "سونے سے پہلے کی دعائیں",
+      "duaIds": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ]
+    },
+    {
+      "id": 15,
+      "category": "sleep",
+      "name": "After waking up",
+      "nameUr": "بیدار ہونے کے بعد کی دعائیں",
+      "duaIds": [
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ]
+    },
+    {
+      "id": 16,
+      "category": "cloths",
+      "name": "Duas related to wearing clothes",
+      "nameUr": "لباس پہننے کی دعائیں",
+      "duaIds": [
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ]
+    },
+    {
+      "id": 17,
+      "category": "home",
+      "name": "When leaving the home",
+      "nameUr": "گھر سے نکلتے وقت کی دعائیں",
+      "duaIds": [
+        154,
+        155,
+        156
+      ]
+    },
+    {
+      "id": 18,
+      "category": "home",
+      "name": "Upon entering the home",
+      "nameUr": "گھر میں داخل ہوتے وقت کی دعائیں",
+      "duaIds": [
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "id": 19,
+      "category": "toilet",
+      "name": "Duas related to toilets",
+      "nameUr": "بیت الخلاء میں داخل ہونے اور نکلنے کی دعائیں",
+      "duaIds": [
+        160,
+        161
+      ]
+    },
+    {
+      "id": 20,
+      "category": "adhaan-and-iqamah",
+      "name": "Dua while hearing the adhaan",
+      "nameUr": "اذان سنتے وقت کی دعا",
+      "duaIds": [
+        162,
+        163
+      ]
+    },
+    {
+      "id": 21,
+      "category": "adhaan-and-iqamah",
+      "name": "Dua after the adhaan",
+      "nameUr": "اذان کے بعد کی دعا",
+      "duaIds": [
+        164,
+        165
+      ]
+    },
+    {
+      "id": 22,
+      "category": "adhaan-and-iqamah",
+      "name": "Dua between Adhaan and Iqamah",
+      "nameUr": "اذان اور اقامت کے درمیان کی دعا",
+      "duaIds": [
+        166,
+        167
+      ]
+    },
+    {
+      "id": 23,
+      "category": "adhaan-and-iqamah",
+      "name": "Dua for Imam and Mu'adhdhin",
+      "nameUr": "امام اور موذن کے لیے دعا",
+      "duaIds": [
+        168
+      ]
+    },
+    {
+      "id": 24,
+      "category": "ablution-and-bath",
+      "name": "When starting ablution",
+      "nameUr": "وضو شروع کرتے وقت کی دعا",
+      "duaIds": [
+        169
+      ]
+    },
+    {
+      "id": 25,
+      "category": "ablution-and-bath",
+      "name": "Upon completing the ablution",
+      "nameUr": "وضو مکمل کرنے کے بعد کی دعا",
+      "duaIds": [
+        170,
+        171,
+        172
+      ]
+    },
+    {
+      "id": 26,
+      "category": "mosque",
+      "name": "Going to the mosque",
+      "nameUr": "مسجد جانے کی دعا",
+      "duaIds": [
+        173,
+        174
+      ]
+    },
+    {
+      "id": 27,
+      "category": "mosque",
+      "name": "Entering the mosque",
+      "nameUr": "مسجد میں داخل ہونے کی دعا",
+      "duaIds": [
+        175,
+        176,
+        177,
+        178
+      ]
+    },
+    {
+      "id": 28,
+      "category": "mosque",
+      "name": "Getting out of the mosque",
+      "nameUr": "مسجد سے باہر آنے کی دعا",
+      "duaIds": [
+        179,
+        180,
+        181,
+        182,
+        183
+      ]
+    },
+    {
+      "id": 29,
+      "category": "mosque",
+      "name": "Announcement of lost things in the mosque",
+      "nameUr": "مسجد میں گمشدہ چیز کا اعلان",
+      "duaIds": [
+        184
+      ]
+    },
+    {
+      "id": 30,
+      "category": "mosque",
+      "name": "Trading in the mosque",
+      "nameUr": "مسجد میں خرید و فروخت",
+      "duaIds": [
+        185
+      ]
+    },
+    {
+      "id": 31,
+      "category": "salah",
+      "name": "Duas After Takbeer (Start of prayer)",
+      "nameUr": "تکبیر کے بعد کی دعائیں (نماز کا آغاز)",
+      "duaIds": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        872
+      ]
+    },
+    {
+      "id": 32,
+      "category": "salah",
+      "name": "If afflicted by whisperings in prayer or recitation",
+      "nameUr": "اگر نماز یا تلاوت کے دوران وسوسے آئیں",
+      "duaIds": [
+        193
+      ]
+    },
+    {
+      "id": 33,
+      "category": "salah",
+      "name": "Duas in rukoo",
+      "nameUr": "رکوع کی دعائیں",
+      "duaIds": [
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        871,
+        873
+      ]
+    },
+    {
+      "id": 34,
+      "category": "salah",
+      "name": "Upon rising from rukoo",
+      "nameUr": "رکوع سے اٹھنے کی دعائیں",
+      "duaIds": [
+        202,
+        203
+      ]
+    },
+    {
+      "id": 35,
+      "category": "salah",
+      "name": "Duas while in a state of rukoo",
+      "nameUr": "رکوع کی حالت میں دعائیں",
+      "duaIds": [
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        874,
+        876
+      ]
+    },
+    {
+      "id": 36,
+      "category": "salah",
+      "name": "Duas in prostration [sujood]",
+      "nameUr": "سجدے کی دعائیں",
+      "duaIds": [
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221
+      ]
+    },
+    {
+      "id": 37,
+      "category": "salah",
+      "name": "Duas in between two prostrations",
+      "nameUr": "دو سجدوں کے درمیانی دعائیں",
+      "duaIds": [
+        222,
+        223
+      ]
+    },
+    {
+      "id": 38,
+      "category": "salah",
+      "name": "Prostration due to Quran recitation",
+      "nameUr": "تلاوت قرآن کا سجدہ",
+      "duaIds": [
+        224,
+        225,
+        226,
+        227
+      ]
+    },
+    {
+      "id": 39,
+      "category": "salah",
+      "name": "The Tashahhud",
+      "nameUr": "تشہد",
+      "duaIds": [
+        228,
+        868,
+        869
+      ]
+    },
+    {
+      "id": 40,
+      "category": "salah",
+      "name": "Prayers upon the Prophet (ﷺ) after tashahhud",
+      "nameUr": "تشہد کے بعد نبی ﷺ پر درود",
+      "duaIds": [
+        229,
+        230
+      ]
+    },
+    {
+      "id": 41,
+      "category": "salah",
+      "name": "Duas after the last tashahhud & before salam",
+      "nameUr": "آخری تشہد کے بعد اور سلام سے پہلے کی دعائیں",
+      "duaIds": [
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        875
+      ]
+    },
+    {
+      "id": 42,
+      "category": "salah",
+      "name": "Duas in salat",
+      "nameUr": "نماز کے اندر کی دعائیں",
+      "duaIds": [
+        246,
+        870
+      ]
+    },
+    {
+      "id": 43,
+      "category": "salah",
+      "name": "Duas after Fajr and Maghrib",
+      "nameUr": "فجر اور مغرب کے بعد کی دعائیں",
+      "duaIds": [
+        247,
+        248,
+        249
+      ]
+    },
+    {
+      "id": 44,
+      "category": "salah",
+      "name": "Masnun Dhikr after obligatory prayers",
+      "nameUr": "فرض نمازوں کے بعد مسنون اذکار",
+      "duaIds": [
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ]
+    },
+    {
+      "id": 45,
+      "category": "salah",
+      "name": "Duas after salaam",
+      "nameUr": "سلام کے بعد کی دعائیں",
+      "duaIds": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ]
+    },
+    {
+      "id": 46,
+      "category": "salah",
+      "name": "Dua after Fajr prayer",
+      "nameUr": "فجر کی نماز کے بعد کی دعا",
+      "duaIds": [
+        269,
+        270
+      ]
+    },
+    {
+      "id": 47,
+      "category": "salah",
+      "name": "Other duas related to salat",
+      "nameUr": "نماز سے متعلق دیگر دعائیں",
+      "duaIds": [
+        271,
+        272
+      ]
+    },
+    {
+      "id": 48,
+      "category": "witr-and-other",
+      "name": "Dua for starting Tahajjud prayer",
+      "nameUr": "تہجد کی نماز شروع کرنے کی دعا",
+      "duaIds": [
+        273,
+        877,
+        878
+      ]
+    },
+    {
+      "id": 49,
+      "category": "witr-and-other",
+      "name": "Dua of Witr prayer",
+      "nameUr": "نماز وتر کی دعا",
+      "duaIds": [
+        274,
+        275,
+        276
+      ]
+    },
+    {
+      "id": 50,
+      "category": "witr-and-other",
+      "name": "The Surahs that the Prophet (ﷺ) used to recite in the Witr prayer",
+      "nameUr": "وہ سورتیں جو نبی ﷺ وتر میں پڑھتے تھے",
+      "duaIds": [
+        277
+      ]
+    },
+    {
+      "id": 51,
+      "category": "witr-and-other",
+      "name": "Dua Qunut",
+      "nameUr": "دعائے قنوت",
+      "duaIds": [
+        278,
+        279,
+        280
+      ]
+    },
+    {
+      "id": 52,
+      "category": "witr-and-other",
+      "name": "Tahajjud prayer (Qiyam Al Layl)",
+      "nameUr": "نماز تہجد (قیام اللیل)",
+      "duaIds": [
+        281,
+        282
+      ]
+    },
+    {
+      "id": 53,
+      "category": "witr-and-other",
+      "name": "Some special prayers",
+      "nameUr": "کچھ خاص نمازوں کی دعائیں",
+      "duaIds": [
+        283,
+        284
+      ]
+    },
+    {
+      "id": 54,
+      "category": "grave-funeral",
+      "name": "Things to do for the dead",
+      "nameUr": "میت کے لیے کرنے والے کام",
+      "duaIds": [
+        285
+      ]
+    },
+    {
+      "id": 55,
+      "category": "grave-funeral",
+      "name": "To bury the dead",
+      "nameUr": "میت کو دفن کرنا",
+      "duaIds": [
+        286,
+        287,
+        288,
+        289
+      ]
+    },
+    {
+      "id": 56,
+      "category": "grave-funeral",
+      "name": "Duas for visiting graves",
+      "nameUr": "قبرستان جانے کی دعائیں",
+      "duaIds": [
+        290,
+        291,
+        292,
+        293
+      ]
+    },
+    {
+      "id": 57,
+      "category": "grave-funeral",
+      "name": "Funeral prayers",
+      "nameUr": "نمازِ جنازہ کی دعائیں",
+      "duaIds": [
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303
+      ]
+    },
+    {
+      "id": 58,
+      "category": "grave-funeral",
+      "name": "Duas at the child's funeral",
+      "nameUr": "بچے کے جنازے کی دعائیں",
+      "duaIds": [
+        304,
+        305,
+        306,
+        307,
+        308,
+        309
+      ]
+    },
+    {
+      "id": 59,
+      "category": "fasting",
+      "name": "Duas to be recited in Ramadan",
+      "nameUr": "رمضان میں پڑھی جانے والی دعائیں",
+      "duaIds": [
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317
+      ]
+    },
+    {
+      "id": 60,
+      "category": "travel",
+      "name": "Duas for Musafir",
+      "nameUr": "مسافر کی دعائیں",
+      "duaIds": [
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        879
+      ]
+    },
+    {
+      "id": 61,
+      "category": "hajj-and-umrah",
+      "name": "Duas for Hajjis",
+      "nameUr": "حاجیوں کے لیے دعائیں",
+      "duaIds": [
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        880,
+        881,
+        882,
+        883,
+        884,
+        885,
+        886,
+        887,
+        888,
+        889,
+        890,
+        891
+      ]
+    },
+    {
+      "id": 62,
+      "category": "sacrifice",
+      "name": "Duas for sacrificer",
+      "nameUr": "قربانی کرنے والے کی دعائیں",
+      "duaIds": [
+        346,
+        347,
+        348,
+        349,
+        350
+      ]
+    },
+    {
+      "id": 63,
+      "category": "evil-protection",
+      "name": "Duas for expelling the devil and his whisperings",
+      "nameUr": "شیطان اور اس کے وسوسوں سے بچنے کی دعائیں",
+      "duaIds": [
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359
+      ]
+    },
+    {
+      "id": 64,
+      "category": "evil-protection",
+      "name": "Prayers for the safety of the child",
+      "nameUr": "بچے کی حفاظت کے لیے دعائیں",
+      "duaIds": [
+        360,
+        361,
+        362,
+        363
+      ]
+    },
+    {
+      "id": 65,
+      "category": "evil-protection",
+      "name": "Other prayers related to evil",
+      "nameUr": "برائیوں سے بچنے کی دیگر دعائیں",
+      "duaIds": [
+        364,
+        365,
+        366,
+        367,
+        368
+      ]
+    },
+    {
+      "id": 66,
+      "category": "evil-protection",
+      "name": "If you feel waswasa (evil whispers) in your heart",
+      "nameUr": "اگر دل میں وسوسہ محسوس ہو",
+      "duaIds": [
+        369,
+        370,
+        371,
+        372
+      ]
+    },
+    {
+      "id": 67,
+      "category": "evil-protection",
+      "name": "Shelter from the evils of the Dajjal",
+      "nameUr": "دجال کے فتنے سے پناہ کی دعا",
+      "duaIds": [
+        373
+      ]
+    },
+    {
+      "id": 68,
+      "category": "evil-protection",
+      "name": "When angry",
+      "nameUr": "غصے کے وقت کی دعا",
+      "duaIds": [
+        374,
+        375,
+        376
+      ]
+    },
+    {
+      "id": 69,
+      "category": "forgiveness",
+      "name": "The best prayer for forgiveness - Sayyidul Istigfar",
+      "nameUr": "استغفار کی بہترین دعا - سید الاستغفار",
+      "duaIds": [
+        382
+      ]
+    },
+    {
+      "id": 70,
+      "category": "forgiveness",
+      "name": "Istigfaar which are mentioned in Hadith",
+      "nameUr": "حدیث میں بیان کردہ استغفار",
+      "duaIds": [
+        377,
+        378,
+        379,
+        380,
+        381,
+        920,
+        921,
+        932,
+        935,
+        936,
+        937,
+        938,
+        940,
+        957,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963,
+        964
+      ]
+    },
+    {
+      "id": 71,
+      "category": "forgiveness",
+      "name": "Istigfaar which are mentioned in Quran",
+      "nameUr": "قرآن میں بیان کردہ استغفار",
+      "duaIds": [
+        939,
+        942,
+        943,
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954,
+        955,
+        956
+      ]
+    },
+    {
+      "id": 72,
+      "category": "forgiveness",
+      "name": "The words of the Qur'an and Hadith about repentance",
+      "nameUr": "توبہ کے بارے میں قرآن و حدیث کے کلمات",
+      "duaIds": [
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389
+      ]
+    },
+    {
+      "id": 73,
+      "category": "marriage",
+      "name": "Sermon of Marriage",
+      "nameUr": "نکاح کا خطبہ",
+      "duaIds": [
+        390
+      ]
+    },
+    {
+      "id": 74,
+      "category": "marriage",
+      "name": "Blessings after marriage",
+      "nameUr": "نکاح کے بعد کی دعائیں",
+      "duaIds": [
+        391,
+        392,
+        393,
+        394,
+        395
+      ]
+    },
+    {
+      "id": 75,
+      "category": "marriage",
+      "name": "Duas related to the newborn",
+      "nameUr": "نومولود سے متعلق دعائیں",
+      "duaIds": [
+        396,
+        397
+      ]
+    },
+    {
+      "id": 76,
+      "category": "family",
+      "name": "Duas regarding to the family",
+      "nameUr": "خاندان سے متعلق دعائیں",
+      "duaIds": [
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        892
+      ]
+    },
+    {
+      "id": 77,
+      "category": "debt",
+      "name": "Duas for settling debt",
+      "nameUr": "قرض ادا کرنے کی دعائیں",
+      "duaIds": [
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        458,
+        459,
+        899
+      ]
+    },
+    {
+      "id": 78,
+      "category": "anxiety",
+      "name": "Duas for distressed",
+      "nameUr": "پریشان حال کے لیے دعائیں",
+      "duaIds": [
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        893,
+        894,
+        895
+      ]
+    },
+    {
+      "id": 79,
+      "category": "danger",
+      "name": "Duas in the time of hopelessness",
+      "nameUr": "مایوسی کے وقت کی دعائیں",
+      "duaIds": [
+        428,
+        429
+      ]
+    },
+    {
+      "id": 80,
+      "category": "danger",
+      "name": "Duas in the time of fearing of harm",
+      "nameUr": "نقصان کے خوف کے وقت کی دعائیں",
+      "duaIds": [
+        430,
+        431,
+        432
+      ]
+    },
+    {
+      "id": 81,
+      "category": "danger",
+      "name": "Duas to be recited when one is in danger",
+      "nameUr": "خطرے کے وقت پڑھی جانے والی دعائیں",
+      "duaIds": [
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449
+      ]
+    },
+    {
+      "id": 82,
+      "category": "danger",
+      "name": "Duas related to War",
+      "nameUr": "جنگ سے متعلق دعائیں",
+      "duaIds": [
+        896,
+        897,
+        900,
+        901,
+        902
+      ]
+    },
+    {
+      "id": 83,
+      "category": "condemnationpraise",
+      "name": "Duas to be recited in condemnation and praise",
+      "nameUr": "مذمت اور تعریف میں پڑھی جانے والی دعائیں",
+      "duaIds": [
+        450,
+        451,
+        452
+      ]
+    },
+    {
+      "id": 84,
+      "category": "condemnationpraise",
+      "name": "Duas to be recited for the welfare of others",
+      "nameUr": "دوسروں کی بھلائی کے لیے پڑھی جانے والی دعائیں",
+      "duaIds": [
+        453,
+        454,
+        455,
+        456,
+        457,
+        460,
+        461,
+        898
+      ]
+    },
+    {
+      "id": 85,
+      "category": "manners",
+      "name": "Etiquette in sneezing and yawn",
+      "nameUr": "چھینکنے اور جمائی لینے کے آداب",
+      "duaIds": [
+        462,
+        463,
+        464,
+        465,
+        466,
+        467
+      ]
+    },
+    {
+      "id": 86,
+      "category": "manners",
+      "name": "Duas for sneezing",
+      "nameUr": "چھینکنے کی دعائیں",
+      "duaIds": [
+        468,
+        469,
+        470,
+        471,
+        472,
+        473
+      ]
+    },
+    {
+      "id": 87,
+      "category": "manners",
+      "name": "Duas at the end of the meeting",
+      "nameUr": "مجلس کے اختتام کی دعا",
+      "duaIds": [
+        474,
+        475
+      ]
+    },
+    {
+      "id": 88,
+      "category": "manners",
+      "name": "Duas recited upon seeing something pleasant or harmful",
+      "nameUr": "کوئی اچھی یا بری چیز دیکھنے پر",
+      "duaIds": [
+        476,
+        477
+      ]
+    },
+    {
+      "id": 89,
+      "category": "manners",
+      "name": "Duas about praise",
+      "nameUr": "تعریف سے متعلق دعائیں",
+      "duaIds": [
+        478,
+        479
+      ]
+    },
+    {
+      "id": 90,
+      "category": "manners",
+      "name": "Etiquette of salutation",
+      "nameUr": "سلام پھیلانے کے آداب",
+      "duaIds": [
+        480,
+        481,
+        904
+      ]
+    },
+    {
+      "id": 91,
+      "category": "manners",
+      "name": "Duas on various manners and etiquettes",
+      "nameUr": "مختلف آداب و اخلاق سے متعلق دعائیں",
+      "duaIds": [
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        903
+      ]
+    },
+    {
+      "id": 92,
+      "category": "gathering",
+      "name": "Dua for a person in meeting",
+      "nameUr": "مجلس میں موجود شخص کے لیے دعا",
+      "duaIds": [
+        492,
+        493,
+        494,
+        495,
+        496
+      ]
+    },
+    {
+      "id": 93,
+      "category": "food",
+      "name": "Etiquette of taking food and drink",
+      "nameUr": "کھانے پینے کے آداب",
+      "duaIds": [
+        497
+      ]
+    },
+    {
+      "id": 94,
+      "category": "food",
+      "name": "Prayers at the beginning of the meal",
+      "nameUr": "کھانا شروع کرتے وقت کی دعائیں",
+      "duaIds": [
+        498,
+        499
+      ]
+    },
+    {
+      "id": 95,
+      "category": "food",
+      "name": "If forget to mention the name of Allah in the beginning",
+      "nameUr": "اگر شروع میں بسم اللہ پڑھنا بھول جائیں",
+      "duaIds": [
+        500
+      ]
+    },
+    {
+      "id": 96,
+      "category": "food",
+      "name": "Dua between eating and drinking",
+      "nameUr": "کھانے اور پینے کے درمیان کی دعائیں",
+      "duaIds": [
+        501
+      ]
+    },
+    {
+      "id": 97,
+      "category": "food",
+      "name": "Duas at the end of the meal",
+      "nameUr": "کھانے کے اختتام پر دعائیں",
+      "duaIds": [
+        502,
+        503,
+        504,
+        505,
+        506,
+        905,
+        906
+      ]
+    },
+    {
+      "id": 98,
+      "category": "food",
+      "name": "Dua by the guest for the host",
+      "nameUr": "مہمان کی جانب سے میزبان کے لیے دعا",
+      "duaIds": [
+        507,
+        508,
+        509
+      ]
+    },
+    {
+      "id": 99,
+      "category": "animals",
+      "name": "Duas regarding to animals",
+      "nameUr": "جانوروں سے متعلق دعائیں",
+      "duaIds": [
+        510,
+        511,
+        512,
+        513,
+        514,
+        515
+      ]
+    },
+    {
+      "id": 100,
+      "category": "rainnature",
+      "name": "Duas related to nature",
+      "nameUr": "فطرت و قدرت سے متعلق دعائیں",
+      "duaIds": [
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912
+      ]
+    },
+    {
+      "id": 101,
+      "category": "sickness",
+      "name": "Duas for the sick person",
+      "nameUr": "بیمار شخص کے لیے دعائیں",
+      "duaIds": [
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918
+      ]
+    },
+    {
+      "id": 102,
+      "category": "sickness",
+      "name": "Duas for the dead person",
+      "nameUr": "میت کے لیے دعائیں",
+      "duaIds": [
+        551,
+        552
+      ]
+    },
+    {
+      "id": 103,
+      "category": "sickness",
+      "name": "Duas related to evil eye",
+      "nameUr": "بری نظر سے متعلق دعائیں",
+      "duaIds": [
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        919
+      ]
+    },
+    {
+      "id": 104,
+      "category": "jinndiseases",
+      "name": "What to do in the treatment of Jinn, black magics and diseases",
+      "nameUr": "جادو، جنات اور بیماریوں کے علاج میں کیا کریں",
+      "duaIds": [
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578
+      ]
+    },
+    {
+      "id": 105,
+      "category": "jinndiseases",
+      "name": "What to do after the possession is confirmed",
+      "nameUr": "جنات کے اثرات کی تصدیق کے بعد کیا کریں",
+      "duaIds": [
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593
+      ]
+    },
+    {
+      "id": 106,
+      "category": "quranic-dua",
+      "name": "Duas related to the oppressed",
+      "nameUr": "مظلوم کی دعائیں",
+      "duaIds": [
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        1000
+      ]
+    },
+    {
+      "id": 107,
+      "category": "quranic-dua",
+      "name": "Duas for seeking forgiveness",
+      "nameUr": "مغفرت طلب کرنے کی دعائیں",
+      "duaIds": [
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        924
+      ]
+    },
+    {
+      "id": 108,
+      "category": "quranic-dua",
+      "name": "General duas",
+      "nameUr": "عام دعائیں",
+      "duaIds": [
+        618,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634
+      ]
+    },
+    {
+      "id": 109,
+      "category": "quranic-dua",
+      "name": "Other duas",
+      "nameUr": "دیگر دعائیں",
+      "duaIds": [
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676
+      ]
+    },
+    {
+      "id": 110,
+      "category": "greatest-name-of-allah",
+      "name": "Duas by the name of Allah",
+      "nameUr": "اللہ کے نام سے دعائیں",
+      "duaIds": [
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683
+      ]
+    },
+    {
+      "id": 111,
+      "category": "prophets-dua",
+      "name": "The way the Prophets and the Messengers prayed",
+      "nameUr": "انبیاء اور رسولوں کا دعا مانگنے کا طریقہ",
+      "duaIds": [
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694
+      ]
+    },
+    {
+      "id": 112,
+      "category": "duas-of-hadith",
+      "name": "How the Prophet (ﷺ) and his Companions made duas",
+      "nameUr": "نبی ﷺ اور آپ کے صحابہ کرام کا دعائیں مانگنے کا طریقہ",
+      "duaIds": [
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        721,
+        722,
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        731,
+        732,
+        733,
+        734,
+        735,
+        736,
+        737,
+        738,
+        739,
+        740,
+        741,
+        742,
+        743,
+        744,
+        745,
+        746,
+        747,
+        748,
+        749,
+        750,
+        751,
+        752,
+        753,
+        754,
+        755,
+        756,
+        757,
+        758,
+        759,
+        760,
+        761,
+        762,
+        763,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769,
+        770,
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        923
+      ]
+    },
+    {
+      "id": 113,
+      "category": "duas-of-sahaba",
+      "name": "About Muhammad (ﷺ) and his Companions",
+      "nameUr": "محمد ﷺ اور آپ کے صحابہ کرام کے بارے میں",
+      "duaIds": [
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799,
+        800,
+        801
+      ]
+    },
+    {
+      "id": 114,
+      "category": "masnun-duas",
+      "name": "Some duas mentioned in the hadith",
+      "nameUr": "حدیث میں উল্লেখিত بعض دعائیں",
+      "duaIds": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815,
+        816
+      ]
+    },
+    {
+      "id": 115,
+      "category": "other-duas",
+      "name": "Duas on various subjects",
+      "nameUr": "مختلف موضوعات پر دعائیں",
+      "duaIds": [
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831,
+        832,
+        833,
+        834,
+        835,
+        836,
+        837,
+        838,
+        839,
+        925
+      ]
+    },
+    {
+      "id": 116,
+      "category": "when-to-say-what",
+      "name": "Daily Sunnah sentences",
+      "nameUr": "روزمرہ کے مسنون اذکار",
+      "duaIds": [
+        840,
+        841,
+        842,
+        843,
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861
+      ]
+    },
+    {
+      "id": 117,
+      "category": "eid",
+      "name": "Duas to be read on the day of Eid",
+      "nameUr": "عید کے دن پڑھے جانے والی دعائیں",
+      "duaIds": [
+        926,
+        927,
+        928,
+        929
+      ]
+    },
+    {
+      "id": 118,
+      "category": "40-rabbana-duas",
+      "name": "Rabbana Duas",
+      "nameUr": "ربنا کی دعائیں",
+      "duaIds": [
+        930,
+        931,
+        933,
+        934,
+        941,
+        965,
+        966,
+        967,
+        968,
+        969,
+        970,
+        971,
+        972,
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "masnun-2",
+      "sourceId": 2,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 1,
+      "title": "Dua After Prayer for Rizq and Help",
+      "titleUr": "نماز کے بعد رزق اور مدد کی دعا",
+      "titleAr": "دعاء بعد الصلاة للرزق والمساعدة",
+      "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اَللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+      "en": "There is none worthy of worship except Allah alone with no partner or associate. He is the Dominion and to Him be all praise, and He is able to do all things. O Allah, none can withhold what You have given and none can give what You have withheld, and no wealth or fortune can benefit anyone for from You comes all wealth and fortune.",
+      "ur": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تمام تعریفیں اسی کے لیے ہیں، اور وہ ہر چیز پر قادر ہے۔ اے اللہ، جو کچھ تو نے دیا اسے کوئی روکنے والا نہیں اور جو تو نے روک لیا اسے کوئی دینے والا نہیں، اور کسی صاحبِ حیثیت کو اس کی حیثیت تیرے مقابلے میں نفع نہیں دے سکتی (کیونکہ تمام رزق اور دولت تیری طرف سے ہے)۔",
+      "introAr": "كان النبي صلى الله عليه وسلم يقول في دبر كل صلاة مكتوبة: يسأل العبد ربه كل حاجاته من أمور دينه ودنياه، لأن خزائن كل شيء بيد الله. يقول الله تعالى: (وَإِن مِّن شَيْءٍ إِلَّا عِندَنَا خَزَائِنُهُ وَمَا نُنَزِّلُهُ إِلَّا بِقَدَرٍ مَّعْلُومٍ) (سورة الحجر ٢١:١٥). لا مانع لما أعطى الله، ولا معطي لما منع.",
+      "introEn": "Prophet (ﷺ) used to say after every compulsory prayer, The servant will ask his Lord for all of his religiously and worldly needs, because the treasure of all things is in the hands of Allah. Allah says (interpretation of the meaning): “And there is not a thing but that with Us are its depositories, and We do not send it down except according to a known measure.” (Sura Al-Hijr 15:21) No one can withhold what Allah gives; And, no one can give what he resists.",
+      "introUr": "نبی ﷺ ہر فرض نماز کے بعد فرماتے تھے، بندہ اپنے رب سے اپنی تمام دینی اور دنیاوی ضروریات کا سوال کرے، کیونکہ ہر چیز کا خزانہ اللہ کے ہاتھ میں ہے۔ اللہ فرماتا ہے (مفہوم): 'اور کوئی چیز ایسی نہیں جس کے خزانے ہمارے پاس نہ ہوں، اور ہم اسے ایک معلوم مقدار کے سوا نہیں اتارتے۔' (سورۃ الحجر ۲۱:۱۵)۔ کوئی اس چیز کو روک نہیں سکتا جو اللہ دے؛ اور کوئی وہ چیز نہیں دے سکتا جسے وہ روک لے۔",
+      "ref": "Bukhari: 844",
+      "refUr": "بخاری: ۸۴۴",
+      "refAr": "البخاري: ٨٤٤"
+    },
+    {
+      "id": "masnun-3",
+      "sourceId": 3,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 1,
+      "title": "Power of La Ilaha Illallah (Freeing of slave)",
+      "titleUr": "لا إله إلا اللہ کی فضیلت (غلام آزاد کرنا)",
+      "titleAr": "فضل لا إله إلا الله (عتق رقبة)",
+      "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "en": "None has the right to be worshipped but Allah alone, Who has no partner. His is the dominion and His is the praise, and He is Able to do all things.\n\nThe Prophet (ﷺ) said: The person who says the above statement 10 times It would be as if he had freed four of Ishmael's (As) children from slavery.",
+      "ur": "اللہ کے سوا کوئی عبادت کے لائق نہیں، وہ اکیلا ہے جس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور اسی کی تعریف ہے، اور وہ ہر چیز پر قادر ہے۔\n\nنبی ﷺ نے فرمایا: جو شخص مندرجہ بالا کلمات ۱۰ بار کہیے، یہ ایسا ہوگا جیسے اس نے اسماعیل (علیہ السلام) کی اولاد میں سے چار کو غلامی سے آزاد کیا۔",
+      "introAr": "قل العبارة التالية ١٠ مرات -",
+      "introEn": "Say the following statement 10 times -",
+      "introUr": "مندرجہ ذیل کلمات ۱۰ بار کہیں -",
+      "ref": "Bukhari: 6404",
+      "refUr": "بخاری: ۶۴۰۴",
+      "refAr": "البخاري: ٦٤٠٤"
+    },
+    {
+      "id": "masnun-4",
+      "sourceId": 4,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Dua for Guidance (Recitation of Surah Al-Fatiha)",
+      "titleUr": "ہدایت کی دعا (سورۃ الفاتحہ کی تلاوت)",
+      "titleAr": "دعاء للهداية (تلاوة سورة الفاتحة)",
+      "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "en": "It is You we worship and It is You we ask for help.\n\nHe whom Allah guides is the [rightly] guided, but he whom He leaves astray - never will you find for him a protecting guide. (Surah Al-Kahf 18:17)",
+      "ur": "ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔\n\nجسے اللہ ہدایت دے وہی ہدایت یافتہ ہے، لیکن جسے وہ گمراہ کر دے - تو آپ اس کے لیے کبھی کوئی ہدایت دینے والا دوست نہیں پائیں گے۔ (سورۃ الکہف ۱۸:۱۷)",
+      "ref": "Surah Al-Fatihah 1:5",
+      "refUr": "سورۃ الفاتحہ ۱:۵",
+      "refAr": "سورة الفاتحة ٥:١"
+    },
+    {
+      "id": "masnun-5",
+      "sourceId": 5,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Prophetic Du'a for Guidance (Sahih Muslim)",
+      "titleUr": "ہدایت کے لیے نبوی دعا (صحیح مسلم)",
+      "titleAr": "الدعاء النبوي للهداية (صحيح مسلم)",
+      "ar": "اِهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ إِنَّكَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُّسْتَقِيْمٍ",
+      "en": "Guide me concerning that in which there has been difference regarding the truth, by Your permission. Indeed, You guide whom You will to a straight path.",
+      "ur": "حق کے بارے میں جس چیز میں اختلاف کیا گیا ہے، اپنے حکم سے مجھے اس میں ہدایت دے، بے شک تو جسے چاہتا ہے سیدھے راستے کی طرف ہدایت دیتا ہے۔",
+      "introAr": "كان رسول الله صلى الله عليه وسلم يفتتح صلاته إذا قام من الليل، فيقول:",
+      "introEn": "The Messenger of Allah (ﷺ) commenced the prayer when he got up at night. Then he said:",
+      "introUr": "اللہ کے رسول ﷺ جب رات کو اٹھتے تو نماز شروع کرتے۔ پھر آپ ﷺ فرماتے:",
+      "ref": "Muslim: 770",
+      "refUr": "مسلم: ۷۷۰",
+      "refAr": "مسلم: ٧٧٠"
+    },
+    {
+      "id": "masnun-6",
+      "sourceId": 6,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Dua after Salah for Help in Worship",
+      "titleUr": "نماز کے بعد عبادت میں مدد کی دعا",
+      "titleAr": "دعاء بعد الصلاة للعون على العبادة",
+      "ar": "اَللَّهُمَّ أَعِنِّيْ عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+      "en": "O Allah, help me to remember You, to give You thanks, and to perform Your worship in the best manner.",
+      "ur": "اے اللہ، مجھے یاد کرنے، تیرا شکر ادا کرنے اور بہترین طریقے سے تیری عبادت کرنے میں میری مدد کر۔",
+      "introAr": "أمر رسول الله صلى الله عليه وسلم معاذ بن جبل رضي الله عنه أن يقرأ هذا الدعاء بعد كل صلاة (مكتوبة) -",
+      "introEn": "Messenger of Allah (ﷺ) commanded Mu'adh bin Jabal (RA) to recite this supplication after every (prescribed) prayer -",
+      "introUr": "اللہ کے رسول ﷺ نے معاذ بن جبل (رضی اللہ عنہ) کو حکم دیا کہ ہر (فرض) نماز کے بعد یہ دعا پڑھیں -",
+      "ref": "Sahih (Albani). Abu Dawud: 1522",
+      "refUr": "صحیح (البانی)۔ ابو داؤد: ۱۵۲۲",
+      "refAr": "صحيح (الألباني). أبو داود: ١٥٢٢"
+    },
+    {
+      "id": "masnun-7",
+      "sourceId": 7,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Dua for Good manners (Masnoon Dua)",
+      "titleUr": "اچھے اخلاق کی دعا (مسنون دعا)",
+      "titleAr": "دعاء لحسن الخلق (دعاء مسنون)",
+      "ar": "وَاهْدِنِيْ لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِيْ لِأَحْسَنِهَا إِلَّا أَنْتَ وَاصْرِفْ عَنِّي سَيِّئَهَا لَا يَصْرِفُ عَنِّي سَيِّئَهَا إِلَّا أَنْتَ",
+      "en": "Guide me to the best of manners for none can guide to the best of them but You. Protect me from bad manners for none can protect against them but You.",
+      "ur": "اور مجھے بہترین اخلاق کی طرف ہدایت دے، کیونکہ تیرے سوا بہترین اخلاق کی طرف کوئی ہدایت نہیں دے سکتا۔ اور مجھ سے برے اخلاق کو پھیر دے، کیونکہ تیرے سوا مجھ سے برے اخلاق کو کوئی نہیں پھیر سکتا۔",
+      "introAr": "كان رسول الله صلى الله عليه وسلم يفتتح صلاته إذا قام من الليل. وفيما يلي جزء منه -",
+      "introEn": "The Messenger of Allah (ﷺ) commenced the prayer when he got up at night. Here is a part of it -",
+      "introUr": "اللہ کے رسول ﷺ جب رات کو اٹھتے تو نماز شروع کرتے۔ یہ اس کا ایک حصہ ہے -",
+      "ref": "Muslim: 771",
+      "refUr": "مسلم: ۷۷۱",
+      "refAr": "مسلم: ٧٧١"
+    },
+    {
+      "id": "masnun-8",
+      "sourceId": 8,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Dua for Guidance",
+      "titleUr": "ہدایت کی دعا",
+      "titleAr": "دعاء للهداية",
+      "ar": "اَللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ",
+      "en": "O Allah, I beg of Thee righteousness and adhering to the straight path.",
+      "ur": "اے اللہ، میں تجھ سے ہدایت اور سیدھے راستے پر قائم رہنے کا سوال کرتا ہوں۔",
+      "introAr": "أمر النبي صلى الله عليه وسلم علي بن أبي طالب رضي الله عنه أن يطلب الهداية والسداد من الله -",
+      "introEn": "The Prophet (ﷺ) instructed Ali ibn Abi Talib (RA) to seek guidance and firmness from Allah -",
+      "introUr": "نبی ﷺ نے علی ابن ابی طالب (رضی اللہ عنہ) کو ہدایت دی کہ وہ اللہ سے ہدایت اور استقامت مانگیں -",
+      "ref": "Muslim: 2725",
+      "refUr": "مسلم: ۲۷۲۵",
+      "refAr": "مسلم: ٢٧٢٥"
+    },
+    {
+      "id": "masnun-9",
+      "sourceId": 9,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Powerful Night Prayer in Witr (Dua Qunoot)",
+      "titleUr": "وتر میں طاقتور رات کی دعا (دعا قنوت)",
+      "titleAr": "صلاة ليلية قوية في الوتر (دعاء القنوت)",
+      "ar": "اَللَّهُمَّ اهْدِنِيْ فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِيْ فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+      "en": "O Allah, guide me with those whom You have guided, and strengthen me with those whom You have given strength. Take me to Your care with those whom You have taken to Your care. Bless me in what You have given me. Protect me from the evil You have ordained. Surely, You command and are not commanded, and none whom You have committed to Your care shall be humiliated and none whom You have taken as an enemy shall taste glory. You are Blessed, Our Lord, and Exalted.",
+      "ur": "اے اللہ، مجھے ان لوگوں میں ہدایت دے جنہیں تو نے ہدایت دی، اور مجھے ان لوگوں میں عافیت دے جنہیں تو نے عافیت دی، اور مجھے ان لوگوں میں اپنے ذمہ لے جنہیں تو نے اپنے ذمہ لیا، اور مجھے اس میں برکت دے جو تو نے مجھے دیا، اور مجھے اس شر سے بچا جو تو نے فیصلہ کیا، بے شک تو فیصلہ کرتا ہے اور تیرے خلاف فیصلہ نہیں کیا جاتا، بے شک جسے تو دوست رکھے وہ ذلیل نہیں ہوتا، اور جس سے تو دشمنی رکھے وہ عزت نہیں پاتا، اے ہمارے رب تو بابرکت ہے اور تو بلند ہے۔",
+      "introAr": "عن الحسن بن علي رضي الله عنهما قال: علمني رسول الله صلى الله عليه وسلم كلمات أقولهن في قنوت الوتر -",
+      "introEn": "Narrated Al-Hasan ibn Ali (RA): The Messenger of Allah (ﷺ) taught me some words that I say during the witr -",
+      "introUr": "حسن بن علی (رضی اللہ عنہ) سے روایت ہے: اللہ کے رسول ﷺ نے مجھے کچھ کلمات سکھائے جو میں وتر کے دوران کہتا ہوں -",
+      "ref": "Sahih (Albani). Abu Dawud: 1425",
+      "refUr": "صحیح (البانی)۔ ابو داؤد: ۱۴۲۵",
+      "refAr": "صحيح (الألباني). أبو داود: ١٤٢٥"
+    },
+    {
+      "id": "masnun-11",
+      "sourceId": 11,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Dua for forgiveness (Rabbighfirli wa tub alayya innaka)",
+      "titleUr": "بخشش کی دعا (رب اغفرلی و تب علی انک)",
+      "titleAr": "دعاء للاستغفار (رب اغفر لي وتب علي إنك)",
+      "ar": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَىَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيْمُ",
+      "en": "My Lord, forgive me and accept my repentance, for You are the Accepter of repentance, the Most Merciful.",
+      "ur": "اے میرے رب، مجھے بخش دے اور میری توبہ قبول فرما، بے شک تو توبہ قبول کرنے والا، نہایت رحم کرنے والا ہے۔",
+      "introAr": "عن عبد الله بن عمر رضي الله عنهما قال: كنا نعد لرسول الله صلى الله عليه وسلم في المجلس الواحد مائة مرة -",
+      "introEn": "Narrated Abdullah ibn Umar (RA): We counted that the Messenger of Allah (ﷺ) would say this dua a hundred times during a meeting -",
+      "introUr": "عبداللہ بن عمر (رضی اللہ عنہ) سے روایت ہے: ہم شمار کرتے تھے کہ اللہ کے رسول ﷺ ایک مجلس میں سو بار یہ دعا پڑھتے تھے -",
+      "ref": "Sahih (Albani). Abu Dawud: 1516",
+      "refUr": "صحیح (البانی)۔ ابو داؤد: ۱۵۱۶",
+      "refAr": "صحيح (الألباني). أبو داود: ١٥١٦"
+    },
+    {
+      "id": "masnun-12",
+      "sourceId": 12,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 2,
+      "title": "Dua for forgiveness for major sins",
+      "titleUr": "کبیرہ گناہوں کی معافی کی دعا",
+      "titleAr": "دعاء للاستغفار من كبائر الذنوب",
+      "ar": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَىُّ الْقَيُّوْمُ وَأَتُوبُ إِلَيْهِ",
+      "en": "I seek the forgiveness of Allah the Mighty, Whom there is none worthy of worship except Him, the Living, the Eternal, and I repent to Him.\n\nThe Prophet (ﷺ) said, \"Whoever says, 'I seek forgiveness from Allah, the Exalted, there is no god but He, the Ever-Living, the Everlasting, and I repent to Him', is forgiven even if he flees from the battlefield.\"",
+      "ur": "میں اللہ عظمت والے سے معافی مانگتا ہوں، جس کے سوا کوئی معبود نہیں، وہ زندہ اور قائم رہنے والا ہے، اور میں اس کی طرف توبہ کرتا ہوں۔\n\nنبی ﷺ نے فرمایا، 'جو شخص کہے، میں اللہ عظمت والے سے معافی مانگتا ہوں، اس کے سوا کوئی معبود نہیں، وہ زندہ اور ہمیشہ رہنے والا ہے، اور میں اس کی طرف توبہ کرتا ہوں، اسے معاف کر دیا جاتا ہے چاہے وہ میدان جنگ سے بھاگا ہو۔'",
+      "ref": "Sahih (Albani). Tirmidhi: 3577",
+      "refUr": "صحیح (البانی)۔ ترمذی: ۳۵۷۷",
+      "refAr": "صحيح (الألباني). الترمذي: ٣٥٧٧"
+    },
+    {
+      "id": "masnun-13",
+      "sourceId": 13,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 3,
+      "title": "Paradise and Hell Fire Dua for protection",
+      "titleUr": "جنت اور جہنم سے حفاظت کی دعا",
+      "titleAr": "دعاء للحماية من النار ودخول الجنة",
+      "ar": "اَللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ",
+      "en": "O Allah, I ask You for Paradise and seek Your protection from the Fire.\n\nNarrated by Abu Huraira (RA): The Messenger of Allah (ﷺ), asked a man, \"What do you supplicate in your prayer?\" The man says, I recite Tashahhud and say- (The dua is mentioned above) I can’t recite dua as beautifully as you, nor can I recite dua like Mu'adh!\" Then Prophet (ﷺ) said, “We also supplicate like you!”",
+      "ur": "اے اللہ، میں تجھ سے جنت کا سوال کرتا ہوں اور آگ (جہنم) سے تیری پناہ مانگتا ہوں۔\n\nابوہریرہ (رضی اللہ عنہ) سے روایت ہے: اللہ کے رسول ﷺ نے ایک آدمی سے پوچھا، 'تم اپنی نماز میں کیا دعا مانگتے ہو؟' آدمی نے کہا، میں تشہد پڑھتا ہوں اور کہتا ہوں- (دعا اوپر ذکر کی گئی ہے) میں آپ جیسی خوبصورت دعا نہیں مانگ سکتا، اور نہ ہی معاذ کی طرح دعا مانگ سکتا ہوں! پھر نبی ﷺ نے فرمایا، 'ہم بھی تمہاری طرح ہی دعا کرتے ہیں!'",
+      "ref": "Sahih (Albani). Ibn Majah: 910",
+      "refUr": "صحیح (البانی)۔ ابن ماجہ: ۹۱۰",
+      "refAr": "صحيح (الألباني). ابن ماجه: ٩١٠"
+    },
+    {
+      "id": "masnun-15",
+      "sourceId": 15,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 4,
+      "title": "Dua for Hearts to obedience (Sahih Muslim)",
+      "titleUr": "دلوں کے لیے اطاعت کی دعا (صحیح مسلم)",
+      "titleAr": "دعاء للقلوب على الطاعة (صحيح مسلم)",
+      "ar": "اَللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+      "en": "O Allah! Controller of the hearts, direct our hearts to Your obedience.\n\nAbdullah bin Amr bin al-'As (RA) reported that he heard Allah's Messenger (ﷺ) as saying: Verily, the hearts of all the sons of Adam are between the two fingers out of the fingers of the Compassionate Lord as one heart. He turns that to any (direction) He likes. Then Allah’s Messenger (ﷺ) said: (Dua mentioned above)",
+      "ur": "اے اللہ! دلوں کے پھیرنے والے، ہمارے دلوں کو اپنی اطاعت کی طرف پھیر دے۔\n\nعبداللہ بن عمرو بن العاص (رضی اللہ عنہ) سے روایت ہے انہوں نے اللہ کے رسول ﷺ کو فرماتے ہوئے سنا: بے شک ابن آدم کے تمام دل رحمان رب کی انگلیوں میں سے دو انگلیوں کے درمیان ایک دل کی مانند ہیں۔ وہ اسے جس (سمت) چاہتا ہے پھیر دیتا ہے۔ پھر اللہ کے رسول ﷺ نے فرمایا: (دعا اوپر ذکر کی گئی ہے)",
+      "introAr": "عن عبد الله بن عمرو بن العاص رضي الله عنهما أنه سمع رسول الله صلى الله عليه وسلم يقول: إن قلوب بني آدم كلها بين إصبعين من أصابع الرحمن كقلب واحد، يصرفه حيث يشاء. ثم قال رسول الله صلى الله عليه وسلم: (الدعاء المذكور أعلاه)",
+      "ref": "Muslim: 2655",
+      "refUr": "مسلم: ۲۶۵۵",
+      "refAr": "مسلم: ٢٦٥٥"
+    },
+    {
+      "id": "masnun-16",
+      "sourceId": 16,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 4,
+      "title": "Dua For Steadfast In Religion (Masnun Dua)",
+      "titleUr": "دین پر ثابت قدمی کی دعا (مسنون دعا)",
+      "titleAr": "دعاء للثبات على الدين (دعاء مسنون)",
+      "ar": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِيْ عَلَى دِيْنِكَ",
+      "en": "O Changer of the Hearts! Strengthen my heart upon Your Religion.\n\nSo I said: O Messenger of Allah (ﷺ), why do you supplicate so frequently. He said: ‘O Umm Salamah! Verily, there is no human being except that his heart is between Two Fingers of the Fingers of Allah, so whomsoever He wills He makes steadfast, and whomever He wills He causes to deviate.",
+      "ur": "اے دلوں کے پھیرنے والے! میرے دل کو اپنے دین پر ثابت قدم رکھ۔",
+      "introAr": "قال شهر بن حوشب رحمه الله: قلت لأم سلمة رضي الله عنها: يا أم المؤمنين، ما كان أكثر دعاء رسول الله صلى الله عليه وسلم إذا كان عندك؟ قالت: كان أكثر دعائه -",
+      "introEn": "Shahr bin Hawshab (R) said: “I said to Umm Salamah (RA): ‘O Mother of the Believers! What was the supplication that the Messenger of Allah (ﷺ) said most frequently when he was with you?” She said: ‘The supplication he said most frequently was -",
+      "introUr": "شہر بن حوشب (رضی اللہ عنہ) نے کہا: 'میں نے ام سلمہ (رضی اللہ عنہا) سے کہا: 'اے مومنوں کی ماں! جب اللہ کے رسول ﷺ آپ کے پاس ہوتے تو کون سی دعا سب سے زیادہ مانگتے تھے؟' انہوں نے کہا: 'وہ جو دعا سب سے زیادہ مانگتے تھے وہ یہ تھی -",
+      "ref": "Sahih (Albani). Tirmidhi: 3522",
+      "refUr": "صحیح (البانی)۔ ترمذی: ۳۵۲۲",
+      "refAr": "صحيح (الألباني). الترمذي: ٣٥٢٢"
+    },
+    {
+      "id": "masnun-17",
+      "sourceId": 17,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 5,
+      "title": "Dua for Protection in all activities (Masnoon Dua)",
+      "titleUr": "تمام کاموں میں حفاظت کی دعا (مسنون دعا)",
+      "titleAr": "دعاء للحماية في جميع الأمور (دعاء مسنون)",
+      "ar": "اَللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآَخِرَةِ",
+      "en": "O Allah! grant us a good outcome on all of our affairs and save us from the disgrace of this world and the punishment of the Hereafter.",
+      "ur": "اے اللہ! ہمارے تمام کاموں کا انجام اچھا فرما اور ہمیں دنیا کی رسوائی اور آخرت کے عذاب سے بچا۔",
+      "introAr": "عن بسر بن أرطأة رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يدعو مثل هذا -",
+      "introEn": "Narrated Busar Ibn Artaa (RA): I heard the Messenger of Allah (ﷺ) reciting supplications like this -",
+      "introUr": "بسر بن ارطاۃ (رضی اللہ عنہ) سے روایت ہے: میں نے اللہ کے رسول ﷺ کو اس طرح کی دعائیں مانگتے ہوئے سنا -",
+      "ref": "Sahih (Suyuti). Jami'us Sagir: 1450",
+      "refUr": "صحیح (سیوطی)۔ جامع الصغیر: ۱۴۵۰",
+      "refAr": "صحيح (السيوطي). الجامع الصغير: ١٤٥٠"
+    },
+    {
+      "id": "masnun-18",
+      "sourceId": 18,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 6,
+      "title": "Dua for success in Deen (Allahumma aslih li deeni)",
+      "titleUr": "دین میں کامیابی کی دعا (اللہم اصلح لی دینی)",
+      "titleAr": "دعاء للنجاح في الدين (اللهم أصلح لي ديني)",
+      "ar": "اَللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
+      "en": "O Allah perfect for me my religion on which success of all my affairs depends, And perfect my worldly affairs on which my livelihood depends, And perfect my hereafter to which I will return, And make in life for me an increase of all good, And make death for me a comfort from all evil.",
+      "ur": "اے اللہ میرے لیے میرا دین درست فرما جس پر میرے تمام معاملات کی کامیابی منحصر ہے، اور میرے لیے میری دنیا درست فرما جس میں میری ذریعہ معاش ہے، اور میرے لیے میری آخرت درست فرما جس کی طرف میں لوٹوں گا، اور میرے لیے زندگی کو ہر بھلائی میں اضافے کا باعث بنا دے، اور میرے لیے موت کو ہر برائی سے راحت کا ذریعہ بنا دے۔",
+      "introAr": "كان رسول الله صلى الله عليه وسلم يقول -",
+      "introEn": "The Messenger of Allah (ﷺ) used to say -",
+      "introUr": "اللہ کے رسول ﷺ فرمایا کرتے تھے -",
+      "ref": "Muslim: 2720",
+      "refUr": "مسلم: ۲۷۲۰",
+      "refAr": "مسلم: ٢٧٢٠"
+    },
+    {
+      "id": "masnun-19",
+      "sourceId": 19,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 6,
+      "title": "Dua for Protection and seek Allah's help",
+      "titleUr": "حفاظت اور اللہ کی مدد مانگنے کی دعا",
+      "titleAr": "دعاء للحماية وطلب عون الله",
+      "ar": "اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
+      "en": "O Allah, I seek refuge with You from deprivation of Your blessing, alteration of Your protection, sudden infliction of Your anger, and all Your wrath.",
+      "ur": "اے اللہ، میں تجھ سے تیری نعمت کے زوال، تیری عافیت کے بدلنے، تیرے ناگہانی غضب اور تیری تمام ناراضگی سے پناہ مانگتا ہوں۔",
+      "introAr": "عن عبد الله بن عمر رضي الله عنهما قال: كان من دعاء رسول الله صلى الله عليه وسلم -",
+      "introEn": "Narrated Abdullah bin Umar (RA): One of the supplications of the Messenger of Allah (ﷺ) was as follows -",
+      "introUr": "عبداللہ بن عمر (رضی اللہ عنہ) سے روایت ہے: اللہ کے رسول ﷺ کی دعاؤں میں سے ایک یہ تھی -",
+      "ref": "Muslim: 2739",
+      "refUr": "مسلم: ۲۷۳۹",
+      "refAr": "مسلم: ٢٧٣٩"
+    },
+    {
+      "id": "masnun-20",
+      "sourceId": 20,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-importance",
+      "subcategoryId": 7,
+      "title": "Dua for Stress, Anxiety and Depression",
+      "titleUr": "پریشانی، بے چینی اور افسردگی کی دعا",
+      "titleAr": "دعاء للتوتر والقلق والاكتئاب",
+      "ar": "اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+      "en": "O Allah, I seek refuge in you from grief and sadness, from weakness and from laziness, from miserliness and from cowardice, from being overcome by debt and overpowered by men (i.e. others).",
+      "ur": "اے اللہ، میں غم اور اداسی سے، کمزوری اور سستی سے، بخل اور بزدلی سے، قرض کے بوجھ اور لوگوں کے غلبے سے تیری پناہ مانگتا ہوں۔",
+      "introAr": "عن أبي هريرة رضي الله عنه: كان رسول الله صلى الله عليه وسلم يتعوذ من جهد البلاء، ودرك الشقاء، وسوء القضاء، وشماتة الأعداء.",
+      "introEn": "Narrated Abu Huraira (RA): Allah's Messenger (ﷺ) used to seek refuge with Allah from the difficult moment of a calamity and from being overtaken by destruction and from being destined to an evil end, and from the malicious joy of enemies.",
+      "introUr": "ابوہریرہ (رضی اللہ عنہ) سے روایت ہے: اللہ کے رسول ﷺ مصیبت کے مشکل لمحے اور تباہی کے غلبے اور برے انجام کے مقدر ہونے، اور دشمنوں کی بدنیتی پر مبنی خوشی سے اللہ کی پناہ مانگتے تھے۔",
+      "ref": "Bukhari :2893",
+      "refUr": "بخاری: ۲۸۹۳",
+      "refAr": "البخاري: ٢٨٩٣"
+    },
+    {
+      "id": "masnun-21",
+      "sourceId": 21,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Dua for Reward of Freeing Slaves (Masnun dua)",
+      "titleUr": "غلاموں کو آزاد کرنے کے اجر کی دعا (مسنون دعا)",
+      "titleAr": "دعاء لأجر عتق الرقاب (دعاء مسنون)",
+      "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "en": "None has the right to be worshipped except Allah, alone, without any partner. To Him belong all sovereignty and praise and He is over all things omnipotent.\n\nWhoever says this dua ten times is like one who has freed four slaves from among the children of Ismaa'eel.",
+      "ur": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور تمام تعریفیں اسی کے لیے ہیں، اور وہ ہر چیز پر قادر ہے۔\n\nجو شخص یہ دعا دس بار کہے گا، وہ اس شخص کی طرح ہو گا جس نے اسماعیل (علیہ السلام) کی اولاد میں سے چار غلام آزاد کیے۔",
+      "introAr": "قل عشر مرات -",
+      "introEn": "Say ten times -",
+      "introUr": "دس بار کہیں -",
+      "ref": "Bukhari No: 6403; Muslim No: 2693",
+      "refUr": "بخاری نمبر: ۶۴۰۳؛ مسلم نمبر: ۲۶۹۳",
+      "refAr": "البخاري رقم: ٦٤٠٣؛ مسلم رقم: ٢٦٩٣"
+    },
+    {
+      "id": "masnun-22",
+      "sourceId": 22,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Dua for Forgiveness of Sins",
+      "titleUr": "گناہوں کی معافی کی دعا",
+      "titleAr": "دعاء للاستغفار من الذنوب",
+      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "en": "Glorified is Allah and praised is He.\n\nThe Prophet (ﷺ) said, A person who says 100 times a day (dua mentioned above) It will be forgiven all his sins even if they were as much as the foam of the sea.",
+      "ur": "اللہ پاک ہے اور اسی کی تعریف ہے۔\n\nنبی ﷺ نے فرمایا، جو شخص دن میں ۱۰۰ بار (مذکورہ دعا) کہے گا اس کے تمام گناہ معاف کر دیے جائیں گے چاہے وہ سمندر کی جھاگ کے برابر ہی کیوں نہ ہوں۔",
+      "introAr": "قال النبي صلى الله عليه وسلم: من قال في يوم مائة مرة -",
+      "introEn": "The Prophet (ﷺ) said, A person who says 100 times a day -",
+      "introUr": "نبی ﷺ نے فرمایا، جو شخص دن میں ۱۰۰ بار کہے -",
+      "ref": "Bukhari: 6405",
+      "refUr": "بخاری: ۶۴۰۵",
+      "refAr": "البخاري: ٦٤٠٥"
+    },
+    {
+      "id": "masnun-23",
+      "sourceId": 23,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Dhikr for Forgiveness (Subhanallah Wa Bihamdihi Dua)",
+      "titleUr": "مغفرت کے لیے ذکر (سبحان اللہ و بحمدہ دعا)",
+      "titleAr": "ذكر للاستغفار (دعاء سبحان الله وبحمده)",
+      "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+      "en": "Glory be to Allah and all praise is due to him, glory be to Allah the great.",
+      "ur": "اللہ پاک ہے اور تمام تعریف اسی کے لیے ہے، اللہ عظمت والا پاک ہے۔",
+      "introAr": "قال النبي صلى الله عليه وسلم: كلمتان خفيفتان على اللسان ثقيلتان في الميزان حبيبتان إلى الرحمن. وهما -",
+      "introEn": "The Prophet (ﷺ) said, \"There are two expressions which are very easy for the tongue to say, but they are very heavy in the balance and are very dear to The Beneficent (Allah). And those are -",
+      "introUr": "نبی ﷺ نے فرمایا، 'دو کلمات ہیں جو زبان پر بہت ہلکے ہیں، لیکن ترازو میں بہت بھاری ہیں اور رحمان (اللہ) کو بہت پیارے ہیں۔ اور وہ یہ ہیں -",
+      "ref": "Bukhari: 6406",
+      "refUr": "بخاری: ۶۴۰۶",
+      "refAr": "البخاري: ٦٤٠٦"
+    },
+    {
+      "id": "masnun-24",
+      "sourceId": 24,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Powerful Dhikr Beloved to Allah (Masnun Dua)",
+      "titleUr": "اللہ کا پسندیدہ طاقتور ذکر (مسنون دعا)",
+      "titleAr": "ذكر متين أحبه الله (دعاء مسنون)",
+      "ar": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+      "en": "How perfect Allah is, and all praise is for Allah. None has the right to be worshipped except Allah, and Allah is the greatest. [1]\n\nAllah's Messenger (ﷺ) said, \"The uttering of (these words) is dearer to me than anything over which the sun rises. [2]",
+      "ur": "اللہ پاک ہے، اور تمام تعریف اللہ کے لیے ہے۔ اللہ کے سوا کوئی معبود نہیں، اور اللہ سب سے بڑا ہے۔ [۱]\n\nاللہ کے رسول ﷺ نے فرمایا، '(ان کلمات) کا کہنا مجھے ہر اس چیز سے زیادہ محبوب ہے جس پر سورج طلوع ہوتا ہے۔ [۲]",
+      "introAr": "قال رسول الله صلى الله عليه وسلم: (أحب الكلام إلى الله أربع، لا يضرك بأيهن بدأت). وهن -",
+      "introEn": "The Messenger of Allah (ﷺ) said \"The dearest phrases to Allah are four. There is no harm for you in which of them begin with (while remembering Allah). And they are -",
+      "introUr": "اللہ کے رسول ﷺ نے فرمایا 'چار کلمات اللہ کو سب سے زیادہ پسند ہیں۔ ان میں سے جس سے بھی شروعات کرو کوئی حرج نہیں (اللہ کا ذکر کرتے ہوئے)۔ اور وہ ہیں -",
+      "ref": "[1] Muslim: 2137 [2] Muslim: 2695",
+      "refUr": "[۱] مسلم: ۲۱۳۷ [۲] مسلم: ۲۶۹۵",
+      "refAr": "[١] مسلم: ٢١٣٧\n[٢] مسلم: ٢٦٩٥"
+    },
+    {
+      "id": "masnun-25",
+      "sourceId": 25,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Benefits of Saying Subhan Allah",
+      "titleUr": "سبحان اللہ کہنے کے فوائد",
+      "titleAr": "فوائد قول سبحان الله",
+      "ar": "سُبْحَانَ اللَّهِ",
+      "en": "How perfect Allah is.\n\nOne thousand virtues are recorded (to your credit) and one thousand vices are blotted out.",
+      "ur": "اللہ کتنا پاک ہے۔\n\nایک ہزار نیکیاں (اس کے نامہ اعمال میں) لکھی جاتی ہیں اور ایک ہزار گناہ مٹا دیے جاتے ہیں۔",
+      "introAr": "قال النبي صلى الله عليه وسلم: أيعجز أحدكم أن يكسب كل يوم ألف حسنة؟ -",
+      "introEn": "The Prophet (ﷺ) said, Whoever says 100 times -",
+      "introUr": "نبی ﷺ نے فرمایا، جو شخص ۱۰۰ بار کہے -",
+      "ref": "Muslim: 2698",
+      "refUr": "مسلم: ۲۶۹۸",
+      "refAr": "مسلم: ٢٦٩٨"
+    },
+    {
+      "id": "masnun-26",
+      "sourceId": 26,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Benefits of Surah Ikhlas Daily Recitation",
+      "titleUr": "سورۃ اخلاص کی روزانہ تلاوت کے فوائد",
+      "titleAr": "فوائد قراءة سورة الإخلاص يومياً",
+      "ar": "بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ قُلْ هُوَ اللَّـهُ أَحَدٌ ﴿١﴾ اللَّـهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+      "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful. (1) Say, \"He is Allah, [who is] One, (2) Allah, the Eternal Refuge. (3) He neither begets nor is born, (4) Nor is there to Him any equivalent.\" (Sura Ikhlas: 1-4)\n\nIn a saheeh hadeeth, Mu'adh ibn Anas (RA) said: The Messenger of Allah (ﷺ) said: Whoever recites Surah Ikhlas 10 times, Allah will make a house for him in Paradise.",
+      "ur": "اللہ کے نام سے شروع جو بڑا مہربان اور نہایت رحم کرنے والا ہے۔ (۱) کہہ دیجئے، 'وہ اللہ ہے، [جو] ایک ہے۔ (۲) اللہ، بے نیاز ہے۔ (۳) نہ اس نے جنا اور نہ وہ جنا گیا، (۴) اور اس کے برابر کوئی نہیں۔ (سورۃ الاخلاص: ۱-۴)\n\nایک صحیح حدیث میں، معاذ بن انس (رضی اللہ عنہ) نے کہا: اللہ کے رسول ﷺ نے فرمایا: جو شخص سورۃ اخلاص ۱۰ بار پڑھے گا، اللہ اس کے لیے جنت میں ایک محل بنائے گا۔",
+      "introAr": "سورة الإخلاص ١٠ مرات:",
+      "introEn": "Surah Ikhlas 10 Times:",
+      "introUr": "سورۃ اخلاص ۱۰ بار:",
+      "ref": "Sahih (Albani). Sahih Al Jame: 6472",
+      "refUr": "صحیح (البانی)۔ صحیح الجامع: ۶۴۷۲",
+      "refAr": "صحيح (الألباني). صحيح الجامع: ٦٤٧٢"
+    },
+    {
+      "id": "masnun-27",
+      "sourceId": 27,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Daily dua for planting a tree in Jannah",
+      "titleUr": "جنت میں درخت لگانے کی روزانہ دعا",
+      "titleAr": "دعاء يومي لغرس شجرة في الجنة",
+      "ar": "سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",
+      "en": "How perfect Allah is, The Supreme, and I praise Him.\n\nA palm tree will be planted in Paradise for him.",
+      "ur": "اللہ پاک ہے، عظمت والا، اور میں اس کی حمد کرتا ہوں۔\n\nاس کے لیے جنت میں کھجور کا ایک درخت لگایا جائے گا۔",
+      "introAr": "من قال -",
+      "introEn": "Whoever says -",
+      "introUr": "جو شخص کہے -",
+      "ref": "Sahih (Albani). Tirmidhi: 3464",
+      "refUr": "صحیح (البانی)۔ ترمذی: ۳۴۶۴",
+      "refAr": "صحيح (الألباني). الترمذي: ٣٤٦٤"
+    },
+    {
+      "id": "masnun-28",
+      "sourceId": 28,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Dua for Jannah (Lahaula Walaquwata)",
+      "titleUr": "جنت کے لیے دعا (لا حول و لا قوۃ)",
+      "titleAr": "دعاء للجنة (لا حول ولا قوة)",
+      "ar": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "en": "There is no might nor power except with Allah.\n\nThe Prophet (ﷺ) said, “O 'Abdullah ibn Qays! Shall I not inform you of one of the treasures of Paradise? ” I said, \"Surely, O Messenger of Allah.\" He said, \"Say it.\" - (The dua is mentioned above)",
+      "ur": "اللہ کے سوا نہ کوئی طاقت ہے اور نہ کوئی قوت۔\n\nنبی ﷺ نے فرمایا، 'اے عبداللہ ابن قیس! کیا میں تمہیں جنت کے خزانوں میں سے ایک کے بارے میں نہ بتاؤں؟' میں نے کہا، 'ضرور، اے اللہ کے رسول۔' آپ نے فرمایا، 'اسے کہو۔' - (دعا اوپر ذکر کی گئی ہے)",
+      "ref": "Bukhari: 6384",
+      "refUr": "بخاری: ۶۳۸۴",
+      "refAr": "البخاري: ٦٣٨٤"
+    },
+    {
+      "id": "masnun-29",
+      "sourceId": 29,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Dua of all praise for Allah (Masnoon Dua)",
+      "titleUr": "اللہ کی حمد و ثنا کی دعا (مسنون دعا)",
+      "titleAr": "دعاء الحمد لله (دعاء مسنون)",
+      "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، سُبْحَانَ اللَّهِ رَبِّ الْعَالَمِينَ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَزِيزِ الْحَكِيمِ",
+      "en": "None has the right to be worshipped except Allah, alone without any partener. Allah is most great and much praise is for Allah. How perfect Allah is, Lord of the worlds. There is no might nor power except with Allah, The Exalted in might, The Wise.",
+      "ur": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے جس کا کوئی شریک نہیں۔ اللہ بہت بڑا ہے اور اللہ کے لیے بہت سی تعریفیں ہیں۔ اللہ پاک ہے، تمام جہانوں کا رب۔ اللہ کے سوا کوئی طاقت اور قوت نہیں، جو غالب اور حکمت والا ہے۔",
+      "ref": "Muslim: 2696",
+      "refUr": "مسلم: ۲۶۹۶",
+      "refAr": "مسلم: ٢٦٩٦"
+    },
+    {
+      "id": "masnun-30",
+      "sourceId": 30,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Dua after Accepting Islam (Masnun Dua)",
+      "titleUr": "اسلام قبول کرنے کے بعد دعا (مسنون دعا)",
+      "titleAr": "دعاء بعد اعتناق الإسلام (دعاء مسنون)",
+      "ar": "اَللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي",
+      "en": "O Allah, forgive me, have mercy upon me, guide me and grant me sustenance.\n\nAnother narration of Muslim says, \"These will combine everything in this world and the Hereafter for you.\"",
+      "ur": "اے اللہ، مجھے معاف فرما، مجھ پر رحم فرما، مجھے ہدایت دے اور مجھے رزق عطا کر۔\n\nمسلم کی ایک اور روایت میں ہے، 'یہ تمہارے لیے دنیا اور آخرت کی ہر چیز کو جمع کر دیں گے۔'",
+      "introAr": "كان الرجل إذا أسلم، علمه رسول الله صلى الله عليه وسلم أن يقول -",
+      "introEn": "Whenever a person embraced Islam, Allah's Messenger (ﷺ) instructed him to recilte -",
+      "introUr": "جب بھی کوئی شخص اسلام قبول کرتا، اللہ کے رسول ﷺ اسے یہ پڑھنے کی ہدایت دیتے -",
+      "ref": "Muslim: 2697",
+      "refUr": "مسلم: ۲۶۹۷",
+      "refAr": "مسلم: ٢٦٩٧"
+    },
+    {
+      "id": "masnun-31",
+      "sourceId": 31,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Most Powerful Dhikr and Dua in Islam",
+      "titleUr": "اسلام کا سب سے طاقتور ذکر اور دعا",
+      "titleAr": "أعظم ذكر ودعاء في الإسلام",
+      "ar": "اَلْحَمْدُ لِلَّهِ",
+      "en": "All praise is for Allah.",
+      "ur": "تمام تعریف اللہ کے لیے ہے۔",
+      "introAr": "أعظم دعاء",
+      "introEn": "The greatest Dua",
+      "introUr": "سب سے بڑی دعا",
+      "ref": "Hasan (Albani). Tirmidhi: 3383",
+      "refUr": "حسن (البانی)۔ ترمذی: ۳۳۸۳",
+      "refAr": "حسن (الألباني). الترمذي: ٣٣٨٣"
+    },
+    {
+      "id": "masnun-32",
+      "sourceId": 32,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "duas-excellence",
+      "subcategoryId": 8,
+      "title": "Powerful Dhikr That Lasts Forever in Jannah",
+      "titleUr": "طاقتور ذکر جو جنت میں ہمیشہ قائم رہتا ہے",
+      "titleAr": "ذكر متين يدوم إلى الأبد في الجنة",
+      "ar": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "en": "How perfect Allah is, and all praise is for Allah. None has the right to be worshipped except Allah, and Allah is the greatest. There is no might nor power except with Allah.",
+      "ur": "اللہ پاک ہے، اور تمام تعریف اللہ کے لیے ہے۔ اللہ کے سوا کوئی معبود نہیں، اور اللہ سب سے بڑا ہے۔ اللہ کے سوا کوئی طاقت اور قوت نہیں۔",
+      "introAr": "الباقيات الصالحات هن -",
+      "introEn": "Eternal good deeds are -",
+      "introUr": "ہمیشہ رہنے والی نیکیاں ہیں -",
+      "ref": "Musnad-e Ahmad (no. 513) (Ahmad Shakir, ed.) and its chain of narration is authentic. See Majma'uz-Zawa'id 1/297. Ibn Hajar mentions it in Bulughul-Maram saying that Ibn Hibban and Al-Hakim considered it authentic.",
+      "refUr": "مسند احمد (نمبر ۵۱۳) (احمد شاکر، تدوین) اور اس کی سند صحیح ہے۔ مجمع الزوائد ۱/۲۹۷ دیکھیں۔ ابن حجر نے بلوغ المرام میں اس کا ذکر کرتے ہوئے کہا ہے کہ ابن حبان اور الحاکم نے اسے صحیح قرار دیا ہے۔",
+      "refAr": "مسند أحمد (رقم: ٥١٣) (بتحقيق أحمد شاكر) وإسناده صحيح. انظر مجمع الزوائد ١/٢٩٧. وذكره ابن حجر في بلوغ المرام وقال صححه ابن حبان والحاكم."
+    },
+    {
+      "id": "masnun-36",
+      "sourceId": 36,
+      "sourceName": "islamicapi/masnun-dua",
+      "category": "time-of-dua",
+      "subcategoryId": 9,
+      "title": "Benefit of Laylatul Qadr Surah",
+      "titleUr": "سورۃ القدر (لیلۃ القدر) کے فوائد",
+      "titleAr": "فضل سورة القدر",
+      "ar": "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴿١﴾ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ﴿٢﴾ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ﴿٣﴾ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ﴿٤﴾ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ ﴿٥﴾",
+      "en": "(1) Indeed, We sent the Qur'an down during the Night of Decree. (2) And what can make you know what is the Night of Decree? (3) The Night of Decree is better than a thousand months. (4) The angels and the Spirit descend therein by permission of their Lord for every matter. (5) Peace it is until the emergence of dawn.",
+      "ur": "(۱) بے شک ہم نے اسے (قرآن کو) شب قدر میں نازل کیا۔ (۲) اور تمہیں کیا معلوم کہ شب قدر کیا ہے؟ (۳) شب قدر ہزار مہینوں سے بہتر ہے۔ (۴) اس میں فرشتے اور روح اپنے رب کے حکم سے ہر کام کے لیے اترتے ہیں۔ (۵) وہ (رات) سراسر سلامتی ہے صبح کے طلوع ہونے تک۔",
+      "introAr": "قال الله تعالى -",
+      "introEn": "Allah (SWT) says -",
+      "introUr": "اللہ (سبحانہ و تعالیٰ) فرماتا ہے -",
+      "ref": "Surah Al-Qadr 97:1-5",
+      "refUr": "سورۃ القدر ۹۷:۱-۵",
+      "refAr": "سورة القدر ٩٧:١-٥"
+    }
+  ]
+}

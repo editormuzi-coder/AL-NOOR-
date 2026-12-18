@@ -1,0 +1,53 @@
+{
+  "id": "nawawi",
+  "name": "40 Hadith Nawawi",
+  "arabic": "الأربعون النووية",
+  "urdu": "اربعین نووی",
+  "author": "Imam Yahya ibn Sharaf al-Nawawi",
+  "totalHadiths": 42,
+  "uniqueMatnCount": 42,
+  "repeatedCount": 0,
+  "totalBooks": 1,
+  "arabicCount": 42,
+  "englishCount": 42,
+  "urduCount": 42,
+  "narratorCount": 33,
+  "gradedCount": 42,
+  "ungradedCount": 0,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 34,
+    "hasan": 8,
+    "daif": 0,
+    "other": 0
+  },
+  "edition": "Al-Arba'in an-Nawawiyyah (42 Hadiths)",
+  "sourceUrl": "https://hadeethenc.com/api/v1 & https://github.com/fawazahmed0/hadith-api",
+  "translationAttribution": "fawazahmed0/hadith-api (Public Domain Arabic & English) + HadeethEnc.com Official API (Urdu, Commentary & Gradings)",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 42,
+  "knownLimitations": "Complete 42/42 narrations verified across Arabic, Urdu, English, classical takhrij references, and verified scholar gradings.",
+  "source": "fawazahmed0/hadith-api (Public Domain) + HadeethEnc.com Official API (42/42 Complete)",
+  "chunkFiles": [
+    "chunk-0.json"
+  ],
+  "chapters": [
+    {
+      "id": "nawawi-1",
+      "bookNumber": 1,
+      "name": "Forty Hadith of Imam an-Nawawi",
+      "arabic": "الأربعون النووية",
+      "urdu": "اربعین نووی",
+      "hadithCount": 42,
+      "firstHadith": 1,
+      "lastHadith": 42,
+      "urduCount": 42,
+      "englishCount": 42,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    }
+  ]
+}

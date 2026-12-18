@@ -1,0 +1,1517 @@
+{
+  "id": "bukhari",
+  "name": "Sahih al-Bukhari",
+  "arabic": "صحيح البخاري",
+  "urdu": "صحیح البخاری",
+  "author": "Imam Muhammad al-Bukhari",
+  "totalHadiths": 7586,
+  "uniqueMatnCount": 7110,
+  "repeatedCount": 476,
+  "totalBooks": 97,
+  "arabicCount": 7586,
+  "englishCount": 7580,
+  "urduCount": 7041,
+  "narratorCount": 7425,
+  "gradedCount": 7586,
+  "ungradedCount": 0,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 7586,
+    "hasan": 0,
+    "daif": 0,
+    "other": 0
+  },
+  "edition": "Hadith.to + fawazahmed0/hadith-api",
+  "sourceUrl": "https://www.hadith.to/ & https://github.com/fawazahmed0/hadith-api",
+  "translationAttribution": "Hadith.to (Arabic & Chapters) + fawazahmed0/hadith-api (Urdu, English & Gradings)",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 7563,
+  "knownLimitations": "Complete Arabic (7,586) with 7,041 verified Urdu translations from open editions.",
+  "source": "Hadith.to + fawazahmed0/hadith-api + HadeethEnc.com",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json",
+    "chunk-7.json",
+    "chunk-8.json",
+    "chunk-9.json",
+    "chunk-10.json",
+    "chunk-11.json",
+    "chunk-12.json"
+  ],
+  "chapters": [
+    {
+      "id": "bukhari-1",
+      "bookNumber": 1,
+      "name": "Revelation",
+      "arabic": "كتاب بدء الوحى",
+      "urdu": "وحی کے بیان میں",
+      "hadithCount": 7,
+      "firstHadith": 1,
+      "lastHadith": 7,
+      "urduCount": 7,
+      "englishCount": 7,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-2",
+      "bookNumber": 2,
+      "name": "Belief",
+      "arabic": "كتاب الإيمان",
+      "urdu": "ایمان کے بیان میں",
+      "hadithCount": 51,
+      "firstHadith": 8,
+      "lastHadith": 58,
+      "urduCount": 51,
+      "englishCount": 51,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-3",
+      "bookNumber": 3,
+      "name": "Knowledge",
+      "arabic": "كتاب العلم",
+      "urdu": "علم کے بیان میں",
+      "hadithCount": 76,
+      "firstHadith": 59,
+      "lastHadith": 134,
+      "urduCount": 76,
+      "englishCount": 76,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-4",
+      "bookNumber": 4,
+      "name": "Ablutions (Wudu')",
+      "arabic": "كتاب الوضوء",
+      "urdu": "وضو کے بیان میں",
+      "hadithCount": 113,
+      "firstHadith": 135,
+      "lastHadith": 247,
+      "urduCount": 113,
+      "englishCount": 113,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-5",
+      "bookNumber": 5,
+      "name": "Bathing (Ghusl)",
+      "arabic": "كتاب الغسل",
+      "urdu": "غسل کے احکام و مسائل",
+      "hadithCount": 46,
+      "firstHadith": 248,
+      "lastHadith": 293,
+      "urduCount": 46,
+      "englishCount": 46,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-6",
+      "bookNumber": 6,
+      "name": "Menstrual Periods",
+      "arabic": "كتاب الحيض",
+      "urdu": "حیض کے احکام و مسائل",
+      "hadithCount": 40,
+      "firstHadith": 294,
+      "lastHadith": 333,
+      "urduCount": 38,
+      "englishCount": 40,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-7",
+      "bookNumber": 7,
+      "name": "Dry Ablution (Tayammum)",
+      "arabic": "كتاب التيمم",
+      "urdu": "تیمم کے احکام و مسائل",
+      "hadithCount": 15,
+      "firstHadith": 334,
+      "lastHadith": 348,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-8",
+      "bookNumber": 8,
+      "name": "Prayers (Salat)",
+      "arabic": "كتاب الصلاة",
+      "urdu": "نماز کے احکام و مسائل",
+      "hadithCount": 174,
+      "firstHadith": 349,
+      "lastHadith": 521,
+      "urduCount": 162,
+      "englishCount": 174,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "bukhari-9",
+      "bookNumber": 9,
+      "name": "Times of Prayer",
+      "arabic": "كتاب مواقيت الصلاة",
+      "urdu": "اوقات نماز کے بیان میں",
+      "hadithCount": 81,
+      "firstHadith": 522,
+      "lastHadith": 602,
+      "urduCount": 72,
+      "englishCount": 81,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-10",
+      "bookNumber": 10,
+      "name": "Call to Prayer (Adhaan)",
+      "arabic": "كتاب الأذان",
+      "urdu": "اذان کے مسائل کے بیان میں",
+      "hadithCount": 275,
+      "firstHadith": 603,
+      "lastHadith": 875,
+      "urduCount": 261,
+      "englishCount": 275,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-11",
+      "bookNumber": 11,
+      "name": "Friday Prayer",
+      "arabic": "كتاب الجمعة",
+      "urdu": "جمعہ کے بیان میں",
+      "hadithCount": 66,
+      "firstHadith": 876,
+      "lastHadith": 941,
+      "urduCount": 66,
+      "englishCount": 66,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-12",
+      "bookNumber": 12,
+      "name": "Fear Prayer",
+      "arabic": "كتاب صلاة الخوف",
+      "urdu": "نماز خوف کا بیان",
+      "hadithCount": 6,
+      "firstHadith": 942,
+      "lastHadith": 947,
+      "urduCount": 6,
+      "englishCount": 6,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-13",
+      "bookNumber": 13,
+      "name": "The Two Festivals (Eids)",
+      "arabic": "كتاب العيدين",
+      "urdu": "عیدین کے مسائل کے بیان میں",
+      "hadithCount": 42,
+      "firstHadith": 948,
+      "lastHadith": 989,
+      "urduCount": 36,
+      "englishCount": 42,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-14",
+      "bookNumber": 14,
+      "name": "Witr Prayer",
+      "arabic": "كتاب الوتر",
+      "urdu": "نماز وتر کے مسائل کا بیان",
+      "hadithCount": 15,
+      "firstHadith": 990,
+      "lastHadith": 1004,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-15",
+      "bookNumber": 15,
+      "name": "Prayer for Rain (Istisqaa)",
+      "arabic": "كتاب الاستسقاء",
+      "urdu": "استسقاء یعنی پانی مانگنے کا بیان",
+      "hadithCount": 35,
+      "firstHadith": 1005,
+      "lastHadith": 1039,
+      "urduCount": 33,
+      "englishCount": 35,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-16",
+      "bookNumber": 16,
+      "name": "Eclipses",
+      "arabic": "كتاب الكسوف",
+      "urdu": "سورج گہن کے متعلق بیان",
+      "hadithCount": 27,
+      "firstHadith": 1040,
+      "lastHadith": 1066,
+      "urduCount": 21,
+      "englishCount": 27,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-17",
+      "bookNumber": 17,
+      "name": "Prostration during Qur'an Recital",
+      "arabic": "كتاب سجود القرآن",
+      "urdu": "سجود قرآن کے مسائل",
+      "hadithCount": 13,
+      "firstHadith": 1067,
+      "lastHadith": 1079,
+      "urduCount": 13,
+      "englishCount": 13,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-18",
+      "bookNumber": 18,
+      "name": "Shortening the Prayers",
+      "arabic": "كتاب التقصير",
+      "urdu": "كتاب التقصير",
+      "hadithCount": 40,
+      "firstHadith": 1080,
+      "lastHadith": 1119,
+      "urduCount": 40,
+      "englishCount": 40,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-19",
+      "bookNumber": 19,
+      "name": "Night Prayer (Tahajjud)",
+      "arabic": "كتاب التهجد",
+      "urdu": "تہجد کا بیان",
+      "hadithCount": 69,
+      "firstHadith": 1120,
+      "lastHadith": 1187,
+      "urduCount": 58,
+      "englishCount": 69,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "bukhari-20",
+      "bookNumber": 20,
+      "name": "Virtues of the Mosques of Makkah and Madinah",
+      "arabic": "كتاب فضل الصلاة فى مسجد مكة والمدينة",
+      "urdu": "كتاب فضل الصلاة فى مسجد مكة والمدينة",
+      "hadithCount": 10,
+      "firstHadith": 1188,
+      "lastHadith": 1197,
+      "urduCount": 8,
+      "englishCount": 10,
+      "chunkFiles": [
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "bukhari-21",
+      "bookNumber": 21,
+      "name": "Actions while Praying",
+      "arabic": "كتاب العمل في الصلاة",
+      "urdu": "نماز کے کام کے بارے میں",
+      "hadithCount": 27,
+      "firstHadith": 1198,
+      "lastHadith": 1223,
+      "urduCount": 26,
+      "englishCount": 27,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "bukhari-22",
+      "bookNumber": 22,
+      "name": "Forgetfulness in Prayer",
+      "arabic": "كتاب السهو",
+      "urdu": "سجدہ سھو کا بیان",
+      "hadithCount": 14,
+      "firstHadith": 1224,
+      "lastHadith": 1236,
+      "urduCount": 13,
+      "englishCount": 14,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "bukhari-23",
+      "bookNumber": 23,
+      "name": "Funerals",
+      "arabic": "كتاب الجنائز",
+      "urdu": "جنازے کے احکام و مسائل",
+      "hadithCount": 160,
+      "firstHadith": 1237,
+      "lastHadith": 1394,
+      "urduCount": 143,
+      "englishCount": 160,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "bukhari-24",
+      "bookNumber": 24,
+      "name": "Zakat",
+      "arabic": "كتاب الزكاة",
+      "urdu": "زکوۃ کے مسائل کا بیان",
+      "hadithCount": 118,
+      "firstHadith": 1395,
+      "lastHadith": 1512,
+      "urduCount": 108,
+      "englishCount": 118,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "bukhari-25",
+      "bookNumber": 25,
+      "name": "Hajj",
+      "arabic": "كتاب الحج",
+      "urdu": "حج کے مسائل کا بیان",
+      "hadithCount": 260,
+      "firstHadith": 1513,
+      "lastHadith": 1772,
+      "urduCount": 238,
+      "englishCount": 260,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "bukhari-26",
+      "bookNumber": 26,
+      "name": "Umrah",
+      "arabic": "كتاب العمرة",
+      "urdu": "عمرہ کے مسائل کا بیان",
+      "hadithCount": 33,
+      "firstHadith": 1773,
+      "lastHadith": 1805,
+      "urduCount": 29,
+      "englishCount": 33,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-27",
+      "bookNumber": 27,
+      "name": "Pilgrims Prevented from Completing Hajj",
+      "arabic": "كتاب المحصر",
+      "urdu": "محرم کے روکے جانے اور شکار کا بدلہ دینے کے بیان میں",
+      "hadithCount": 15,
+      "firstHadith": 1806,
+      "lastHadith": 1820,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-28",
+      "bookNumber": 28,
+      "name": "Hunting while on Pilgrimage",
+      "arabic": "كتاب جزاء الصيد",
+      "urdu": "شکار کے بدلے کا بیان",
+      "hadithCount": 46,
+      "firstHadith": 1821,
+      "lastHadith": 1866,
+      "urduCount": 46,
+      "englishCount": 46,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-29",
+      "bookNumber": 29,
+      "name": "Virtues of Madinah",
+      "arabic": "كتاب فضائل المدينة",
+      "urdu": "مدینہ کے فضائل کا بیان",
+      "hadithCount": 24,
+      "firstHadith": 1867,
+      "lastHadith": 1890,
+      "urduCount": 24,
+      "englishCount": 24,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-30",
+      "bookNumber": 30,
+      "name": "Fasting",
+      "arabic": "كتاب الصوم",
+      "urdu": "روزے کے مسائل کا بیان",
+      "hadithCount": 117,
+      "firstHadith": 1891,
+      "lastHadith": 2007,
+      "urduCount": 105,
+      "englishCount": 117,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-31",
+      "bookNumber": 31,
+      "name": "Night Prayer in Ramadan (Taraweeh)",
+      "arabic": "كتاب صلاة التراويح",
+      "urdu": "نماز تراویح پڑھنے کا بیان",
+      "hadithCount": 6,
+      "firstHadith": 2008,
+      "lastHadith": 2013,
+      "urduCount": 6,
+      "englishCount": 6,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-32",
+      "bookNumber": 32,
+      "name": "Virtues of the Night of Qadr",
+      "arabic": "كتاب فضل ليلة القدر",
+      "urdu": "لیلۃ القدر کا بیان",
+      "hadithCount": 11,
+      "firstHadith": 2014,
+      "lastHadith": 2024,
+      "urduCount": 11,
+      "englishCount": 11,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-33",
+      "bookNumber": 33,
+      "name": "Retreat in the Mosque (I'tikaf)",
+      "arabic": "كتاب الاعتكاف",
+      "urdu": "اعتکاف کے مسائل کا بیان",
+      "hadithCount": 22,
+      "firstHadith": 2025,
+      "lastHadith": 2046,
+      "urduCount": 20,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-34",
+      "bookNumber": 34,
+      "name": "Sales and Trade",
+      "arabic": "كتاب البيوع",
+      "urdu": "خرید و فروخت کے مسائل کا بیان",
+      "hadithCount": 193,
+      "firstHadith": 2047,
+      "lastHadith": 2238,
+      "urduCount": 172,
+      "englishCount": 193,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-35",
+      "bookNumber": 35,
+      "name": "Advance Payment (Salam)",
+      "arabic": "كتاب السلم",
+      "urdu": "بیع سلم کے بیان میں",
+      "hadithCount": 20,
+      "firstHadith": 2239,
+      "lastHadith": 2256,
+      "urduCount": 8,
+      "englishCount": 20,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-36",
+      "bookNumber": 36,
+      "name": "Pre-emption (Shuf'a)",
+      "arabic": "كتاب الشفعة",
+      "urdu": "شفعہ کے بیان میں",
+      "hadithCount": 3,
+      "firstHadith": 2257,
+      "lastHadith": 2259,
+      "urduCount": 3,
+      "englishCount": 3,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-37",
+      "bookNumber": 37,
+      "name": "Hiring",
+      "arabic": "كتاب الإجارة",
+      "urdu": "اجرت کے مسائل کا بیان",
+      "hadithCount": 27,
+      "firstHadith": 2260,
+      "lastHadith": 2286,
+      "urduCount": 23,
+      "englishCount": 27,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-38",
+      "bookNumber": 38,
+      "name": "Transfer of Debt (Hawala)",
+      "arabic": "كتاب الحوالات",
+      "urdu": "حوالہ کے مسائل کا بیان",
+      "hadithCount": 3,
+      "firstHadith": 2287,
+      "lastHadith": 2289,
+      "urduCount": 3,
+      "englishCount": 3,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-39",
+      "bookNumber": 39,
+      "name": "Guarantees (Kafalah)",
+      "arabic": "كتاب الكفالة",
+      "urdu": "کفالت کے مسائل کا بیان",
+      "hadithCount": 9,
+      "firstHadith": 2290,
+      "lastHadith": 2298,
+      "urduCount": 9,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-40",
+      "bookNumber": 40,
+      "name": "Representation and Agency",
+      "arabic": "كتاب الوكالة",
+      "urdu": "وکالت کے مسائل کا بیان",
+      "hadithCount": 21,
+      "firstHadith": 2299,
+      "lastHadith": 2319,
+      "urduCount": 15,
+      "englishCount": 21,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-41",
+      "bookNumber": 41,
+      "name": "Agriculture",
+      "arabic": "كتاب المزارعة",
+      "urdu": "کھیتی باڑی اور بٹائی کا بیان",
+      "hadithCount": 31,
+      "firstHadith": 2320,
+      "lastHadith": 2350,
+      "urduCount": 25,
+      "englishCount": 31,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-42",
+      "bookNumber": 42,
+      "name": "Distribution of Water",
+      "arabic": "كتاب المساقاة",
+      "urdu": "مساقات کے بیان میں",
+      "hadithCount": 34,
+      "firstHadith": 2351,
+      "lastHadith": 2384,
+      "urduCount": 28,
+      "englishCount": 34,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "bukhari-43",
+      "bookNumber": 43,
+      "name": "Loans and Bankruptcy",
+      "arabic": "كتاب فى الاستقراض",
+      "urdu": "كتاب فى الاستقراض",
+      "hadithCount": 25,
+      "firstHadith": 2385,
+      "lastHadith": 2409,
+      "urduCount": 23,
+      "englishCount": 25,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-44",
+      "bookNumber": 44,
+      "name": "Disputes",
+      "arabic": "كتاب الخصومات",
+      "urdu": "نالشوں اور جھگڑوں کے بیان میں",
+      "hadithCount": 16,
+      "firstHadith": 2410,
+      "lastHadith": 2425,
+      "urduCount": 14,
+      "englishCount": 16,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-45",
+      "bookNumber": 45,
+      "name": "Lost Property",
+      "arabic": "كتاب فى اللقطة",
+      "urdu": "كتاب فى اللقطة",
+      "hadithCount": 15,
+      "firstHadith": 2426,
+      "lastHadith": 2439,
+      "urduCount": 14,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-46",
+      "bookNumber": 46,
+      "name": "Oppressions",
+      "arabic": "كتاب المظالم",
+      "urdu": "كتاب المظالم",
+      "hadithCount": 43,
+      "firstHadith": 2440,
+      "lastHadith": 2482,
+      "urduCount": 43,
+      "englishCount": 43,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-47",
+      "bookNumber": 47,
+      "name": "Partnership",
+      "arabic": "كتاب الشركة",
+      "urdu": "شراکت کے مسائل کے بیان میں",
+      "hadithCount": 25,
+      "firstHadith": 2483,
+      "lastHadith": 2507,
+      "urduCount": 19,
+      "englishCount": 25,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-48",
+      "bookNumber": 48,
+      "name": "Mortgaging",
+      "arabic": "كتاب الرهن",
+      "urdu": "رہن کے بیان میں",
+      "hadithCount": 9,
+      "firstHadith": 2508,
+      "lastHadith": 2516,
+      "urduCount": 9,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-49",
+      "bookNumber": 49,
+      "name": "Manumission of Slaves",
+      "arabic": "كتاب العتق",
+      "urdu": "غلاموں کی آزادی کے بیان میں",
+      "hadithCount": 43,
+      "firstHadith": 2517,
+      "lastHadith": 2559,
+      "urduCount": 39,
+      "englishCount": 43,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-50",
+      "bookNumber": 50,
+      "name": "Contracts of Manumission",
+      "arabic": "كتاب المكاتب",
+      "urdu": "مکاتب کے مسائل کا بیان",
+      "hadithCount": 6,
+      "firstHadith": 2560,
+      "lastHadith": 2565,
+      "urduCount": 6,
+      "englishCount": 6,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-51",
+      "bookNumber": 51,
+      "name": "Gifts",
+      "arabic": "كتاب الهبة",
+      "urdu": "كتاب الهبة",
+      "hadithCount": 71,
+      "firstHadith": 2566,
+      "lastHadith": 2636,
+      "urduCount": 67,
+      "englishCount": 71,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-52",
+      "bookNumber": 52,
+      "name": "Witnesses",
+      "arabic": "كتاب الشهادات",
+      "urdu": "گواہوں کے متعلق مسائل کا بیان",
+      "hadithCount": 53,
+      "firstHadith": 2637,
+      "lastHadith": 2689,
+      "urduCount": 51,
+      "englishCount": 53,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-53",
+      "bookNumber": 53,
+      "name": "Peacemaking",
+      "arabic": "كتاب الصلح",
+      "urdu": "صلح کے مسائل کا بیان",
+      "hadithCount": 22,
+      "firstHadith": 2690,
+      "lastHadith": 2711,
+      "urduCount": 21,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-54",
+      "bookNumber": 54,
+      "name": "Conditions",
+      "arabic": "كتاب الشروط",
+      "urdu": "شرائط کے مسائل کا بیان",
+      "hadithCount": 26,
+      "firstHadith": 2712,
+      "lastHadith": 2737,
+      "urduCount": 23,
+      "englishCount": 26,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-55",
+      "bookNumber": 55,
+      "name": "Wills and Testaments",
+      "arabic": "كتاب الوصايا",
+      "urdu": "وصیتوں کے مسائل کا بیان",
+      "hadithCount": 44,
+      "firstHadith": 2738,
+      "lastHadith": 2781,
+      "urduCount": 44,
+      "englishCount": 44,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "bukhari-56",
+      "bookNumber": 56,
+      "name": "Striving in Allah's Cause (Jihad)",
+      "arabic": "كتاب الجهاد والسير",
+      "urdu": "جہاد کا بیان",
+      "hadithCount": 309,
+      "firstHadith": 2782,
+      "lastHadith": 3090,
+      "urduCount": 285,
+      "englishCount": 309,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "bukhari-57",
+      "bookNumber": 57,
+      "name": "One-fifth of Booty (Khumus)",
+      "arabic": "كتاب فرض الخمس",
+      "urdu": "خمس کے فرض ہونے کا بیان",
+      "hadithCount": 66,
+      "firstHadith": 3091,
+      "lastHadith": 3156,
+      "urduCount": 61,
+      "englishCount": 66,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "bukhari-58",
+      "bookNumber": 58,
+      "name": "Jizyah and Treaties",
+      "arabic": "كتاب الجزية والموادعة",
+      "urdu": "كتاب الجزية والموادعة",
+      "hadithCount": 33,
+      "firstHadith": 3157,
+      "lastHadith": 3189,
+      "urduCount": 28,
+      "englishCount": 33,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "bukhari-59",
+      "bookNumber": 59,
+      "name": "Beginning of Creation",
+      "arabic": "كتاب بدء الخلق",
+      "urdu": "اس بیان میں کہ مخلوق کی پیدائش کیونکر شروع ہوئی",
+      "hadithCount": 136,
+      "firstHadith": 3190,
+      "lastHadith": 3325,
+      "urduCount": 128,
+      "englishCount": 136,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "bukhari-60",
+      "bookNumber": 60,
+      "name": "Prophets",
+      "arabic": "كتاب أحاديث الأنبياء",
+      "urdu": "انبیاء علیہم السلام کے بیان میں",
+      "hadithCount": 163,
+      "firstHadith": 3326,
+      "lastHadith": 3488,
+      "urduCount": 150,
+      "englishCount": 163,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "bukhari-61",
+      "bookNumber": 61,
+      "name": "Virtues of the Prophet and Companions",
+      "arabic": "كتاب المناقب",
+      "urdu": "فضیلتوں کے بیان میں",
+      "hadithCount": 162,
+      "firstHadith": 3489,
+      "lastHadith": 3648,
+      "urduCount": 144,
+      "englishCount": 162,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "bukhari-62",
+      "bookNumber": 62,
+      "name": "Companions of the Prophet",
+      "arabic": "كتاب فضائل أصحاب النبى صلى الله عليه وسلم",
+      "urdu": "كتاب فضائل أصحاب النبى صلى الله عليه وسلم",
+      "hadithCount": 128,
+      "firstHadith": 3649,
+      "lastHadith": 3775,
+      "urduCount": 113,
+      "englishCount": 128,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "bukhari-63",
+      "bookNumber": 63,
+      "name": "Merits of the Ansar",
+      "arabic": "كتاب مناقب الأنصار",
+      "urdu": "انصار کے مناقب",
+      "hadithCount": 173,
+      "firstHadith": 3776,
+      "lastHadith": 3948,
+      "urduCount": 171,
+      "englishCount": 173,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "bukhari-64",
+      "bookNumber": 64,
+      "name": "Military Expeditions",
+      "arabic": "كتاب المغازى",
+      "urdu": "غزوات کے بیان میں",
+      "hadithCount": 526,
+      "firstHadith": 3949,
+      "lastHadith": 4473,
+      "urduCount": 461,
+      "englishCount": 526,
+      "chunkFiles": [
+        "chunk-6.json",
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "bukhari-65",
+      "bookNumber": 65,
+      "name": "Prophetic Commentary on the Qur'an",
+      "arabic": "كتاب التفسير",
+      "urdu": "قرآن پاک کی تفسیر کے بیان میں",
+      "hadithCount": 507,
+      "firstHadith": 4474,
+      "lastHadith": 4978,
+      "urduCount": 493,
+      "englishCount": 507,
+      "chunkFiles": [
+        "chunk-7.json",
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "bukhari-66",
+      "bookNumber": 66,
+      "name": "Virtues of the Qur'an",
+      "arabic": "كتاب فضائل القرآن",
+      "urdu": "قرآن کے فضائل کا بیان",
+      "hadithCount": 87,
+      "firstHadith": 4979,
+      "lastHadith": 5062,
+      "urduCount": 83,
+      "englishCount": 87,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "bukhari-67",
+      "bookNumber": 67,
+      "name": "Marriage",
+      "arabic": "كتاب النكاح",
+      "urdu": "نکاح کے مسائل کا بیان",
+      "hadithCount": 188,
+      "firstHadith": 5063,
+      "lastHadith": 5250,
+      "urduCount": 178,
+      "englishCount": 188,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "bukhari-68",
+      "bookNumber": 68,
+      "name": "Divorce",
+      "arabic": "كتاب الطلاق",
+      "urdu": "طلاق کے مسائل کا بیان",
+      "hadithCount": 100,
+      "firstHadith": 5251,
+      "lastHadith": 5350,
+      "urduCount": 85,
+      "englishCount": 100,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "bukhari-69",
+      "bookNumber": 69,
+      "name": "Supporting the Family",
+      "arabic": "كتاب النفقات",
+      "urdu": "خرچہ دینے کے بیان میں",
+      "hadithCount": 22,
+      "firstHadith": 5351,
+      "lastHadith": 5372,
+      "urduCount": 22,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "bukhari-70",
+      "bookNumber": 70,
+      "name": "Food and Meals",
+      "arabic": "كتاب الأطعمة",
+      "urdu": "کھانوں کے بیان میں",
+      "hadithCount": 95,
+      "firstHadith": 5373,
+      "lastHadith": 5466,
+      "urduCount": 94,
+      "englishCount": 95,
+      "chunkFiles": [
+        "chunk-8.json",
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-71",
+      "bookNumber": 71,
+      "name": "Aqiqah",
+      "arabic": "كتاب العقيقة",
+      "urdu": "عقیقہ کے مسائل کا بیان",
+      "hadithCount": 9,
+      "firstHadith": 5467,
+      "lastHadith": 5474,
+      "urduCount": 8,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-72",
+      "bookNumber": 72,
+      "name": "Hunting and Slaughtering",
+      "arabic": "كتاب الذبائح والصيد",
+      "urdu": "ذبیح اور شکار کے بیان میں",
+      "hadithCount": 70,
+      "firstHadith": 5475,
+      "lastHadith": 5544,
+      "urduCount": 68,
+      "englishCount": 70,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-73",
+      "bookNumber": 73,
+      "name": "Eid Sacrifice",
+      "arabic": "كتاب الأضاحي",
+      "urdu": "قربانی کے مسائل کا بیان",
+      "hadithCount": 30,
+      "firstHadith": 5545,
+      "lastHadith": 5574,
+      "urduCount": 30,
+      "englishCount": 30,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-74",
+      "bookNumber": 74,
+      "name": "Drinks",
+      "arabic": "كتاب الأشربة",
+      "urdu": "مشروبات کے بیان میں",
+      "hadithCount": 65,
+      "firstHadith": 5575,
+      "lastHadith": 5639,
+      "urduCount": 65,
+      "englishCount": 65,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-75",
+      "bookNumber": 75,
+      "name": "Patients",
+      "arabic": "كتاب المرضى",
+      "urdu": "امراض اور ان کے علاج کے بیان میں",
+      "hadithCount": 38,
+      "firstHadith": 5640,
+      "lastHadith": 5677,
+      "urduCount": 38,
+      "englishCount": 38,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-76",
+      "bookNumber": 76,
+      "name": "Medicine",
+      "arabic": "كتاب الطب",
+      "urdu": "دوا اور علاج کے بیان میں",
+      "hadithCount": 104,
+      "firstHadith": 5678,
+      "lastHadith": 5782,
+      "urduCount": 86,
+      "englishCount": 100,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-77",
+      "bookNumber": 77,
+      "name": "Dress",
+      "arabic": "كتاب اللباس",
+      "urdu": "لباس کے بیان میں",
+      "hadithCount": 188,
+      "firstHadith": 5783,
+      "lastHadith": 5969,
+      "urduCount": 181,
+      "englishCount": 188,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "bukhari-78",
+      "bookNumber": 78,
+      "name": "Good Manners (Adab)",
+      "arabic": "كتاب الأدب",
+      "urdu": "اخلاق کے بیان میں",
+      "hadithCount": 255,
+      "firstHadith": 5970,
+      "lastHadith": 6226,
+      "urduCount": 251,
+      "englishCount": 253,
+      "chunkFiles": [
+        "chunk-9.json",
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "bukhari-79",
+      "bookNumber": 79,
+      "name": "Asking Permission",
+      "arabic": "كتاب الاستئذان",
+      "urdu": "اجازت لینے کے بیان میں",
+      "hadithCount": 77,
+      "firstHadith": 6227,
+      "lastHadith": 6303,
+      "urduCount": 73,
+      "englishCount": 77,
+      "chunkFiles": [
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "bukhari-80",
+      "bookNumber": 80,
+      "name": "Supplications",
+      "arabic": "كتاب الدعوات",
+      "urdu": "دعاؤں کے بیان میں",
+      "hadithCount": 108,
+      "firstHadith": 6304,
+      "lastHadith": 6411,
+      "urduCount": 106,
+      "englishCount": 108,
+      "chunkFiles": [
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "bukhari-81",
+      "bookNumber": 81,
+      "name": "Heart-Softening Narrations (Riqaq)",
+      "arabic": "كتاب الرقاق",
+      "urdu": "دل کو نرم کرنے والی باتوں کے بیان میں",
+      "hadithCount": 182,
+      "firstHadith": 6412,
+      "lastHadith": 6593,
+      "urduCount": 182,
+      "englishCount": 182,
+      "chunkFiles": [
+        "chunk-10.json",
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-82",
+      "bookNumber": 82,
+      "name": "Divine Will (Qadar)",
+      "arabic": "كتاب القدر",
+      "urdu": "تقدیر کے بیان میں",
+      "hadithCount": 27,
+      "firstHadith": 6594,
+      "lastHadith": 6620,
+      "urduCount": 25,
+      "englishCount": 27,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-83",
+      "bookNumber": 83,
+      "name": "Oaths and Vows",
+      "arabic": "كتاب الأيمان والنذور",
+      "urdu": "قسموں اور نذروں کے بیان میں",
+      "hadithCount": 87,
+      "firstHadith": 6621,
+      "lastHadith": 6707,
+      "urduCount": 81,
+      "englishCount": 87,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-84",
+      "bookNumber": 84,
+      "name": "Expiation for Broken Oaths",
+      "arabic": "كتاب كفارات الأيمان",
+      "urdu": "قسموں کے کفارہ کے بیان میں",
+      "hadithCount": 15,
+      "firstHadith": 6708,
+      "lastHadith": 6722,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-85",
+      "bookNumber": 85,
+      "name": "Inheritance",
+      "arabic": "كتاب الفرائض",
+      "urdu": "فرائض یعنی ترکہ کے حصوں کے بیان میں",
+      "hadithCount": 49,
+      "firstHadith": 6723,
+      "lastHadith": 6771,
+      "urduCount": 45,
+      "englishCount": 49,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-86",
+      "bookNumber": 86,
+      "name": "Legal Punishments",
+      "arabic": "كتاب الحدود",
+      "urdu": "حد اور سزاؤں کے بیان میں",
+      "hadithCount": 89,
+      "firstHadith": 6772,
+      "lastHadith": 6860,
+      "urduCount": 73,
+      "englishCount": 89,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-87",
+      "bookNumber": 87,
+      "name": "Blood Money",
+      "arabic": "كتاب الديات",
+      "urdu": "دیتوں کے بیان میں",
+      "hadithCount": 59,
+      "firstHadith": 6861,
+      "lastHadith": 6917,
+      "urduCount": 53,
+      "englishCount": 59,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-88",
+      "bookNumber": 88,
+      "name": "Apostates",
+      "arabic": "كتاب استتابة المرتدين",
+      "urdu": "كتاب استتابة المرتدين",
+      "hadithCount": 22,
+      "firstHadith": 6918,
+      "lastHadith": 6939,
+      "urduCount": 20,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-89",
+      "bookNumber": 89,
+      "name": "Coercion",
+      "arabic": "كتاب الإكراه",
+      "urdu": "زبردستی کام کرانے کے بیان میں",
+      "hadithCount": 13,
+      "firstHadith": 6940,
+      "lastHadith": 6952,
+      "urduCount": 13,
+      "englishCount": 13,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-90",
+      "bookNumber": 90,
+      "name": "Legal Stratagems",
+      "arabic": "كتاب الحيل",
+      "urdu": "شرعی حیلوں کے بیان میں",
+      "hadithCount": 29,
+      "firstHadith": 6953,
+      "lastHadith": 6981,
+      "urduCount": 27,
+      "englishCount": 29,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-91",
+      "bookNumber": 91,
+      "name": "Interpretation of Dreams",
+      "arabic": "كتاب التعبير",
+      "urdu": "خوابوں کی تعبیر کے بیان میں",
+      "hadithCount": 66,
+      "firstHadith": 6982,
+      "lastHadith": 7047,
+      "urduCount": 60,
+      "englishCount": 66,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-92",
+      "bookNumber": 92,
+      "name": "Afflictions and the End of the World",
+      "arabic": "كتاب الفتن",
+      "urdu": "فتنوں کے بیان میں",
+      "hadithCount": 89,
+      "firstHadith": 7048,
+      "lastHadith": 7136,
+      "urduCount": 77,
+      "englishCount": 89,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "bukhari-93",
+      "bookNumber": 93,
+      "name": "Judgments",
+      "arabic": "كتاب الأحكام",
+      "urdu": "حکومت اور قضا کے بیان میں",
+      "hadithCount": 89,
+      "firstHadith": 7137,
+      "lastHadith": 7225,
+      "urduCount": 79,
+      "englishCount": 89,
+      "chunkFiles": [
+        "chunk-11.json",
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "bukhari-94",
+      "bookNumber": 94,
+      "name": "Wishes",
+      "arabic": "كتاب التمني",
+      "urdu": "نیک ترین آرزؤں کے جائز ہونے کے بیان میں",
+      "hadithCount": 20,
+      "firstHadith": 7226,
+      "lastHadith": 7245,
+      "urduCount": 20,
+      "englishCount": 20,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "bukhari-95",
+      "bookNumber": 95,
+      "name": "Accepting Reliable Reports",
+      "arabic": "كتاب أخبار الآحاد",
+      "urdu": "خبر واحد کے بیان میں",
+      "hadithCount": 22,
+      "firstHadith": 7246,
+      "lastHadith": 7267,
+      "urduCount": 20,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "bukhari-96",
+      "bookNumber": 96,
+      "name": "Holding Fast to Qur'an and Sunnah",
+      "arabic": "كتاب الاعتصام بالكتاب والسنة",
+      "urdu": "كتاب الاعتصام بالكتاب والسنة",
+      "hadithCount": 103,
+      "firstHadith": 7268,
+      "lastHadith": 7370,
+      "urduCount": 91,
+      "englishCount": 103,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "bukhari-97",
+      "bookNumber": 97,
+      "name": "Oneness of Allah (Tawheed)",
+      "arabic": "كتاب التوحيد",
+      "urdu": "اللہ کی توحید اس کی ذات اور صفات کے بیان میں",
+      "hadithCount": 193,
+      "firstHadith": 7371,
+      "lastHadith": 7563,
+      "urduCount": 178,
+      "englishCount": 193,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    }
+  ]
+}

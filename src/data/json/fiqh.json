@@ -1,0 +1,362 @@
+{
+  "topics": [
+    {
+      "id": "wudu",
+      "name": "Wudu & Purification",
+      "nameUr": "وضو اور طہارت کے مسائل",
+      "summary": "The four obligatory acts and the complete Sunnah sequence of ablution.",
+      "summaryUr": "وضو کے فرائض، سنتیں اور مکمل مسنون ترتیب۔",
+      "icon": "ri-drop-line",
+      "steps": [
+        {
+          "title": "Intention and Bismillah",
+          "titleUr": "نیت اور بسم اللہ",
+          "ar": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          "ur": "دل میں وضو کی نیت کریں اور بسم اللہ پڑھ کر شروع کریں۔",
+          "mistake": "نیت زبان سے بلند آواز میں کہنا سنت نہیں، نیت کا تعلق دل سے ہے۔"
+        },
+        {
+          "title": "Wash the hands three times",
+          "titleUr": "تین بار ہاتھ دھونا",
+          "ur": "کلیائیوں تک دونوں ہاتھ تین مرتبہ دھوئیں۔",
+          "mistake": "کلائی کے جوڑ کو خشک چھوڑ دینا عام غلطی ہے۔"
+        },
+        {
+          "title": "Rinse mouth and nose",
+          "titleUr": "کلی اور ناک میں پانی ڈالنا",
+          "ur": "تین بار کلی کریں اور ناک میں پانی چڑھا کر صاف کریں۔",
+          "mistake": "روزے کی حالت میں ناک میں زیادہ زور سے پانی نہ چڑھائیں۔"
+        },
+        {
+          "title": "Wash the face",
+          "titleUr": "چہرہ دھونا (فرض)",
+          "ur": "پیشانی کے بالوں کی ابتدا سے ٹھوڑی کے نیچے تک اور ایک کان سے دوسرے کان تک چہرہ تین بار دھوئیں۔",
+          "mistake": "آنکھ کے کناروں اور بھنوؤں کے نیچے پانی نہ پہنچانا۔"
+        },
+        {
+          "title": "Wash arms to the elbows",
+          "titleUr": "کہنیوں سمیت بازو دھونا (فرض)",
+          "ur": "دائیں پھر بائیں بازو کو کہنیوں سمیت تین بار دھوئیں۔",
+          "mistake": "کہنی کے نیچے کا حصہ چھوڑ دینا وضو کو ناقص کر دیتا ہے۔"
+        },
+        {
+          "title": "Masah of the head",
+          "titleUr": "سر کا مسح (فرض)",
+          "ur": "گیلے ہاتھوں سے ایک بار پورے سر پر مسح کریں۔",
+          "mistake": "مسح میں نئے پانی کا استعمال نہ کریں۔"
+        },
+        {
+          "title": "Wash the feet",
+          "titleUr": "ٹخنوں سمیت پاؤں دھونا (فرض)",
+          "ur": "دایاں پھر بایاں پاؤں ٹخنوں سمیت تین بار دھوئیں، انگلیوں کے درمیان خلال کریں۔",
+          "mistake": "ایڑی اور انگلیوں کے درمیان خشک جگہ رہ جانا۔"
+        }
+      ]
+    },
+    {
+      "id": "ghusal",
+      "name": "Ghusal Step by Step",
+      "nameUr": "غسل کا مسنون طریقہ",
+      "summary": "The Sunnah order of the full body purification.",
+      "summaryUr": "غسل کے فرائض اور مسنون طریقہ۔",
+      "icon": "ri-showers-line",
+      "steps": [
+        {
+          "title": "Intention and cleanliness",
+          "titleUr": "نیت اور طہارت",
+          "ur": "نیت کریں، بسم اللہ پڑھیں اور ناپاکی دور کریں۔"
+        },
+        {
+          "title": "Wash the hands",
+          "titleUr": "ہاتھ دھونا",
+          "ur": "دونوں ہاتھ تین بار دھوئیں اور نجاست کو دور کریں۔"
+        },
+        {
+          "title": "Wudu before ghusal",
+          "titleUr": "غسل سے پہلے وضو",
+          "ur": "نماز کے وضو کی طرح وضو کریں، پاؤں بعد میں دھوئیں۔"
+        },
+        {
+          "title": "Pour water over the head",
+          "titleUr": "سر پر پانی ڈالنا",
+          "ur": "تین بار سر پر پانی ڈالیں تاکہ جڑوں تک پہنچے۔"
+        },
+        {
+          "title": "Wash the right then left side",
+          "titleUr": "دائیں پھر بائیں طرف",
+          "ur": "پورے جسم پر دائیں طرف سے پانی بہائیں، پھر بائیں طرف۔"
+        },
+        {
+          "title": "Wash the feet",
+          "titleUr": "پاؤں دھونا",
+          "ur": "آخر میں پاؤں دھو لیں، غسل مکمل ہو گیا۔"
+        }
+      ]
+    },
+    {
+      "id": "salah",
+      "name": "Salah / Namaz Guide",
+      "nameUr": "مکمل نماز با تصویر طریقہ",
+      "summary": "Five postures with the exact Arabic recitation for each position.",
+      "summaryUr": "تکبیر تحریمہ سے سلام تک، ہر رکن کی دعا اور عام غلطیاں۔",
+      "icon": "ri-user-heart-line",
+      "steps": [
+        {
+          "title": "Takbeer-e-Tahreema",
+          "titleUr": "تکبیر تحریمہ",
+          "ar": "اللَّهُ أَكْبَرُ",
+          "ur": "قبلہ رخ کھڑے ہو کر ہاتھ کانوں کی لو تک اٹھائیں اور اللہ اکبر کہہ کر ہاتھ باندھ لیں۔",
+          "mistake": "کانوں کی لو تک ہاتھ نہ اٹھانا یا کندھوں سے زیادہ بلند کرنا۔",
+          "image": "/assets/images/salah-takbeer-01.jpg"
+        },
+        {
+          "title": "Qiyam & Thana",
+          "titleUr": "قیام اور ثناء",
+          "ar": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ",
+          "ur": "ہاتھ ناف کے نیچے باندھیں اور ثناء پڑھیں، پھر سورۃ فاتحہ اور کوئی سورت پڑھیں۔",
+          "mistake": "رکوع میں جانے سے پہلے سورۃ فاتحہ چھوڑ دینا۔",
+          "image": "/assets/images/salah-qiyam-02.jpg"
+        },
+        {
+          "title": "Ruku",
+          "titleUr": "رکوع",
+          "ar": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+          "ur": "اللہ اکبر کہہ کر جھکیں، کمر سیدھی رکھیں اور تین بار تسبیح پڑھیں۔",
+          "mistake": "کمر کو مکمل سیدھا نہ رکھنا یا سر کو کمر سے نیچے جھکا دینا۔",
+          "image": "/assets/images/salah-ruku-03.jpg"
+        },
+        {
+          "title": "Sajdah",
+          "titleUr": "سجدہ",
+          "ar": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+          "ur": "اللہ اکبر کہہ کر سجدہ کریں، پیشانی، ناک، ہاتھ، گھٹنے اور پاؤں زمین پر لگائیں۔",
+          "mistake": "بازوؤں کو زمین پر بچھا دینا اور پیشانی کو ٹھیک طرح نہ لگانا۔",
+          "image": "/assets/images/salah-sajdah-04.jpg"
+        },
+        {
+          "title": "Tashahhud & Salam",
+          "titleUr": "تشہد اور سلام",
+          "ar": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+          "ur": "آخری قعدہ میں تشہد، درود شریف اور دعا پڑھیں، پھر دائیں اور بائیں سلام پھیریں۔",
+          "mistake": "سلام سے پہلے درود شریف چھوڑ دینا۔",
+          "image": "/assets/images/salah-tashahhud-05.jpg"
+        }
+      ]
+    },
+    {
+      "id": "fasting",
+      "name": "Fasting Rules",
+      "nameUr": "روزے کے مسائل",
+      "summary": "What invalidates a fast, who is exempt, and how to make up missed days.",
+      "summaryUr": "روزے کے فرائض، مفسدات اور رخصتیں۔",
+      "icon": "ri-moon-clear-line",
+      "steps": [
+        {
+          "title": "Intention (Niyyah)",
+          "titleUr": "نیت",
+          "ur": "سحری سے پہلے روزے کی نیت کرنا ضروری ہے۔"
+        },
+        {
+          "title": "Sehri and Iftar timings",
+          "titleUr": "سحری اور افطار",
+          "ur": "فجر سے پہلے سحری کریں اور مغرب پر افطار کریں۔"
+        },
+        {
+          "title": "Things that break the fast",
+          "titleUr": "روزہ توڑنے والی چیزیں",
+          "ur": "کھانا، پینا، جماع اور قصداً قے کرنا روزہ توڑ دیتا ہے۔",
+          "mistake": "بھول کر کھا پی لینے سے روزہ نہیں ٹوٹتا، یاد آنے پر فوراً رک جائیں۔"
+        },
+        {
+          "title": "Exemptions",
+          "titleUr": "رخصتیں",
+          "ur": "بیمار، مسافر، حاملہ، دودھ پلانے والی اور بوڑھے افراد کو رخصت ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "janazah",
+      "name": "Funeral / Janazah Rules",
+      "nameUr": "نماز جنازہ و تدفین",
+      "summary": "From ghusal of the deceased to the burial and mourning rules.",
+      "summaryUr": "میت کے غسل سے تدفین اور تعزیت تک۔",
+      "icon": "ri-heart-3-line",
+      "steps": [
+        {
+          "title": "Ghusal of the deceased",
+          "titleUr": "میت کا غسل",
+          "ur": "میت کو غسل دیا جائے اور کفن پہنایا جائے۔"
+        },
+        {
+          "title": "Janazah prayer",
+          "titleUr": "نماز جنازہ",
+          "ur": "چھ تکبیروں کے ساتھ بغیر رکوع و سجود نماز جنازہ ادا کی جاتی ہے۔"
+        },
+        {
+          "title": "Burial",
+          "titleUr": "تدفین",
+          "ur": "میت کو قبلہ رخ قبر میں رکھا جائے، لحد بنائی جائے۔"
+        },
+        {
+          "title": "Condolence",
+          "titleUr": "تعزیت",
+          "ur": "اہلِ خانہ کو تسلی دی جائے، تین دن تک کھانا پہنچانا سنت ہے۔",
+          "mistake": "بڑی تقریبات اور غیر شرعی رسوم کا اہتمام کرنا درست نہیں۔"
+        }
+      ]
+    },
+    {
+      "id": "zakat",
+      "name": "Zakat & Charity Rules",
+      "nameUr": "زکوۃ کے شرعی احکام",
+      "summary": "Nisab, the lunar year condition, and who is entitled to receive Zakat.",
+      "summaryUr": "نصاب، سال گزرنے کی شرط اور مصارفِ زکوۃ۔",
+      "icon": "ri-hand-coin-line",
+      "steps": [
+        {
+          "title": "Nisab threshold",
+          "titleUr": "نصاب",
+          "ur": "ساڑھے سات تولہ سونا یا ساڑھے باون تولہ چاندی کی مالیت کا مالک ہونا ضروری ہے۔"
+        },
+        {
+          "title": "Completion of one year",
+          "titleUr": "سال کا گزرنا",
+          "ur": "نصاب پر قمری سال پورا ہونے پر زکوۃ واجب ہوتی ہے۔"
+        },
+        {
+          "title": "Rate of Zakat",
+          "titleUr": "زکوۃ کی شرح",
+          "ur": "کل مال کا ڈھائی فیصد (2.5%) زکوۃ واجب ہے۔"
+        },
+        {
+          "title": "Who can receive",
+          "titleUr": "مصارف",
+          "ur": "فقیر، مسکین، مقروض، مسافر اور فی سبیل اللہ وغیرہ۔",
+          "mistake": "زکوۃ والدین، اولاد یا بیوی کو دینا جائز نہیں۔"
+        }
+      ]
+    }
+  ],
+  "faq": {
+    "wudu": [
+      {
+        "q": "What are the four obligatory acts of wudu?",
+        "qUr": "وضو کے چار فرائض کون سے ہیں؟",
+        "a": "Washing the face, washing both arms including the elbows, wiping a quarter of the head, and washing both feet including the ankles.",
+        "aUr": "چہرہ دھونا، کہنیوں سمیت دونوں بازو دھونا، چوتھائی سر کا مسح کرنا اور ٹخنوں سمیت دونوں پاؤں دھونا۔"
+      },
+      {
+        "q": "Does bleeding or vomiting break wudu?",
+        "qUr": "ناک یا جسم سے خون نکلنے یا قے ہونے سے وضو ٹوٹتا ہے؟",
+        "a": "According to the Hanafi school, flowing blood or a mouthful of vomit breaks wudu. Other schools differ, so follow your recognised authority.",
+        "aUr": "فقہ حنفی کے مطابق خون بہہ کر بھی جائے یا منہ بھر قے ہو تو وضو ٹوٹ جاتا ہے۔ دیگر مسالک میں تفصیل مختلف ہے، اپنے مسلک کی پیروی کریں۔"
+      },
+      {
+        "q": "Can wudu be made on a sock?",
+        "qUr": "موزوں پر مسح کیا جا سکتا ہے؟",
+        "a": "Yes — masah on leather socks (or thick socks per many scholars) is established for a resident for one day and a traveller for three days, provided they were worn after wudu.",
+        "aUr": "جی ہاں، مقیم کے لیے ایک دن اور مسافر کے لیے تین دن تک موزوں پر مسح ثابت ہے، بشرطیکہ وہ وضو کے بعد پہنے گئے ہوں۔"
+      }
+    ],
+    "ghusal": [
+      {
+        "q": "What makes ghusal obligatory?",
+        "qUr": "غسل کب فرض ہوتا ہے؟",
+        "a": "Major ritual impurity: intercourse, ejaculation, and the completion of menstruation or post-natal bleeding.",
+        "aUr": "جنابت (جماع یا انزال) اور حیض و نفاس کا ختم ہونا۔"
+      },
+      {
+        "q": "Is rinsing the mouth and nose obligatory in ghusal?",
+        "qUr": "غسل میں کلی اور ناک میں پانی ڈالنا فرض ہے؟",
+        "a": "The obligatory act is pouring water over the whole body so that no dry spot remains; rinsing the mouth and nose are Sunnah in ghusal per many jurists.",
+        "aUr": "فرض پورے جسم پر پانی بہانا ہے کہ کوئی جگہ خشک نہ رہے؛ کلی اور ناک میں پانی ڈالنا زیادہ تر فقہاء کے نزدیک سنت ہے۔"
+      },
+      {
+        "q": "Can ghusal be made in a shower?",
+        "qUr": "شاور میں غسل ہو جاتا ہے؟",
+        "a": "Yes, as long as water reaches the entire body, including the roots of the hair, and the intention is made.",
+        "aUr": "جی ہاں، بشرطیکہ پانی بالوں کی جڑوں سمیت پورے جسم تک پہنچے اور نیت موجود ہو۔"
+      }
+    ],
+    "salah": [
+      {
+        "q": "What are the conditions for a valid prayer?",
+        "qUr": "نماز کے صحیح ہونے کی شرطیں کیا ہیں؟",
+        "a": "Purity of body, clothes and place; facing the Qibla; covering the awrah; the correct time; and intention.",
+        "aUr": "بدن، کپڑے اور جگہ کی پاکیزگی، قبلہ رخ ہونا، ستر ڈھانپنا، وقت کا ہونا اور نیت۔"
+      },
+      {
+        "q": "If I forget a rak'ah, what should I do?",
+        "qUr": "اگر ایک رکعت بھول جاؤں تو کیا کروں؟",
+        "a": "Complete the rak'ah you remember, then perform Sajdah Sahw (two prostrations of forgetfulness) at the end of the prayer.",
+        "aUr": "یاد آنے پر رکعت مکمل کریں، پھر نماز کے آخر میں سجدہ سہو (دو سجدے) ادا کریں۔"
+      },
+      {
+        "q": "Can a traveller shorten the prayer?",
+        "qUr": "مسافر نماز قصر کر سکتا ہے؟",
+        "a": "Yes. A traveller on a journey of approximately 48 miles may pray two rak'ahs instead of four for Dhuhr, Asr and Isha.",
+        "aUr": "جی ہاں، تقریباً ۷۷ کلومیٹر (۴۸ میل) کا سفر کرنے والا ظہر، عصر اور عشاء دو رکعت پڑھ سکتا ہے۔"
+      }
+    ],
+    "fasting": [
+      {
+        "q": "Does forgetting and eating break the fast?",
+        "qUr": "بھول کر کھا پی لینے سے روزہ ٹوٹتا ہے؟",
+        "a": "No. If one eats or drinks forgetfully, the fast remains valid; stop immediately when you remember.",
+        "aUr": "نہیں، بھول کر کھانے سے روزہ نہیں ٹوٹتا؛ یاد آنے پر فوراً رک جائیں۔"
+      },
+      {
+        "q": "Is a pregnant woman exempt from fasting?",
+        "qUr": "حاملہ عورت کو روزے میں رخصت ہے؟",
+        "a": "If fasting harms her or the child, she may delay the fast and make it up later, or pay fidyah depending on the ruling followed.",
+        "aUr": "اگر روزہ اسے یا بچے کو نقصان پہنچائے تو روزہ مؤخر کر کے بعد میں قضا کر سکتی ہے یا مسلک کے مطابق فدیہ دے۔"
+      },
+      {
+        "q": "Does using a miswak or toothpaste break the fast?",
+        "qUr": "مسواک یا ٹوتھ پیسٹ روزہ توڑتا ہے؟",
+        "a": "Miswak does not break the fast. With toothpaste, avoid swallowing; if anything reaches the throat, the fast is invalidated.",
+        "aUr": "مسواک سے روزہ نہیں ٹوٹتا۔ ٹوتھ پیسٹ نگلنے سے بچیں؛ حلق تک پہنچنے پر روزہ ٹوٹ جائے گا۔"
+      }
+    ],
+    "janazah": [
+      {
+        "q": "How many takbeers are in janazah prayer?",
+        "qUr": "نماز جنازہ میں کتنی تکبیریں ہیں؟",
+        "a": "Four takbeers, with Surah al-Fatihah and Durood recited and supplication for the deceased; there is no ruku or sajdah.",
+        "aUr": "چار تکبیریں، درمیان میں سورۃ الفاتحہ، درود اور میت کے لیے دعا؛ رکوع و سجود نہیں ہیں۔"
+      },
+      {
+        "q": "Is mourning for three days permitted?",
+        "qUr": "تین دن تک سوگ کرنا جائز ہے؟",
+        "a": "Mourning is natural, but formal mourning is only prescribed for a widow (four months and ten days). Others may grieve without ostentatious rituals.",
+        "aUr": "رنج و غم فطری ہے، البتہ عدتِ وفات بیوہ کے لیے چار ماہ دس دن ہے۔ باقی لوگ رسمی مبالغہ کے بغیر غم کر سکتے ہیں۔"
+      },
+      {
+        "q": "Can the deceased be buried in a coffin?",
+        "qUr": "میت کو تابوت میں دفن کیا جا سکتا ہے؟",
+        "a": "The Sunnah is burial directly in the soil within a lah'd. A coffin is allowed only where the law or ground conditions require it.",
+        "aUr": "سنت یہ ہے کہ میت کو لحد میں براہِ راست مٹی میں رکھا جائے۔ قانون یا زمین کی مجبوری ہو تو تابوت جائز ہے۔"
+      }
+    ],
+    "zakat": [
+      {
+        "q": "What is the Nisab of Zakat?",
+        "qUr": "زکوۃ کا نصاب کیا ہے؟",
+        "a": "The value of 7.5 tola (87.48 g) of gold or 52.5 tola (612.36 g) of silver — most scholars prefer the silver Nisab for cash.",
+        "aUr": "ساڑھے سات تولہ (۸۷.۴۸ گرام) سونا یا ساڑھے باون تولہ (۶۱۲.۳۶ گرام) چاندی کی مالیت؛ نقدی کے لیے زیادہ تر فقہاء چاندی کا نصاب اختیار کرتے ہیں۔"
+      },
+      {
+        "q": "Is Zakat due on a house I live in?",
+        "qUr": "رہائشی مکان پر زکوۃ ہے؟",
+        "a": "No. Personal residential property, household goods and the car you use are not zakatable. Only wealth that grows or is held for trade is counted.",
+        "aUr": "نہیں، رہائشی مکان، گھریلو سامان اور استعمال کی گاڑی پر زکوۃ نہیں۔ صرف بڑھنے والا یا تجارت کے لیے رکھا مال شامل ہوتا ہے۔"
+      },
+      {
+        "q": "Can Zakat be given to a brother or sister?",
+        "qUr": "زکوۃ بھائی یا بہن کو دی جا سکتی ہے؟",
+        "a": "Yes, to siblings and other relatives who are eligible, and it carries a double reward — Zakat plus kinship. It cannot go to parents, children or spouse.",
+        "aUr": "جی ہاں، بہن بھائی اور دیگر مستحق رشتہ داروں کو دی جا سکتی ہے، اس میں دوہرا اجر ہے۔ والدین، اولاد اور بیوی کو دینا جائز نہیں۔"
+      }
+    ]
+  }
+}

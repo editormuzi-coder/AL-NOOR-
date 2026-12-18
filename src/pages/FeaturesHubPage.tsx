@@ -1,0 +1,118 @@
+import { Link } from 'react-router-dom';
+import { PageHeader } from '@/src/components/Layout';
+import { useApp } from '@/src/context/AppContext';
+import { prefetchRoute } from '@/src/lib/routePrefetch';
+
+export function FeaturesHubPage() {
+  const { t, lang } = useApp();
+
+  const cards = [
+    {
+      to: '/features/tajweed',
+      icon: 'ri-mic-ai-line',
+      badge: lang === 'ur' ? 'جلد آرہا ہے' : 'Coming Soon',
+      comingSoon: true,
+      title: lang === 'ur' ? 'اے آئی تجوید چیکر' : 'AI Tajweed Checker',
+      desc:
+        lang === 'ur'
+          ? 'جلد آرہا ہے: قرآنِ مجید کی تلاوت، مخارج اور تجوید کی خودکار رہنمائی۔'
+          : 'Coming Soon: Interactive Quran recitation review and Tajweed feedback.',
+    },
+    {
+      to: '/features/learn',
+      icon: 'ri-graduation-cap-line',
+      badge: lang === 'ur' ? '۳ڈی' : '3D',
+      title: lang === 'ur' ? '۳ڈی نماز، طہارت، حج و عمرہ' : '3D Salah, Taharat, Hajj & Umrah',
+      desc:
+        lang === 'ur'
+          ? 'نماز، وتر، جنازہ، عیدین، طہارت (وضو، غسل، تیمم، مسح) اور حج و عمرہ کے مکمل مرحلہ وار ۳ڈی اسباق۔'
+          : 'Complete step-by-step 3D animated guides for Salah, Taharat (Wuzu, Ghusl, Tayammum, Masah), Hajj & Umrah.',
+    },
+    {
+      to: '/features/quiz',
+      icon: 'ri-questionnaire-line',
+      badge: lang === 'ur' ? 'کوئز' : 'Quiz',
+      title: lang === 'ur' ? 'اسلامی کوئز' : 'Islamic Quiz',
+      desc:
+        lang === 'ur'
+          ? 'قرآن، حدیث، سیرت اور فقہ پر مبنی سوالات کے ذریعے اپنا علم آزمائیں۔'
+          : 'Test your Islamic knowledge across Quran, Hadith, Seerah & Fiqh.',
+    },
+    {
+      to: '/features/habits',
+      icon: 'ri-calendar-check-line',
+      badge: lang === 'ur' ? 'روٹین' : 'Daily',
+      title: t('habitsTitle'),
+      desc: t('habitsSub'),
+    },
+    {
+      to: '/features/card-studio',
+      icon: 'ri-gallery-line',
+      badge: lang === 'ur' ? 'اسٹوڈیو' : 'Studio',
+      title: lang === 'ur' ? 'اسلامک کارڈ اسٹوڈیو' : 'Islamic Card Studio',
+      desc:
+        lang === 'ur'
+          ? 'قرآن کی آیات، احادیث اور مسنون دعاؤں سے خوبصورت آف لائن کارڈز ڈیزائن اور محفوظ کریں۔'
+          : 'Design and export timeless offline cards from Quran Ayahs, Hadiths & Duas.',
+    },
+  ];
+
+  return (
+    <div>
+      <PageHeader
+        eyebrow={t('navFeatures')}
+        title={t('featuresTitle')}
+        subtitle={t('featuresSub')}
+        icon="ri-sparkling-2-line"
+      />
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {cards.map((card) => (
+          <Link
+            key={card.to}
+            to={card.to}
+            onPointerEnter={() => prefetchRoute(card.to)}
+            onTouchStart={() => prefetchRoute(card.to)}
+            onFocus={() => prefetchRoute(card.to)}
+            className="group relative flex items-start gap-3.5 overflow-hidden rounded-panel border border-border/90 bg-card/95 p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface hover:shadow-lift"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-surface text-primary shadow-sm transition-colors duration-200 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
+              <i className={`${card.icon} text-xl`} />
+            </span>
+
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center justify-between gap-2">
+                <span
+                  className={
+                    lang === 'ur'
+                      ? 'font-urdu block text-sm font-bold text-foreground'
+                      : 'block font-display text-sm font-bold text-foreground'
+                  }
+                  dir={lang === 'ur' ? 'rtl' : undefined}
+                >
+                  {card.title}
+                </span>
+                <span
+                  className={
+                    card.comingSoon
+                      ? 'shrink-0 rounded-full border border-amber-500/40 bg-amber-500/12 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-300'
+                      : 'noor-pill shrink-0 !px-2 !py-0.5 !text-[10px] font-bold text-primary'
+                  }
+                >
+                  {card.badge}
+                </span>
+              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                {card.desc}
+              </span>
+              <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                {t('open')}{' '}
+                <i className="ri-arrow-right-line transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+              </span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,633 @@
+{
+  "id": "ibnmajah",
+  "name": "Sunan Ibn Majah",
+  "arabic": "سنن ابن ماجه",
+  "urdu": "سنن ابن ماجہ",
+  "author": "Imam Muhammad ibn Majah",
+  "totalHadiths": 4343,
+  "uniqueMatnCount": 4325,
+  "repeatedCount": 18,
+  "totalBooks": 38,
+  "arabicCount": 4343,
+  "englishCount": 4340,
+  "urduCount": 4329,
+  "narratorCount": 1968,
+  "gradedCount": 4341,
+  "ungradedCount": 2,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 3068,
+    "hasan": 351,
+    "daif": 875,
+    "other": 49
+  },
+  "edition": "Hadith.to + fawazahmed0/hadith-api",
+  "sourceUrl": "https://www.hadith.to/ & https://github.com/fawazahmed0/hadith-api",
+  "translationAttribution": "Hadith.to (Arabic & Chapters) + fawazahmed0/hadith-api (Urdu, English & Gradings)",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 4341,
+  "knownLimitations": "Complete Arabic (4,343) with 4,329 verified Urdu translations from open editions.",
+  "source": "Hadith.to + fawazahmed0/hadith-api + HadeethEnc.com",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json",
+    "chunk-7.json"
+  ],
+  "chapters": [
+    {
+      "id": "ibnmajah-0",
+      "bookNumber": 0,
+      "name": "The Book of the Sunnah",
+      "arabic": "كتاب السنة",
+      "urdu": "كتاب السنة",
+      "hadithCount": 266,
+      "firstHadith": 1,
+      "lastHadith": 266,
+      "urduCount": 266,
+      "englishCount": 266,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-1",
+      "bookNumber": 1,
+      "name": "The Book of Purification and its Sunnah",
+      "arabic": "كتاب الطهارة وسننها",
+      "urdu": "طہارت اور اس کے احکام و مسائل",
+      "hadithCount": 400,
+      "firstHadith": 267,
+      "lastHadith": 666,
+      "urduCount": 400,
+      "englishCount": 400,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-2",
+      "bookNumber": 2,
+      "name": "The Book of the Prayer",
+      "arabic": "كتاب الصلاة",
+      "urdu": "صلاۃ کے احکام و مسائل",
+      "hadithCount": 39,
+      "firstHadith": 667,
+      "lastHadith": 705,
+      "urduCount": 37,
+      "englishCount": 39,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-3",
+      "bookNumber": 3,
+      "name": "The Book of the Adhan and the Sunnah Regarding It",
+      "arabic": "كتاب الأذان والسنة فيها",
+      "urdu": "اذان کے احکام و مسائل اورسنن",
+      "hadithCount": 29,
+      "firstHadith": 706,
+      "lastHadith": 734,
+      "urduCount": 29,
+      "englishCount": 29,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-4",
+      "bookNumber": 4,
+      "name": "The Book On The Mosques And The Congregations",
+      "arabic": "كتاب المساجد والجماعات",
+      "urdu": "مساجد اور جماعت کے احکام و مسائل",
+      "hadithCount": 68,
+      "firstHadith": 735,
+      "lastHadith": 802,
+      "urduCount": 68,
+      "englishCount": 68,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-5",
+      "bookNumber": 5,
+      "name": "Establishing the Prayer and the Sunnah Regarding Them",
+      "arabic": "كتاب إقامة الصلاة والسنة فيها",
+      "urdu": "اقامت صلاۃ اور اس کے سنن و آداب اور احکام و مسائل",
+      "hadithCount": 630,
+      "firstHadith": 803,
+      "lastHadith": 1432,
+      "urduCount": 628,
+      "englishCount": 630,
+      "chunkFiles": [
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-6",
+      "bookNumber": 6,
+      "name": "Chapters Regarding Funerals",
+      "arabic": "كتاب الجنائز",
+      "urdu": "صلاۃِ جنازہ کے احکام و مسائل",
+      "hadithCount": 205,
+      "firstHadith": 1433,
+      "lastHadith": 1637,
+      "urduCount": 205,
+      "englishCount": 205,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-7",
+      "bookNumber": 7,
+      "name": "Fasting",
+      "arabic": "كتاب الصيام",
+      "urdu": "صیام کے احکام و مسائل",
+      "hadithCount": 145,
+      "firstHadith": 1638,
+      "lastHadith": 1782,
+      "urduCount": 145,
+      "englishCount": 145,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-8",
+      "bookNumber": 8,
+      "name": "The Chapters Regarding Zakat",
+      "arabic": "كتاب الزكاة",
+      "urdu": "زکاۃ کے احکام و مسائل",
+      "hadithCount": 62,
+      "firstHadith": 1783,
+      "lastHadith": 1844,
+      "urduCount": 62,
+      "englishCount": 62,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-9",
+      "bookNumber": 9,
+      "name": "The Chapters on Marriage",
+      "arabic": "كتاب النكاح",
+      "urdu": "نکاح کے احکام و مسائل",
+      "hadithCount": 171,
+      "firstHadith": 1845,
+      "lastHadith": 2015,
+      "urduCount": 167,
+      "englishCount": 170,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-10",
+      "bookNumber": 10,
+      "name": "The Chapters on Divorce",
+      "arabic": "كتاب الطلاق",
+      "urdu": "طلاق کے احکام و مسائل",
+      "hadithCount": 78,
+      "firstHadith": 2016,
+      "lastHadith": 2089,
+      "urduCount": 78,
+      "englishCount": 78,
+      "chunkFiles": [
+        "chunk-3.json"
+      ],
+      "extraNumbers": [
+        2435,
+        2464,
+        2476,
+        2477
+      ]
+    },
+    {
+      "id": "ibnmajah-11",
+      "bookNumber": 11,
+      "name": "The Chapters on Expiation",
+      "arabic": "كتاب الكفارات",
+      "urdu": "قسم اور کفاروں کے احکام و مسائل",
+      "hadithCount": 47,
+      "firstHadith": 2090,
+      "lastHadith": 2136,
+      "urduCount": 47,
+      "englishCount": 47,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-12",
+      "bookNumber": 12,
+      "name": "The Chapters on Business Transactions",
+      "arabic": "كتاب التجارات",
+      "urdu": "تجارت کے احکام و مسائل",
+      "hadithCount": 171,
+      "firstHadith": 2137,
+      "lastHadith": 2307,
+      "urduCount": 171,
+      "englishCount": 171,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-13",
+      "bookNumber": 13,
+      "name": "The Chapters on Rulings",
+      "arabic": "كتاب الأحكام",
+      "urdu": "قضا کے احکام و مسائل",
+      "hadithCount": 67,
+      "firstHadith": 2308,
+      "lastHadith": 2374,
+      "urduCount": 67,
+      "englishCount": 67,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-14",
+      "bookNumber": 14,
+      "name": "The Chapters on Gifts",
+      "arabic": "كتاب الهبات",
+      "urdu": "ہبہ کے احکام و مسائل",
+      "hadithCount": 15,
+      "firstHadith": 2375,
+      "lastHadith": 2389,
+      "urduCount": 15,
+      "englishCount": 15,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-15",
+      "bookNumber": 15,
+      "name": "The Chapters on Charity",
+      "arabic": "كتاب الصدقات",
+      "urdu": "صدقات کے احکام و مسائل",
+      "hadithCount": 48,
+      "firstHadith": 2390,
+      "lastHadith": 2434,
+      "urduCount": 48,
+      "englishCount": 46,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ],
+      "extraNumbers": [
+        2490,
+        2497,
+        2528
+      ]
+    },
+    {
+      "id": "ibnmajah-16",
+      "bookNumber": 16,
+      "name": "The Chapters on Pawning",
+      "arabic": "كتاب الرهون",
+      "urdu": "رہن کے احکام و مسائل",
+      "hadithCount": 52,
+      "firstHadith": 2436,
+      "lastHadith": 2491,
+      "urduCount": 52,
+      "englishCount": 52,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-17",
+      "bookNumber": 17,
+      "name": "The Chapters on Pre-emption",
+      "arabic": "كتاب الشفعة",
+      "urdu": "شفعہ کے احکام و مسائل",
+      "hadithCount": 9,
+      "firstHadith": 2492,
+      "lastHadith": 2501,
+      "urduCount": 9,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-18",
+      "bookNumber": 18,
+      "name": "The Chapters on Lost Property",
+      "arabic": "كتاب اللقطة",
+      "urdu": "لقطہ ( گم ‌شدہ ‌چیز ) کے احکام و مسائل",
+      "hadithCount": 10,
+      "firstHadith": 2502,
+      "lastHadith": 2511,
+      "urduCount": 10,
+      "englishCount": 10,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-19",
+      "bookNumber": 19,
+      "name": "The Chapters on Manumission (of Slaves)",
+      "arabic": "كتاب العتق",
+      "urdu": "غلام کی آ زادی کے احکام و مسائل",
+      "hadithCount": 20,
+      "firstHadith": 2512,
+      "lastHadith": 2532,
+      "urduCount": 19,
+      "englishCount": 20,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-20",
+      "bookNumber": 20,
+      "name": "The Chapters on Legal Punishments",
+      "arabic": "كتاب الحدود",
+      "urdu": "حدود کے احکام و مسائل",
+      "hadithCount": 82,
+      "firstHadith": 2533,
+      "lastHadith": 2614,
+      "urduCount": 82,
+      "englishCount": 82,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-21",
+      "bookNumber": 21,
+      "name": "The Chapters on Blood Money",
+      "arabic": "كتاب الديات",
+      "urdu": "دیت (خون بہا) کے احکام و مسائل",
+      "hadithCount": 80,
+      "firstHadith": 2615,
+      "lastHadith": 2694,
+      "urduCount": 80,
+      "englishCount": 80,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-22",
+      "bookNumber": 22,
+      "name": "The Chapters on Wills",
+      "arabic": "كتاب الوصايا",
+      "urdu": "وصیت کے احکام و مسائل",
+      "hadithCount": 24,
+      "firstHadith": 2695,
+      "lastHadith": 2718,
+      "urduCount": 24,
+      "englishCount": 24,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-23",
+      "bookNumber": 23,
+      "name": "Chapters on Shares of Inheritance",
+      "arabic": "كتاب الفرائض",
+      "urdu": "وراثت کے احکام و مسائل",
+      "hadithCount": 34,
+      "firstHadith": 2719,
+      "lastHadith": 2752,
+      "urduCount": 34,
+      "englishCount": 34,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-24",
+      "bookNumber": 24,
+      "name": "The Chapters on Jihad",
+      "arabic": "كتاب الجهاد",
+      "urdu": "جہا د کے فضائل و احکام",
+      "hadithCount": 129,
+      "firstHadith": 2753,
+      "lastHadith": 2881,
+      "urduCount": 129,
+      "englishCount": 129,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-25",
+      "bookNumber": 25,
+      "name": "Chapters on Hajj Rituals",
+      "arabic": "كتاب المناسك",
+      "urdu": "حج و عمرہ کے احکام و مسائل",
+      "hadithCount": 238,
+      "firstHadith": 2882,
+      "lastHadith": 3119,
+      "urduCount": 236,
+      "englishCount": 238,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-26",
+      "bookNumber": 26,
+      "name": "Chapters on Sacrifices",
+      "arabic": "كتاب الأضاحي",
+      "urdu": "قربانی کے احکام و مسائل",
+      "hadithCount": 42,
+      "firstHadith": 3120,
+      "lastHadith": 3161,
+      "urduCount": 42,
+      "englishCount": 42,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-27",
+      "bookNumber": 27,
+      "name": "Chapters on Slaughtering",
+      "arabic": "كتاب الذبائح",
+      "urdu": "ذبیحہ کے احکام و مسائل",
+      "hadithCount": 38,
+      "firstHadith": 3162,
+      "lastHadith": 3199,
+      "urduCount": 38,
+      "englishCount": 38,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-28",
+      "bookNumber": 28,
+      "name": "Chapters on Hunting",
+      "arabic": "كتاب الصيد",
+      "urdu": "شکار کے احکام و مسائل",
+      "hadithCount": 51,
+      "firstHadith": 3200,
+      "lastHadith": 3250,
+      "urduCount": 51,
+      "englishCount": 51,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-29",
+      "bookNumber": 29,
+      "name": "Chapters on Food",
+      "arabic": "كتاب الأطعمة",
+      "urdu": "کھانوں کے احکام و مسائل",
+      "hadithCount": 120,
+      "firstHadith": 3251,
+      "lastHadith": 3370,
+      "urduCount": 120,
+      "englishCount": 120,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-30",
+      "bookNumber": 30,
+      "name": "Chapters on Drinks",
+      "arabic": "كتاب الأشربة",
+      "urdu": "مشروبات کے احکام و مسائل",
+      "hadithCount": 65,
+      "firstHadith": 3371,
+      "lastHadith": 3435,
+      "urduCount": 65,
+      "englishCount": 65,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-31",
+      "bookNumber": 31,
+      "name": "Chapters on Medicine",
+      "arabic": "كتاب الطب",
+      "urdu": "طب کے احکام و مسائل",
+      "hadithCount": 114,
+      "firstHadith": 3436,
+      "lastHadith": 3549,
+      "urduCount": 114,
+      "englishCount": 114,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-32",
+      "bookNumber": 32,
+      "name": "Chapters on Dress",
+      "arabic": "كتاب اللباس",
+      "urdu": "لباس کے احکام و مسائل",
+      "hadithCount": 107,
+      "firstHadith": 3550,
+      "lastHadith": 3656,
+      "urduCount": 107,
+      "englishCount": 107,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-33",
+      "bookNumber": 33,
+      "name": "Etiquette",
+      "arabic": "كتاب الأدب",
+      "urdu": "آداب و اخلاق",
+      "hadithCount": 170,
+      "firstHadith": 3657,
+      "lastHadith": 3826,
+      "urduCount": 170,
+      "englishCount": 170,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-34",
+      "bookNumber": 34,
+      "name": "Supplication",
+      "arabic": "كتاب الدعاء",
+      "urdu": "دعا کے فضائل و آداب اور احکام و مسائل",
+      "hadithCount": 66,
+      "firstHadith": 3827,
+      "lastHadith": 3892,
+      "urduCount": 66,
+      "englishCount": 66,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-35",
+      "bookNumber": 35,
+      "name": "Interpretation of Dreams",
+      "arabic": "كتاب تعبير الرؤيا",
+      "urdu": "خواب کی تعبیر سے متعلق احکام و مسائل",
+      "hadithCount": 34,
+      "firstHadith": 3893,
+      "lastHadith": 3926,
+      "urduCount": 34,
+      "englishCount": 34,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-36",
+      "bookNumber": 36,
+      "name": "Tribulations",
+      "arabic": "كتاب الفتن",
+      "urdu": "فتنوں سے متعلق احکام و مسائل",
+      "hadithCount": 175,
+      "firstHadith": 3927,
+      "lastHadith": 4099,
+      "urduCount": 173,
+      "englishCount": 175,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ibnmajah-37",
+      "bookNumber": 37,
+      "name": "Zuhd",
+      "arabic": "كتاب الزهد",
+      "urdu": "زہد کے احکام و مسائل",
+      "hadithCount": 242,
+      "firstHadith": 4100,
+      "lastHadith": 4341,
+      "urduCount": 241,
+      "englishCount": 242,
+      "chunkFiles": [
+        "chunk-6.json",
+        "chunk-7.json"
+      ]
+    }
+  ]
+}

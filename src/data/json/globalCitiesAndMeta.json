@@ -1,0 +1,266 @@
+{
+  "xs": [
+    {
+      "key": "fajr",
+      "en": "Fajr",
+      "ur": "فجر",
+      "icon": "ri-sun-foggy-line"
+    },
+    {
+      "key": "sunrise",
+      "en": "Sunrise",
+      "ur": "طلوعِ آفتاب",
+      "icon": "ri-sun-line"
+    },
+    {
+      "key": "dhuhr",
+      "en": "Dhuhr",
+      "ur": "ظہر",
+      "icon": "ri-sun-cloudy-line"
+    },
+    {
+      "key": "asr",
+      "en": "Asr",
+      "ur": "عصر",
+      "icon": "ri-sun-line"
+    },
+    {
+      "key": "maghrib",
+      "en": "Maghrib",
+      "ur": "مغرب",
+      "icon": "ri-moon-clear-line"
+    },
+    {
+      "key": "isha",
+      "en": "Isha",
+      "ur": "عشاء",
+      "icon": "ri-moon-line"
+    }
+  ],
+  "Ss": [
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "nameUr": "دہلی",
+      "country": "India",
+      "lat": 28.6139,
+      "lng": 77.209,
+      "tz": 5.5,
+      "tzName": "Asia/Kolkata"
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai",
+      "nameUr": "دبئی",
+      "country": "UAE",
+      "lat": 25.2048,
+      "lng": 55.2708,
+      "tz": 4,
+      "tzName": "Asia/Dubai"
+    },
+    {
+      "id": "riyadh",
+      "name": "Riyadh",
+      "nameUr": "ریاض",
+      "country": "Saudi Arabia",
+      "lat": 24.7136,
+      "lng": 46.6753,
+      "tz": 3,
+      "tzName": "Asia/Riyadh"
+    },
+    {
+      "id": "makkah",
+      "name": "Makkah",
+      "nameUr": "مکہ مکرمہ",
+      "country": "Saudi Arabia",
+      "lat": 21.4225,
+      "lng": 39.8262,
+      "tz": 3,
+      "tzName": "Asia/Riyadh"
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "nameUr": "لندن",
+      "country": "United Kingdom",
+      "lat": 51.5072,
+      "lng": -0.1276,
+      "tz": 0,
+      "tzName": "Europe/London"
+    },
+    {
+      "id": "newyork",
+      "name": "New York",
+      "nameUr": "نیویارک",
+      "country": "United States",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "tz": -5,
+      "tzName": "America/New_York"
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "nameUr": "ٹورنٹو",
+      "country": "Canada",
+      "lat": 43.6532,
+      "lng": -79.3832,
+      "tz": -5,
+      "tzName": "America/Toronto"
+    },
+    {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "nameUr": "استنبول",
+      "country": "Türkiye",
+      "lat": 41.0082,
+      "lng": 28.9784,
+      "tz": 3,
+      "tzName": "Europe/Istanbul"
+    },
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "nameUr": "قاہرہ",
+      "country": "Egypt",
+      "lat": 30.0444,
+      "lng": 31.2357,
+      "tz": 2,
+      "tzName": "Africa/Cairo"
+    },
+    {
+      "id": "kualalumpur",
+      "name": "Kuala Lumpur",
+      "nameUr": "کوالالمپور",
+      "country": "Malaysia",
+      "lat": 3.139,
+      "lng": 101.6869,
+      "tz": 8,
+      "tzName": "Asia/Kuala_Lumpur"
+    },
+    {
+      "id": "stockholm",
+      "name": "Stockholm",
+      "nameUr": "اسٹاک ہوم",
+      "country": "Sweden",
+      "lat": 59.3293,
+      "lng": 18.0686,
+      "tz": 1,
+      "tzName": "Europe/Stockholm"
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "nameUr": "ٹوکیو",
+      "country": "Japan",
+      "lat": 35.6762,
+      "lng": 139.6503,
+      "tz": 9,
+      "tzName": "Asia/Tokyo"
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "nameUr": "سڈنی",
+      "country": "Australia",
+      "lat": -33.8688,
+      "lng": 151.2093,
+      "tz": 10,
+      "tzName": "Australia/Sydney"
+    }
+  ],
+  "Ts": [
+    {
+      "id": "karachi",
+      "name": "University of Islamic Sciences, Karachi",
+      "nameUr": "جامعہ علومِ اسلامیہ کراچی"
+    },
+    {
+      "id": "mwl",
+      "name": "Muslim World League",
+      "nameUr": "مسلم ورلڈ لیگ"
+    },
+    {
+      "id": "isna",
+      "name": "Islamic Society of North America (ISNA)",
+      "nameUr": "اسلامک سوسائٹی آف نارتھ امریکہ"
+    },
+    {
+      "id": "umm",
+      "name": "Umm al-Qura University, Makkah",
+      "nameUr": "ام القریٰ یونیورسٹی، مکہ"
+    },
+    {
+      "id": "egypt",
+      "name": "Egyptian General Authority of Survey",
+      "nameUr": "مصری جنرل اتھارٹی"
+    },
+    {
+      "id": "moonsighting",
+      "name": "Moonsighting Committee Worldwide",
+      "nameUr": "مون سائٹنگ کمیٹی ورلڈ وائیڈ"
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai (UAE)",
+      "nameUr": "دبئی (متحدہ عرب امارات)"
+    },
+    {
+      "id": "kuwait",
+      "name": "Kuwait",
+      "nameUr": "کویت"
+    },
+    {
+      "id": "qatar",
+      "name": "Qatar",
+      "nameUr": "قطر"
+    },
+    {
+      "id": "singapore",
+      "name": "MUIS Singapore",
+      "nameUr": "سنگاپور (MUIS)"
+    },
+    {
+      "id": "turkey",
+      "name": "Diyanet İşleri Başkanlığı, Türkiye",
+      "nameUr": "دیانت ترکیہ"
+    },
+    {
+      "id": "tehran",
+      "name": "Institute of Geophysics, Univ. of Tehran",
+      "nameUr": "تہران یونیورسٹی"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Angles",
+      "nameUr": "حسبِ منشا زاویے (کسٹم)"
+    }
+  ],
+  "Ks": [
+    {
+      "id": "mushaf",
+      "name": "Light Theme",
+      "nameUr": "لائٹ تھیم",
+      "mode": "light"
+    },
+    {
+      "id": "premium-dark",
+      "name": "Dark Theme",
+      "nameUr": "ڈارک تھیم",
+      "mode": "dark"
+    },
+    {
+      "id": "balanced",
+      "name": "Balanced Theme",
+      "nameUr": "متوازن تھیم",
+      "mode": "balanced"
+    }
+  ],
+  "qs": [
+    {
+      "id": "alafasy",
+      "name": "Mishary Rashid Alafasy",
+      "nameUr": "مشاری راشد العفاسی"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Al-Noor: Quran, Hadith & Prayer Times App",
+  "description": "Al-Noor is a complete offline-first Islamic ecosystem: 114 Surahs with Urdu & English translation, 9 complete Hadith collections, Duas, Fiqh, Seerah, Qibla, Zakat, Halal scanner, Tajweed checker, prayer streaks and mosque finder.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

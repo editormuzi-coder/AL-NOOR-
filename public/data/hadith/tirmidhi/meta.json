@@ -1,0 +1,802 @@
+{
+  "id": "tirmidhi",
+  "name": "Jami at-Tirmidhi",
+  "arabic": "جامع الترمذي",
+  "urdu": "جامع الترمذی",
+  "author": "Imam Abu Isa at-Tirmidhi",
+  "totalHadiths": 3989,
+  "uniqueMatnCount": 3971,
+  "repeatedCount": 18,
+  "totalBooks": 49,
+  "arabicCount": 3989,
+  "englishCount": 3924,
+  "urduCount": 3942,
+  "narratorCount": 1623,
+  "gradedCount": 3963,
+  "ungradedCount": 26,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 2876,
+    "hasan": 328,
+    "daif": 741,
+    "other": 44
+  },
+  "edition": "Hadith.to + fawazahmed0/hadith-api",
+  "sourceUrl": "https://www.hadith.to/ & https://github.com/fawazahmed0/hadith-api",
+  "translationAttribution": "Hadith.to (Arabic & Chapters) + fawazahmed0/hadith-api (Urdu, English & Gradings)",
+  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "referenceTargetCount": 3956,
+  "knownLimitations": "Complete Arabic (3,989) with 3,942 verified Urdu translations from open editions.",
+  "source": "Hadith.to + fawazahmed0/hadith-api + HadeethEnc.com",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json"
+  ],
+  "chapters": [
+    {
+      "id": "tirmidhi-1",
+      "bookNumber": 1,
+      "name": "The Book on Purification",
+      "arabic": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "طہارت کے احکام و مسائل",
+      "hadithCount": 150,
+      "firstHadith": 1,
+      "lastHadith": 148,
+      "urduCount": 150,
+      "englishCount": 148,
+      "chunkFiles": [
+        "chunk-0.json"
+      ],
+      "extraNumbers": [
+        1492,
+        1618
+      ]
+    },
+    {
+      "id": "tirmidhi-2",
+      "bookNumber": 2,
+      "name": "The Book on Salat (Prayer)",
+      "arabic": "كتاب الصلاة",
+      "urdu": "نماز کے احکام و مسائل",
+      "hadithCount": 303,
+      "firstHadith": 149,
+      "lastHadith": 451,
+      "urduCount": 301,
+      "englishCount": 302,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-3",
+      "bookNumber": 3,
+      "name": "The Book on Al-Witr",
+      "arabic": "أَبْوَابُ الْوِتْرِ",
+      "urdu": "صلاۃ وترکے ابواب",
+      "hadithCount": 35,
+      "firstHadith": 452,
+      "lastHadith": 487,
+      "urduCount": 33,
+      "englishCount": 33,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-4",
+      "bookNumber": 4,
+      "name": "The Book on the Day of Friday",
+      "arabic": "كِتَاب الْجُمُعَةِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+      "urdu": "جمعہ کے احکام و مسائل",
+      "hadithCount": 42,
+      "firstHadith": 488,
+      "lastHadith": 529,
+      "urduCount": 42,
+      "englishCount": 42,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-5",
+      "bookNumber": 5,
+      "name": "The Book on the Two Eids",
+      "arabic": "أَبْوَابُ الْعِيدَيْنِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+      "urdu": "عیدین کے احکام و مسائل",
+      "hadithCount": 14,
+      "firstHadith": 530,
+      "lastHadith": 543,
+      "urduCount": 14,
+      "englishCount": 14,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-6",
+      "bookNumber": 6,
+      "name": "The Book on Traveling",
+      "arabic": "أَبْوَابُ السَّفَرِ",
+      "urdu": "سفر کے احکام و مسائل",
+      "hadithCount": 73,
+      "firstHadith": 544,
+      "lastHadith": 616,
+      "urduCount": 73,
+      "englishCount": 73,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-7",
+      "bookNumber": 7,
+      "name": "The Book on Zakat",
+      "arabic": "كتاب الزكاة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "زکاۃ و صدقات کے احکام و مسائل",
+      "hadithCount": 65,
+      "firstHadith": 617,
+      "lastHadith": 681,
+      "urduCount": 65,
+      "englishCount": 65,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-8",
+      "bookNumber": 8,
+      "name": "The Book on Fasting",
+      "arabic": "كتاب الصوم عن رسول الله صلى الله عليه وسلم",
+      "urdu": "روزوں کے احکام و مسائل",
+      "hadithCount": 127,
+      "firstHadith": 682,
+      "lastHadith": 808,
+      "urduCount": 127,
+      "englishCount": 127,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-9",
+      "bookNumber": 9,
+      "name": "The Book on Hajj",
+      "arabic": "كتاب الحج عن رسول الله صلى الله عليه وسلم",
+      "urdu": "حج کے احکام و مناسک",
+      "hadithCount": 157,
+      "firstHadith": 809,
+      "lastHadith": 964,
+      "urduCount": 152,
+      "englishCount": 156,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-10",
+      "bookNumber": 10,
+      "name": "The Book on Jana''iz (Funerals)",
+      "arabic": "كتاب الجنائز عن رسول الله صلى الله عليه وسلم",
+      "urdu": "جنازہ کے احکام و مسائل",
+      "hadithCount": 115,
+      "firstHadith": 965,
+      "lastHadith": 1079,
+      "urduCount": 113,
+      "englishCount": 115,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-11",
+      "bookNumber": 11,
+      "name": "The Book on Marriage",
+      "arabic": "كتاب النكاح عن رسول الله صلى الله عليه وسلم",
+      "urdu": "نکاح کے احکام و مسائل",
+      "hadithCount": 67,
+      "firstHadith": 1080,
+      "lastHadith": 1145,
+      "urduCount": 66,
+      "englishCount": 67,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-12",
+      "bookNumber": 12,
+      "name": "The Book on Suckling",
+      "arabic": "كتاب الرضاع",
+      "urdu": "رضاعت کے احکام و مسائل",
+      "hadithCount": 29,
+      "firstHadith": 1146,
+      "lastHadith": 1174,
+      "urduCount": 29,
+      "englishCount": 29,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-13",
+      "bookNumber": 13,
+      "name": "The Book on Divorce and Li'an",
+      "arabic": "كتاب الطلاق واللعان عن رسول الله صلى الله عليه وسلم",
+      "urdu": "طلاق اور لعان کے احکام و مسائل",
+      "hadithCount": 32,
+      "firstHadith": 1175,
+      "lastHadith": 1205,
+      "urduCount": 31,
+      "englishCount": 31,
+      "chunkFiles": [
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-14",
+      "bookNumber": 14,
+      "name": "The Book on Business",
+      "arabic": "كتاب البيوع عن رسول الله صلى الله عليه وسلم",
+      "urdu": "خرید و فروخت کے احکام و مسائل",
+      "hadithCount": 117,
+      "firstHadith": 1206,
+      "lastHadith": 1322,
+      "urduCount": 117,
+      "englishCount": 109,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-15",
+      "bookNumber": 15,
+      "name": "The Chapters On Judgements From The Messenger of Allah",
+      "arabic": "كتاب الأحكام عن رسول الله صلى الله عليه وسلم",
+      "urdu": "نبی اکرم صلی الله علیہ وسلم کے احکامات اور فیصلے",
+      "hadithCount": 63,
+      "firstHadith": 1323,
+      "lastHadith": 1385,
+      "urduCount": 61,
+      "englishCount": 62,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-16",
+      "bookNumber": 16,
+      "name": "The Book on Blood Money",
+      "arabic": "كتاب الديات عن رسول الله صلى الله عليه وسلم",
+      "urdu": "دیت و قصاص کے احکام و مسائل",
+      "hadithCount": 37,
+      "firstHadith": 1386,
+      "lastHadith": 1422,
+      "urduCount": 37,
+      "englishCount": 35,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-17",
+      "bookNumber": 17,
+      "name": "The Book on Legal Punishments (Al-Hudud)",
+      "arabic": "كتاب الحدود عن رسول الله صلى الله عليه وسلم",
+      "urdu": "حدود و تعزیرات سے متعلق احکام و مسائل",
+      "hadithCount": 45,
+      "firstHadith": 1423,
+      "lastHadith": 1463,
+      "urduCount": 41,
+      "englishCount": 44,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-18",
+      "bookNumber": 18,
+      "name": "The Book on Hunting",
+      "arabic": "كتاب الصيد والذبائح عن رسول الله صلى الله عليه وسلم",
+      "urdu": "شکار کے احکام و مسائل",
+      "hadithCount": 28,
+      "firstHadith": 1464,
+      "lastHadith": 1491,
+      "urduCount": 28,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-19",
+      "bookNumber": 19,
+      "name": "The Book on Sacrifices",
+      "arabic": "كتاب الأضاحى عن رسول الله صلى الله عليه وسلم",
+      "urdu": "قربانی کے احکام و مسائل",
+      "hadithCount": 31,
+      "firstHadith": 1493,
+      "lastHadith": 1523,
+      "urduCount": 31,
+      "englishCount": 26,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-20",
+      "bookNumber": 20,
+      "name": "The Book on Vows and Oaths",
+      "arabic": "كتاب النذور والأيمان عن رسول الله صلى الله عليه وسلم",
+      "urdu": "نذر اور قسم ( حلف ) کے احکام و مسائل",
+      "hadithCount": 24,
+      "firstHadith": 1524,
+      "lastHadith": 1547,
+      "urduCount": 24,
+      "englishCount": 22,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-21",
+      "bookNumber": 21,
+      "name": "The Book on Military Expeditions",
+      "arabic": "كتاب السير عن رسول الله صلى الله عليه وسلم",
+      "urdu": "جہاد کے احکام و مسائل",
+      "hadithCount": 70,
+      "firstHadith": 1548,
+      "lastHadith": 1617,
+      "urduCount": 70,
+      "englishCount": 60,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-22",
+      "bookNumber": 22,
+      "name": "The Book on Virtues of Jihad",
+      "arabic": "كتاب فضائل الجهاد عن رسول الله صلى الله عليه وسلم",
+      "urdu": "فضائل جہاد",
+      "hadithCount": 51,
+      "firstHadith": 1619,
+      "lastHadith": 1669,
+      "urduCount": 51,
+      "englishCount": 50,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-23",
+      "bookNumber": 23,
+      "name": "The Book on Jihad",
+      "arabic": "كتاب الجهاد عن رسول الله صلى الله عليه وسلم",
+      "urdu": "جہاد کے احکام و مسائل",
+      "hadithCount": 50,
+      "firstHadith": 1670,
+      "lastHadith": 1719,
+      "urduCount": 50,
+      "englishCount": 47,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-24",
+      "bookNumber": 24,
+      "name": "The Book on Clothing",
+      "arabic": "كتاب اللباس",
+      "urdu": "لباس کے احکام و مسائل",
+      "hadithCount": 68,
+      "firstHadith": 1720,
+      "lastHadith": 1787,
+      "urduCount": 66,
+      "englishCount": 63,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-25",
+      "bookNumber": 25,
+      "name": "The Book on Food",
+      "arabic": "كتاب الأطعمة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "کھانے کے احکام و مسائل",
+      "hadithCount": 73,
+      "firstHadith": 1788,
+      "lastHadith": 1860,
+      "urduCount": 73,
+      "englishCount": 68,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-26",
+      "bookNumber": 26,
+      "name": "The Book on Drinks",
+      "arabic": "كتاب الأشربة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "مشروبات ( پینے والی چیزوں ) کے احکام و مسائل",
+      "hadithCount": 36,
+      "firstHadith": 1861,
+      "lastHadith": 1896,
+      "urduCount": 36,
+      "englishCount": 35,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-27",
+      "bookNumber": 27,
+      "name": "Chapters on Righteousness And Maintaining Good Relations With Relatives",
+      "arabic": "كتاب البر والصلة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "نیکی اور صلہ رحمی",
+      "hadithCount": 141,
+      "firstHadith": 1897,
+      "lastHadith": 2035,
+      "urduCount": 139,
+      "englishCount": 141,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-28",
+      "bookNumber": 28,
+      "name": "Chapters on Medicine",
+      "arabic": "كتاب الطب عن رسول اللَّهِ صلى الله عليه وسلم",
+      "urdu": "طب ( علاج و معالجہ ) کے احکام و مسائل",
+      "hadithCount": 53,
+      "firstHadith": 2036,
+      "lastHadith": 2088,
+      "urduCount": 52,
+      "englishCount": 53,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-29",
+      "bookNumber": 29,
+      "name": "Chapters On Inheritance",
+      "arabic": "كتاب الفرائض عن رسول الله صلى الله عليه وسلم",
+      "urdu": "وراثت کے احکام و مسائل",
+      "hadithCount": 26,
+      "firstHadith": 2090,
+      "lastHadith": 2115,
+      "urduCount": 26,
+      "englishCount": 26,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-30",
+      "bookNumber": 30,
+      "name": "Chapters On Wasaya (Wills and Testament)",
+      "arabic": "كتاب الوصايا عن رسول الله صلى الله عليه وسلم",
+      "urdu": "وصیت کے احکام و مسائل",
+      "hadithCount": 9,
+      "firstHadith": 2116,
+      "lastHadith": 2124,
+      "urduCount": 9,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-31",
+      "bookNumber": 31,
+      "name": "Chapters On Wala' And Gifts",
+      "arabic": "كتاب الولاء والهبة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "ولاء اور ہبہ کے احکام و مسائل",
+      "hadithCount": 8,
+      "firstHadith": 2125,
+      "lastHadith": 2132,
+      "urduCount": 8,
+      "englishCount": 7,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-32",
+      "bookNumber": 32,
+      "name": "Chapters On Al-Qadar",
+      "arabic": "كتاب القدر عن رسول الله صلى الله عليه وسلم",
+      "urdu": "تقدیر کے احکام و مسائل",
+      "hadithCount": 26,
+      "firstHadith": 2133,
+      "lastHadith": 2157,
+      "urduCount": 26,
+      "englishCount": 26,
+      "chunkFiles": [
+        "chunk-3.json"
+      ],
+      "extraNumbers": [
+        2298
+      ]
+    },
+    {
+      "id": "tirmidhi-33",
+      "bookNumber": 33,
+      "name": "Chapters On Al-Fitan",
+      "arabic": "كتاب الفتن عن رسول الله صلى الله عليه وسلم",
+      "urdu": "ایام فتن کے احکام اور امت میں واقع ہونے والے فتنوں کی پیش گوئیاں",
+      "hadithCount": 112,
+      "firstHadith": 2158,
+      "lastHadith": 2269,
+      "urduCount": 112,
+      "englishCount": 112,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-34",
+      "bookNumber": 34,
+      "name": "Chapters On Dreams",
+      "arabic": "كتاب الرؤيا عن رسول الله صلى الله عليه وسلم",
+      "urdu": "خواب کے آداب و احکام",
+      "hadithCount": 25,
+      "firstHadith": 2270,
+      "lastHadith": 2294,
+      "urduCount": 25,
+      "englishCount": 25,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-35",
+      "bookNumber": 35,
+      "name": "Chapters On Witnesses",
+      "arabic": "كتاب الشهادات عن رسول الله صلى الله عليه وسلم",
+      "urdu": "شہادت ( گواہی ) کے احکام و مسائل",
+      "hadithCount": 9,
+      "firstHadith": 2295,
+      "lastHadith": 2303,
+      "urduCount": 8,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-36",
+      "bookNumber": 36,
+      "name": "Chapters On Zuhd",
+      "arabic": "كتاب الزهد عن رسول الله صلى الله عليه وسلم",
+      "urdu": "زہد ، ورع ، تقوی اور پرہیز گاری",
+      "hadithCount": 111,
+      "firstHadith": 2304,
+      "lastHadith": 2414,
+      "urduCount": 111,
+      "englishCount": 110,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-37",
+      "bookNumber": 37,
+      "name": "Chapters on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara'",
+      "arabic": "كتاب صفة القيامة والرقائق والورع عن رسول الله صلى الله",
+      "urdu": "احوال قیامت ، رقت قلب اور ورع",
+      "hadithCount": 108,
+      "firstHadith": 2415,
+      "lastHadith": 2522,
+      "urduCount": 108,
+      "englishCount": 108,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-38",
+      "bookNumber": 38,
+      "name": "Chapters on the description of Paradise",
+      "arabic": "كتاب صفة الجنة عن رسول الله صلى الله عليه وسلم",
+      "urdu": "جنت کا وصف اور اس کی نعمتوں کا تذکرہ",
+      "hadithCount": 51,
+      "firstHadith": 2523,
+      "lastHadith": 2572,
+      "urduCount": 49,
+      "englishCount": 51,
+      "chunkFiles": [
+        "chunk-4.json"
+      ],
+      "extraNumbers": [
+        2735
+      ]
+    },
+    {
+      "id": "tirmidhi-39",
+      "bookNumber": 39,
+      "name": "The Book on the Description of Hellfire",
+      "arabic": "كتاب صفة جهنم عن رسول الله صلى الله عليه وسلم",
+      "urdu": "جہنم اور اس کی ہولناکیوں کا تذکرہ",
+      "hadithCount": 34,
+      "firstHadith": 2573,
+      "lastHadith": 2605,
+      "urduCount": 34,
+      "englishCount": 34,
+      "chunkFiles": [
+        "chunk-4.json"
+      ],
+      "extraNumbers": [
+        2795
+      ]
+    },
+    {
+      "id": "tirmidhi-40",
+      "bookNumber": 40,
+      "name": "The Book on Faith",
+      "arabic": "كتاب الإيمان عن رسول الله صلى الله عليه وسلم",
+      "urdu": "ایمان و اسلام",
+      "hadithCount": 39,
+      "firstHadith": 2606,
+      "lastHadith": 2644,
+      "urduCount": 37,
+      "englishCount": 39,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-41",
+      "bookNumber": 41,
+      "name": "Chapters on Knowledge",
+      "arabic": "كتاب العلم عن رسول الله صلى الله عليه وسلم",
+      "urdu": "علم اور فہم دین",
+      "hadithCount": 43,
+      "firstHadith": 2645,
+      "lastHadith": 2687,
+      "urduCount": 43,
+      "englishCount": 43,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-42",
+      "bookNumber": 42,
+      "name": "Chapters on Seeking Permission",
+      "arabic": "كتاب الاستئذان والآداب عن رسول الله صلى الله عليه وسلم",
+      "urdu": "سلام مصافحہ اور گھر میں داخل ہونے کے آداب و احکام",
+      "hadithCount": 47,
+      "firstHadith": 2688,
+      "lastHadith": 2734,
+      "urduCount": 47,
+      "englishCount": 47,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-43",
+      "bookNumber": 43,
+      "name": "Chapters on Manners",
+      "arabic": "كتاب الأدب عن رسول الله صلى الله عليه وسلم",
+      "urdu": "اسلامی اخلاق و آداب",
+      "hadithCount": 136,
+      "firstHadith": 2736,
+      "lastHadith": 2858,
+      "urduCount": 127,
+      "englishCount": 136,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-44",
+      "bookNumber": 44,
+      "name": "Chapters on Parables",
+      "arabic": "كتاب الأمثال عن رسول الله صلى الله عليه وسلم",
+      "urdu": "مثل اور کہاوت کا تذکرہ",
+      "hadithCount": 17,
+      "firstHadith": 2859,
+      "lastHadith": 2874,
+      "urduCount": 16,
+      "englishCount": 17,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-45",
+      "bookNumber": 45,
+      "name": "Chapters on The Virtues of the Qur'an",
+      "arabic": "كتاب ثواب القرآن عن رسول الله صلى الله عليه وسلم",
+      "urdu": "كتاب ثواب القرآن عن رسول الله صلى الله عليه وسلم",
+      "hadithCount": 52,
+      "firstHadith": 2875,
+      "lastHadith": 2926,
+      "urduCount": 52,
+      "englishCount": 52,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-46",
+      "bookNumber": 46,
+      "name": "Chapters on Recitation",
+      "arabic": "كتاب القراءات عن رسول الله صلى الله عليه وسلم",
+      "urdu": "قرآن کریم کی قرأت و تلاوت",
+      "hadithCount": 23,
+      "firstHadith": 2927,
+      "lastHadith": 2949,
+      "urduCount": 23,
+      "englishCount": 23,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-47",
+      "bookNumber": 47,
+      "name": "Chapters on Tafsir",
+      "arabic": "كتاب تفسير القرآن عن رسول الله صلى الله عليه وسلم",
+      "urdu": "تفسیر قرآن کریم",
+      "hadithCount": 423,
+      "firstHadith": 2950,
+      "lastHadith": 3369,
+      "urduCount": 421,
+      "englishCount": 420,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ],
+      "extraNumbers": [
+        3717,
+        3723
+      ]
+    },
+    {
+      "id": "tirmidhi-48",
+      "bookNumber": 48,
+      "name": "Chapters on Supplication",
+      "arabic": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم",
+      "urdu": "مسنون ادعیہ و اذکار",
+      "hadithCount": 244,
+      "firstHadith": 3370,
+      "lastHadith": 3604,
+      "urduCount": 244,
+      "englishCount": 244,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "tirmidhi-49",
+      "bookNumber": 49,
+      "name": "Chapters on Virtues",
+      "arabic": "كتاب المناقب عن رسول الله صلى الله عليه وسلم",
+      "urdu": "فضائل و مناقب",
+      "hadithCount": 350,
+      "firstHadith": 3605,
+      "lastHadith": 3956,
+      "urduCount": 344,
+      "englishCount": 347,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    }
+  ]
+}

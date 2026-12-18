@@ -1,0 +1,587 @@
+[
+  {
+    "id": "karachi",
+    "name": "Karachi",
+    "nameUr": "کراچی",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 24.8607,
+    "lng": 67.0011
+  },
+  {
+    "id": "lahore",
+    "name": "Lahore",
+    "nameUr": "لاہور",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.5497,
+    "lng": 74.3436
+  },
+  {
+    "id": "islamabad",
+    "name": "Islamabad",
+    "nameUr": "اسلام آباد",
+    "region": "Capital Territory",
+    "regionUr": "وفاقی دارالحکومت",
+    "lat": 33.6844,
+    "lng": 73.0479
+  },
+  {
+    "id": "rawalpindi",
+    "name": "Rawalpindi",
+    "nameUr": "راولپنڈی",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 33.5651,
+    "lng": 73.0169
+  },
+  {
+    "id": "faisalabad",
+    "name": "Faisalabad",
+    "nameUr": "فیصل آباد",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.4187,
+    "lng": 73.0791
+  },
+  {
+    "id": "multan",
+    "name": "Multan",
+    "nameUr": "ملتان",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.1575,
+    "lng": 71.5249
+  },
+  {
+    "id": "peshawar",
+    "name": "Peshawar",
+    "nameUr": "پشاور",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.0151,
+    "lng": 71.5249
+  },
+  {
+    "id": "quetta",
+    "name": "Quetta",
+    "nameUr": "کوئٹہ",
+    "region": "Balochistan",
+    "regionUr": "بلوچستان",
+    "lat": 30.1798,
+    "lng": 66.975
+  },
+  {
+    "id": "hyderabad",
+    "name": "Hyderabad",
+    "nameUr": "حیدرآباد",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 25.396,
+    "lng": 68.3578
+  },
+  {
+    "id": "gujranwala",
+    "name": "Gujranwala",
+    "nameUr": "گوجرانوالہ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.1877,
+    "lng": 74.1945
+  },
+  {
+    "id": "sialkot",
+    "name": "Sialkot",
+    "nameUr": "سیالکوٹ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.4945,
+    "lng": 74.5229
+  },
+  {
+    "id": "bahawalpur",
+    "name": "Bahawalpur",
+    "nameUr": "بہاولپور",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 29.3956,
+    "lng": 71.6836
+  },
+  {
+    "id": "sargodha",
+    "name": "Sargodha",
+    "nameUr": "سرگودھا",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.0836,
+    "lng": 72.6711
+  },
+  {
+    "id": "sukkur",
+    "name": "Sukkur",
+    "nameUr": "سکھر",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 27.7052,
+    "lng": 68.8574
+  },
+  {
+    "id": "larkana",
+    "name": "Larkana",
+    "nameUr": "لاڑکانہ",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 27.559,
+    "lng": 68.212
+  },
+  {
+    "id": "sheikhupura",
+    "name": "Sheikhupura",
+    "nameUr": "شیخوپورہ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.7131,
+    "lng": 73.9783
+  },
+  {
+    "id": "mardan",
+    "name": "Mardan",
+    "nameUr": "مردان",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.1989,
+    "lng": 72.0231
+  },
+  {
+    "id": "gujrat",
+    "name": "Gujrat",
+    "nameUr": "گجرات",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.5736,
+    "lng": 74.0789
+  },
+  {
+    "id": "kasur",
+    "name": "Kasur",
+    "nameUr": "قصور",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.1187,
+    "lng": 74.4503
+  },
+  {
+    "id": "rahimyarkhan",
+    "name": "Rahim Yar Khan",
+    "nameUr": "رحیم یار خان",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 28.4202,
+    "lng": 70.2952
+  },
+  {
+    "id": "sahiwal",
+    "name": "Sahiwal",
+    "nameUr": "ساہیوال",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.6682,
+    "lng": 73.1114
+  },
+  {
+    "id": "okara",
+    "name": "Okara",
+    "nameUr": "اوکاڑہ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.8138,
+    "lng": 73.4534
+  },
+  {
+    "id": "wahcantt",
+    "name": "Wah Cantt",
+    "nameUr": "واہ کینٹ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 33.7715,
+    "lng": 72.7511
+  },
+  {
+    "id": "dgkhan",
+    "name": "Dera Ghazi Khan",
+    "nameUr": "ڈیرہ غازی خان",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.0459,
+    "lng": 70.6403
+  },
+  {
+    "id": "mirpurkhas",
+    "name": "Mirpur Khas",
+    "nameUr": "میرپور خاص",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 25.5276,
+    "lng": 69.0129
+  },
+  {
+    "id": "nawabshah",
+    "name": "Nawabshah",
+    "nameUr": "نواب شاہ",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 26.2442,
+    "lng": 68.41
+  },
+  {
+    "id": "chiniot",
+    "name": "Chiniot",
+    "nameUr": "چنیوٹ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.7167,
+    "lng": 72.9781
+  },
+  {
+    "id": "kamoke",
+    "name": "Kamoke",
+    "nameUr": "کاموکی",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.9744,
+    "lng": 74.2244
+  },
+  {
+    "id": "jhelum",
+    "name": "Jhelum",
+    "nameUr": "جہلم",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.9425,
+    "lng": 73.7257
+  },
+  {
+    "id": "sadiqabad",
+    "name": "Sadiqabad",
+    "nameUr": "صادق آباد",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 28.3062,
+    "lng": 70.1306
+  },
+  {
+    "id": "burewala",
+    "name": "Burewala",
+    "nameUr": "بورے والا",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.1667,
+    "lng": 72.65
+  },
+  {
+    "id": "jacobabad",
+    "name": "Jacobabad",
+    "nameUr": "جیکب آباد",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 28.2769,
+    "lng": 68.4514
+  },
+  {
+    "id": "muzaffargarh",
+    "name": "Muzaffargarh",
+    "nameUr": "مظفر گڑھ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.0736,
+    "lng": 71.1806
+  },
+  {
+    "id": "muridke",
+    "name": "Muridke",
+    "nameUr": "مریدکے",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.8025,
+    "lng": 74.255
+  },
+  {
+    "id": "shikarpur",
+    "name": "Shikarpur",
+    "nameUr": "شکارپور",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 27.9556,
+    "lng": 68.6382
+  },
+  {
+    "id": "kohat",
+    "name": "Kohat",
+    "nameUr": "کوہاٹ",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 33.5869,
+    "lng": 71.4414
+  },
+  {
+    "id": "abbottabad",
+    "name": "Abbottabad",
+    "nameUr": "ایبٹ آباد",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.1688,
+    "lng": 73.2215
+  },
+  {
+    "id": "mingora",
+    "name": "Mingora (Swat)",
+    "nameUr": "مینگورہ (سوات)",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.7795,
+    "lng": 72.36
+  },
+  {
+    "id": "dikhan",
+    "name": "Dera Ismail Khan",
+    "nameUr": "ڈیرہ اسماعیل خان",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 31.8313,
+    "lng": 70.9019
+  },
+  {
+    "id": "charsadda",
+    "name": "Charsadda",
+    "nameUr": "چارسدہ",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.1453,
+    "lng": 71.7308
+  },
+  {
+    "id": "nowshera",
+    "name": "Nowshera",
+    "nameUr": "نوشہرہ",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.0159,
+    "lng": 71.9747
+  },
+  {
+    "id": "gilgit",
+    "name": "Gilgit",
+    "nameUr": "گلگت",
+    "region": "Gilgit-Baltistan",
+    "regionUr": "گلگت بلتستان",
+    "lat": 35.9208,
+    "lng": 74.3089
+  },
+  {
+    "id": "skardu",
+    "name": "Skardu",
+    "nameUr": "سکردو",
+    "region": "Gilgit-Baltistan",
+    "regionUr": "گلگت بلتستان",
+    "lat": 35.2971,
+    "lng": 75.6333
+  },
+  {
+    "id": "muzaffarabad",
+    "name": "Muzaffarabad",
+    "nameUr": "مظفرآباد",
+    "region": "Azad Kashmir",
+    "regionUr": "آزاد کشمیر",
+    "lat": 34.37,
+    "lng": 73.4711
+  },
+  {
+    "id": "mirpur",
+    "name": "Mirpur (AJK)",
+    "nameUr": "میرپور (آزاد کشمیر)",
+    "region": "Azad Kashmir",
+    "regionUr": "آزاد کشمیر",
+    "lat": 33.1478,
+    "lng": 73.7516
+  },
+  {
+    "id": "turbat",
+    "name": "Turbat",
+    "nameUr": "تربت",
+    "region": "Balochistan",
+    "regionUr": "بلوچستان",
+    "lat": 26.0031,
+    "lng": 63.0544
+  },
+  {
+    "id": "gwadar",
+    "name": "Gwadar",
+    "nameUr": "گوادر",
+    "region": "Balochistan",
+    "regionUr": "بلوچستان",
+    "lat": 25.1264,
+    "lng": 62.3225
+  },
+  {
+    "id": "khuzdar",
+    "name": "Khuzdar",
+    "nameUr": "خضدار",
+    "region": "Balochistan",
+    "regionUr": "بلوچستان",
+    "lat": 27.8119,
+    "lng": 66.6106
+  },
+  {
+    "id": "attock",
+    "name": "Attock",
+    "nameUr": "اٹک",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 33.766,
+    "lng": 72.3609
+  },
+  {
+    "id": "vehari",
+    "name": "Vehari",
+    "nameUr": "وہاڑی",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.0442,
+    "lng": 72.3441
+  },
+  {
+    "id": "khanewal",
+    "name": "Khanewal",
+    "nameUr": "خانیوال",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.3017,
+    "lng": 71.9321
+  },
+  {
+    "id": "mianwali",
+    "name": "Mianwali",
+    "nameUr": "میانوالی",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.5839,
+    "lng": 71.537
+  },
+  {
+    "id": "bhakkar",
+    "name": "Bhakkar",
+    "nameUr": "بھکر",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.6082,
+    "lng": 71.0854
+  },
+  {
+    "id": "lodhran",
+    "name": "Lodhran",
+    "nameUr": "لودھراں",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 29.5339,
+    "lng": 71.6324
+  },
+  {
+    "id": "pakpattan",
+    "name": "Pakpattan",
+    "nameUr": "پاکپتن",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 30.3432,
+    "lng": 73.3891
+  },
+  {
+    "id": "hafizabad",
+    "name": "Hafizabad",
+    "nameUr": "حافظ آباد",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 32.0709,
+    "lng": 73.688
+  },
+  {
+    "id": "nankanasahib",
+    "name": "Nankana Sahib",
+    "nameUr": "نانکانہ صاحب",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.4504,
+    "lng": 73.706
+  },
+  {
+    "id": "jhang",
+    "name": "Jhang",
+    "nameUr": "جھنگ",
+    "region": "Punjab",
+    "regionUr": "پنجاب",
+    "lat": 31.2681,
+    "lng": 72.3181
+  },
+  {
+    "id": "tandoallahyar",
+    "name": "Tando Allahyar",
+    "nameUr": "ٹنڈو الہ یار",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 25.4626,
+    "lng": 68.7192
+  },
+  {
+    "id": "dadu",
+    "name": "Dadu",
+    "nameUr": "دادو",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 26.7329,
+    "lng": 67.7763
+  },
+  {
+    "id": "thatta",
+    "name": "Thatta",
+    "nameUr": "ٹھٹھہ",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 24.747,
+    "lng": 67.9233
+  },
+  {
+    "id": "badin",
+    "name": "Badin",
+    "nameUr": "بدین",
+    "region": "Sindh",
+    "regionUr": "سندھ",
+    "lat": 24.6559,
+    "lng": 68.838
+  },
+  {
+    "id": "swabi",
+    "name": "Swabi",
+    "nameUr": "صوابی",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 34.1202,
+    "lng": 72.4702
+  },
+  {
+    "id": "bannu",
+    "name": "Bannu",
+    "nameUr": "بنوں",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 32.9889,
+    "lng": 70.6056
+  },
+  {
+    "id": "chitral",
+    "name": "Chitral",
+    "nameUr": "چترال",
+    "region": "Khyber Pakhtunkhwa",
+    "regionUr": "خیبر پختونخوا",
+    "lat": 35.851,
+    "lng": 71.7865
+  }
+]

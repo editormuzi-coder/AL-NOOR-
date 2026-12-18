@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#143c35" />
+      <stop offset="55%" stop-color="#0b221e" />
+      <stop offset="100%" stop-color="#081715" />
+    </radialGradient>
+    <linearGradient id="gold" x1="120" y1="90" x2="400" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2d38a" />
+      <stop offset="55%" stop-color="#dbb26a" />
+      <stop offset="100%" stop-color="#b4853b" />
+    </linearGradient>
+    <linearGradient id="emerald" x1="180" y1="160" x2="340" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#37c399" />
+      <stop offset="100%" stop-color="#1b7d60" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" stroke="url(#gold)" stroke-opacity="0.28" stroke-width="3" />
+  <!-- Islamic 8-point subtle outer star ring -->
+  <g stroke="url(#gold)" stroke-opacity="0.22" stroke-width="2.5">
+    <rect x="106" y="106" width="300" height="300" rx="28" />
+    <rect x="106" y="106" width="300" height="300" rx="28" transform="rotate(45 256 256)" />
+  </g>
+  <!-- Crescent Moon -->
+  <path d="M294 118C227.7 118 174 171.7 174 238C174 304.3 227.7 358 294 358C316.5 358 337.6 351.8 355.6 341C346.9 343.3 337.8 344.5 328.4 344.5C272.2 344.5 226.6 298.9 226.6 242.7C226.6 186.5 272.2 140.9 328.4 140.9C337.8 140.9 346.9 142.1 355.6 144.4C337.6 133.6 316.5 118 294 118Z" fill="url(#gold)" />
+  <!-- 8-point star -->
+  <path d="M332 192L341.8 214.2L364 224L341.8 233.8L332 256L322.2 233.8L300 224L322.2 214.2L332 192Z" fill="url(#gold)" />
+  <!-- Open Quran / Rehal base -->
+  <path d="M148 338C184 322 222 328 256 352C290 328 328 322 364 338V384C328 368 290 374 256 396C222 374 184 368 148 384V338Z" fill="url(#emerald)" fill-opacity="0.92" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round" />
+  <path d="M256 352V396" stroke="#f2d38a" stroke-width="4" stroke-linecap="round" />
+</svg>
