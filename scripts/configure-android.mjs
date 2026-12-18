@@ -2215,7 +2215,7 @@ public class MainActivity extends BridgeActivity implements SensorEventListener 
         @JavascriptInterface
         public String commitTempImageToGallery(String uploadId, String fileName, String mimeType) {
             if (uploadId == null || !uploadId.matches("[a-fA-F0-9]{16,64}")) {
-                return "{\"ok\":false,\"code\":\"invalid_upload\",\"error\":\"Invalid upload session\"}";
+                return "{\\"ok\\":false,\\"code\\":\\"invalid_upload\\",\\"error\\":\\"Invalid upload session\\"}";
             }
             File srcFile = new File(new File(getCacheDir(), "export_tmp"), uploadId + ".bin");
             try {
