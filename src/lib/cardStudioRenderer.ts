@@ -389,32 +389,36 @@ function measureLayoutAtScale(
   scale: number,
   compactness = 0
 ): LayoutMetrics {
-  const basePadX = aspectRatio === '9:16' ? 92 : 86;
-  const basePadTop = aspectRatio === '9:16' ? 128 : aspectRatio === '4:5' ? 88 : 74;
-  const basePadBottom = aspectRatio === '9:16' ? 96 : aspectRatio === '4:5' ? 72 : 60;
+  const basePadX = aspectRatio === '9:16' ? 76 : 70;
+  const basePadTop = aspectRatio === '9:16' ? 114 : aspectRatio === '4:5' ? 82 : 70;
+  const basePadBottom = aspectRatio === '9:16' ? 86 : aspectRatio === '4:5' ? 68 : 58;
 
-  const padX = Math.round(basePadX - compactness * 36);
-  const padTop = Math.round(basePadTop - compactness * 24);
-  const padBottom = Math.round(basePadBottom - compactness * 20);
+  const padX = Math.round(basePadX - compactness * 28);
+  const padTop = Math.round(basePadTop - compactness * 22);
+  const padBottom = Math.round(basePadBottom - compactness * 18);
   const maxWidth = width - padX * 2;
 
-  const baseArabic = aspectRatio === '9:16' ? 58 : aspectRatio === '4:5' ? 54 : 50;
-  const baseTrans = aspectRatio === '9:16' ? 38 : aspectRatio === '4:5' ? 35 : 32;
-  const baseMeta = aspectRatio === '9:16' ? 24 : 22;
+  // Prominent editorial base sizes tuned for 1080px-wide export & mobile preview parity
+  const baseArabic = aspectRatio === '9:16' ? 96 : aspectRatio === '4:5' ? 88 : 80;
+  const baseTrans = aspectRatio === '9:16' ? 56 : aspectRatio === '4:5' ? 52 : 48;
+  const baseMeta = aspectRatio === '9:16' ? 32 : 30;
+  const basePill = aspectRatio === '9:16' ? 32 : 30;
+  const baseGrade = aspectRatio === '9:16' ? 28 : 26;
 
-  const minArabicPx = compactness > 0 ? 9 : 18;
-  const minTransPx = compactness > 0 ? 9 : content.translationIsRtl ? 16 : 14;
-  const minMetaPx = compactness > 0 ? 10 : 14;
+  const minArabicPx = compactness > 0 ? 11 : 28;
+  const minTransPx = compactness > 0 ? 10 : content.translationIsRtl ? 22 : 20;
+  const minMetaPx = compactness > 0 ? 13 : 19;
 
-  const pillFontSize = Math.max(15, Math.round(22 * Math.max(0.72, scale)));
-  const pillPadX = Math.round(28 * Math.max(0.72, scale));
-  const pillPadY = Math.round((11 - compactness * 3) * Math.max(0.72, scale));
+  const pillScale = Math.min(1.06, Math.max(compactness > 0 ? 0.64 : 0.76, scale));
+  const pillFontSize = Math.max(19, Math.round(basePill * pillScale));
+  const pillPadX = Math.round(36 * pillScale);
+  const pillPadY = Math.round((14 - compactness * 3) * pillScale);
   ctx.font = `700 ${pillFontSize}px ${content.pillIsRtl ? FONT_URDU : FONT_DISPLAY}`;
   const rawPillTextWidth = ctx.measureText(content.pillText).width;
   const pillWidth = Math.min(maxWidth, Math.ceil(rawPillTextWidth + pillPadX * 2));
-  const pillHeight = Math.round(pillFontSize * 1.35 + pillPadY * 2);
+  const pillHeight = Math.round(pillFontSize * 1.38 + pillPadY * 2);
 
-  const arabicLineMult = 2.02 - compactness * 0.46;
+  const arabicLineMult = 1.96 - compactness * 0.42;
   const arabicFontSize = Math.max(minArabicPx, Math.round(baseArabic * scale));
   const arabicLineHeight = Math.round(arabicFontSize * arabicLineMult);
   let arabicLines: string[] = [];
@@ -424,8 +428,8 @@ function measureLayoutAtScale(
   }
 
   const transLineMult = content.translationIsRtl
-    ? 2.18 - compactness * 0.56
-    : 1.48 - compactness * 0.22;
+    ? 2.08 - compactness * 0.48
+    : 1.44 - compactness * 0.2;
   const transFontSize = Math.max(minTransPx, Math.round(baseTrans * scale));
   const transLineHeight = Math.round(transFontSize * transLineMult);
   let transLines: string[] = [];
@@ -436,59 +440,68 @@ function measureLayoutAtScale(
     transLines = wrapTextLines(ctx, content.translationText, maxWidth);
   }
 
-  const metaFontSize = Math.max(minMetaPx, Math.round(baseMeta * Math.max(0.54, scale)));
+  const metaScale = Math.min(1.06, Math.max(compactness > 0 ? 0.46 : 0.68, scale));
+  const metaFontSize = Math.max(minMetaPx, Math.round(baseMeta * metaScale));
   const metaLineHeight = Math.round(
-    metaFontSize * (content.purposeIsRtl || content.narratorIsRtl ? 1.85 - compactness * 0.25 : 1.45 - compactness * 0.15)
+    metaFontSize *
+      (content.purposeIsRtl || content.narratorIsRtl
+        ? 1.82 - compactness * 0.24
+        : 1.42 - compactness * 0.14)
   );
 
   let purposeLines: string[] = [];
   if (content.purposeLine) {
     ctx.font = `600 ${metaFontSize}px ${content.purposeIsRtl ? FONT_URDU : FONT_LATIN}`;
-    purposeLines = wrapTextLines(ctx, content.purposeLine, maxWidth - 20);
+    purposeLines = wrapTextLines(ctx, content.purposeLine, maxWidth - 16);
   }
 
   let translatorLines: string[] = [];
   if (content.translatorLine) {
     ctx.font = `600 ${metaFontSize}px ${content.translatorIsRtl ? FONT_URDU : FONT_LATIN}`;
-    translatorLines = wrapTextLines(ctx, content.translatorLine, maxWidth - 20);
+    translatorLines = wrapTextLines(ctx, content.translatorLine, maxWidth - 16);
   }
 
   let narratorLines: string[] = [];
   if (content.narratorLine) {
     ctx.font = `600 ${metaFontSize}px ${content.narratorIsRtl ? FONT_URDU : FONT_LATIN}`;
-    narratorLines = wrapTextLines(ctx, content.narratorLine, maxWidth - 20);
+    narratorLines = wrapTextLines(ctx, content.narratorLine, maxWidth - 16);
   }
 
   let referenceLines: string[] = [];
   if (content.referenceLine) {
-    ctx.font = `500 ${Math.max(10, metaFontSize - 2)}px ${
+    ctx.font = `500 ${Math.max(12, metaFontSize - 3)}px ${
       content.referenceIsRtl ? FONT_URDU : FONT_LATIN
     }`;
-    referenceLines = wrapTextLines(ctx, content.referenceLine, maxWidth - 20);
+    referenceLines = wrapTextLines(ctx, content.referenceLine, maxWidth - 16);
   }
 
-  const gradeFontSize = Math.max(12, Math.round(20 * Math.max(0.64, scale)));
+  const gradeScale = Math.min(1.05, Math.max(compactness > 0 ? 0.58 : 0.72, scale));
+  const gradeFontSize = Math.max(15, Math.round(baseGrade * gradeScale));
   let gradePillWidth = 0;
   let gradePillHeight = 0;
   if (content.gradeLabel && content.gradePalette) {
     ctx.font = `700 ${gradeFontSize}px ${
       containsRtlScript(content.gradeLabel) ? FONT_URDU : FONT_LATIN
     }`;
-    gradePillWidth = Math.min(maxWidth, Math.ceil(ctx.measureText(content.gradeLabel).width + 44));
-    gradePillHeight = Math.round(gradeFontSize * 1.4 + (18 - compactness * 6));
+    gradePillWidth = Math.min(
+      maxWidth,
+      Math.ceil(ctx.measureText(content.gradeLabel).width + 52 * gradeScale)
+    );
+    gradePillHeight = Math.round(gradeFontSize * 1.42 + (22 - compactness * 6));
   }
 
-  const dividerGap = Math.max(8, Math.round((30 - compactness * 14) * Math.max(0.45, scale)));
-  const blockGap = Math.max(6, Math.round((22 - compactness * 10) * Math.max(0.45, scale)));
-  const footerFontSize = aspectRatio === '9:16' ? 23 : 21;
-  const footerHeight = Math.round(64 - compactness * 14);
+  const gapScale = Math.min(1.12, Math.max(0.45, scale));
+  const dividerGap = Math.max(10, Math.round((36 - compactness * 16) * gapScale));
+  const blockGap = Math.max(8, Math.round((28 - compactness * 12) * gapScale));
+  const footerFontSize = aspectRatio === '9:16' ? 30 : 28;
+  const footerHeight = Math.round(74 - compactness * 14);
 
   let totalContentHeight = 0;
   if (arabicLines.length > 0) {
     totalContentHeight += arabicLines.length * arabicLineHeight;
   }
   if (arabicLines.length > 0 && transLines.length > 0) {
-    totalContentHeight += dividerGap * 2 + 12;
+    totalContentHeight += dividerGap * 2 + 14;
   }
   if (transLines.length > 0) {
     totalContentHeight += transLines.length * transLineHeight;
@@ -503,14 +516,21 @@ function measureLayoutAtScale(
     totalContentHeight += blockGap + narratorLines.length * metaLineHeight;
   }
   if (referenceLines.length > 0) {
-    totalContentHeight += Math.round(blockGap * 0.75) + referenceLines.length * metaLineHeight;
+    totalContentHeight += Math.round(blockGap * 0.78) + referenceLines.length * metaLineHeight;
   }
   if (gradePillHeight > 0) {
     totalContentHeight += blockGap + gradePillHeight;
   }
 
-  const bodyStartY = padTop + pillHeight + Math.max(12, Math.round((42 - compactness * 20) * Math.max(0.45, scale)));
-  const bodyEndY = height - padBottom - footerHeight - Math.max(10, Math.round((36 - compactness * 16) * Math.max(0.45, scale)));
+  const bodyStartY =
+    padTop +
+    pillHeight +
+    Math.max(16, Math.round((46 - compactness * 20) * Math.max(0.5, scale)));
+  const bodyEndY =
+    height -
+    padBottom -
+    footerHeight -
+    Math.max(14, Math.round((40 - compactness * 16) * Math.max(0.5, scale)));
 
   return {
     scale,
@@ -554,32 +574,58 @@ function fitLayout(
   aspectRatio: CardAspectRatio,
   content: NormalizedCardContent
 ): LayoutMetrics {
-  // Phase 1: Standard airy layout scaling
-  let candidate = measureLayoutAtScale(ctx, width, height, aspectRatio, content, 1, 0);
-  for (let s = 1.0; s >= 0.36; s -= 0.02) {
-    candidate = measureLayoutAtScale(ctx, width, height, aspectRatio, content, Number(s.toFixed(2)), 0);
+  // Phase 1: Prominent airy typography from boosted short-card scale (1.16) down to 0.50
+  let candidate = measureLayoutAtScale(ctx, width, height, aspectRatio, content, 1.16, 0);
+  for (let s = 1.16; s >= 0.5; s -= 0.02) {
+    candidate = measureLayoutAtScale(
+      ctx,
+      width,
+      height,
+      aspectRatio,
+      content,
+      Number(s.toFixed(2)),
+      0
+    );
     const available = candidate.bodyEndY - candidate.bodyStartY;
     if (candidate.totalContentHeight <= available) {
       return candidate;
     }
   }
 
-  // Phase 2: Progressive compact layout for very long Ayahs (e.g. 2:282) & long Hadiths
-  for (let c = 0.25; c <= 1.0; c += 0.25) {
-    for (let s = 0.44; s >= 0.14; s -= 0.02) {
+  // Phase 2: Preserve the largest readable font scale by gently tightening margins/spacing first
+  for (let s = 0.5; s >= 0.2; s -= 0.02) {
+    const roundedScale = Number(s.toFixed(2));
+    for (let c = 0.25; c <= 1.0; c += 0.25) {
       candidate = measureLayoutAtScale(
         ctx,
         width,
         height,
         aspectRatio,
         content,
-        Number(s.toFixed(2)),
+        roundedScale,
         c
       );
       const available = candidate.bodyEndY - candidate.bodyStartY;
       if (candidate.totalContentHeight <= available) {
         return candidate;
       }
+    }
+  }
+
+  // Phase 3: Extreme multi-paragraph fallback so nothing ever clips or overflows fixed bounds
+  for (let s = 0.18; s >= 0.12; s -= 0.02) {
+    candidate = measureLayoutAtScale(
+      ctx,
+      width,
+      height,
+      aspectRatio,
+      content,
+      Number(s.toFixed(2)),
+      1.0
+    );
+    const available = candidate.bodyEndY - candidate.bodyStartY;
+    if (candidate.totalContentHeight <= available) {
+      return candidate;
     }
   }
 
@@ -749,26 +795,57 @@ function drawCardBackground(
   }
 }
 
+export interface RenderCardOptions {
+  targetWidth?: number;
+  targetHeight?: number;
+}
+
 export function renderCardToCanvas(
   canvas: HTMLCanvasElement,
   payload: CardStudioPayload,
-  aspectRatio: CardAspectRatio
+  aspectRatio: CardAspectRatio,
+  options?: RenderCardOptions
 ): void {
   const spec = CARD_DIMENSIONS[aspectRatio];
   const width = spec.width;
   const height = spec.height;
+  const targetWidth = Math.max(200, Math.round(options?.targetWidth ?? width));
+  const targetHeight = Math.max(200, Math.round(options?.targetHeight ?? height));
 
-  if (canvas.width !== width) canvas.width = width;
-  if (canvas.height !== height) canvas.height = height;
+  if (canvas.width !== targetWidth) canvas.width = targetWidth;
+  if (canvas.height !== targetHeight) canvas.height = targetHeight;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
 
-  ctx.clearRect(0, 0, width, height);
-  drawCardBackground(ctx, width, height);
+  const scaleX = targetWidth / width;
+  const scaleY = targetHeight / height;
 
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, targetWidth, targetHeight);
+
+  // Enable highest-quality vector anti-aliasing & glyph kerning/ligature shaping
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  const extCtx = ctx as CanvasRenderingContext2D & { textRendering?: string };
+  if ('textRendering' in extCtx) {
+    extCtx.textRendering = 'optimizeLegibility';
+  }
+
+  // Measure layout cleanly in the 1080px logical design space first
   const content = resolveCardContent(payload);
   const layout = fitLayout(ctx, width, height, aspectRatio, content);
+
+  // Rasterize all vector paths, gradients, and font outlines directly at target resolution
+  ctx.scale(scaleX, scaleY);
+
+  // Solid warm cream base prevents any JPEG sub-pixel border transparency artifacts
+  ctx.fillStyle = '#FCF9F1';
+  ctx.fillRect(0, 0, width, height);
+
+  drawCardBackground(ctx, width, height);
+
   const centerX = width / 2;
 
   // 1. Top centered rounded pill badge (Reference / Collection / Surah badge)
@@ -820,8 +897,8 @@ export function renderCardToCanvas(
 
     if (layout.transLines.length > 0) {
       cursorY += layout.dividerGap;
-      drawOrnamentDivider(ctx, centerX, cursorY + 6, Math.round(width * 0.48), true);
-      cursorY += 12 + layout.dividerGap;
+      drawOrnamentDivider(ctx, centerX, cursorY + 7, Math.round(width * 0.54), true);
+      cursorY += 14 + layout.dividerGap;
     }
   }
 
@@ -897,9 +974,9 @@ export function renderCardToCanvas(
 
   // 2f. Additional reference line
   if (layout.referenceLines.length > 0) {
-    cursorY += Math.round(blockGap * 0.75);
+    cursorY += Math.round(blockGap * 0.78);
     ctx.save();
-    ctx.font = `500 ${Math.max(10, layout.metaFontSize - 2)}px ${
+    ctx.font = `500 ${Math.max(12, layout.metaFontSize - 3)}px ${
       content.referenceIsRtl ? FONT_URDU : FONT_LATIN
     }`;
     ctx.fillStyle = '#6E766E';
@@ -951,9 +1028,9 @@ export function renderCardToCanvas(
 
   // 3. Bottom decorative divider lines + Al Noor footer
   const footerDividerTopY = height - layout.padBottom - layout.footerHeight;
-  const footerCenterY = footerDividerTopY + layout.footerHeight / 2 + 4;
+  const footerCenterY = footerDividerTopY + layout.footerHeight / 2 + 2;
 
-  drawOrnamentDivider(ctx, centerX, footerDividerTopY, Math.round(width * 0.72), false);
+  drawOrnamentDivider(ctx, centerX, footerDividerTopY, Math.round(width * 0.76), false);
 
   ctx.save();
   ctx.font = `700 ${layout.footerFontSize}px ${FONT_DISPLAY}`;
@@ -968,7 +1045,9 @@ export function renderCardToCanvas(
     ctx,
     centerX,
     footerDividerTopY + layout.footerHeight,
-    Math.round(width * 0.42),
+    Math.round(width * 0.46),
     true
   );
+
+  ctx.restore();
 }

@@ -4,7 +4,7 @@ import {
   type NativePermissionStatus,
 } from '@/src/lib/runtime';
 
-export type AppPermissionKey = 'location' | 'microphone' | 'notifications';
+export type AppPermissionKey = 'location' | 'microphone' | 'notifications' | 'storage';
 
 export type AppPermissionState =
   | 'granted'
@@ -189,6 +189,14 @@ export async function requestAppPermission(
         trigger: () => bridge.requestNotificationPermission?.(),
       });
     }
+    if (key === 'storage' && bridge.requestStoragePermission) {
+      return awaitNativeBridgePermissionEvent({
+        eventName: 'alnoor-storage-permission',
+        checkGranted: () => Boolean(bridge.hasStoragePermission?.()),
+        getStatus: () => bridge.getStoragePermissionStatus?.() ?? 'denied',
+        trigger: () => bridge.requestStoragePermission?.(),
+      });
+    }
   }
 
   // Web browser fallbacks
@@ -247,4 +255,23 @@ export function openDeviceLocationSettings(): boolean {
     return true;
   }
   return false;
+}
+
+export async function ensureAndroidGalleryWritePermission(): Promise<AppPermissionState> {
+  const bridge = getAlNoorNativeBridge();
+  if (!bridge?.isAndroidNative?.()) {
+    return 'granted';
+  }
+  const sdkInt = bridge.getAndroidSdkInt?.() ?? 29;
+  // Android 10+ (API 29+) writes directly to Scoped MediaStore Pictures/ without WRITE_EXTERNAL_STORAGE
+  if (sdkInt >= 29) {
+    return 'granted';
+  }
+  if (bridge.hasStoragePermission?.()) {
+    return 'granted';
+  }
+  if (bridge.requestStoragePermission) {
+    return requestAppPermission('storage');
+  }
+  return 'denied';
 }

@@ -36,9 +36,41 @@ export interface AlNoorNativeBridge {
   getCompassCapabilities?: () => string;
   setCompassLocation?: (lat: number, lng: number) => void;
 
-  // Native Card Studio Gallery Export & Print
+  // Native Card Studio Gallery Export, Storage Permissions & Independent Share
+  hasStoragePermission?: () => boolean;
+  getStoragePermissionStatus?: () => NativePermissionStatus;
+  requestStoragePermission?: () => void;
+  beginTempImageUpload?: () => string;
+  appendTempImageChunk?: (uploadId: string, base64Chunk: string) => boolean;
+  commitTempImageToGallery?: (
+    uploadId: string,
+    fileName: string,
+    mimeType: string
+  ) => string;
+  commitTempImageToShare?: (
+    uploadId: string,
+    fileName: string,
+    mimeType: string,
+    title: string
+  ) => boolean;
+  discardTempImageUpload?: (uploadId: string) => void;
+  saveImageToGalleryWithResult?: (
+    base64DataUrl: string,
+    fileName: string,
+    mimeType: string
+  ) => string;
+  saveImageToGallery?: (
+    base64DataUrl: string,
+    fileName: string,
+    mimeType: string
+  ) => boolean;
   savePngToGallery?: (base64DataUrl: string, fileName: string) => boolean;
-  printPngDataUrl?: (base64DataUrl: string, title: string) => boolean;
+  shareImageToChooser?: (
+    base64DataUrl: string,
+    fileName: string,
+    mimeType: string,
+    title: string
+  ) => boolean;
 
   // System App Settings
   openAppSettings?: () => void;

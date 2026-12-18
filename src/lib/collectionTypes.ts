@@ -11,6 +11,7 @@ export type CollectionContentKind =
   | 'learning'
   | 'visual'
   | 'ai'
+  | 'card'
   | 'note';
 
 export type CollectionCategoryTone =
@@ -155,6 +156,7 @@ export interface SaveToCollectionInput {
   collectionIds: string[];
   noteText?: string;
   tagNames?: string[];
+  preferredId?: string;
 }
 
 export interface CollectionBackupEnvelope {

@@ -567,35 +567,3 @@ body::-webkit-scrollbar-track {
     animation-iteration-count: 1 !important;
   }
 }
-
-.alnoor-print-only-sheet {
-  display: none;
-}
-
-@media print {
-  body > *:not(#alnoor-card-print-sheet) {
-    display: none !important;
-  }
-
-  #alnoor-card-print-sheet {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-  }
-
-  .alnoor-print-only-image {
-    max-width: 100%;
-    max-height: 96vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    margin: auto;
-  }
-}
-

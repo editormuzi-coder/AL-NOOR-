@@ -22,6 +22,15 @@ import type {
   SaveToCollectionInput,
   UserCollection,
 } from '@/src/lib/collectionTypes';
+import type {
+  CardAspectRatio,
+  CardStudioPayload,
+} from '@/src/lib/cardStudioTypes';
+import {
+  deleteCreatedCardAsset,
+  deleteCreatedCardAssetsBulk,
+  saveCreatedCardAsset,
+} from '@/src/lib/offlineDb';
 import { useApp } from './AppContext';
 import { useBackHandler } from '@/src/lib/backNavigation';
 
@@ -68,6 +77,14 @@ interface CollectionContextValue {
     text: string;
     folderIds?: string[];
   }) => SavedCollectionItem;
+  saveCreatedCardToCollection: (input: {
+    payload: CardStudioPayload;
+    aspectRatio: CardAspectRatio;
+    width: number;
+    height: number;
+    imageBlob: Blob;
+    thumbBlob: Blob;
+  }) => Promise<{ item: SavedCollectionItem; created: boolean }>;
   setItemTags: (itemId: string, tagNames: string[]) => void;
   toggleFavoriteItem: (itemId: string) => void;
   recordItemOpened: (itemId: string) => void;
@@ -202,6 +219,7 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
 
   const deleteSavedItem = useCallback((itemId: string) => {
     setDb((prev) => deleteSavedItemFromDb(prev, itemId));
+    void deleteCreatedCardAsset(itemId);
   }, []);
 
   const bulkAssignCollections = useCallback(
@@ -262,6 +280,7 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
       notes: prev.notes.filter((n) => !idSet.has(n.itemId)),
       itemTags: prev.itemTags.filter((tl) => !idSet.has(tl.itemId)),
     }));
+    void deleteCreatedCardAssetsBulk(itemIds);
   }, []);
 
   const createCollection = useCallback(
@@ -368,6 +387,146 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
       };
     });
   }, []);
+
+  const saveCreatedCardToCollection = useCallback(
+    async (input: {
+      payload: CardStudioPayload;
+      aspectRatio: CardAspectRatio;
+      width: number;
+      height: number;
+      imageBlob: Blob;
+      thumbBlob: Blob;
+    }): Promise<{ item: SavedCollectionItem; created: boolean }> => {
+      const { payload, aspectRatio, width, height, imageBlob, thumbBlob } = input;
+      const now = Date.now();
+
+      let canonicalKey: string;
+      let draft: SaveToCollectionDraft;
+
+      if (payload.category === 'quran') {
+        canonicalKey = `card:quran:${payload.surahId}:${payload.ayahNumber}:${aspectRatio}:${payload.translationLang}:${payload.urduEditionId}`;
+        draft = {
+          canonicalKey,
+          kind: 'card',
+          title: `${payload.surahName} · ${payload.surahId}:${payload.ayahNumber}`,
+          titleUr: `${payload.surahArabic} · ${payload.surahId}:${payload.ayahNumber}`,
+          subtitle: `Quran Card · ${aspectRatio} (${width}×${height})`,
+          subtitleUr: `قرآنی کارڈ · ${aspectRatio} (${width}×${height})`,
+          arabicText: payload.arabicText,
+          urduText: payload.translationUr,
+          englishText: payload.translationEn,
+          transliteration: payload.translationRoman,
+          reference: `${payload.surahName} ${payload.surahId}:${payload.ayahNumber}`,
+          href: '/features/card-studio',
+          metadata: {
+            cardCategory: 'quran',
+            aspectRatio,
+            exportWidth: width,
+            exportHeight: height,
+            translationLang: payload.translationLang,
+            urduEditionId: payload.urduEditionId,
+            cardPayloadJson: JSON.stringify(payload),
+          },
+        };
+      } else if (payload.category === 'hadith') {
+        canonicalKey = `card:hadith:${payload.collectionId}:${payload.hadithId}:${aspectRatio}:${payload.translationLang}:${payload.includeArabic ? 'ar1' : 'ar0'}`;
+        draft = {
+          canonicalKey,
+          kind: 'card',
+          title: `${payload.bookName} · #${payload.hadithNumber}`,
+          titleUr: `${payload.bookNameUr} · #${payload.hadithNumber}`,
+          subtitle: `Hadith Card · ${aspectRatio} (${width}×${height})`,
+          subtitleUr: `حدیث کارڈ · ${aspectRatio} (${width}×${height})`,
+          arabicText: payload.includeArabic ? payload.arabicText : undefined,
+          urduText: payload.translationUr,
+          englishText: payload.translationEn,
+          reference: payload.reference || `${payload.bookName} #${payload.hadithNumber}`,
+          grade: payload.grade,
+          gradeCategory: payload.gradeCategory,
+          gradeBy: payload.gradeBy,
+          href: '/features/card-studio',
+          metadata: {
+            cardCategory: 'hadith',
+            aspectRatio,
+            exportWidth: width,
+            exportHeight: height,
+            translationLang: payload.translationLang,
+            includeArabic: payload.includeArabic,
+            cardPayloadJson: JSON.stringify(payload),
+          },
+        };
+      } else {
+        canonicalKey = `card:dua:${payload.duaId}:${aspectRatio}:${payload.translationLang}`;
+        draft = {
+          canonicalKey,
+          kind: 'card',
+          title: payload.title || payload.titleUr || 'Masnoon Dua',
+          titleUr: payload.titleUr || payload.title || 'مسنون دعا',
+          subtitle: `Dua Card · ${aspectRatio} (${width}×${height})`,
+          subtitleUr: `مسنون دعا کارڈ · ${aspectRatio} (${width}×${height})`,
+          arabicText: payload.arabicText,
+          urduText: payload.translationUr,
+          englishText: payload.translationEn,
+          transliteration: payload.translationRoman,
+          reference: payload.reference || payload.referenceUr || undefined,
+          href: '/features/card-studio',
+          metadata: {
+            cardCategory: 'dua',
+            aspectRatio,
+            exportWidth: width,
+            exportHeight: height,
+            translationLang: payload.translationLang,
+            cardPayloadJson: JSON.stringify(payload),
+          },
+        };
+      }
+
+      const existing = itemByCanonicalKey.get(canonicalKey);
+      const resolvedId = existing?.id ?? createId('itm');
+      const existingCols = existing ? (collectionIdsByItemId.get(existing.id) ?? []) : [];
+      const targetCols = Array.from(new Set(['col-created-cards', ...existingCols]));
+
+      // Persist binary Ultra-HD image asset in IndexedDB first so My Collection never holds broken entries
+      await saveCreatedCardAsset({
+        id: resolvedId,
+        imageBlob,
+        thumbBlob,
+        mimeType: imageBlob.type || 'image/png',
+        width,
+        height,
+        aspectRatio,
+        cardCategory: payload.category,
+        payload,
+        sizeBytes: imageBlob.size + thumbBlob.size,
+        createdAt: existing?.savedAt ?? now,
+        updatedAt: now,
+      });
+
+      const fallbackItem: SavedCollectionItem = {
+        ...draft,
+        id: resolvedId,
+        savedAt: existing?.savedAt ?? now,
+        updatedAt: now,
+        viewCount: existing?.viewCount ?? 0,
+      };
+
+      setDb((prev) => {
+        const res = saveOrUpdateItemInDb(
+          prev,
+          {
+            draft,
+            collectionIds: targetCols,
+            preferredId: resolvedId,
+          },
+          now
+        );
+        return res.db;
+      });
+
+      return { item: fallbackItem, created: !existing };
+    },
+    [itemByCanonicalKey, collectionIdsByItemId]
+  );
 
   const saveStandaloneNote = useCallback(
     (input: {
@@ -504,6 +663,7 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
       deleteCollection,
       savePersonalNote,
       saveStandaloneNote,
+      saveCreatedCardToCollection,
       setItemTags,
       toggleFavoriteItem,
       recordItemOpened,
@@ -535,6 +695,7 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
       deleteCollection,
       savePersonalNote,
       saveStandaloneNote,
+      saveCreatedCardToCollection,
       setItemTags,
       toggleFavoriteItem,
       recordItemOpened,

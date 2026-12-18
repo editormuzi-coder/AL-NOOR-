@@ -1,0 +1,935 @@
+COMPLETE IMPLEMENTATION PROMPT: MY ISLAMIC COLLECTION + HADITH COLOUR CODING FIX + FULL ADHAN PRAYER ALARM
+
+You are working on my existing Al Noor Islamic Companion / Al Noor Islamic Ecosystem application.
+
+I want you to implement the following six major requirements in the existing project. This is an enhancement of an already developed application, NOT a request to create a new application or redesign the existing one.
+
+CRITICAL INSTRUCTIONS BEFORE IMPLEMENTATION
+
+1. First inspect the complete existing project structure, application architecture, components, navigation, state management, database/storage system, existing Save/Bookmark functionality, Hadith rendering system, prayer scheduling system, alarm implementation, Android native configuration, and current theme system.
+2. Understand how the existing features work before modifying them.
+3. Reuse existing components, services, storage systems, design patterns, and functionality wherever possible.
+4. Do not introduce unnecessary dependencies, duplicate systems, or parallel implementations.
+5. Do not replace existing working functionality with mock data, placeholder data, or simulated behaviour.
+6. Implement the features in the actual application code.
+7. Do not redesign unrelated screens or change the existing application's identity.
+8. All new functionality must work properly on Android mobile devices and remain responsive on different screen sizes.
+9. After implementation, verify the affected workflows and fix any issues discovered. Do not simply report problems without attempting to resolve them.
+
+---
+
+REQUIREMENT 1: CREATE A COMPLETE MY ISLAMIC COLLECTION FEATURE
+
+1.1 Location and entry point
+
+Add a new feature named:
+
+My Islamic Collection
+
+This feature must be accessible ONLY through the existing Library tab.
+
+Inside the Library screen, add a dedicated visual category card or image-based badge for My Islamic Collection.
+
+Important design instructions:
+
+- First inspect how existing Library categories and cards are designed.
+- Follow the same card dimensions, visual hierarchy, colours, typography, spacing, border radius, image treatment, and layout.
+- Use a suitable Islamic-themed visual or recognizable illustration for this card.
+- Do not create an unrelated design style.
+- The new card should look like a natural part of the existing Library.
+- Make the card easy to recognize, especially for users who may have difficulty reading or navigating complicated interfaces.
+- Tapping the card should open the complete My Islamic Collection section.
+
+Do not add another My Islamic Collection entry point to Home, Tools, or any other tab.
+
+1.2 Main purpose
+
+My Islamic Collection must work as a personal Islamic library where users can save, organize, revisit, search, manage, and export their selected Islamic content from different sections of Al Noor.
+
+It must be much more than a simple bookmark list.
+
+The feature should allow users to build their own organized Islamic knowledge library.
+
+Users should be able to save:
+
+- Quranic Ayat.
+- Complete Surah references.
+- Hadith.
+- Duas.
+- Daily Adhkar.
+- Fiqh articles and Aam Masail.
+- Seerat topics and events.
+- Asma ul Husna.
+- Islamic learning material.
+- Visual Guide topics and instructions.
+- Other supported Library content.
+- Selected AI Assistant answers, clearly identified as AI-generated content.
+
+Only include content types that actually exist in the current application. Do not create fake content or unsupported categories.
+
+1.3 Main dashboard
+
+When the user opens My Islamic Collection, show a clean and organized dashboard.
+
+It should include:
+
+A. Header
+
+- Title: My Islamic Collection.
+- A short description explaining that this is the user's personal Islamic library.
+- Search icon or search field.
+- Settings access.
+- Any additional controls should remain simple and consistent with Al Noor's existing design.
+
+B. Collection overview
+Display useful information such as:
+
+- Total saved items.
+- Total collections.
+- Recently saved items.
+- Recently opened items.
+
+These counts must come from actual stored data.
+
+C. Default collections
+
+Create useful default collections such as:
+
+- All Saved Items.
+- Quran Collection.
+- Hadith Collection.
+- Duas & Adhkar.
+- Fiqh & Masail.
+- Seerat Collection.
+- Allah's Beautiful Names.
+- Islamic Learning.
+- Visual Guide.
+- AI Assistant Saved Answers.
+
+Default collections should be properly associated with their corresponding content types where appropriate.
+
+Allow users to create their own custom collections as well.
+
+D. Recently Saved
+
+Show recently saved content with:
+
+- Content title or reference.
+- Content type.
+- Collection name.
+- Date saved.
+- A recognizable icon or image.
+- Quick open action.
+
+E. Quick access
+
+Provide simple access to:
+
+- All Saved Items.
+- My Collections.
+- Recently Saved.
+- Recently Opened.
+- Favorites or starred items, if implemented as a distinct concept.
+
+Do not overload the dashboard with too many buttons.
+
+1.4 Collection creation and management
+
+Users must be able to create custom collections.
+
+When creating a collection, support:
+
+- Collection name.
+- Optional description.
+- Icon or visual symbol.
+- Optional category or colour identification, consistent with the current theme.
+
+Users must be able to:
+
+- Create a collection.
+- Rename a collection.
+- Edit its description.
+- Change its icon.
+- Reorder collections.
+- Delete a collection.
+- Open a collection.
+- Move saved items between collections.
+- Copy an item into another collection.
+- Add the same saved item to multiple collections.
+
+Important:
+
+One content item must not be unnecessarily duplicated just because it belongs to multiple collections.
+
+Use a proper relationship between saved items and collections.
+
+For example, one Quran Ayah may appear in both "Quran Collection" and "My Favourite Ayat" without storing multiple independent copies of the actual content.
+
+Deleting a custom collection must not automatically delete the underlying saved item if it is still present in another collection.
+
+Ask for confirmation before destructive actions.
+
+1.5 Save to My Collection workflow
+
+This is one of the most important parts of the feature.
+
+Modify the existing Save buttons throughout the application so they integrate with My Islamic Collection.
+
+When the user taps an existing Save button, open a dialog or bottom sheet:
+
+Save to My Collection
+
+The dialog should allow users to:
+
+1. Select an existing collection.
+2. Select multiple collections where supported.
+3. Create a new collection without leaving the current screen.
+4. Confirm saving.
+5. Receive a clear success confirmation.
+
+If the item is already saved, detect the existing record and prevent unnecessary duplicates.
+
+Allow the user to add an already saved item to another collection.
+
+Provide an appropriate saved/unsaved visual state.
+
+Do not remove existing Save buttons from Quran, Hadith, Duas, or other supported sections. Change their workflow so that they save into My Islamic Collection.
+
+1.6 Preserve original content and source references
+
+Saved content must remain connected to its original source.
+
+For example:
+
+Quran
+
+- Preserve the original Arabic text.
+- Preserve all Quranic marks, symbols, and waqf signs.
+- Preserve the selected translation.
+- Preserve Surah and Ayah numbers.
+- Preserve available Tafsir references.
+- Preserve available audio functionality.
+
+Hadith
+
+- Preserve the original Arabic text.
+- Preserve the selected translation.
+- Preserve Hadith number.
+- Preserve book and chapter information.
+- Preserve authenticity grading and status.
+- Preserve source references.
+
+Duas and Adhkar
+
+- Preserve Arabic text.
+- Preserve translations.
+- Preserve available references.
+- Preserve existing reading and audio functionality.
+
+Fiqh and Seerat
+
+- Preserve the original article or topic.
+- Preserve references and source information.
+- Preserve existing formatting and content.
+
+Do not create incomplete or disconnected copies of the original content.
+
+Use stable source IDs and references wherever possible.
+
+When a user opens a saved item, it should open the appropriate original reading experience or a complete saved-item view that preserves the original information and available actions.
+
+If an item depends on online content, clearly distinguish between saving its reference and actually downloading its content for offline access.
+
+1.7 Saved item details and personal notes
+
+Every saved item should have a properly organized detail view.
+
+Where relevant, display:
+
+- Title.
+- Original content.
+- Arabic text.
+- Translation.
+- Content type.
+- Source reference.
+- Collection membership.
+- Date saved.
+- Relevant metadata.
+
+Allow users to add their own personal notes.
+
+Personal notes must remain separate from the original Islamic content.
+
+For example, if a user saves a Hadith and writes a personal explanation or reminder, that note must not appear as part of the original Hadith text.
+
+Allow users to edit or delete their own notes without modifying the original content.
+
+1.8 Tags and organization
+
+Allow users to create custom tags.
+
+Examples:
+
+- Important.
+- Daily Reading.
+- Memorize.
+- Learn Later.
+- Family.
+- Ramadan.
+- Prayer.
+- Knowledge.
+
+Users should be able to attach multiple tags to saved items.
+
+Allow filtering by tags.
+
+Where useful, provide smart collections such as:
+
+- Recently Saved.
+- Recently Opened.
+- Most Viewed.
+- Recently Updated.
+- Untagged Items.
+
+These should be generated from actual saved-item data, not manually populated placeholder lists.
+
+1.9 Search and filters
+
+Implement a useful search system across My Islamic Collection.
+
+Search should support:
+
+- Item titles.
+- Arabic text where technically supported.
+- Translation text.
+- Surah names and Ayah numbers.
+- Hadith book names and numbers.
+- Fiqh topic names.
+- Seerat topics.
+- Collection names.
+- Personal notes.
+- Custom tags.
+- Source references.
+
+Provide filters such as:
+
+- Content type.
+- Collection.
+- Date saved.
+- Tags.
+- Recently opened.
+- Recently updated.
+
+Search results must be accurate and should open the correct original saved content.
+
+1.10 Sorting and display options
+
+Allow users to organize their content using:
+
+- Recently saved.
+- Oldest saved.
+- Alphabetical order.
+- Recently opened.
+- Recently updated.
+
+Provide list and grid display options if they fit the existing design system.
+
+Remember the user's selected display and sorting preferences.
+
+1.11 Bulk management
+
+Allow users to select multiple saved items.
+
+Supported operations should include:
+
+- Add to another collection.
+- Remove from a collection.
+- Move items.
+- Delete saved references.
+- Apply tags.
+- Export selected items where supported.
+
+Show a clear confirmation before deleting multiple items.
+
+Deleting an association from one collection must not unexpectedly remove the item from every other collection.
+
+1.12 Sharing and export
+
+Provide sharing and export functionality where technically supported.
+
+Users should be able to:
+
+- Share an individual saved item.
+- Share a collection.
+- Export selected items.
+- Export a complete collection as a PDF or text document.
+- Preserve Arabic text, translations, references, and readable formatting in exported documents.
+
+Do not generate misleading or incomplete references.
+
+For shared content, include its original source and authenticity information wherever applicable.
+
+1.13 Backup and restore
+
+Provide a reliable backup and restore system for personal collection data.
+
+Backup should include:
+
+- Collection information.
+- Saved-item references.
+- Collection-item relationships.
+- Personal notes.
+- Tags.
+- User organization preferences.
+
+Validate imported backups before restoring them.
+
+Prevent corrupted or duplicate records during restoration.
+
+Do not transmit personal collection information to external services without explicit user consent.
+
+1.14 Offline-first storage and privacy
+
+My Islamic Collection should work offline for locally available saved information.
+
+Use the application's existing storage architecture if it is suitable.
+
+If changes are needed, implement a reliable data model with stable IDs and appropriate relationships.
+
+Suggested logical data structures:
+
+- collections
+- saved_items
+- collection_items
+- personal_notes
+- tags
+- item_tags
+- collection_settings
+
+These are architectural suggestions, not a requirement to create duplicate databases if equivalent structures already exist.
+
+Important requirements:
+
+- Store user collection data locally by default.
+- Preserve data when the app closes or restarts.
+- Avoid unnecessary network requests.
+- Do not require login merely to use local collections.
+- Handle storage errors safely.
+- Support data migration if the existing storage structure changes.
+- Protect user data from accidental deletion.
+
+1.15 My Islamic Collection settings
+
+Provide relevant settings such as:
+
+- Default collection for new saves.
+- Default list or grid view.
+- Default sorting order.
+- Arabic and translation display preferences.
+- Duplicate handling.
+- Backup and restore.
+- Export options.
+- Offline storage information.
+
+Do not duplicate the application's global theme or language settings unnecessarily.
+
+---
+
+REQUIREMENT 2: REMOVE THE OLD HOME HEADER BOOKMARK FEATURE
+
+The existing Home screen contains a Bookmark button in the top header.
+
+Remove this old Bookmark button from the Home header.
+
+Also inspect and remove the old global bookmark feature and its associated entry point, logic, navigation, or unused components where they are no longer required.
+
+Important distinctions:
+
+1. Remove the old Home header Bookmark button.
+2. Remove its old global bookmark functionality and obsolete navigation.
+3. Do not add a replacement Bookmark or My Islamic Collection button to Home.
+4. My Islamic Collection must only be accessible through its dedicated card inside Library.
+5. Do not remove individual Save buttons from Quran, Hadith, Duas, or other supported content sections.
+
+Existing Save buttons must remain and must use the new Save to My Collection workflow described in Requirement 1.
+
+Before removing old bookmark code, inspect dependencies carefully.
+
+If the old bookmark storage contains user data, migrate compatible saved items into the new collection system where possible.
+
+Do not silently discard existing user bookmarks.
+
+After migration, ensure there is only one consistent personal saving and organization system.
+
+---
+
+REQUIREMENT 3: UPDATE EXISTING SAVE BUTTONS THROUGHOUT THE APPLICATION
+
+Inspect all existing Save buttons and their related logic.
+
+Relevant sections include:
+
+- Quran.
+- Hadith.
+- Duas.
+- Adhkar.
+- Fiqh.
+- Seerat.
+- Asma ul Husna.
+- Visual Guide.
+- Other supported Library content.
+
+Modify their behaviour to use My Islamic Collection.
+
+Expected workflow:
+
+1. User taps Save.
+2. The Save to My Collection dialog opens.
+3. User selects an existing collection or creates a new one.
+4. User confirms the action.
+5. The item is saved using a stable content reference.
+6. The Save button updates its visual state.
+7. A confirmation message appears.
+
+If the item is already saved, provide an appropriate option to manage its collection membership rather than creating duplicate records.
+
+Important preservation rules:
+
+- Do not remove the original Save button.
+- Do not alter the original Quran or Hadith text.
+- Do not damage existing translations.
+- Do not remove references or authenticity grading.
+- Do not change existing reading layouts.
+- Do not break Quran audio or Hadith navigation.
+- Do not create duplicate content systems.
+
+Test saving from different content types, reopening saved items, removing items, and adding one item to multiple collections.
+
+---
+
+REQUIREMENT 4: FIX HADITH STATUS COLOUR CODING
+
+There is an existing bug in the Hadith section.
+
+Current problem:
+
+The Hadith authenticity status badge changes its colour, but the actual Hadith text does not change its colour according to the status.
+
+For example, the badge may show "Sahih" with its expected colour, while the Hadith text continues using the same default colour.
+
+Fix this properly.
+
+4.1 Required behaviour
+
+The Hadith status badge and the relevant Hadith text colour must follow the same authenticity status.
+
+Support all authenticity statuses that actually exist in the current Hadith data.
+
+Examples include:
+
+- Sahih.
+- Hasan.
+- Da'if.
+- Other supported classifications.
+
+4.2 Consistent colour mapping
+
+Create or reuse one central status-to-colour mapping system.
+
+The badge and corresponding Hadith text must use the same status mapping.
+
+Do not independently hardcode different colours in separate components.
+
+For example, when a Hadith has a Sahih status, its badge and designated text treatment must both use the application's Sahih colour.
+
+Apply the correct existing or carefully chosen status colours consistently across all supported statuses.
+
+4.3 Readability and accessibility
+
+Do not sacrifice readability for colour coding.
+
+Important:
+
+- Preserve Arabic text readability.
+- Preserve translation readability.
+- Maintain sufficient contrast in Light and Dark themes.
+- Avoid making the entire screen unreadable or overly saturated.
+- Apply status colour coding to the appropriate Hadith text area, not unrelated buttons, navigation, or the complete page background.
+- Keep the status badge visible and understandable.
+
+The status must come from the actual Hadith data.
+
+Never guess or assign authenticity grades based on text colour.
+
+If a Hadith has no verified status, use the existing neutral or unspecified treatment.
+
+4.4 Verify the fix
+
+Test multiple Hadith records with different actual status values.
+
+Confirm that:
+
+- Badge colour changes correctly.
+- Hadith text treatment changes correctly.
+- Badge and text always match the same status.
+- Arabic and translation remain readable.
+- Light and Dark themes both work correctly.
+- Existing Hadith navigation and content remain unchanged.
+
+---
+
+REQUIREMENT 5: REPLACE THE SIMPLE PRAYER ALARM SOUND WITH COMPLETE ADHAN AUDIO
+
+The existing Prayer Timings and Alarm feature already works on my phone.
+
+However, when a prayer alarm triggers, it currently plays a simple alarm tone instead of the Adhan.
+
+I want the existing prayer alarm to play the complete Adhan audio.
+
+This is an enhancement of the existing prayer alarm, not a request to create a new prayer scheduling system.
+
+5.1 Preserve existing prayer scheduling
+
+Do not damage or replace:
+
+- Existing prayer time calculations.
+- Location detection.
+- Prayer schedules.
+- Existing alarm configuration.
+- Individual prayer alarm settings.
+- Existing enable/disable controls.
+- Existing notification behaviour where still applicable.
+
+Inspect the current alarm implementation and modify only the relevant audio playback and alarm execution behaviour.
+
+5.2 Full Adhan playback
+
+Replace the simple alarm sound with a complete Adhan audio recording.
+
+Requirements:
+
+- Use a complete, authentic Adhan audio recording.
+- Do not use a short alarm tone or an incomplete audio clip.
+- Do not cut the recording after a few seconds.
+- Do not restart the recording repeatedly.
+- Play the complete recording once.
+- Stop playback automatically when the recording finishes.
+
+Do not rely on a temporary streaming URL that may fail when the phone is offline or the app is in the background.
+
+Use a reliable audio asset or another suitable implementation that works consistently.
+
+Respect the recording's licensing and usage permissions.
+
+5.3 Android background behaviour
+
+The alarm must work reliably even when:
+
+- The application is in the background.
+- The user has left the application.
+- The phone screen is locked.
+- The application is not currently visible.
+
+Inspect Android-specific alarm scheduling, notification, background execution, audio focus, and media playback requirements.
+
+Use appropriate Android-supported mechanisms and permissions for reliable playback.
+
+Do not implement unsafe or unnecessary background services.
+
+The implementation must respect Android's background execution restrictions and the device's notification and alarm settings.
+
+If the operating system requires specific permissions or user configuration, handle that clearly.
+
+5.4 Alarm audio behaviour
+
+The Adhan should behave as a proper prayer alarm.
+
+Where supported by Android, use an appropriate alarm audio channel or audio usage configuration so the Adhan behaves consistently with the device's alarm behaviour.
+
+Do not silently promise that Android can override every user-controlled silent, Do Not Disturb, or volume setting.
+
+Respect operating system policies and explain or request any required permissions through the appropriate UI.
+
+5.5 Manual stop control
+
+When the Adhan begins playing, the user must be able to stop it manually.
+
+Provide an appropriate Stop Adhan control through the existing alarm notification or alarm screen, depending on the current architecture.
+
+When the user presses Stop:
+
+- Stop playback immediately.
+- Release audio resources properly.
+- Remove or update the active alarm notification as appropriate.
+- Do not restart the same Adhan automatically.
+
+5.6 No snooze for Adhan alarms
+
+The Adhan alarm must not have a snooze option.
+
+Do not show a Snooze button for this Adhan playback flow.
+
+Do not schedule an automatic repeat or another Adhan after the current recording ends.
+
+The user may manually stop the Adhan before completion.
+
+5.7 Reliability and resource management
+
+Ensure:
+
+- Only one Adhan playback instance runs for a given alarm.
+- Duplicate alarm triggers do not create overlapping audio.
+- Playback stops when the recording completes.
+- Audio resources are released correctly.
+- Playback handles interruptions and audio focus changes safely.
+- A failed audio asset or playback error is handled gracefully.
+- Existing prayer alarm settings remain saved after app restart.
+
+Test the alarm flow on an actual Android-compatible environment wherever available.
+
+Do not use a fake playback success message.
+
+---
+
+REQUIREMENT 6: PRESERVE THE COMPLETE EXISTING AL NOOR APPLICATION
+
+This is a strict requirement.
+
+The existing Al Noor application already contains many developed features and carefully arranged screens.
+
+Do not redesign or unnecessarily modify the application.
+
+6.1 Preserve existing design language
+
+Maintain the current:
+
+- Colour palette.
+- Typography.
+- Arabic font configuration.
+- Card styles.
+- Button styles.
+- Spacing.
+- Border radius.
+- Navigation structure.
+- Existing Light and Dark themes.
+- Existing language settings.
+- Mobile-first layout.
+
+For My Islamic Collection, inspect the existing Library design and create a visually consistent experience.
+
+Do not independently invent a completely new design system.
+
+6.2 Preserve existing application sections
+
+Do not damage or redesign:
+
+Home
+
+- Prayer information.
+- Next prayer countdown.
+- Ayah of the Moment.
+- Hadith of the Moment.
+- Calendar information.
+- Existing settings and other working elements.
+
+Only remove the old Home header Bookmark feature as explicitly requested.
+
+Library
+
+- Quran.
+- Hadith.
+- Fiqh.
+- Seerat.
+- Asma ul Husna.
+- Existing Duas and other Library sections.
+
+Add My Islamic Collection without damaging existing categories.
+
+Tools
+
+- Prayer Timings and Alarms.
+- Qibla Finder.
+- Zakat Calculator.
+- Inheritance Calculator.
+- Digital Tasbih.
+- Other existing tools.
+
+Preserve existing prayer calculations, Qibla functionality, calculator logic, and working features.
+
+Smart Features
+
+- AI Tajweed Checker.
+- Visual Guide.
+- AI Quiz.
+- Daily Tracker.
+- Other existing smart features.
+
+Do not modify their functionality unless a specific integration is necessary for the requested collection feature.
+
+AI Assistant
+
+- Preserve the existing interface and working behaviour.
+- Only add the ability to save supported selected AI answers into My Islamic Collection, clearly labelled as AI-generated.
+
+6.3 Language support
+
+Preserve the application's existing language system.
+
+New My Islamic Collection screens and dialogs should follow the existing application language settings.
+
+Do not make a feature-specific language selector change the entire application's language unless that is already the intended behaviour.
+
+Preserve Arabic RTL support and correct English/Roman English LTR behaviour wherever applicable.
+
+Ensure Arabic content is displayed correctly.
+
+6.4 Mobile responsiveness
+
+The application is primarily used on Android mobile devices.
+
+Check:
+
+- Small-screen layouts.
+- Library card sizing.
+- Collection dashboard layout.
+- Dialog and bottom-sheet sizing.
+- Long Arabic text.
+- Long collection names.
+- Search results.
+- List and grid views.
+- Bottom navigation spacing.
+- Android status-bar safe areas.
+
+No card, button, text, or section should overflow outside the visible mobile screen.
+
+Avoid horizontal scrolling unless a particular existing component genuinely requires it.
+
+6.5 Performance
+
+The new feature should be lightweight and responsive.
+
+Avoid:
+
+- Loading all saved content unnecessarily.
+- Re-rendering the entire application when a collection changes.
+- Repeated database queries.
+- Duplicate storage records.
+- Unnecessary network requests.
+- Blocking the main UI thread.
+- Unnecessary animations or heavy visual effects.
+
+Collection navigation, searching, saving, and opening saved items should feel smooth.
+
+---
+
+IMPLEMENTATION AND VERIFICATION PLAN
+
+After inspecting the project, implement all six requirements in the existing architecture.
+
+Use the following verification checklist.
+
+A. My Islamic Collection
+
+- [ ] Dedicated image-based card appears inside Library only.
+- [ ] Card follows the existing Library design.
+- [ ] Collection dashboard works.
+- [ ] Default collections work.
+- [ ] Custom collections can be created.
+- [ ] Collections can be renamed and edited.
+- [ ] Collections can be reordered and deleted safely.
+- [ ] One item can belong to multiple collections.
+- [ ] Duplicate saved items are handled correctly.
+- [ ] Personal notes work.
+- [ ] Tags work.
+- [ ] Search and filters work.
+- [ ] Sorting and list/grid preferences work.
+- [ ] Bulk management works.
+- [ ] Sharing and export work where supported.
+- [ ] Backup and restore work.
+- [ ] Local data persists after application restart.
+- [ ] Offline behaviour is handled correctly.
+
+B. Old Bookmark Removal
+
+- [ ] Home header Bookmark button is removed.
+- [ ] Old global bookmark entry point is removed.
+- [ ] No replacement button is added to Home.
+- [ ] Existing user bookmarks are migrated where possible.
+- [ ] Existing individual Save buttons remain available.
+
+C. Save Integration
+
+- [ ] Quran Save button opens the new collection dialog.
+- [ ] Hadith Save button opens the new collection dialog.
+- [ ] Duas and Adhkar Save buttons work.
+- [ ] Other supported Library Save buttons work.
+- [ ] Creating a new collection during saving works.
+- [ ] Duplicate handling works.
+- [ ] Saved items reopen with their original information.
+- [ ] Removing an item from one collection does not unexpectedly remove it from another.
+
+D. Hadith Colour Coding
+
+- [ ] Sahih status colour is correct.
+- [ ] Hasan status colour is correct.
+- [ ] Da'if status colour is correct.
+- [ ] Other supported statuses are handled.
+- [ ] Badge and Hadith text use consistent status mapping.
+- [ ] Arabic and translation remain readable.
+- [ ] Light and Dark themes work.
+
+E. Prayer Adhan Alarm
+
+- [ ] Existing prayer scheduling remains functional.
+- [ ] Complete Adhan recording plays.
+- [ ] Recording plays once.
+- [ ] Playback works in the background where Android permits.
+- [ ] Playback works with the screen locked.
+- [ ] Manual Stop control works.
+- [ ] No Snooze option is available for Adhan.
+- [ ] Playback stops automatically after completion.
+- [ ] Duplicate playback is prevented.
+- [ ] Audio resources are released correctly.
+- [ ] Existing alarm settings remain intact.
+
+F. Overall Application
+
+- [ ] Existing navigation remains intact.
+- [ ] Existing features remain functional.
+- [ ] No unrelated screen redesign has occurred.
+- [ ] No mobile overflow issues.
+- [ ] Existing translations remain intact.
+- [ ] Arabic and RTL layouts remain correct.
+- [ ] No critical console, build, or runtime errors remain.
+- [ ] No mock implementation has been substituted for real functionality.
+
+---
+
+FINAL DELIVERY INSTRUCTIONS
+
+Complete the implementation in the existing project.
+
+Do not stop after writing a plan or explaining what should be done.
+
+Inspect the actual code, identify the correct files, implement the changes, and fix any issues caused by the implementation.
+
+Keep modifications focused on the six requirements above.
+
+If an existing feature or data structure already provides the required functionality, extend it rather than creating a duplicate system.
+
+Do not remove existing user data unnecessarily.
+
+After implementation, provide a concise completion report containing:
+
+1. What was implemented.
+2. Which important files or components were modified.
+3. How the old bookmark system was handled.
+4. How existing Save buttons were integrated.
+5. How Hadith status colour coding was fixed.
+6. How complete Adhan playback and Android background behaviour were implemented.
+7. Any genuine platform limitation that still requires user permission or device configuration.
+8. Build and verification results.
+
+If any issue is discovered during verification, attempt to fix it before reporting completion.
+
+Final priority: Build a reliable, fully integrated My Islamic Collection system while preserving the existing Al Noor application, its Islamic content, its design identity, and all unrelated working features.

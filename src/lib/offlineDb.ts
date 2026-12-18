@@ -1,7 +1,12 @@
 import type { AyahItem } from '@/src/data/coreMeta';
+import type {
+  CardAspectRatio,
+  CardCategory,
+  CardStudioPayload,
+} from './cardStudioTypes';
 
 const DB_NAME = 'alnoor-offline-db';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 export interface StoredSurahRecord {
   id: number;
@@ -102,6 +107,10 @@ export function openOfflineDb(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains('tafsirs')) {
         const tafStore = db.createObjectStore('tafsirs', { keyPath: 'key' });
         tafStore.createIndex('byCollectionLang', ['collection', 'language'], { unique: false });
+      }
+      if (!db.objectStoreNames.contains('createdCardAssets')) {
+        const cardStore = db.createObjectStore('createdCardAssets', { keyPath: 'id' });
+        cardStore.createIndex('byCategory', 'cardCategory', { unique: false });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -600,4 +609,90 @@ export async function getStorageQuota(): Promise<{ usage: number; quota: number 
     // ignore
   }
   return { usage: 0, quota: 0 };
+}
+
+// --- Created Islamic Cards Asset Store (Persisted independently of Download Cache) ---
+export interface StoredCreatedCardAsset {
+  id: string; // matches SavedCollectionItem.id
+  imageBlob: Blob;
+  thumbBlob: Blob;
+  mimeType: string;
+  width: number;
+  height: number;
+  aspectRatio: CardAspectRatio;
+  cardCategory: CardCategory;
+  payload: CardStudioPayload;
+  sizeBytes: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export async function saveCreatedCardAsset(
+  asset: StoredCreatedCardAsset
+): Promise<void> {
+  if (!(asset.imageBlob instanceof Blob) || asset.imageBlob.size === 0) {
+    throw new Error('Cannot save an empty card image');
+  }
+  const db = await openOfflineDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction('createdCardAssets', 'readwrite');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error ?? new Error('Failed to save card image asset'));
+    tx.onabort = () => reject(tx.error ?? new Error('Device storage quota reached while saving card'));
+    tx.objectStore('createdCardAssets').put(asset);
+  });
+}
+
+export async function getCreatedCardAsset(
+  id: string
+): Promise<StoredCreatedCardAsset | null> {
+  try {
+    const res = await runTx<StoredCreatedCardAsset | undefined>(
+      'createdCardAssets',
+      'readonly',
+      (s) => s.get(id)
+    );
+    return res ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function listCreatedCardAssets(): Promise<StoredCreatedCardAsset[]> {
+  try {
+    const all = await runTx<StoredCreatedCardAsset[]>(
+      'createdCardAssets',
+      'readonly',
+      (s) => s.getAll()
+    );
+    return Array.isArray(all) ? all : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function deleteCreatedCardAsset(id: string): Promise<void> {
+  try {
+    await runTx('createdCardAssets', 'readwrite', (s) => s.delete(id));
+  } catch {
+    // ignore cleanup errors
+  }
+}
+
+export async function deleteCreatedCardAssetsBulk(ids: string[]): Promise<void> {
+  if (ids.length === 0) return;
+  try {
+    const db = await openOfflineDb();
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction('createdCardAssets', 'readwrite');
+      const store = tx.objectStore('createdCardAssets');
+      for (const id of ids) {
+        store.delete(id);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // ignore cleanup errors
+  }
 }

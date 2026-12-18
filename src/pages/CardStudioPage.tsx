@@ -4,14 +4,18 @@ import { useLocation } from 'react-router-dom';
 import { CardStudioCanvasPreview } from '@/src/components/CardStudioCanvasPreview';
 import { PageHeader } from '@/src/components/Layout';
 import { useApp } from '@/src/context/AppContext';
+import { useCollection } from '@/src/context/CollectionContext';
 import type { DuaCategory, DuaItem, DuaSubcategory, HadithItem } from '@/src/data/coreMeta';
 import { HADITH_COLLECTIONS, HADITH_ITEMS } from '@/src/data/hadithMeta';
 import { SURAHS } from '@/src/data/quranMeta';
+import { openAppPermissionSettings } from '@/src/lib/androidPermissions';
 import { useBackHandler } from '@/src/lib/backNavigation';
 import {
-  exportCardPng,
-  printCardPng,
-  shareCardPng,
+  CardExportError,
+  exportCardImage,
+  generateCardThumbnailBlob,
+  generateHighResCardImage,
+  shareCardImage,
 } from '@/src/lib/cardStudioExport';
 import {
   buildDuaCardPayload,
@@ -26,6 +30,7 @@ import {
   readCardStudioSessionPayload,
   type CardAspectRatio,
   type CardCategory,
+  type CardExportFormat,
   type CardStudioPayload,
   type CardTranslationLang,
   type DuaCardData,
@@ -52,6 +57,7 @@ interface LocationCardState {
 export function CardStudioPage() {
   const location = useLocation();
   const { lang, dir, settings, showToast } = useApp();
+  const { saveCreatedCardToCollection } = useCollection();
   const isUrUi = lang === 'ur';
 
   const urduEditionDefault: UrduTranslationId =
@@ -86,9 +92,16 @@ export function CardStudioPage() {
 
   const [aspectRatio, setAspectRatio] = useState<CardAspectRatio>('4:5');
   const [loadingAyah, setLoadingAyah] = useState(false);
-  const [busyAction, setBusyAction] = useState<'export' | 'share' | 'print' | null>(null);
+  const [busyAction, setBusyAction] = useState<'export' | 'share' | 'save' | null>(null);
+  const [exportFormatOpen, setExportFormatOpen] = useState(false);
+  const [exportFeedback, setExportFeedback] = useState<{
+    ok: boolean;
+    message: string;
+    canOpenSettings?: boolean;
+  } | null>(null);
   const [pickerModal, setPickerModal] = useState<'hadith' | 'dua' | null>(null);
 
+  useBackHandler(exportFormatOpen, () => setExportFormatOpen(false));
   useBackHandler(pickerModal !== null, () => setPickerModal(null));
 
   // Sync incoming Library navigation state whenever user opens Card Studio from Quran/Hadith/Duas
@@ -104,6 +117,7 @@ export function CardStudioPage() {
 
   const applyPayload = useCallback((next: CardStudioPayload) => {
     setPayload(next);
+    setExportFeedback(null);
     setCategoryCache((prev) => ({ ...prev, [next.category]: next }));
     persistCardStudioSessionPayload(next);
   }, []);
@@ -160,42 +174,59 @@ export function CardStudioPage() {
     [applyPayload]
   );
 
-  // Export / Share / Print Actions
-  const handleExportPng = async () => {
+  // Independent Export (PNG / JPEG) & Share Actions
+  const handleExportWithFormat = async (format: CardExportFormat) => {
     if (busyAction) return;
+    setExportFormatOpen(false);
+    setExportFeedback(null);
     setBusyAction('export');
+    const formatUpper = format.toUpperCase();
     try {
-      const outcome = await exportCardPng(payload, aspectRatio);
-      if (outcome === 'gallery') {
-        showToast(
-          isUrUi
-            ? 'تصویر گیلری (Pictures/Al-Noor Cards) میں محفوظ ہو گئی'
-            : 'Saved PNG to Gallery (Pictures/Al-Noor Cards)'
-        );
-      } else if (outcome === 'shared') {
-        showToast(isUrUi ? 'کارڈ شیئر کر دیا گیا' : 'Card shared cleanly');
+      const result = await exportCardImage(payload, aspectRatio, format);
+      if (result.status === 'gallery') {
+        const msg = isUrUi
+          ? `${formatUpper} تصویر گیلری (${result.folder || 'Pictures/Al-Noor Cards'}) میں محفوظ ہو گئی`
+          : `Saved ${formatUpper} to Gallery (${result.folder || 'Pictures/Al-Noor Cards'})`;
+        setExportFeedback({ ok: true, message: msg });
+        showToast(msg);
+      } else if (result.status === 'shared') {
+        const msg = isUrUi
+          ? `${formatUpper} تصویر شیئر کر دی گئی`
+          : `${formatUpper} card saved via share sheet`;
+        setExportFeedback({ ok: true, message: msg });
+        showToast(msg);
       } else {
-        showToast(isUrUi ? 'PNG تصویر ڈاؤن لوڈ ہو گئی' : 'High-res PNG downloaded');
+        const msg = isUrUi
+          ? `${formatUpper} تصویر ڈاؤن لوڈ ہو گئی`
+          : `High-res ${formatUpper} downloaded`;
+        setExportFeedback({ ok: true, message: msg });
+        showToast(msg);
       }
-    } catch {
-      showToast(
-        isUrUi ? 'تصویر محفوظ کرنے میں مسئلہ آیا' : 'Could not export PNG image'
-      );
+    } catch (err) {
+      const isExportErr = err instanceof CardExportError;
+      const canOpenSettings = isExportErr && err.code === 'permanently_denied';
+      const fallbackMsg = isUrUi
+        ? `${formatUpper} تصویر گیلری میں محفوظ نہیں ہو سکی`
+        : `Failed to save ${formatUpper} image`;
+      const message =
+        isExportErr && err.message ? (isUrUi ? fallbackMsg : err.message) : fallbackMsg;
+      setExportFeedback({ ok: false, message, canOpenSettings });
+      showToast(message);
     } finally {
       setBusyAction(null);
     }
   };
 
-  const handleSharePng = async () => {
+  const handleShareCard = async () => {
     if (busyAction) return;
     setBusyAction('share');
     try {
-      const outcome = await shareCardPng(payload, aspectRatio);
+      const outcome = await shareCardImage(payload, aspectRatio);
       if (outcome === 'downloaded') {
         showToast(
           isUrUi
-            ? 'شیئرنگ دستیاب نہیں — PNG ڈاؤن لوڈ کر دی گئی'
-            : 'Share unavailable on this browser — PNG downloaded'
+            ? 'شیئرنگ دستیاب نہیں — تصویر ڈاؤن لوڈ کر دی گئی'
+            : 'Share unavailable on this browser — image downloaded'
         );
       }
     } catch {
@@ -205,13 +236,55 @@ export function CardStudioPage() {
     }
   };
 
-  const handlePrintPng = async () => {
+  const handleSaveToCollection = async () => {
     if (busyAction) return;
-    setBusyAction('print');
+    setExportFeedback(null);
+    setBusyAction('save');
     try {
-      await printCardPng(payload, aspectRatio);
-    } catch {
-      showToast(isUrUi ? 'پرنٹ دستیاب نہیں ہے' : 'Printing is unavailable on this device');
+      const [{ blob, width, height }, thumbBlob] = await Promise.all([
+        generateHighResCardImage(payload, aspectRatio, 'png'),
+        generateCardThumbnailBlob(payload, aspectRatio),
+      ]);
+      const { created } = await saveCreatedCardToCollection({
+        payload,
+        aspectRatio,
+        width,
+        height,
+        imageBlob: blob,
+        thumbBlob,
+      });
+
+      const subCategoryName =
+        payload.category === 'quran'
+          ? isUrUi
+            ? 'قرآنی کارڈز'
+            : 'Quran Cards'
+          : payload.category === 'hadith'
+            ? isUrUi
+              ? 'احادیث کے کارڈز'
+              : 'Hadith Cards'
+            : isUrUi
+              ? 'دعاؤں کے کارڈز'
+              : 'Dua Cards';
+
+      const msg = isUrUi
+        ? created
+          ? `الٹرا ایچ ڈی کارڈ "میرا مجموعہ → میرے تیار کردہ کارڈز → ${subCategoryName}" میں محفوظ ہو گیا`
+          : `کارڈ "میرے تیار کردہ کارڈز → ${subCategoryName}" میں اپڈیٹ ہو گیا`
+        : created
+          ? `Saved to My Collection → My Created Cards → ${subCategoryName}`
+          : `Updated in My Collection → My Created Cards → ${subCategoryName}`;
+      setExportFeedback({ ok: true, message: msg });
+      showToast(msg);
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message && !isUrUi
+          ? err.message
+          : isUrUi
+            ? 'کارڈ مجموعہ میں محفوظ نہیں ہو سکا'
+            : 'Failed to save card to My Collection';
+      setExportFeedback({ ok: false, message: msg });
+      showToast(msg);
     } finally {
       setBusyAction(null);
     }
@@ -232,8 +305,8 @@ export function CardStudioPage() {
         title={isUrUi ? 'اسلامی کارڈ اسٹوڈیو' : 'Islamic Card Studio'}
         subtitle={
           isUrUi
-            ? 'قرآنی آیات، احادیث اور مسنون دعاؤں کو مکمل آف لائن خوبصورت PNG کارڈز میں تبدیل کریں۔'
-            : 'Select any Quran Ayah, Hadith, or Dua from your Library and craft crisp high-resolution cards completely offline.'
+            ? 'قرآنی آیات، احادیث اور مسنون دعاؤں کو مکمل آف لائن خوبصورت PNG اور JPEG کارڈز میں تبدیل کریں۔'
+            : 'Select any Quran Ayah, Hadith, or Dua from your Library and craft crisp high-resolution PNG & JPEG cards completely offline.'
         }
         backTo="/features"
         icon="ri-gallery-line"
@@ -333,7 +406,7 @@ export function CardStudioPage() {
                 {isUrUi ? '۳۔ کارڈ کا سائز (Fixed)' : '3. Card Dimensions'}
               </p>
               <span className="text-[11px] font-semibold text-primary tabular-nums" dir="ltr">
-                {activeDim.subtitle} px
+                {activeDim.exportWidth} × {activeDim.exportHeight} px
               </span>
             </div>
 
@@ -345,7 +418,10 @@ export function CardStudioPage() {
                   <button
                     key={ratio}
                     type="button"
-                    onClick={() => setAspectRatio(ratio)}
+                    onClick={() => {
+                      setAspectRatio(ratio);
+                      setExportFeedback(null);
+                    }}
                     className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2.5 text-center transition-all ${
                       active
                         ? 'noor-btn-selected shadow-sm'
@@ -367,7 +443,7 @@ export function CardStudioPage() {
                       {isUrUi ? dim.labelUr : dim.label}
                     </span>
                     <span className="text-[10px] opacity-80 tabular-nums" dir="ltr">
-                      {dim.subtitle}
+                      {dim.exportWidth}×{dim.exportHeight}
                     </span>
                   </button>
                 );
@@ -390,71 +466,197 @@ export function CardStudioPage() {
                   </h2>
                   <p className="text-[10px] text-muted-foreground">
                     {isUrUi
-                      ? 'برآمد ہونے والی PNG تصویر کے بالکل مطابق'
-                      : 'Matches exported high-res PNG 1:1'}
+                      ? 'برآمد ہونے والی الٹرا ایچ ڈی 4K تصویر کے مطابق'
+                      : 'Exports independently at Ultra-HD 4K quality'}
                   </p>
                 </div>
               </div>
               <span className="noor-pill !text-[10px] font-semibold tabular-nums" dir="ltr">
-                {activeDim.width} × {activeDim.height}
+                {activeDim.exportWidth} × {activeDim.exportHeight} · 4K
               </span>
             </div>
 
             <CardStudioCanvasPreview payload={payload} aspectRatio={aspectRatio} />
 
-            {/* Action Buttons: Export PNG, Share, Print */}
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <button
-                type="button"
-                disabled={busyAction !== null}
-                onClick={() => void handleExportPng()}
-                className="noor-btn-primary !py-2.5 !text-xs disabled:opacity-60 sm:col-span-1"
-              >
-                <i
-                  className={
-                    busyAction === 'export'
-                      ? 'ri-loader-4-line animate-spin'
-                      : 'ri-download-2-line'
-                  }
-                />
-                <span>{isUrUi ? 'PNG محفوظ کریں' : 'Export PNG'}</span>
-              </button>
+            {/* Action Buttons: Independent Export, Share & Save to My Collection */}
+            <div className="mt-4 space-y-2">
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  disabled={busyAction !== null}
+                  onClick={() => setExportFormatOpen(true)}
+                  className="noor-btn-primary !py-2.5 !text-xs disabled:opacity-60"
+                >
+                  <i
+                    className={
+                      busyAction === 'export'
+                        ? 'ri-loader-4-line animate-spin'
+                        : 'ri-download-2-line'
+                    }
+                  />
+                  <span>{isUrUi ? 'محفوظ کریں (Export)' : 'Export'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={busyAction !== null}
+                  onClick={() => void handleShareCard()}
+                  className="noor-btn-ghost !py-2.5 !text-xs disabled:opacity-60"
+                >
+                  <i
+                    className={
+                      busyAction === 'share'
+                        ? 'ri-loader-4-line animate-spin'
+                        : 'ri-share-forward-line'
+                    }
+                  />
+                  <span>{isUrUi ? 'شیئر کریں' : 'Share'}</span>
+                </button>
+              </div>
 
               <button
                 type="button"
                 disabled={busyAction !== null}
-                onClick={() => void handleSharePng()}
-                className="noor-btn-ghost !py-2.5 !text-xs disabled:opacity-60"
+                onClick={() => void handleSaveToCollection()}
+                className="noor-btn-ghost flex w-full items-center justify-center gap-2 border border-primary/40 bg-primary/5 !py-2.5 !text-xs font-bold text-primary hover:bg-primary/10 disabled:opacity-60"
               >
                 <i
                   className={
-                    busyAction === 'share'
+                    busyAction === 'save'
                       ? 'ri-loader-4-line animate-spin'
-                      : 'ri-share-forward-line'
+                      : 'ri-folder-heart-line'
                   }
                 />
-                <span>{isUrUi ? 'شیئر کریں' : 'Share'}</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={busyAction !== null}
-                onClick={() => void handlePrintPng()}
-                className="noor-btn-ghost !py-2.5 !text-xs disabled:opacity-60"
-              >
-                <i
-                  className={
-                    busyAction === 'print'
-                      ? 'ri-loader-4-line animate-spin'
-                      : 'ri-printer-line'
-                  }
-                />
-                <span>{isUrUi ? 'پرنٹ کریں' : 'Print'}</span>
+                <span>
+                  {isUrUi
+                    ? 'میرے مجموعہ میں محفوظ کریں (Save to My Collection)'
+                    : 'Save to My Collection'}
+                </span>
               </button>
             </div>
+
+            {exportFeedback && (
+              <div
+                role="status"
+                className={`mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] font-medium ${
+                  exportFeedback.ok
+                    ? 'border-emerald-600/35 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300'
+                    : 'border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300'
+                }`}
+              >
+                <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                  <i
+                    className={`${
+                      exportFeedback.ok
+                        ? 'ri-checkbox-circle-line'
+                        : 'ri-error-warning-line'
+                    } shrink-0 text-sm`}
+                  />
+                  <span>{exportFeedback.message}</span>
+                </span>
+                {exportFeedback.canOpenSettings && (
+                  <button
+                    type="button"
+                    onClick={() => openAppPermissionSettings()}
+                    className="shrink-0 cursor-pointer rounded-lg border border-current/30 px-2.5 py-1 text-[10px] font-bold hover:bg-current/10"
+                  >
+                    {isUrUi ? 'سیٹنگز کھولیں' : 'Open Settings'}
+                  </button>
+                )}
+              </div>
+            )}
           </section>
         </div>
       </div>
+
+      {exportFormatOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[75] flex items-center justify-center bg-black/55 px-4 backdrop-blur-[2px]"
+            onClick={() => setExportFormatOpen(false)}
+            role="presentation"
+          >
+            <div
+              dir={dir}
+              role="dialog"
+              aria-modal="true"
+              aria-label={isUrUi ? 'تصویر کی فارمیٹ منتخب کریں' : 'Select Export Format'}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm animate-pop overflow-hidden rounded-card border border-border bg-card p-4 shadow-lift sm:p-5"
+            >
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="noor-title text-sm font-bold text-foreground">
+                    {isUrUi ? 'تصویر کی فارمیٹ منتخب کریں' : 'Export Image Format'}
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    {isUrUi
+                      ? 'منتخب فارمیٹ میں اعلیٰ معیار کی تصویر محفوظ کریں۔'
+                      : 'Choose format to save directly to your device.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setExportFormatOpen(false)}
+                  aria-label={isUrUi ? 'بند کریں' : 'Close'}
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-muted-foreground hover:text-foreground"
+                >
+                  <i className="ri-close-line text-base" />
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => void handleExportWithFormat('png')}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-primary/35 bg-surface/85 p-3 text-left transition-all hover:border-primary hover:bg-primary/5 rtl:text-right"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-xs font-extrabold text-primary">
+                      PNG
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-foreground">
+                        {isUrUi ? 'PNG (بغیر کمی اعلیٰ معیار)' : 'PNG — Lossless Quality'}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {isUrUi
+                          ? 'عربی رسم الخط اور باریک تفصیل کے لیے بہترین'
+                          : 'Sharpest Arabic typography & crisp borders'}
+                      </p>
+                    </div>
+                  </div>
+                  <i className="ri-download-2-line shrink-0 text-base text-primary" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => void handleExportWithFormat('jpeg')}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-border bg-surface/85 p-3 text-left transition-all hover:border-primary/60 hover:bg-primary/5 rtl:text-right"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-xs font-extrabold text-amber-800 dark:text-amber-300">
+                      JPG
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-foreground">
+                        {isUrUi ? 'JPEG (کم سائز اعلیٰ معیار)' : 'JPEG — Compact High Quality'}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {isUrUi
+                          ? 'گیلری اور میسجنگ کے لیے ہلکی فائل'
+                          : 'Smaller file size with full cream canvas'}
+                      </p>
+                    </div>
+                  </div>
+                  <i className="ri-download-2-line shrink-0 text-base text-primary" />
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {pickerModal === 'hadith' && (
         <HadithPickerModal

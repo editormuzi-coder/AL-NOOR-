@@ -164,6 +164,18 @@ const alarmComponents = [
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />`,
   },
+  {
+    check: '.fileprovider',
+    block: `        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="\${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>`,
+  },
 ];
 
 const missingComponents = alarmComponents
@@ -191,6 +203,43 @@ if (fs.existsSync(sourceAdhanMp3)) {
   console.log('[configure-android] Copied public/audio/adhan.mp3 -> res/raw/jamaat_azan_full.mp3.');
 } else {
   console.warn('[configure-android] Warning: public/audio/adhan.mp3 not found; native alarm audio missing.');
+}
+
+// Ensure FileProvider XML includes shared_cards cache path for native Card Studio image sharing
+const xmlResDir = path.join(androidDir, 'app', 'src', 'main', 'res', 'xml');
+const filePathsXmlPath = path.join(xmlResDir, 'file_paths.xml');
+fs.mkdirSync(xmlResDir, { recursive: true });
+if (fs.existsSync(filePathsXmlPath)) {
+  let filePathsXml = fs.readFileSync(filePathsXmlPath, 'utf8');
+  let changed = false;
+  if (!filePathsXml.includes('alnoor_shared_cache')) {
+    filePathsXml = filePathsXml.replace(
+      '</paths>',
+      '    <cache-path name="alnoor_shared_cache" path="shared_cards/" />\n</paths>'
+    );
+    changed = true;
+  }
+  if (!filePathsXml.includes('alnoor_ext_cache')) {
+    filePathsXml = filePathsXml.replace(
+      '</paths>',
+      '    <external-cache-path name="alnoor_ext_cache" path="shared_cards/" />\n</paths>'
+    );
+    changed = true;
+  }
+  if (changed) {
+    fs.writeFileSync(filePathsXmlPath, filePathsXml, 'utf8');
+    console.log('[configure-android] Updated res/xml/file_paths.xml with shared_cards cache paths.');
+  }
+} else {
+  const defaultFilePathsXml = `<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="my_images" path="Pictures" />
+    <cache-path name="alnoor_shared_cache" path="shared_cards/" />
+    <external-cache-path name="alnoor_ext_cache" path="shared_cards/" />
+</paths>
+`;
+  fs.writeFileSync(filePathsXmlPath, defaultFilePathsXml, 'utf8');
+  console.log('[configure-android] Created res/xml/file_paths.xml for FileProvider.');
 }
 
 function findMainActivity(dir) {
@@ -882,13 +931,16 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.print.PrintHelper;
+import androidx.core.content.FileProvider;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Locale;
+import java.util.UUID;
 import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity implements SensorEventListener {
@@ -963,6 +1015,19 @@ public class MainActivity extends BridgeActivity implements SensorEventListener 
                 boolean granted = hasNotificationPermissionInternal();
                 String status = getNotificationPermissionStatusInternal();
                 dispatchPermissionEvent("alnoor-notification-permission", granted, status);
+            }
+        );
+
+    private final ActivityResultLauncher<String[]> storagePermissionLauncher =
+        registerForActivityResult(
+            new ActivityResultContracts.RequestMultiplePermissions(),
+            result -> {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    markPermissionAsked(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                }
+                boolean granted = hasStoragePermissionInternal();
+                String status = getStoragePermissionStatusInternal();
+                dispatchPermissionEvent("alnoor-storage-permission", granted, status);
             }
         );
 
@@ -1087,6 +1152,18 @@ public class MainActivity extends BridgeActivity implements SensorEventListener 
             return getPermissionStatusInternal(Manifest.permission.POST_NOTIFICATIONS);
         }
         return "granted";
+    }
+
+    private boolean hasStoragePermissionInternal() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return true;
+        }
+        return hasPermissionInternal(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+    }
+
+    private String getStoragePermissionStatusInternal() {
+        if (hasStoragePermissionInternal()) return "granted";
+        return getPermissionStatusInternal(Manifest.permission.WRITE_EXTERNAL_STORAGE);
     }
 
     private void dispatchPermissionEvent(String eventName, boolean granted, String status) {
@@ -1748,46 +1825,127 @@ public class MainActivity extends BridgeActivity implements SensorEventListener 
             }
         }
 
-        // Card Studio Native Gallery Save & Print
+        // Storage permission (Android <= 9 / API <= 28; Android 10+ uses Scoped MediaStore)
         @JavascriptInterface
-        public boolean savePngToGallery(String base64DataUrl, String fileName) {
-            if (base64DataUrl == null || base64DataUrl.isEmpty()) return false;
+        public boolean hasStoragePermission() {
+            return hasStoragePermissionInternal();
+        }
+
+        @JavascriptInterface
+        public String getStoragePermissionStatus() {
+            return getStoragePermissionStatusInternal();
+        }
+
+        @JavascriptInterface
+        public void requestStoragePermission() {
+            runOnUiThread(() -> {
+                if (hasStoragePermissionInternal()) {
+                    dispatchPermissionEvent("alnoor-storage-permission", true, "granted");
+                    return;
+                }
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    storagePermissionLauncher.launch(new String[] {
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    });
+                } else {
+                    dispatchPermissionEvent("alnoor-storage-permission", true, "granted");
+                }
+            });
+        }
+
+        // Card Studio Native Gallery Save (PNG & JPEG) & Independent Share
+        @JavascriptInterface
+        public String saveImageToGalleryWithResult(String base64DataUrl, String fileName, String mimeType) {
+            JSONObject res = new JSONObject();
             try {
+                if (base64DataUrl == null || base64DataUrl.isEmpty()) {
+                    res.put("ok", false);
+                    res.put("code", "invalid_data");
+                    res.put("error", "Empty image payload");
+                    return res.toString();
+                }
+
+                String safeMime = "image/png";
+                String ext = ".png";
+                if (mimeType != null && (mimeType.equalsIgnoreCase("image/jpeg") || mimeType.equalsIgnoreCase("image/jpg"))) {
+                    safeMime = "image/jpeg";
+                    ext = ".jpg";
+                }
+
                 int comma = base64DataUrl.indexOf(',');
                 String pureBase64 = comma >= 0 ? base64DataUrl.substring(comma + 1) : base64DataUrl;
                 byte[] bytes = Base64.decode(pureBase64, Base64.DEFAULT);
-                if (bytes == null || bytes.length == 0) return false;
+                if (bytes == null || bytes.length == 0) {
+                    res.put("ok", false);
+                    res.put("code", "invalid_data");
+                    res.put("error", "Could not decode image bytes");
+                    return res.toString();
+                }
+
                 String safeName = (fileName == null || fileName.trim().isEmpty())
-                    ? ("alnoor-card-" + System.currentTimeMillis() + ".png")
-                    : fileName.trim();
+                    ? ("alnoor-card-" + System.currentTimeMillis() + ext)
+                    : fileName.trim().replaceAll("[^a-zA-Z0-9._-]", "_");
+                if (!safeName.toLowerCase(Locale.US).endsWith(".png")
+                    && !safeName.toLowerCase(Locale.US).endsWith(".jpg")
+                    && !safeName.toLowerCase(Locale.US).endsWith(".jpeg")) {
+                    safeName = safeName + ext;
+                }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     ContentValues values = new ContentValues();
                     values.put(MediaStore.Images.Media.DISPLAY_NAME, safeName);
-                    values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    values.put(MediaStore.Images.Media.MIME_TYPE, safeMime);
                     values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Al-Noor Cards");
                     values.put(MediaStore.Images.Media.IS_PENDING, 1);
 
                     ContentResolver resolver = getContentResolver();
                     Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
-                    if (uri == null) return false;
-                    try (OutputStream out = resolver.openOutputStream(uri)) {
-                        if (out == null) return false;
-                        out.write(bytes);
-                        out.flush();
+                    if (uri == null) {
+                        res.put("ok", false);
+                        res.put("code", "mediastore_insert_failed");
+                        res.put("error", "MediaStore did not allocate a Gallery entry");
+                        return res.toString();
                     }
-                    values.clear();
-                    values.put(MediaStore.Images.Media.IS_PENDING, 0);
-                    resolver.update(uri, values, null, null);
-                    return true;
+                    try {
+                        try (OutputStream out = resolver.openOutputStream(uri)) {
+                            if (out == null) {
+                                throw new IllegalStateException("Failed to open Gallery output stream");
+                            }
+                            out.write(bytes);
+                            out.flush();
+                        }
+                        values.clear();
+                        values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                        resolver.update(uri, values, null, null);
+                    } catch (Exception writeErr) {
+                        try {
+                            resolver.delete(uri, null, null);
+                        } catch (Exception ignored) {}
+                        res.put("ok", false);
+                        res.put("code", "write_failed");
+                        res.put("error", writeErr.getMessage() != null ? writeErr.getMessage() : "Failed writing image");
+                        return res.toString();
+                    }
+
+                    res.put("ok", true);
+                    res.put("fileName", safeName);
+                    res.put("folder", "Pictures/Al-Noor Cards");
+                    res.put("mimeType", safeMime);
+                    return res.toString();
                 } else {
-                    if (!hasPermissionInternal(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                        return false;
+                    if (!hasStoragePermissionInternal()) {
+                        res.put("ok", false);
+                        res.put("code", "permission_denied");
+                        res.put("error", "Storage permission is required to save to Gallery");
+                        return res.toString();
                     }
                     File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
                     File targetDir = new File(picturesDir, "Al-Noor Cards");
                     if (!targetDir.exists() && !targetDir.mkdirs()) {
-                        return false;
+                        res.put("ok", false);
+                        res.put("code", "mkdir_failed");
+                        res.put("error", "Unable to create Pictures/Al-Noor Cards directory");
+                        return res.toString();
                     }
                     File outFile = new File(targetDir, safeName);
                     try (FileOutputStream fos = new FileOutputStream(outFile)) {
@@ -1797,34 +1955,335 @@ public class MainActivity extends BridgeActivity implements SensorEventListener 
                     MediaScannerConnection.scanFile(
                         MainActivity.this,
                         new String[] { outFile.getAbsolutePath() },
-                        new String[] { "image/png" },
+                        new String[] { safeMime },
                         null
                     );
-                    return true;
+                    res.put("ok", true);
+                    res.put("fileName", safeName);
+                    res.put("folder", "Pictures/Al-Noor Cards");
+                    res.put("mimeType", safeMime);
+                    return res.toString();
                 }
+            } catch (Exception ex) {
+                try {
+                    res.put("ok", false);
+                    res.put("code", "exception");
+                    res.put("error", ex.getMessage() != null ? ex.getMessage() : "Gallery export failed");
+                } catch (Exception ignored) {}
+                return res.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public boolean saveImageToGallery(String base64DataUrl, String fileName, String mimeType) {
+            try {
+                String json = saveImageToGalleryWithResult(base64DataUrl, fileName, mimeType);
+                return new JSONObject(json).optBoolean("ok", false);
             } catch (Exception ignored) {
                 return false;
             }
         }
 
         @JavascriptInterface
-        public boolean printPngDataUrl(String base64DataUrl, String title) {
+        public boolean savePngToGallery(String base64DataUrl, String fileName) {
+            return saveImageToGallery(base64DataUrl, fileName, "image/png");
+        }
+
+        @JavascriptInterface
+        public boolean shareImageToChooser(String base64DataUrl, String fileName, String mimeType, String title) {
             if (base64DataUrl == null || base64DataUrl.isEmpty()) return false;
             try {
+                String safeMime = (mimeType != null && mimeType.equalsIgnoreCase("image/jpeg"))
+                    ? "image/jpeg"
+                    : "image/png";
+                String ext = "image/jpeg".equals(safeMime) ? ".jpg" : ".png";
                 int comma = base64DataUrl.indexOf(',');
                 String pureBase64 = comma >= 0 ? base64DataUrl.substring(comma + 1) : base64DataUrl;
                 byte[] bytes = Base64.decode(pureBase64, Base64.DEFAULT);
-                Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
-                if (bitmap == null) return false;
-                String jobName = (title == null || title.trim().isEmpty()) ? "Al-Noor Card" : title.trim();
-                runOnUiThread(() -> {
-                    PrintHelper helper = new PrintHelper(MainActivity.this);
-                    helper.setScaleMode(PrintHelper.SCALE_MODE_FIT);
-                    helper.printBitmap(jobName, bitmap);
-                });
+                if (bytes == null || bytes.length == 0) return false;
+
+                File cacheDir = new File(getCacheDir(), "shared_cards");
+                if (!cacheDir.exists() && !cacheDir.mkdirs()) return false;
+
+                // Prune older temporary shared cards (> 30 min)
+                File[] existingFiles = cacheDir.listFiles();
+                if (existingFiles != null) {
+                    long cutoff = System.currentTimeMillis() - 1800000L;
+                    for (File f : existingFiles) {
+                        if (f.lastModified() < cutoff) {
+                            f.delete();
+                        }
+                    }
+                }
+
+                String safeName = (fileName == null || fileName.trim().isEmpty())
+                    ? ("alnoor-share-" + System.currentTimeMillis() + ext)
+                    : fileName.trim().replaceAll("[^a-zA-Z0-9._-]", "_");
+                File shareFile = new File(cacheDir, safeName);
+                try (FileOutputStream fos = new FileOutputStream(shareFile)) {
+                    fos.write(bytes);
+                    fos.flush();
+                }
+
+                Uri contentUri = FileProvider.getUriForFile(
+                    MainActivity.this,
+                    getPackageName() + ".fileprovider",
+                    shareFile
+                );
+
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType(safeMime);
+                shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                if (title != null && !title.trim().isEmpty()) {
+                    shareIntent.putExtra(Intent.EXTRA_SUBJECT, title.trim());
+                }
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                Intent chooser = Intent.createChooser(shareIntent, title != null && !title.trim().isEmpty() ? title.trim() : "Share Islamic Card");
+                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                runOnUiThread(() -> startActivity(chooser));
                 return true;
             } catch (Exception ignored) {
                 return false;
+            }
+        }
+
+        @JavascriptInterface
+        public String beginTempImageUpload() {
+            try {
+                File tmpDir = new File(getCacheDir(), "export_tmp");
+                if (!tmpDir.exists() && !tmpDir.mkdirs()) return "";
+                File[] existing = tmpDir.listFiles();
+                if (existing != null) {
+                    long cutoff = System.currentTimeMillis() - 1800000L;
+                    for (File f : existing) {
+                        if (f.lastModified() < cutoff) f.delete();
+                    }
+                }
+                String uploadId = UUID.randomUUID().toString().replace("-", "");
+                File out = new File(tmpDir, uploadId + ".bin");
+                if (out.exists()) out.delete();
+                return uploadId;
+            } catch (Exception ignored) {
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public boolean appendTempImageChunk(String uploadId, String base64Chunk) {
+            if (uploadId == null || !uploadId.matches("[a-fA-F0-9]{16,64}") || base64Chunk == null) {
+                return false;
+            }
+            try {
+                File tmpDir = new File(getCacheDir(), "export_tmp");
+                if (!tmpDir.exists() && !tmpDir.mkdirs()) return false;
+                File outFile = new File(tmpDir, uploadId + ".bin");
+                byte[] chunkBytes = Base64.decode(base64Chunk, Base64.DEFAULT);
+                if (chunkBytes == null) return false;
+                try (FileOutputStream fos = new FileOutputStream(outFile, true)) {
+                    fos.write(chunkBytes);
+                    fos.flush();
+                }
+                return true;
+            } catch (Exception ignored) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void discardTempImageUpload(String uploadId) {
+            if (uploadId == null || !uploadId.matches("[a-fA-F0-9]{16,64}")) return;
+            try {
+                File tmpFile = new File(new File(getCacheDir(), "export_tmp"), uploadId + ".bin");
+                if (tmpFile.exists()) tmpFile.delete();
+            } catch (Exception ignored) {}
+        }
+
+        private String streamFileToGallery(File srcFile, String fileName, String mimeType) {
+            JSONObject res = new JSONObject();
+            try {
+                if (srcFile == null || !srcFile.exists() || srcFile.length() == 0) {
+                    res.put("ok", false);
+                    res.put("code", "invalid_data");
+                    res.put("error", "Empty image payload");
+                    return res.toString();
+                }
+
+                String safeMime = "image/png";
+                String ext = ".png";
+                if (mimeType != null && (mimeType.equalsIgnoreCase("image/jpeg") || mimeType.equalsIgnoreCase("image/jpg"))) {
+                    safeMime = "image/jpeg";
+                    ext = ".jpg";
+                }
+
+                String safeName = (fileName == null || fileName.trim().isEmpty())
+                    ? ("alnoor-card-" + System.currentTimeMillis() + ext)
+                    : fileName.trim().replaceAll("[^a-zA-Z0-9._-]", "_");
+                if (!safeName.toLowerCase(Locale.US).endsWith(".png")
+                    && !safeName.toLowerCase(Locale.US).endsWith(".jpg")
+                    && !safeName.toLowerCase(Locale.US).endsWith(".jpeg")) {
+                    safeName = safeName + ext;
+                }
+
+                byte[] buf = new byte[16384];
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Images.Media.DISPLAY_NAME, safeName);
+                    values.put(MediaStore.Images.Media.MIME_TYPE, safeMime);
+                    values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Al-Noor Cards");
+                    values.put(MediaStore.Images.Media.IS_PENDING, 1);
+
+                    ContentResolver resolver = getContentResolver();
+                    Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                    if (uri == null) {
+                        res.put("ok", false);
+                        res.put("code", "mediastore_insert_failed");
+                        res.put("error", "MediaStore did not allocate a Gallery entry");
+                        return res.toString();
+                    }
+                    try {
+                        try (InputStream in = new FileInputStream(srcFile);
+                             OutputStream out = resolver.openOutputStream(uri)) {
+                            if (out == null) {
+                                throw new IllegalStateException("Failed to open Gallery output stream");
+                            }
+                            int read;
+                            while ((read = in.read(buf)) != -1) {
+                                out.write(buf, 0, read);
+                            }
+                            out.flush();
+                        }
+                        values.clear();
+                        values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                        resolver.update(uri, values, null, null);
+                    } catch (Exception writeErr) {
+                        try {
+                            resolver.delete(uri, null, null);
+                        } catch (Exception ignored) {}
+                        res.put("ok", false);
+                        res.put("code", "write_failed");
+                        res.put("error", writeErr.getMessage() != null ? writeErr.getMessage() : "Failed writing image");
+                        return res.toString();
+                    }
+                } else {
+                    if (!hasStoragePermissionInternal()) {
+                        res.put("ok", false);
+                        res.put("code", "permission_denied");
+                        res.put("error", "Storage permission is required to save to Gallery");
+                        return res.toString();
+                    }
+                    File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+                    File targetDir = new File(picturesDir, "Al-Noor Cards");
+                    if (!targetDir.exists() && !targetDir.mkdirs()) {
+                        res.put("ok", false);
+                        res.put("code", "mkdir_failed");
+                        res.put("error", "Unable to create Pictures/Al-Noor Cards directory");
+                        return res.toString();
+                    }
+                    File outFile = new File(targetDir, safeName);
+                    try (InputStream in = new FileInputStream(srcFile);
+                         FileOutputStream fos = new FileOutputStream(outFile)) {
+                        int read;
+                        while ((read = in.read(buf)) != -1) {
+                            fos.write(buf, 0, read);
+                        }
+                        fos.flush();
+                    }
+                    MediaScannerConnection.scanFile(
+                        MainActivity.this,
+                        new String[] { outFile.getAbsolutePath() },
+                        new String[] { safeMime },
+                        null
+                    );
+                }
+
+                res.put("ok", true);
+                res.put("fileName", safeName);
+                res.put("folder", "Pictures/Al-Noor Cards");
+                res.put("mimeType", safeMime);
+                return res.toString();
+            } catch (Exception ex) {
+                try {
+                    res.put("ok", false);
+                    res.put("code", "exception");
+                    res.put("error", ex.getMessage() != null ? ex.getMessage() : "Gallery export failed");
+                } catch (Exception ignored) {}
+                return res.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public String commitTempImageToGallery(String uploadId, String fileName, String mimeType) {
+            if (uploadId == null || !uploadId.matches("[a-fA-F0-9]{16,64}")) {
+                return "{\"ok\":false,\"code\":\"invalid_upload\",\"error\":\"Invalid upload session\"}";
+            }
+            File srcFile = new File(new File(getCacheDir(), "export_tmp"), uploadId + ".bin");
+            try {
+                return streamFileToGallery(srcFile, fileName, mimeType);
+            } finally {
+                try {
+                    if (srcFile.exists()) srcFile.delete();
+                } catch (Exception ignored) {}
+            }
+        }
+
+        @JavascriptInterface
+        public boolean commitTempImageToShare(String uploadId, String fileName, String mimeType, String title) {
+            if (uploadId == null || !uploadId.matches("[a-fA-F0-9]{16,64}")) return false;
+            File srcFile = new File(new File(getCacheDir(), "export_tmp"), uploadId + ".bin");
+            try {
+                if (!srcFile.exists() || srcFile.length() == 0) return false;
+                String safeMime = (mimeType != null && mimeType.equalsIgnoreCase("image/jpeg"))
+                    ? "image/jpeg"
+                    : "image/png";
+                String ext = "image/jpeg".equals(safeMime) ? ".jpg" : ".png";
+
+                File cacheDir = new File(getCacheDir(), "shared_cards");
+                if (!cacheDir.exists() && !cacheDir.mkdirs()) return false;
+                File[] existingFiles = cacheDir.listFiles();
+                if (existingFiles != null) {
+                    long cutoff = System.currentTimeMillis() - 1800000L;
+                    for (File f : existingFiles) {
+                        if (f.lastModified() < cutoff) f.delete();
+                    }
+                }
+
+                String safeName = (fileName == null || fileName.trim().isEmpty())
+                    ? ("alnoor-share-" + System.currentTimeMillis() + ext)
+                    : fileName.trim().replaceAll("[^a-zA-Z0-9._-]", "_");
+                File shareFile = new File(cacheDir, safeName);
+                byte[] buf = new byte[16384];
+                try (InputStream in = new FileInputStream(srcFile);
+                     FileOutputStream fos = new FileOutputStream(shareFile)) {
+                    int read;
+                    while ((read = in.read(buf)) != -1) {
+                        fos.write(buf, 0, read);
+                    }
+                    fos.flush();
+                }
+
+                Uri contentUri = FileProvider.getUriForFile(
+                    MainActivity.this,
+                    getPackageName() + ".fileprovider",
+                    shareFile
+                );
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType(safeMime);
+                shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                if (title != null && !title.trim().isEmpty()) {
+                    shareIntent.putExtra(Intent.EXTRA_SUBJECT, title.trim());
+                }
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Intent chooser = Intent.createChooser(shareIntent, title != null && !title.trim().isEmpty() ? title.trim() : "Share Islamic Card");
+                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                runOnUiThread(() -> startActivity(chooser));
+                return true;
+            } catch (Exception ignored) {
+                return false;
+            } finally {
+                try {
+                    if (srcFile.exists()) srcFile.delete();
+                } catch (Exception ignored) {}
             }
         }
 

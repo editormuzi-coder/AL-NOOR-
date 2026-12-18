@@ -144,6 +144,16 @@ export const DEFAULT_COLLECTION_SPECS: Array<{
     defaultKinds: ['note'],
     sortOrder: 9,
   },
+  {
+    id: 'col-created-cards',
+    name: 'My Created Cards',
+    nameUr: 'میرے تیار کردہ کارڈز',
+    description: 'Ultra-HD Quran, Hadith & Dua cards saved from Islamic Card Studio',
+    icon: 'ri-gallery-line',
+    tone: 'primary',
+    defaultKinds: ['card'],
+    sortOrder: 10,
+  },
 ];
 
 export const COLLECTION_ICON_CHOICES = [
@@ -239,6 +249,7 @@ export function getKindLabel(
     learning: { en: 'Visual Guide', ur: 'بصری رہنمائی' },
     visual: { en: 'Visual Guide', ur: 'بصری رہنمائی' },
     ai: { en: 'AI Assistant', ur: 'اے آئی اسسٹنٹ' },
+    card: { en: 'Created Card', ur: 'تیار کردہ کارڈ' },
     note: { en: 'Personal Note', ur: 'ذاتی نوٹ' },
   };
   return lang === 'ur' ? map[kind].ur : map[kind].en;
@@ -302,6 +313,7 @@ export function canonicalKeyFromLegacyBookmark(b: LegacyBookmarkItem): {
   else if (rawKind === 'visual') kind = 'visual';
   else if (rawKind === 'learning') kind = 'learning';
   else if (rawKind === 'ai') kind = 'ai';
+  else if (rawKind === 'card') kind = 'card';
   else if (rawKind === 'note') kind = 'note';
 
   if (kind === 'ayah') {
@@ -716,7 +728,7 @@ export function saveOrUpdateItemInDb(
   const nextItems = [...db.items];
   if (created) {
     item = {
-      id: createId('itm'),
+      id: input.preferredId || createId('itm'),
       ...draft,
       savedAt: now,
       updatedAt: now,

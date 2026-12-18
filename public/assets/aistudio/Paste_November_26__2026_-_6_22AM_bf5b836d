@@ -1,0 +1,1004 @@
+MASTER DEVELOPMENT PROMPT
+
+AL-NOOR: COMPLETE AI TAJWEED LEARNING, PRACTICE & RECITATION ANALYSIS SYSTEM
+
+PROJECT OBJECTIVE
+
+I want you to transform the existing AI Tajweed Checker inside my Al-Noor Islamic Companion application into a complete, professionally developed AI-powered Quran Tajweed Learning and Recitation Assessment System.
+
+This is not a request for a minor UI update or a simple microphone fix.
+
+I want a complete educational system where users can learn Tajweed from the beginning, attend structured in-app lessons, listen to correct pronunciation, practise Quranic recitation, save recordings, and receive detailed AI-based Tajweed assessments.
+
+The entire learning experience must be available INSIDE Al-Noor.
+
+Do not redirect users to external websites, YouTube, external courses or other applications to complete their learning.
+
+Build the actual educational content, lesson structure, audio experience, practice functionality and assessment system inside the existing application.
+
+IMPORTANT: Before making any changes, inspect the complete existing AI Tajweed Checker implementation, its components, data structures, audio recording functionality and application architecture.
+
+Preserve all existing working functionality and reuse existing components wherever appropriate.
+
+---
+
+PART 1: COMPLETE REORGANIZATION OF THE AI TAJWEED SECTION
+
+The existing interface currently contains options such as:
+
+- Choose Ayat
+- Self Test
+- Word-by-Word Feedback
+- Applicable Tajweed Rules in This Verse
+
+I want this section properly reorganized.
+
+Main section title
+
+LEARN TAJWEED
+
+This should become the primary heading of the entire feature.
+
+Under this heading, create three main functional sections:
+
+1. Learn Tajweed
+
+A complete structured Tajweed learning academy containing multiple courses, modules, lectures, demonstrations, examples, exercises and progress tracking.
+
+2. Choose Ayat
+
+Allow users to select a Quranic Surah and Ayah and practise reciting that specific verse.
+
+3. Self Test / Recitation Assessment
+
+Allow users to record their Quran recitation, save their audio and submit individual recordings for actual AI Tajweed analysis.
+
+These three sections must be clearly separated and easy to navigate.
+
+Do not remove the existing Quranic verse selection functionality.
+
+The new Learn Tajweed section must become the main educational area, while Choose Ayat and Self Test remain practical assessment tools.
+
+---
+
+PART 2: BUILD A COMPLETE TAJWEED LEARNING ACADEMY
+
+This is the most important new addition.
+
+I want a complete Tajweed course, not just a collection of short rule descriptions.
+
+Build a structured, multi-level learning system containing:
+
+- Beginner Level
+- Intermediate Level
+- Advanced Level
+- Practical Quran Recitation Level
+- Final Assessment
+
+Each level must contain properly organized modules, and every module must contain multiple lessons.
+
+The course must teach Tajweed systematically, starting from the foundations and progressing towards advanced practical recitation.
+
+MODULE 1: INTRODUCTION TO TAJWEED
+
+Create detailed lessons covering:
+
+1. What is Tajweed?
+2. Meaning and importance of Tajweed.
+3. Purpose of learning Tajweed.
+4. Importance of correct Quranic pronunciation.
+5. Common mistakes in Quran recitation.
+6. Major and minor recitation errors (Lahn Jali and Lahn Khafi).
+7. Basic terminology used in Tajweed.
+8. Introduction to Quranic recitation and the selected Riwayah.
+
+Include examples, explanations, audio demonstrations and practice exercises.
+
+MODULE 2: ARABIC LETTERS AND THEIR PRONUNCIATION
+
+Teach the Arabic alphabet and its correct pronunciation.
+
+Include:
+
+- All Arabic letters.
+- Correct pronunciation of each letter.
+- Differences between similar-sounding letters.
+- Correct articulation.
+- Short vowels (Harakat).
+- Fathah, Kasrah and Dammah.
+- Tanween.
+- Sukoon.
+- Shaddah.
+- Madd letters.
+- Correct pronunciation of connected letters.
+
+Each letter must have:
+
+1. Large Arabic letter display.
+2. Correct pronunciation explanation.
+3. Audio demonstration.
+4. Mouth and tongue positioning guidance.
+5. Common pronunciation mistakes.
+6. Practice exercises.
+7. A short assessment.
+
+MODULE 3: MAKHARIJ AL-HUROOF
+
+Provide a complete course on the articulation points of Arabic letters.
+
+Cover the five major articulation regions:
+
+1. Al-Jawf.
+2. Al-Halq.
+3. Al-Lisan.
+4. Ash-Shafatan.
+5. Al-Khayshum.
+
+Teach the detailed articulation points, including the commonly taught seventeen makharij.
+
+For every articulation point, provide:
+
+- Relevant Arabic letters.
+- Exact articulation explanation.
+- Tongue, lips or throat positioning where relevant.
+- Audio examples.
+- Visual educational diagrams.
+- Common pronunciation errors.
+- Practice words and Quranic examples.
+
+Make the difference between letters such as the following especially clear:
+
+- س and ص
+- ت and ط
+- ذ and ز
+- ح and ه
+- ع and ء
+- ق and ك
+- ض and ظ
+
+Do not use misleading pronunciation descriptions.
+
+MODULE 4: SIFAAT AL-HUROOF
+
+Teach the characteristics of Arabic letters in detail.
+
+Include the opposing characteristics:
+
+- Hams and Jahr.
+- Shiddah and Rikhwah, including Tawassut.
+- Isti'la and Istifal.
+- Itbaq and Infitah.
+- Idhlaq and Ismat.
+
+Also teach the non-opposing characteristics where applicable:
+
+- Qalqalah.
+- Safir.
+- Leen.
+- Inhiraf.
+- Takrir.
+- Tafashshi.
+- Istitalah.
+- Ghunnah.
+
+For every Sifah:
+
+- Explain its meaning.
+- Identify the relevant letters.
+- Explain how it affects pronunciation.
+- Provide audio demonstrations.
+- Show Quranic examples.
+- Include exercises to distinguish similar sounds.
+
+MODULE 5: NOON SAKINAH AND TANWEEN
+
+Build individual detailed lessons for:
+
+1. Izhar Halqi.
+2. Idgham with Ghunnah.
+3. Idgham without Ghunnah.
+4. Iqlab.
+5. Ikhfa Haqiqi.
+
+Explain:
+
+- The conditions for each rule.
+- The relevant letters.
+- When the rule applies.
+- How to pronounce it.
+- When Ghunnah is required.
+- Quranic examples.
+- Common mistakes.
+
+Include interactive examples where users can tap individual Arabic words and hear their correct pronunciation.
+
+MODULE 6: MEEM SAKINAH
+
+Teach:
+
+1. Ikhfa Shafawi.
+2. Idgham Shafawi.
+3. Izhar Shafawi.
+
+Include detailed rules, examples, audio and exercises.
+
+MODULE 7: GHUNNAH
+
+Create a dedicated detailed Ghunnah course.
+
+Teach:
+
+- What Ghunnah is.
+- Correct nasal articulation.
+- Noon Mushaddad.
+- Meem Mushaddad.
+- Ghunnah in Idgham.
+- Ghunnah in Ikhfa.
+- Ghunnah in Iqlab.
+- Applicable duration and pronunciation distinctions.
+
+Provide separate audio demonstrations and practice exercises.
+
+Do not apply Ghunnah indiscriminately to every Noon or Meem.
+
+MODULE 8: QALQALAH
+
+Teach:
+
+- Qalqalah letters.
+- Qalqalah Sughra.
+- Qalqalah Kubra.
+- Qalqalah Akbar, where applicable in the selected teaching classification.
+- Correct articulation and echo characteristics.
+- Differences between stopping and continuing.
+- Quranic examples.
+
+Provide audio demonstrations and interactive exercises.
+
+MODULE 9: RULES OF MADD
+
+Create a comprehensive Madd learning module.
+
+Cover:
+
+- Madd Asli / Tabee'i.
+- Madd Far'i.
+- Madd Muttasil.
+- Madd Munfasil.
+- Madd Lazim.
+- Madd Aarid Lis-Sukoon.
+- Madd Leen.
+- Madd Badal.
+- Other applicable Madd categories.
+
+For each type:
+
+- Explain its definition.
+- Explain its conditions.
+- Show the applicable Quranic examples.
+- Explain the correct duration.
+- Provide audio demonstrations.
+- Allow users to practise identifying the rule.
+
+Important: Do not assign one universal Madd duration to every situation. Follow the selected Riwayah and the applicable recitation method.
+
+MODULE 10: TAFKHEEM AND TARQEEQ
+
+Teach:
+
+- Heavy letters.
+- Light letters.
+- Isti'la letters.
+- Tafkheem.
+- Tarqeeq.
+- Rules of Raa.
+- Rules of Laam.
+- The Laam in the name of Allah.
+- Situations where pronunciation changes according to surrounding vowels and context.
+
+Include clear audio comparisons.
+
+MODULE 11: SPECIAL PRONUNCIATION RULES
+
+Cover:
+
+- Hamzatul Wasl.
+- Hamzatul Qat'.
+- Rules of Alif.
+- Sun letters.
+- Moon letters.
+- Noon and Meem Mushaddad.
+- Relevant special cases of connected pronunciation.
+- Applicable recitation-specific rules.
+
+MODULE 12: WAQF AND IBTIDA
+
+Create detailed lessons on:
+
+- Meaning of Waqf.
+- Meaning of Ibtida.
+- Quranic stopping signs.
+- Where stopping is appropriate.
+- Where continuing is appropriate.
+- Where restarting is appropriate.
+- Waqf according to the final letter.
+- Madd when stopping.
+- Practical examples from the Quran.
+
+Include the actual Quranic symbols and explain their meanings.
+
+MODULE 13: PRACTICAL QURAN RECITATION
+
+After teaching the individual rules, combine them in actual Quranic recitation.
+
+Create practical lessons using selected Surahs and verses.
+
+For each lesson:
+
+1. Display the complete Arabic verse.
+2. Identify the Tajweed rules appearing in that verse.
+3. Highlight the applicable letters and words.
+4. Explain how each rule is applied.
+5. Provide verified reference recitation audio.
+6. Allow the user to listen.
+7. Allow the user to practise.
+8. Provide a self-assessment.
+
+MODULE 14: ADVANCED REVISION AND FINAL ASSESSMENT
+
+Create revision classes covering the complete syllabus.
+
+Include:
+
+- Rule identification tests.
+- Arabic letter pronunciation tests.
+- Makharij tests.
+- Sifaat tests.
+- Madd identification.
+- Noon and Meem Sakinah tests.
+- Ghunnah tests.
+- Qalqalah tests.
+- Waqf tests.
+- Complete Surah recitation assessments.
+
+The final assessment should evaluate both theoretical knowledge and practical recitation.
+
+Do not issue an official religious qualification or Ijazah based solely on automated AI assessment.
+
+---
+
+PART 3: COMPLETE LECTURE SYSTEM
+
+The Learn Tajweed section must operate like a proper educational academy.
+
+Every lesson must open inside the Al-Noor application.
+
+Every lecture must contain:
+
+1. Lecture title.
+2. Module and lesson number.
+3. Learning objectives.
+4. Detailed explanation.
+5. Arabic examples.
+6. Relevant Quranic references.
+7. Correct pronunciation demonstrations.
+8. Audio listening control.
+9. Visual educational diagrams where useful.
+10. Common mistakes.
+11. Practical exercises.
+12. Short lesson quiz.
+13. Mark as Completed option.
+14. Next Lesson button.
+15. Previous Lesson button.
+
+Audio learning functionality
+
+Every important rule and Arabic pronunciation must have a genuine audio demonstration.
+
+Users should be able to:
+
+- Play audio.
+- Pause audio.
+- Resume audio.
+- Replay audio.
+- Adjust playback speed where supported.
+- Listen to individual Arabic letters.
+- Listen to individual words.
+- Listen to complete Quranic examples.
+
+Use verified and appropriately licensed Quranic recitation audio.
+
+For pronunciation demonstrations, use properly reviewed teaching recordings.
+
+Do not create fake audio players or buttons that do nothing.
+
+Lecture content
+
+Write the actual educational content for every lesson.
+
+Do not create empty lecture cards containing only titles.
+
+Do not use repetitive placeholder descriptions such as "Learn this rule here."
+
+Every lesson must have its own explanation, examples, audio and exercises.
+
+Create a reusable structured lesson-content system so additional lessons can be added without rebuilding the entire application.
+
+---
+
+PART 4: ADD COMPLETE LEARNING PROGRESS TRACKING
+
+Create a proper learning progress system.
+
+Display:
+
+- Current learning level.
+- Completed modules.
+- Completed lessons.
+- Total lessons.
+- Overall course progress.
+- Quiz results.
+- Topics requiring revision.
+- Recently studied lessons.
+- Continue Learning button.
+
+Save the user's progress so that when they reopen the application, they can continue from the last completed lesson.
+
+Add a bookmark feature for important Tajweed rules and lessons.
+
+Add a revision section where users can revisit previously completed lessons.
+
+---
+
+PART 5: FIX AND REBUILD THE RECITATION RECORDING EXPERIENCE
+
+The current recording feature is incomplete.
+
+Currently, audio recording is possible, but the interface does not properly manage recordings or provide the requested analysis workflow.
+
+Completely improve the existing recording interaction without unnecessarily changing the overall Al-Noor design.
+
+A. Recording workflow
+
+When the user selects an Ayah and presses Start Recitation:
+
+1. Request microphone permission if required.
+2. Activate the actual microphone.
+3. Display a recording indicator.
+4. Show the recording duration.
+5. Provide Pause, Resume and Stop controls.
+6. Capture the actual audio.
+7. Preserve the complete recording.
+8. Save the recording in the user's recording list.
+
+Do not immediately display static Word-by-Word Feedback before an actual recording has been analyzed.
+
+B. RECORDING LIBRARY
+
+After the user finishes recording, display a proper recording card directly below the recording section.
+
+Each recording card must include:
+
+- Recording name.
+- Surah name.
+- Ayah number or verse range.
+- Recording date.
+- Recording duration.
+- Audio playback control.
+- Analyze button.
+- Three-dot options menu.
+
+Example layout:
+
+Recording: Surah Al-Ikhlas – Ayah 1
+
+[Audio Player] [Analyze]
+
+[Three-dot menu]
+
+C. THREE-DOT MENU
+
+When the user presses the three-dot menu, show exactly these two main actions:
+
+1. Download Audio
+
+Allow the user to download their actual recorded audio file to their device.
+
+Use a supported audio format such as WebM, M4A or WAV depending on the recording pipeline.
+
+Preserve the actual audio data.
+
+2. Delete Recording
+
+Allow the user to delete the selected recording.
+
+Ask for confirmation before deletion.
+
+Delete the corresponding audio file and its associated metadata where applicable.
+
+Do not accidentally delete other recordings.
+
+D. MULTIPLE RECORDINGS
+
+Allow users to create and store multiple recordings.
+
+Every recording must be independently manageable.
+
+Users must be able to:
+
+- Play any saved recording.
+- Download any saved recording.
+- Delete any saved recording.
+- Analyze any saved recording.
+- Record the same Ayah again.
+- Compare previous and new attempts.
+
+Do not automatically overwrite previous recordings.
+
+E. RECORDING STORAGE
+
+Use an appropriate persistent storage mechanism.
+
+If the application uses a backend, store recordings securely using the existing storage architecture.
+
+If local browser storage is used, select a suitable persistent audio storage solution such as IndexedDB rather than relying on temporary component state or short-lived Blob URLs.
+
+Recreate valid audio playback URLs when necessary.
+
+Handle upload limits, unsupported formats, interrupted uploads and storage failures.
+
+Never show a recording as successfully saved unless its audio data is actually preserved.
+
+---
+
+PART 6: REAL AI TAJWEED ANALYSIS
+
+The Analyze button must perform actual audio-based analysis.
+
+It must not simply display predefined feedback.
+
+When a user presses Analyze on a saved recording:
+
+1. Retrieve that exact audio file.
+2. Identify its selected Surah and Ayah.
+3. Process the actual audio.
+4. Compare the recitation with the correct Quranic text.
+5. Align the recitation with individual words and letters where technically supported.
+6. Evaluate the applicable Tajweed rules.
+7. Generate detailed feedback.
+8. Save the assessment against that specific recording.
+
+IMPORTANT: DO NOT USE SPEECH-TO-TEXT AS THE ONLY EVALUATION METHOD
+
+Speech recognition can help with verse alignment, but it cannot independently establish correct Tajweed.
+
+The evaluation must consider actual pronunciation and audio characteristics.
+
+Implement an audio-capable model or specialized phonetic analysis service.
+
+Analyze:
+
+- Letter articulation.
+- Makharij.
+- Sifaat.
+- Correct letter distinction.
+- Ghunnah.
+- Madd duration.
+- Qalqalah.
+- Tafkheem.
+- Tarqeeq.
+- Noon Sakinah and Tanween.
+- Meem Sakinah.
+- Waqf and Ibtida where the recording provides enough context.
+
+Only evaluate rules that apply to the selected verse and recitation tradition.
+
+Word-by-word analysis
+
+After analysis, display the selected Quranic verse.
+
+Highlight individual words:
+
+- Green: Correctly recited with sufficient evidence.
+- Red: Confirmed pronunciation or Tajweed mistake.
+- Yellow: Uncertain result that needs another attempt or human review.
+
+When a word is selected, display:
+
+1. Arabic word.
+2. Relevant letter.
+3. Applicable Tajweed rule.
+4. Actual detected issue.
+5. Correct pronunciation guidance.
+6. Correct reference audio.
+7. Practice Again option.
+
+Example feedback
+
+If Ghunnah is required but the detected recitation does not sufficiently demonstrate it, explain the relevant issue.
+
+If a Madd requires a particular duration, explain the applicable duration according to the selected recitation method.
+
+If a letter requires Tafkheem, explain how the user should improve its pronunciation.
+
+These are examples of feedback categories, not predefined mistakes.
+
+The AI must determine whether the rule actually applies before generating feedback.
+
+Analysis reliability
+
+Implement confidence-based evaluation.
+
+Never:
+
+- Invent Tajweed mistakes.
+- Mark an incorrect recitation as correct simply because the expected Arabic text was recognized.
+- Confuse a different natural voice with incorrect pronunciation.
+- Penalize recording quality as a pronunciation error.
+- Give unsupported numerical scores.
+- Claim 100% Tajweed accuracy.
+
+If the AI cannot reliably evaluate a word, mark it uncertain.
+
+Distinguish actual recitation errors from possible microphone or recording problems.
+
+Provide a clear message when a qualified human teacher should verify the result.
+
+---
+
+PART 7: COMPLETE AI LEARNING ASSISTANT
+
+Add an intelligent learning assistant inside the Learn Tajweed section.
+
+The user should be able to ask questions about the lesson currently being studied.
+
+Examples:
+
+- Why is this letter pronounced heavily?
+- Why is Ghunnah applied here?
+- What is the difference between Ikhfa and Idgham?
+- How many counts are required for this Madd?
+- Why is this letter pronounced differently in this word?
+
+The assistant should:
+
+1. Answer according to verified Tajweed rules.
+2. Explain difficult topics in simple language.
+3. Provide relevant Quranic examples.
+4. Refer to the current lesson.
+5. Avoid inventing religious rulings.
+6. Clearly identify differences between recognized teaching traditions when relevant.
+
+Support the application's existing language settings.
+
+---
+
+PART 8: QUIZZES AND INTERACTIVE EXERCISES
+
+Every learning module must contain interactive exercises.
+
+Include the following question types:
+
+- Multiple choice.
+- Identify the Tajweed rule.
+- Select the correct Arabic letter.
+- Identify the Makharij.
+- Match a letter with its Sifah.
+- Identify Madd types.
+- Identify Ghunnah.
+- Find the applicable rule in a Quranic word.
+- Listen to audio and identify the rule.
+- Correct pronunciation selection.
+
+After every answer:
+
+- Show whether the answer is correct.
+- Explain why.
+- Show the correct answer.
+- Allow the user to review the relevant lesson.
+
+Create module completion tests and a comprehensive final theory test.
+
+Use a proper question bank with verified answers, not random AI-generated religious explanations.
+
+---
+
+PART 9: VISUAL LEARNING EXPERIENCE
+
+Make Tajweed easy to understand visually.
+
+Where educationally appropriate, include:
+
+- Arabic articulation diagrams.
+- Tongue-position illustrations.
+- Mouth-position illustrations.
+- Letter comparison charts.
+- Color-coded Tajweed examples.
+- Madd duration comparison.
+- Ghunnah demonstrations.
+- Waqf symbol explanations.
+- Step-by-step pronunciation guidance.
+
+Use original educational diagrams or appropriately licensed educational assets.
+
+Do not sacrifice Arabic text readability.
+
+Ensure that Arabic letters, Harakat, Shaddah, Sukoon and Quranic symbols render correctly.
+
+Use the existing Al-Noor Arabic typography and preserve Quranic text integrity.
+
+---
+
+PART 10: AUTHENTIC REFERENCES AND CONTENT VERIFICATION
+
+Use the following references as the foundation for building and verifying the curriculum.
+
+Reference 1: Online Quran – Tajweed Rules
+
+https://onlinequran.me/tajweed-rules
+
+Use its structured Tajweed explanations, Quranic examples and scholarly-reviewed educational material as a reference.
+
+Reference 2: ZEF – Basic Tajweed Course
+
+https://zef.org.pk/trainings/languages/basic-tajweed
+
+Use its structured teaching sequence, including Makharij, Sifaat, Noon Sakinah, Meem Sakinah, Ghunnah, Qalqalah, Madd, Raa and Laam.
+
+Reference 3: Tajweed for Beginners
+
+https://static1.squarespace.com/static/634c022ce68be653dc7faf17/t/66f918ace4c62820875b4f32/1727600823034/Tajweed%2Bfor%2BBeginners.pdf
+
+Use its broad curriculum structure covering pronunciation, articulation, Sifaat, Madd, Waqf and related rules.
+
+Reference 4: Tajwid – A Guide to Quranic Recitation
+
+https://imam-us.org/wp-content/uploads/2020/12/Tajwid-A-Guide-to-Quranic-Recitation-Published-by-IMAM.pdf
+
+Use as an additional reference while checking the applicable teaching tradition and scholarly differences.
+
+Content accuracy requirements
+
+- Cross-check Tajweed rules using reliable educational references.
+- Have lesson content reviewed against qualified Tajweed teaching material.
+- Do not invent Quranic examples.
+- Do not invent hadith references.
+- Do not mix different Qira'at or Riwayat without clearly explaining the distinction.
+- Match the course to the recitation tradition used by the existing Quran library.
+- If the application uses Hafs 'an Asim, ensure all applicable examples and demonstrations follow that Riwayah.
+- If the current Quran source uses another Riwayah, follow that source instead.
+- Respect the existing Indo-Pak Quran script where applicable.
+
+The external references are for development and verification only.
+
+The user-facing course must contain the actual lessons, explanations, exercises and audio inside Al-Noor. Do not merely display these external URLs as course content.
+
+Respect copyright and licensing. Create original educational explanations rather than copying complete copyrighted books or courses.
+
+---
+
+PART 11: USER EXPERIENCE AND INTERFACE REQUIREMENTS
+
+Maintain the existing Al-Noor visual identity.
+
+Use the existing:
+
+- Color palette.
+- Theme system.
+- Typography.
+- Card styling.
+- Navigation.
+- Button styling.
+- Spacing system.
+- Responsive design.
+
+Improve the organization of the Tajweed section without redesigning the rest of the application.
+
+The interface should be:
+
+- Clean.
+- Professional.
+- Easy to navigate.
+- Educational.
+- Mobile-friendly.
+- Consistent with existing Al-Noor components.
+
+Make sure the bottom navigation does not cover important content.
+
+Ensure all buttons, audio controls, lesson cards, menus and navigation elements actually work.
+
+Remove the current static or misleading Word-by-Word Feedback and Applicable Tajweed Rules content from the initial recording screen.
+
+These sections should display dynamic information only when relevant.
+
+For example:
+
+- Before recording: show the recording interface.
+- After recording: show the saved audio card.
+- After analysis: show actual word-by-word feedback and applicable rules.
+- During learning: show the relevant lesson's educational material.
+
+Do not display predefined analysis results before a real analysis has taken place.
+
+---
+
+PART 12: TECHNICAL ARCHITECTURE AND IMPLEMENTATION
+
+Before development, inspect the existing codebase.
+
+Identify:
+
+- Current frontend framework.
+- Existing component architecture.
+- Database.
+- Backend.
+- Audio recording implementation.
+- AI model integration.
+- Current Quran data source.
+- Current audio storage.
+- Existing authentication and user data structure.
+
+Build this feature using the existing application architecture wherever possible.
+
+Create reusable components and structured data models for:
+
+1. Tajweed courses.
+2. Modules.
+3. Lessons.
+4. Lesson content.
+5. Audio demonstrations.
+6. Exercises.
+7. Quizzes.
+8. User progress.
+9. Recordings.
+10. AI assessments.
+11. Word-level feedback.
+12. Bookmarks.
+
+Use secure backend processing for audio analysis.
+
+Do not expose secret API keys in frontend code.
+
+Do not use fake API responses, hardcoded scores, placeholder recordings or simulated AI results.
+
+If the selected AI model cannot analyze the required phonetic details, integrate an appropriate specialized service or clearly distinguish the analysis capabilities that are genuinely supported.
+
+Handle API failures, network interruptions, recording errors and unavailable services gracefully.
+
+---
+
+PART 13: COMPLETE TESTING AND ACCEPTANCE CRITERIA
+
+Do not declare this task complete until the following workflows have been tested.
+
+LEARN TAJWEED
+
+- Open Learn Tajweed.
+- View all course levels.
+- Open every module.
+- Open individual lectures.
+- Read complete lesson content.
+- Play audio demonstrations.
+- Complete exercises.
+- Take quizzes.
+- Save learning progress.
+- Resume the course.
+
+RECORDING SYSTEM
+
+- Open Choose Ayat.
+- Select a Surah and Ayah.
+- Start recording.
+- Grant microphone permission.
+- Record actual recitation.
+- Stop recording.
+- Save the audio.
+- Play the saved recording.
+- Open the three-dot menu.
+- Download the audio.
+- Delete the audio after confirmation.
+- Create multiple recordings.
+
+AI ASSESSMENT
+
+- Select a saved recording.
+- Press Analyze.
+- Confirm that the actual audio is processed.
+- Verify the Quranic verse alignment.
+- Verify the applicable Tajweed rules.
+- Display word-by-word results.
+- Display confirmed mistakes.
+- Display uncertain results appropriately.
+- Provide corrective explanations.
+- Allow the user to retry.
+- Save the assessment history.
+
+FINAL TESTING
+
+Check:
+
+- No broken buttons.
+- No empty lesson pages.
+- No fake audio controls.
+- No static feedback pretending to be AI analysis.
+- No missing Arabic characters.
+- No corrupted Quranic text.
+- No accidental deletion of recordings.
+- No lost learning progress.
+- No duplicate recording records.
+- No runtime errors.
+- No compilation errors.
+- No broken navigation.
+- No unintended changes to existing Al-Noor features.
+
+---
+
+PART 14: STRICT PRESERVATION OF THE EXISTING AL-NOOR APPLICATION
+
+This is mandatory.
+
+I do not want a new application or a complete application redesign.
+
+Only upgrade and complete the existing AI Tajweed feature.
+
+Do not modify:
+
+- Home page.
+- Prayer Times.
+- Jamaat alarms.
+- Hijri calendar.
+- Quran library.
+- Hadith library.
+- Azkar.
+- Seerah library.
+- AI Scholar.
+- Other Smart Features.
+- Existing database content unrelated to Tajweed.
+- Language settings.
+- Theme settings.
+- Bottom navigation.
+- Existing app branding.
+
+Preserve all existing working features.
+
+If changes to shared code are necessary, make the smallest possible isolated changes.
+
+Do not overwrite existing data.
+
+---
+
+FINAL DEVELOPMENT INSTRUCTION
+
+Do not stop after creating the UI.
+
+Do not stop after fixing the microphone.
+
+Do not stop after implementing audio recording.
+
+Do not stop after creating lesson titles.
+
+Do not stop after adding a few Tajweed rule cards.
+
+I am requesting the complete implementation of a functioning educational system.
+
+The final feature must combine:
+
+1. Complete Tajweed Learning Academy.
+2. Structured multi-level courses.
+3. Detailed lectures and educational content.
+4. Correct pronunciation audio demonstrations.
+5. Interactive exercises and quizzes.
+6. Learning progress tracking.
+7. Quranic Ayah selection.
+8. Multiple saved audio recordings.
+9. Download and delete recording options.
+10. Genuine audio-based AI Tajweed analysis.
+11. Word-by-word and letter-level feedback.
+12. Personalized correction and practice.
+13. Assessment history and improvement tracking.
+
+First inspect, then plan, then implement, then test.
+
+If the complete system requires several development stages because of content volume or backend limitations, implement it in clearly defined stages without pretending unfinished components are complete.
+
+MY FINAL EXPECTATION: I want Al-Noor to have its own complete Tajweed Learning Academy and AI Recitation Checker, where a user can learn Tajweed from the basics to advanced practical application, listen to correct recitation, practise independently, save their voice recordings, and receive meaningful AI feedback on their recitation, all within the same application.

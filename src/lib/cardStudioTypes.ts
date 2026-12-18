@@ -5,6 +5,8 @@ export type CardCategory = 'quran' | 'hadith' | 'dua';
 
 export type CardAspectRatio = '1:1' | '4:5' | '9:16';
 
+export type CardExportFormat = 'png' | 'jpeg';
+
 export type CardTranslationLang = 'ur' | 'en' | 'roman';
 
 export interface CardDimensionSpec {
@@ -13,8 +15,12 @@ export interface CardDimensionSpec {
   labelUr: string;
   subtitle: string;
   subtitleUr: string;
+  exportSubtitle: string;
+  exportSubtitleUr: string;
   width: number;
   height: number;
+  exportWidth: number;
+  exportHeight: number;
 }
 
 export const CARD_DIMENSIONS: Record<CardAspectRatio, CardDimensionSpec> = {
@@ -24,8 +30,12 @@ export const CARD_DIMENSIONS: Record<CardAspectRatio, CardDimensionSpec> = {
     labelUr: 'مربع ۱:۱',
     subtitle: '1080 × 1080',
     subtitleUr: '۱۰۸۰ × ۱۰۸۰',
+    exportSubtitle: '3840 × 3840 · Ultra-HD 4K',
+    exportSubtitleUr: '۳۸۴۰ × ۳۸۴۰ · الٹرا ایچ ڈی 4K',
     width: 1080,
     height: 1080,
+    exportWidth: 3840,
+    exportHeight: 3840,
   },
   '4:5': {
     id: '4:5',
@@ -33,8 +43,12 @@ export const CARD_DIMENSIONS: Record<CardAspectRatio, CardDimensionSpec> = {
     labelUr: 'پورٹریٹ ۴:۵',
     subtitle: '1080 × 1350',
     subtitleUr: '۱۰۸۰ × ۱۳۵۰',
+    exportSubtitle: '3240 × 4050 · Ultra-HD 4K',
+    exportSubtitleUr: '۳۲۴۰ × ۴۰۵۰ · الٹرا ایچ ڈی 4K',
     width: 1080,
     height: 1350,
+    exportWidth: 3240,
+    exportHeight: 4050,
   },
   '9:16': {
     id: '9:16',
@@ -42,8 +56,12 @@ export const CARD_DIMENSIONS: Record<CardAspectRatio, CardDimensionSpec> = {
     labelUr: 'اسٹوری ۹:۱۶',
     subtitle: '1080 × 1920',
     subtitleUr: '۱۰۸۰ × ۱۹۲۰',
+    exportSubtitle: '2160 × 3840 · Ultra-HD 4K',
+    exportSubtitleUr: '۲۱۶۰ × ۳۸۴۰ · الٹرا ایچ ڈی 4K',
     width: 1080,
     height: 1920,
+    exportWidth: 2160,
+    exportHeight: 3840,
   },
 };
 

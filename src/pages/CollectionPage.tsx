@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { MixedArabicText } from '@/src/components/ArabicText';
@@ -6,7 +6,24 @@ import { PageHeader } from '@/src/components/Layout';
 import { QuranArabicText } from '@/src/components/QuranArabicText';
 import { useApp } from '@/src/context/AppContext';
 import { useCollection } from '@/src/context/CollectionContext';
+import { openAppPermissionSettings } from '@/src/lib/androidPermissions';
 import { useBackHandler } from '@/src/lib/backNavigation';
+import {
+  buildCardFileName,
+  buildCardTitle,
+  CardExportError,
+  convertImageBlobFormat,
+  exportImageBlobToDevice,
+  generateHighResCardImage,
+  shareImageBlobToDevice,
+} from '@/src/lib/cardStudioExport';
+import {
+  CARD_DIMENSIONS,
+  type CardAspectRatio,
+  type CardCategory,
+  type CardExportFormat,
+  type CardStudioPayload,
+} from '@/src/lib/cardStudioTypes';
 import {
   buildPrintableHtmlDocument,
   COLLECTION_ICON_CHOICES,
@@ -23,15 +40,63 @@ import type {
   UserCollection,
 } from '@/src/lib/collectionTypes';
 import { getHadithGradeBadgeClasses, getHadithTextColorClasses } from '@/src/lib/hadithData';
+import {
+  getCreatedCardAsset,
+  listCreatedCardAssets,
+  type StoredCreatedCardAsset,
+} from '@/src/lib/offlineDb';
 import { saveOrShareBlobFile } from '@/src/lib/runtime';
 
 type CollectionView =
   | { type: 'root' }
   | { type: 'category'; collectionId: string }
+  | { type: 'created-cards'; subCategory: CardCategory }
   | { type: 'notes' }
   | { type: 'folders' }
   | { type: 'folder'; folderId: string }
   | { type: 'uncategorized' };
+
+const CREATED_CARD_SUBCATEGORIES: Array<{
+  id: CardCategory;
+  en: string;
+  ur: string;
+  icon: string;
+}> = [
+  { id: 'quran', en: 'Quran Cards', ur: 'قرآنی کارڈز', icon: 'ri-book-open-line' },
+  { id: 'hadith', en: 'Hadith Cards', ur: 'احادیث کے کارڈز', icon: 'ri-quill-pen-line' },
+  { id: 'dua', en: 'Dua Cards', ur: 'دعاؤں کے کارڈز', icon: 'ri-hand-heart-line' },
+];
+
+function getCardCategoryFromItem(item: SavedCollectionItem): CardCategory {
+  const cat = item.metadata?.cardCategory;
+  if (cat === 'hadith' || cat === 'dua' || cat === 'quran') return cat;
+  if (item.canonicalKey.startsWith('card:hadith:')) return 'hadith';
+  if (item.canonicalKey.startsWith('card:dua:')) return 'dua';
+  return 'quran';
+}
+
+function getCardAspectRatioFromItem(item: SavedCollectionItem): CardAspectRatio {
+  const ratio = item.metadata?.aspectRatio;
+  if (ratio === '1:1' || ratio === '4:5' || ratio === '9:16') return ratio;
+  return '4:5';
+}
+
+function parseCardPayloadFromItem(item: SavedCollectionItem): CardStudioPayload | null {
+  const raw = item.metadata?.cardPayloadJson;
+  if (typeof raw !== 'string' || !raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<CardStudioPayload>;
+    if (
+      parsed &&
+      (parsed.category === 'quran' || parsed.category === 'hadith' || parsed.category === 'dua')
+    ) {
+      return parsed as CardStudioPayload;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 const CATEGORY_ORDER_IDS = [
   'col-quran',
@@ -146,7 +211,28 @@ export function CollectionPage() {
   const [importFeedback, setImportFeedback] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  // My Created Cards preview, asset URLs & action state
+  const [activeCreatedCard, setActiveCreatedCard] = useState<SavedCollectionItem | null>(null);
+  const [cardExportTarget, setCardExportTarget] = useState<SavedCollectionItem | null>(null);
+  const [cardDeleteConfirm, setCardDeleteConfirm] = useState<SavedCollectionItem | null>(null);
+  const [cardBusyState, setCardBusyState] = useState<{
+    itemId: string;
+    action: 'export' | 'share';
+  } | null>(null);
+  const [cardActionFeedback, setCardActionFeedback] = useState<{
+    ok: boolean;
+    message: string;
+    canOpenSettings?: boolean;
+  } | null>(null);
+  const [cardThumbUrls, setCardThumbUrls] = useState<Record<string, string>>({});
+  const cardThumbUrlsRef = useRef<Record<string, string>>({});
+  const [activeCardFullUrl, setActiveCardFullUrl] = useState<string | null>(null);
+  const [activeCardLoading, setActiveCardLoading] = useState(false);
+
   // Hardware/browser back navigation inside nested Collection views & modals
+  useBackHandler(Boolean(cardDeleteConfirm), () => setCardDeleteConfirm(null));
+  useBackHandler(Boolean(cardExportTarget), () => setCardExportTarget(null));
+  useBackHandler(Boolean(activeCreatedCard), () => setActiveCreatedCard(null));
   useBackHandler(Boolean(activeItem), () => setActiveItem(null));
   useBackHandler(Boolean(folderEditor), () => setFolderEditor(null));
   useBackHandler(Boolean(noteEditor), () => setNoteEditor(null));
@@ -196,6 +282,134 @@ export function CollectionPage() {
     () => items.filter((it) => (collectionIdsByItemId.get(it.id)?.length ?? 0) === 0).length,
     [items, collectionIdsByItemId]
   );
+
+  const createdCardItems = useMemo(() => {
+    const colItems = filterAndSortItems({
+      db,
+      selectedCollectionId: 'col-created-cards',
+      query: '',
+      sortBy: colSettings.sortBy,
+    });
+    if (colItems.length > 0) return colItems;
+    return filterAndSortItems({
+      db,
+      selectedCollectionId: 'all',
+      query: '',
+      sortBy: colSettings.sortBy,
+    }).filter((it) => it.kind === 'card');
+  }, [db, colSettings.sortBy]);
+
+  const createdCardsBySubCategory = useMemo(() => {
+    const buckets: Record<CardCategory, SavedCollectionItem[]> = {
+      quran: [],
+      hadith: [],
+      dua: [],
+    };
+    for (const item of createdCardItems) {
+      buckets[getCardCategoryFromItem(item)].push(item);
+    }
+    return buckets;
+  }, [createdCardItems]);
+
+  // Load thumbnail Object URLs for My Created Cards cleanly
+  useEffect(() => {
+    let active = true;
+    const shouldLoad =
+      view.type === 'created-cards' ||
+      (isSearching && items.some((it) => it.kind === 'card'));
+    if (!shouldLoad || createdCardItems.length === 0) {
+      return () => {
+        active = false;
+      };
+    }
+
+    listCreatedCardAssets().then((assets) => {
+      if (!active) return;
+      const assetById = new Map<string, StoredCreatedCardAsset>();
+      for (const a of assets) assetById.set(a.id, a);
+
+      const nextMap: Record<string, string> = {};
+      for (const item of createdCardItems) {
+        const prevUrl = cardThumbUrlsRef.current[item.id];
+        if (prevUrl) {
+          nextMap[item.id] = prevUrl;
+          continue;
+        }
+        const asset = assetById.get(item.id);
+        const blob = asset?.thumbBlob ?? asset?.imageBlob;
+        if (blob && blob.size > 0) {
+          nextMap[item.id] = URL.createObjectURL(blob);
+        }
+      }
+
+      // Revoke any URLs that belong to deleted cards
+      for (const [id, url] of Object.entries(cardThumbUrlsRef.current)) {
+        if (!nextMap[id]) {
+          URL.revokeObjectURL(url);
+        }
+      }
+      cardThumbUrlsRef.current = nextMap;
+      setCardThumbUrls(nextMap);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [view.type, isSearching, items, createdCardItems]);
+
+  // Revoke all thumbnail Object URLs on unmount
+  useEffect(() => {
+    return () => {
+      for (const url of Object.values(cardThumbUrlsRef.current)) {
+        URL.revokeObjectURL(url);
+      }
+      cardThumbUrlsRef.current = {};
+    };
+  }, []);
+
+  // Load full-resolution preview URL when Full-Screen Card Preview modal is open
+  useEffect(() => {
+    if (!activeCreatedCard) {
+      setActiveCardFullUrl(null);
+      setActiveCardLoading(false);
+      return;
+    }
+
+    let active = true;
+    let createdObjectUrl: string | null = null;
+    setActiveCardLoading(true);
+    setActiveCardFullUrl(null);
+
+    (async () => {
+      const asset = await getCreatedCardAsset(activeCreatedCard.id);
+      if (!active) return;
+      if (asset?.imageBlob && asset.imageBlob.size > 0) {
+        createdObjectUrl = URL.createObjectURL(asset.imageBlob);
+        setActiveCardFullUrl(createdObjectUrl);
+        setActiveCardLoading(false);
+        return;
+      }
+      const parsed = parseCardPayloadFromItem(activeCreatedCard);
+      if (parsed) {
+        const rendered = await generateHighResCardImage(
+          parsed,
+          getCardAspectRatioFromItem(activeCreatedCard),
+          'png'
+        );
+        if (!active) return;
+        createdObjectUrl = URL.createObjectURL(rendered.blob);
+        setActiveCardFullUrl(createdObjectUrl);
+      }
+      if (active) setActiveCardLoading(false);
+    })().catch(() => {
+      if (active) setActiveCardLoading(false);
+    });
+
+    return () => {
+      active = false;
+      if (createdObjectUrl) URL.revokeObjectURL(createdObjectUrl);
+    };
+  }, [activeCreatedCard]);
 
   const activeCategoryCol =
     view.type === 'category'
@@ -268,6 +482,11 @@ export function CollectionPage() {
 
   const openReader = (item: SavedCollectionItem) => {
     recordItemOpened(item.id);
+    if (item.kind === 'card') {
+      setCardActionFeedback(null);
+      setActiveCreatedCard(item);
+      return;
+    }
     if (item.kind === 'note') {
       const itemCols = (collectionIdsByItemId.get(item.id) ?? []).filter(
         (cid) => !collectionMap.get(cid)?.isSystem
@@ -283,6 +502,128 @@ export function CollectionPage() {
     setActiveItem(item);
     setReaderNoteDraft(notesByItemId.get(item.id)?.text ?? '');
   };
+
+  const resolveSavedCardImage = useCallback(
+    async (
+      item: SavedCollectionItem,
+      targetFormat: CardExportFormat
+    ): Promise<{ blob: Blob; fileName: string; title: string }> => {
+      const ratio = getCardAspectRatioFromItem(item);
+      const parsed = parseCardPayloadFromItem(item);
+      const asset = await getCreatedCardAsset(item.id);
+
+      if (asset?.imageBlob && asset.imageBlob.size > 0) {
+        const blob = await convertImageBlobFormat(asset.imageBlob, targetFormat);
+        const fileName = buildCardFileName(asset.payload, asset.aspectRatio, targetFormat);
+        const title = buildCardTitle(asset.payload);
+        return { blob, fileName, title };
+      }
+
+      if (parsed) {
+        const rendered = await generateHighResCardImage(parsed, ratio, targetFormat);
+        return {
+          blob: rendered.blob,
+          fileName: rendered.fileName,
+          title: rendered.title,
+        };
+      }
+
+      throw new CardExportError(
+        isUr ? 'محفوظ کارڈ کی تصویر دستیاب نہیں ہے' : 'Saved card image data is unavailable',
+        'encode_failed'
+      );
+    },
+    [isUr]
+  );
+
+  const handleExportSavedCard = useCallback(
+    async (item: SavedCollectionItem, format: CardExportFormat) => {
+      if (cardBusyState) return;
+      setCardExportTarget(null);
+      setCardActionFeedback(null);
+      setCardBusyState({ itemId: item.id, action: 'export' });
+      const formatUpper = format.toUpperCase();
+      try {
+        const { blob, fileName } = await resolveSavedCardImage(item, format);
+        const result = await exportImageBlobToDevice(blob, fileName, format);
+        if (result.status === 'gallery') {
+          const msg = isUr
+            ? `${formatUpper} تصویر گیلری (${result.folder || 'Pictures/Al-Noor Cards'}) میں محفوظ ہو گئی`
+            : `Saved ${formatUpper} to Gallery (${result.folder || 'Pictures/Al-Noor Cards'})`;
+          setCardActionFeedback({ ok: true, message: msg });
+          showToast(msg);
+        } else if (result.status === 'shared') {
+          const msg = isUr
+            ? `${formatUpper} تصویر شیئر کر دی گئی`
+            : `${formatUpper} card saved via share sheet`;
+          setCardActionFeedback({ ok: true, message: msg });
+          showToast(msg);
+        } else {
+          const msg = isUr
+            ? `${formatUpper} تصویر ڈاؤن لوڈ ہو گئی`
+            : `Ultra-HD ${formatUpper} downloaded`;
+          setCardActionFeedback({ ok: true, message: msg });
+          showToast(msg);
+        }
+      } catch (err) {
+        const isExportErr = err instanceof CardExportError;
+        const canOpenSettings = isExportErr && err.code === 'permanently_denied';
+        const fallbackMsg = isUr
+          ? `${formatUpper} تصویر گیلری میں محفوظ نہیں ہو سکی`
+          : `Failed to export ${formatUpper} image`;
+        const message =
+          isExportErr && err.message ? (isUr ? fallbackMsg : err.message) : fallbackMsg;
+        setCardActionFeedback({ ok: false, message, canOpenSettings });
+        showToast(message);
+      } finally {
+        setCardBusyState(null);
+      }
+    },
+    [cardBusyState, isUr, resolveSavedCardImage, showToast]
+  );
+
+  const handleShareSavedCard = useCallback(
+    async (item: SavedCollectionItem) => {
+      if (cardBusyState) return;
+      setCardActionFeedback(null);
+      setCardBusyState({ itemId: item.id, action: 'share' });
+      try {
+        const { blob, fileName, title } = await resolveSavedCardImage(item, 'png');
+        const outcome = await shareImageBlobToDevice(blob, fileName, title);
+        if (outcome === 'downloaded') {
+          showToast(
+            isUr
+              ? 'شیئرنگ دستیاب نہیں — تصویر ڈاؤن لوڈ کر دی گئی'
+              : 'Share unavailable on this browser — image downloaded'
+          );
+        }
+      } catch {
+        showToast(isUr ? 'کارڈ شیئر کرنے میں مسئلہ آیا' : 'Unable to share card');
+      } finally {
+        setCardBusyState(null);
+      }
+    },
+    [cardBusyState, isUr, resolveSavedCardImage, showToast]
+  );
+
+  const handleConfirmDeleteSavedCard = useCallback(
+    (item: SavedCollectionItem) => {
+      deleteSavedItem(item.id);
+      if (cardThumbUrlsRef.current[item.id]) {
+        URL.revokeObjectURL(cardThumbUrlsRef.current[item.id]);
+        const next = { ...cardThumbUrlsRef.current };
+        delete next[item.id];
+        cardThumbUrlsRef.current = next;
+        setCardThumbUrls(next);
+      }
+      if (activeCreatedCard?.id === item.id) {
+        setActiveCreatedCard(null);
+      }
+      setCardDeleteConfirm(null);
+      showToast(isUr ? 'کارڈ مجموعہ سے حذف ہو گیا' : 'Card removed from My Created Cards');
+    },
+    [activeCreatedCard?.id, deleteSavedItem, isUr, showToast]
+  );
 
   const openNewFolderModal = () => {
     setFolderEditor({
@@ -568,6 +909,17 @@ export function CollectionPage() {
             onClick={() => openReader(item)}
             className="mt-2.5 block w-full cursor-pointer text-left rtl:text-right"
           >
+            {item.kind === 'card' && cardThumbUrls[item.id] && (
+              <div className="mb-2.5 flex justify-center overflow-hidden rounded-xl border border-border/70 bg-surface/60 p-2">
+                <img
+                  src={cardThumbUrls[item.id]}
+                  alt={isUr && item.titleUr ? item.titleUr : item.title}
+                  className="max-h-40 w-auto rounded-lg object-contain shadow-sm"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
             <h3 className="text-sm font-bold text-foreground hover:text-primary sm:text-base">
               <MixedArabicText text={isUr && item.titleUr ? item.titleUr : item.title} />
             </h3>
@@ -639,9 +991,19 @@ export function CollectionPage() {
               onClick={() => openReader(item)}
               className="min-h-[34px] cursor-pointer rounded-lg border border-primary/35 bg-primary/10 px-3 py-1 text-xs font-bold text-primary hover:bg-primary/18"
             >
-              {isStandaloneNote ? (isUr ? 'ترمیم' : 'Edit') : isUr ? 'مکمل پڑھیں' : 'Read'}
+              {item.kind === 'card'
+                ? isUr
+                  ? 'کارڈ دیکھیں'
+                  : 'Preview Card'
+                : isStandaloneNote
+                  ? isUr
+                    ? 'ترمیم'
+                    : 'Edit'
+                  : isUr
+                    ? 'مکمل پڑھیں'
+                    : 'Read'}
             </button>
-            {!isStandaloneNote && (
+            {!isStandaloneNote && item.kind !== 'card' && (
               <Link
                 to={item.href}
                 onClick={() => recordItemOpened(item.id)}
@@ -945,6 +1307,46 @@ export function CollectionPage() {
               </div>
             </button>
 
+            {/* Category 11: My Created Cards (from Islamic Card Studio) */}
+            <button
+              type="button"
+              onClick={() => {
+                setCardActionFeedback(null);
+                const firstPopulated =
+                  CREATED_CARD_SUBCATEGORIES.find(
+                    (s) => createdCardsBySubCategory[s.id].length > 0
+                  )?.id ?? 'quran';
+                setView({ type: 'created-cards', subCategory: firstPopulated });
+              }}
+              className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-primary/5 rtl:text-right"
+            >
+              <div className="flex min-w-0 items-center gap-3.5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/12 text-primary">
+                  <i className="ri-gallery-line text-xl" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-foreground sm:text-base">
+                    {isUr ? 'میرے تیار کردہ کارڈز' : 'My Created Cards'}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {isUr
+                      ? 'کارڈ اسٹوڈیو سے محفوظ الٹرا ایچ ڈی قرآنی، حدیث اور دعا کارڈز'
+                      : 'Ultra-HD Quran, Hadith & Dua cards saved from Card Studio'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-bold tabular-nums text-foreground">
+                  {createdCardItems.length}
+                </span>
+                <i
+                  className={`${
+                    dir === 'rtl' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line'
+                  } text-lg text-muted-foreground`}
+                />
+              </div>
+            </button>
+
             {/* Uncategorized safety row if any items remain without folder links */}
             {uncategorizedCount > 0 && (
               <button
@@ -998,6 +1400,278 @@ export function CollectionPage() {
               <span>{isUr ? 'ذاتی نوٹ لکھیں' : 'Write Personal Note'}</span>
             </button>
           </div>
+        </section>
+      ) : view.type === 'created-cards' ? (
+        /* ================================================================= */
+        /* MY CREATED CARDS SECTION (Quran Cards / Hadith Cards / Dua Cards) */
+        /* ================================================================= */
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCardActionFeedback(null);
+                setView({ type: 'root' });
+              }}
+              className="noor-btn-ghost min-h-[40px] border border-border !px-3 !text-xs"
+            >
+              <i className={dir === 'rtl' ? 'ri-arrow-right-line' : 'ri-arrow-left-line'} />
+              <span>{isUr ? 'تمام اقسام' : 'All Categories'}</span>
+            </button>
+
+            <Link
+              to="/features/card-studio"
+              className="noor-btn-primary min-h-[40px] !px-3.5 !text-xs"
+            >
+              <i className="ri-add-circle-line" />
+              <span>{isUr ? 'نیا کارڈ بنائیں' : 'Create New Card'}</span>
+            </Link>
+          </div>
+
+          <div className="noor-card flex items-center justify-between gap-3 p-4">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/12 text-primary">
+                <i className="ri-gallery-line text-xl" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="noor-title truncate text-base font-bold text-foreground sm:text-lg">
+                  {isUr ? 'میرے تیار کردہ کارڈز' : 'My Created Cards'}
+                </h2>
+                <p className="truncate text-xs text-muted-foreground">
+                  {isUr
+                    ? 'محفوظ الٹرا ایچ ڈی کارڈز — کسی بھی وقت دیکھیں، ایکسپورٹ یا شیئر کریں'
+                    : 'Saved Ultra-HD cards organized by Quran, Hadith & Dua'}
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full border border-border bg-surface px-3 py-1 text-xs font-bold tabular-nums text-primary">
+              {createdCardItems.length}
+            </span>
+          </div>
+
+          {/* 3 Separate Subcategory Tabs */}
+          <div className="grid grid-cols-3 gap-2" role="tablist" aria-label={isUr ? 'کارڈ کی اقسام' : 'Card Categories'}>
+            {CREATED_CARD_SUBCATEGORIES.map((sub) => {
+              const active = view.subCategory === sub.id;
+              const subCount = createdCardsBySubCategory[sub.id].length;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setCardActionFeedback(null);
+                    setView({ type: 'created-cards', subCategory: sub.id });
+                  }}
+                  className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2.5 text-center transition-all sm:flex-row sm:gap-1.5 ${
+                    active
+                      ? 'noor-btn-selected shadow-sm'
+                      : 'border-border bg-card text-foreground hover:border-primary/40'
+                  }`}
+                >
+                  <i className={`${sub.icon} shrink-0 text-base`} />
+                  <span className="truncate text-[11px] font-bold sm:text-xs">
+                    {isUr ? sub.ur : sub.en}
+                  </span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                      active ? 'bg-white/20 text-current' : 'bg-surface text-muted-foreground'
+                    }`}
+                  >
+                    {subCount}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {cardActionFeedback && (
+            <div
+              role="status"
+              className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-medium ${
+                cardActionFeedback.ok
+                  ? 'border-emerald-600/35 bg-emerald-600/10 text-emerald-800 dark:text-emerald-300'
+                  : 'border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300'
+              }`}
+            >
+              <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                <i
+                  className={`${
+                    cardActionFeedback.ok ? 'ri-checkbox-circle-line' : 'ri-error-warning-line'
+                  } shrink-0 text-sm`}
+                />
+                <span>{cardActionFeedback.message}</span>
+              </span>
+              {cardActionFeedback.canOpenSettings && (
+                <button
+                  type="button"
+                  onClick={() => openAppPermissionSettings()}
+                  className="shrink-0 cursor-pointer rounded-lg border border-current/30 px-2.5 py-1 text-[10px] font-bold hover:bg-current/10"
+                >
+                  {isUr ? 'سیٹنگز کھولیں' : 'Open Settings'}
+                </button>
+              )}
+            </div>
+          )}
+
+          {(() => {
+            const activeSubItems = createdCardsBySubCategory[view.subCategory];
+            const activeSubMeta =
+              CREATED_CARD_SUBCATEGORIES.find((s) => s.id === view.subCategory) ??
+              CREATED_CARD_SUBCATEGORIES[0];
+
+            if (activeSubItems.length === 0) {
+              return (
+                <div className="noor-card p-8 text-center">
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
+                    <i className={`${activeSubMeta.icon} text-2xl`} />
+                  </span>
+                  <h3 className="mt-3 text-sm font-bold text-foreground">
+                    {isUr
+                      ? `${activeSubMeta.ur} میں ابھی کوئی کارڈ محفوظ نہیں ہے`
+                      : `No ${activeSubMeta.en} saved yet`}
+                  </h3>
+                  <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-muted-foreground">
+                    {isUr
+                      ? 'اسلامی کارڈ اسٹوڈیو میں کارڈ بنا کر "میرے مجموعہ میں محفوظ کریں" پر کلک کریں تو وہ خودکار اس زمرے میں محفوظ ہو جائے گا۔'
+                      : 'Design a card in Islamic Card Studio and tap "Save to My Collection" — it will automatically appear here.'}
+                  </p>
+                  <Link
+                    to="/features/card-studio"
+                    className="noor-btn-primary mt-4 inline-flex min-h-[42px] items-center gap-1.5 !text-xs"
+                  >
+                    <i className="ri-gallery-line" />
+                    {isUr ? 'کارڈ اسٹوڈیو کھولیں' : 'Open Card Studio'}
+                  </Link>
+                </div>
+              );
+            }
+
+            return (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {activeSubItems.map((item) => {
+                  const thumbUrl = cardThumbUrls[item.id];
+                  const ratio = getCardAspectRatioFromItem(item);
+                  const dimSpec = CARD_DIMENSIONS[ratio];
+                  const exportW = Number(item.metadata?.exportWidth) || dimSpec.exportWidth;
+                  const exportH = Number(item.metadata?.exportHeight) || dimSpec.exportHeight;
+                  const isExporting =
+                    cardBusyState?.itemId === item.id && cardBusyState.action === 'export';
+                  const isSharing =
+                    cardBusyState?.itemId === item.id && cardBusyState.action === 'share';
+
+                  return (
+                    <article
+                      key={item.id}
+                      className="noor-card flex flex-col justify-between overflow-hidden p-2.5 transition-all hover:border-primary/45"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          recordItemOpened(item.id);
+                          setCardActionFeedback(null);
+                          setActiveCreatedCard(item);
+                        }}
+                        className="group block w-full cursor-pointer text-left rtl:text-right"
+                      >
+                        <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-[#FCF9F1] p-1.5">
+                          {thumbUrl ? (
+                            <img
+                              src={thumbUrl}
+                              alt={isUr && item.titleUr ? item.titleUr : item.title}
+                              className="h-full w-full rounded-lg object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center text-[#1C2A24]">
+                              <i className={`${activeSubMeta.icon} text-2xl text-emerald-700`} />
+                              {item.arabicText && (
+                                <p
+                                  dir="rtl"
+                                  className="font-arabic line-clamp-3 text-sm leading-relaxed"
+                                >
+                                  {item.arabicText}
+                                </p>
+                              )}
+                              <span className="text-[10px] font-semibold opacity-70">
+                                {isUr ? 'پیش منظر کے لیے ٹیپ کریں' : 'Tap to preview'}
+                              </span>
+                            </div>
+                          )}
+                          <span
+                            dir="ltr"
+                            className="absolute right-1.5 bottom-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-white backdrop-blur-xs"
+                          >
+                            {ratio}
+                          </span>
+                        </div>
+
+                        <div className="mt-2 px-0.5">
+                          <h3 className="truncate text-xs font-bold text-foreground group-hover:text-primary">
+                            <MixedArabicText
+                              text={isUr && item.titleUr ? item.titleUr : item.title}
+                            />
+                          </h3>
+                          <p className="mt-0.5 truncate text-[10px] text-muted-foreground tabular-nums" dir="ltr">
+                            {exportW}×{exportH} · {new Date(item.updatedAt).toLocaleDateString()}
+                          </p>
+                        </div>
+                      </button>
+
+                      <div className="mt-2 grid grid-cols-3 gap-1 border-t border-border/50 pt-2">
+                        <button
+                          type="button"
+                          disabled={cardBusyState !== null}
+                          onClick={() => {
+                            setCardActionFeedback(null);
+                            setCardExportTarget(item);
+                          }}
+                          aria-label={isUr ? 'ایکسپورٹ' : 'Export'}
+                          title={isUr ? 'ایکسپورٹ (PNG / JPEG)' : 'Export (PNG / JPEG)'}
+                          className="flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-lg border border-primary/35 bg-primary/10 px-1.5 text-[11px] font-bold text-primary hover:bg-primary/18 disabled:opacity-50"
+                        >
+                          <i
+                            className={
+                              isExporting ? 'ri-loader-4-line animate-spin' : 'ri-download-2-line'
+                            }
+                          />
+                          <span className="hidden sm:inline">{isUr ? 'ایکسپورٹ' : 'Export'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={cardBusyState !== null}
+                          onClick={() => void handleShareSavedCard(item)}
+                          aria-label={isUr ? 'شیئر' : 'Share'}
+                          title={isUr ? 'شیئر کریں' : 'Share Card'}
+                          className="flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-lg border border-border bg-surface px-1.5 text-[11px] font-semibold text-foreground hover:border-primary/40 hover:text-primary disabled:opacity-50"
+                        >
+                          <i
+                            className={
+                              isSharing ? 'ri-loader-4-line animate-spin' : 'ri-share-forward-line'
+                            }
+                          />
+                          <span className="hidden sm:inline">{isUr ? 'شیئر' : 'Share'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={cardBusyState !== null}
+                          onClick={() => setCardDeleteConfirm(item)}
+                          aria-label={isUr ? 'حذف' : 'Delete'}
+                          title={isUr ? 'حذف کریں' : 'Delete Card'}
+                          className="flex min-h-[34px] cursor-pointer items-center justify-center rounded-lg border border-border bg-surface px-1.5 text-[11px] font-semibold text-muted-foreground hover:border-rose-500/40 hover:text-rose-600 disabled:opacity-50"
+                        >
+                          <i className="ri-delete-bin-line" />
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            );
+          })()}
         </section>
       ) : view.type === 'folders' ? (
         /* ================================================================= */
@@ -2205,6 +2879,305 @@ export function CollectionPage() {
                       : `${items.length} saved items · ${customFolders.length} custom folders · ${notesByItemId.size} attached notes · ${tags.length} tags · ~${offlineFootprintKb} KB stored privately on-device.`}
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* ================================================================= */}
+      {/* CREATED CARD FULL-SCREEN PREVIEW MODAL                            */}
+      {/* ================================================================= */}
+      {activeCreatedCard &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            dir={dir}
+            className="fixed inset-0 z-[94] flex flex-col bg-black/88 backdrop-blur-sm"
+            onClick={() => setActiveCreatedCard(null)}
+            role="presentation"
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={isUr ? 'کارڈ کا مکمل پیش منظر' : 'Full-Screen Card Preview'}
+              onClick={(e) => e.stopPropagation()}
+              className="mx-auto flex h-full w-full max-w-3xl flex-col justify-between p-3 sm:p-5"
+            >
+              {/* Top Header */}
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-white">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-bold sm:text-sm">
+                    <MixedArabicText
+                      text={
+                        isUr && activeCreatedCard.titleUr
+                          ? activeCreatedCard.titleUr
+                          : activeCreatedCard.title
+                      }
+                    />
+                  </p>
+                  <p className="truncate text-[10px] text-white/75" dir="ltr">
+                    {activeCreatedCard.subtitle || `${getCardAspectRatioFromItem(activeCreatedCard)} · Ultra-HD 4K`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveCreatedCard(null)}
+                  aria-label={isUr ? 'بند کریں' : 'Close'}
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+                >
+                  <i className="ri-close-line text-lg" />
+                </button>
+              </div>
+
+              {/* Center Ultra-HD Card Image */}
+              <div className="relative my-3 flex min-h-0 flex-1 items-center justify-center">
+                {activeCardFullUrl || cardThumbUrls[activeCreatedCard.id] ? (
+                  <img
+                    src={activeCardFullUrl || cardThumbUrls[activeCreatedCard.id]}
+                    alt={
+                      isUr && activeCreatedCard.titleUr
+                        ? activeCreatedCard.titleUr
+                        : activeCreatedCard.title
+                    }
+                    className="max-h-full max-w-full rounded-xl object-contain shadow-2xl"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-2 text-white/80">
+                    <i className="ri-loader-4-line animate-spin text-3xl" />
+                    <span className="text-xs">
+                      {isUr ? 'کارڈ لوڈ ہو رہا ہے...' : 'Loading Ultra-HD card...'}
+                    </span>
+                  </div>
+                )}
+
+                {activeCardLoading && cardThumbUrls[activeCreatedCard.id] && !activeCardFullUrl && (
+                  <span className="absolute bottom-2 rounded-full bg-black/70 px-3 py-1 text-[10px] font-semibold text-white">
+                    <i className="ri-loader-4-line mr-1 animate-spin" />
+                    {isUr ? 'الٹرا ایچ ڈی لوڈ ہو رہا ہے...' : 'Loading full 4K resolution...'}
+                  </span>
+                )}
+              </div>
+
+              {/* Bottom Independent Actions Bar */}
+              <div className="space-y-2 rounded-2xl border border-white/10 bg-black/60 p-3">
+                {cardActionFeedback && (
+                  <div
+                    role="status"
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[11px] font-medium ${
+                      cardActionFeedback.ok
+                        ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-100'
+                        : 'border-red-500/40 bg-red-500/20 text-red-100'
+                    }`}
+                  >
+                    <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                      <i
+                        className={
+                          cardActionFeedback.ok
+                            ? 'ri-checkbox-circle-line shrink-0'
+                            : 'ri-error-warning-line shrink-0'
+                        }
+                      />
+                      <span>{cardActionFeedback.message}</span>
+                    </span>
+                    {cardActionFeedback.canOpenSettings && (
+                      <button
+                        type="button"
+                        onClick={() => openAppPermissionSettings()}
+                        className="shrink-0 cursor-pointer rounded-lg border border-white/30 px-2 py-1 text-[10px] font-bold hover:bg-white/10"
+                      >
+                        {isUr ? 'سیٹنگز کھولیں' : 'Open Settings'}
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    disabled={cardBusyState !== null}
+                    onClick={() => {
+                      setCardActionFeedback(null);
+                      setCardExportTarget(activeCreatedCard);
+                    }}
+                    className="noor-btn-primary min-h-[42px] justify-center !text-xs disabled:opacity-60"
+                  >
+                    <i
+                      className={
+                        cardBusyState?.itemId === activeCreatedCard.id &&
+                        cardBusyState.action === 'export'
+                          ? 'ri-loader-4-line animate-spin'
+                          : 'ri-download-2-line'
+                      }
+                    />
+                    <span>{isUr ? 'ایکسپورٹ' : 'Export'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={cardBusyState !== null}
+                    onClick={() => void handleShareSavedCard(activeCreatedCard)}
+                    className="flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/20 disabled:opacity-60"
+                  >
+                    <i
+                      className={
+                        cardBusyState?.itemId === activeCreatedCard.id &&
+                        cardBusyState.action === 'share'
+                          ? 'ri-loader-4-line animate-spin'
+                          : 'ri-share-forward-line'
+                      }
+                    />
+                    <span>{isUr ? 'شیئر' : 'Share'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={cardBusyState !== null}
+                    onClick={() => setCardDeleteConfirm(activeCreatedCard)}
+                    className="flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-600/25 px-3 text-xs font-bold text-rose-100 transition-colors hover:bg-rose-600/45 disabled:opacity-60"
+                  >
+                    <i className="ri-delete-bin-line" />
+                    <span>{isUr ? 'حذف' : 'Delete'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* ================================================================= */}
+      {/* CREATED CARD RE-EXPORT FORMAT MODAL (PNG / JPEG)                  */}
+      {/* ================================================================= */}
+      {cardExportTarget &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/60 px-4 backdrop-blur-[2px]"
+            onClick={() => setCardExportTarget(null)}
+            role="presentation"
+          >
+            <div
+              dir={dir}
+              role="dialog"
+              aria-modal="true"
+              aria-label={isUr ? 'تصویر کی فارمیٹ منتخب کریں' : 'Select Export Format'}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm animate-pop overflow-hidden rounded-card border border-border bg-card p-4 shadow-lift sm:p-5"
+            >
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="noor-title text-sm font-bold text-foreground">
+                    {isUr ? 'تصویر کی فارمیٹ منتخب کریں' : 'Export Card Format'}
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    {isUr
+                      ? 'الٹرا ایچ ڈی معیار برقرار رکھتے ہوئے محفوظ کریں۔'
+                      : 'Export preserving original Ultra-HD 4K quality.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCardExportTarget(null)}
+                  aria-label={isUr ? 'بند کریں' : 'Close'}
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-muted-foreground hover:text-foreground"
+                >
+                  <i className="ri-close-line text-base" />
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => void handleExportSavedCard(cardExportTarget, 'png')}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-primary/35 bg-surface/85 p-3 text-left transition-all hover:border-primary hover:bg-primary/5 rtl:text-right"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-xs font-extrabold text-primary">
+                      PNG
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-foreground">
+                        {isUr ? 'PNG (اصل بغیر کمی معیار)' : 'PNG — Original Lossless'}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {isUr
+                          ? 'عربی رسم الخط اور باریک تفصیل کے لیے بہترین'
+                          : 'Zero quality loss, sharpest Arabic typography'}
+                      </p>
+                    </div>
+                  </div>
+                  <i className="ri-download-2-line shrink-0 text-base text-primary" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => void handleExportSavedCard(cardExportTarget, 'jpeg')}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-border bg-surface/85 p-3 text-left transition-all hover:border-primary/60 hover:bg-primary/5 rtl:text-right"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-xs font-extrabold text-amber-800 dark:text-amber-300">
+                      JPG
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-foreground">
+                        {isUr ? 'JPEG (کم سائز الٹرا ایچ ڈی)' : 'JPEG — Ultra-HD Compact'}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {isUr
+                          ? 'گیلری اور میسجنگ کے لیے ہلکی فائل'
+                          : 'Full resolution with compact file size'}
+                      </p>
+                    </div>
+                  </div>
+                  <i className="ri-download-2-line shrink-0 text-base text-primary" />
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* ================================================================= */}
+      {/* DELETE CREATED CARD CONFIRMATION MODAL                            */}
+      {/* ================================================================= */}
+      {cardDeleteConfirm &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            dir={dir}
+            className="fixed inset-0 z-[96] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+            onClick={() => setCardDeleteConfirm(null)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              onClick={(e) => e.stopPropagation()}
+              className="noor-card w-full max-w-sm animate-pop border-rose-500/40 p-5 shadow-lift"
+            >
+              <h3 className="noor-title text-base font-bold text-foreground">
+                {isUr ? 'یہ کارڈ حذف کریں؟' : 'Delete this saved card?'}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                {isUr
+                  ? `"${cardDeleteConfirm.titleUr || cardDeleteConfirm.title}" کو "میرے تیار کردہ کارڈز" سے مستقل طور پر ہٹا دیا جائے گا۔`
+                  : `"${cardDeleteConfirm.title}" will be permanently removed from My Created Cards.`}
+              </p>
+              <div className="mt-4 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCardDeleteConfirm(null)}
+                  className="noor-btn-ghost border border-border !px-3.5 !py-2 !text-xs"
+                >
+                  {isUr ? 'منسوخ' : 'Cancel'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleConfirmDeleteSavedCard(cardDeleteConfirm)}
+                  className="noor-btn bg-rose-600 px-3.5 py-2 text-xs text-white"
+                >
+                  {isUr ? 'حذف کریں' : 'Delete Card'}
+                </button>
               </div>
             </div>
           </div>,

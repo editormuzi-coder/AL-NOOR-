@@ -1,0 +1,1106 @@
+FINAL MASTER IMPLEMENTATION PROMPT
+
+Al Noor – Complete Fiqhi Masail Library (A to Z)
+
+PROJECT OBJECTIVE
+
+Upgrade and complete the existing Fiqhi Masail feature inside the Al Noor Islamic Companion application.
+
+Transform it into a comprehensive, authentic, research-based Islamic Fiqh Knowledge Library covering the common and important questions, problems, rulings and practical situations that Muslims encounter in everyday life.
+
+This must NOT become a simple FAQ page or a collection of short questions and answers.
+
+Every individual masla must be a complete, independently understandable Islamic educational guide. A person with absolutely no previous knowledge of the topic should be able to read it and understand:
+
+- What the issue is.
+- Why it matters in Islam.
+- What the correct procedure or ruling is.
+- What situations and exceptions exist.
+- What mistakes people commonly make.
+- What the Qur'an and authentic Hadith actually say.
+- What to do in practical everyday situations.
+
+Use Engineer Muhammad Ali Mirza's official YouTube lectures as an important research reference, particularly his detailed explanations of individual Islamic issues. Research the relevant lectures and their complete discussions wherever accessible. Verify every Qur'anic and Hadith reference independently before publishing.
+
+The final content must be written in original, clear and understandable language, not copied transcripts.
+
+---
+
+PART 1: STRICT PROJECT PRESERVATION
+
+Before making any changes:
+
+1. Inspect the complete existing Al Noor project architecture.
+2. Locate the existing Fiqhi Masail feature, its pages, components, routes, navigation, data structures and styles.
+3. Inspect the existing Namaz Guide implementation, particularly its Urdu/English language-switching system.
+4. Inspect the existing application theme, typography, cards, navigation, buttons and mobile responsiveness.
+5. Understand the existing global language and settings management.
+
+IMPORTANT:
+
+- Do not redesign the entire Al Noor application.
+- Do not modify Home, Quran, Hadith, Seerat, Zakat Calculator, Inheritance Calculator, Prayer Timings, Qibla, Tasbih or other unrelated features.
+- Do not remove existing working functionality.
+- Do not create duplicate navigation or language settings.
+- Reuse existing components and utilities wherever possible.
+- Preserve existing application themes and visual identity.
+- Make changes only within the Fiqhi Masail feature and the minimum shared components genuinely required for its integration.
+
+The feature must remain lightweight, smooth, responsive and compatible with the existing Android application.
+
+PART 2: COMPLETE HIERARCHICAL NAVIGATION
+
+Create a proper three-level content navigation system.
+
+LEVEL 1: MAIN CATEGORIES
+
+When the user opens Fiqhi Masail, display beautifully organised category cards.
+
+LEVEL 2: SUBCATEGORIES
+
+When the user opens a category, show all its relevant subcategories and individual topic titles.
+
+LEVEL 3: COMPLETE MASLA
+
+When the user opens an individual topic, display its complete educational article, references and Common Questions & Answers.
+
+Navigation example:
+
+Fiqhi Masail
+→ Qurbani, Aqeedah aur Eid
+→ Qurbani
+→ Qurbani ki Farziyat aur Ahmiyat
+→ Complete Masla
+→ Qur'an and Hadith References
+→ Common Questions & Answers
+
+Every level must have proper navigation, back navigation, breadcrumbs where useful, and clear page titles.
+
+PART 3: COMPLETE MASTER CATEGORY CATALOGUE
+
+Implement the following categories and their individual topics.
+
+01. Taharat (Purification)
+
+Subcategories and topics:
+
+Wuzu
+
+- Wuzu ka mukammal Sunnat tareeqa.
+- Wuzu ki sharaait.
+- Wuzu ke faraiz aur Sunnat.
+- Wuzu tootne ki tamam verified sooratein.
+- Wuzu mein aam ghaltiyan.
+- Wuzu mein shak aur waswase.
+- Wuzu mein pani ka istemal.
+
+Ghusl
+
+- Ghusl ka mukammal tareeqa.
+- Ghusl-e-Janabat.
+- Ghusl ke faraiz aur Sunnat.
+- Ghusl mein aam ghaltiyan.
+- Ghusl ke baad wuzu ki zaroorat ke masail.
+
+Tayammum
+
+- Tayammum ka tareeqa.
+- Pani na milne ki surat.
+- Bimari mein Tayammum.
+- Tayammum tootne ke masail.
+
+Additional Topics
+
+- Istinja aur Istijmar.
+- Peshab ke qatre.
+- Mani, Mazi aur Wadi.
+- Kapron aur badan ki napaki.
+- Haiz aur Nifas.
+- Zakhm, plaster aur bandage.
+- Socks par masah.
+- Bathroom aur toilet ke Adaab.
+- Jootay aur zameen ki taharat.
+
+02. Namaz (Salah)
+
+Namaz ki Bunyadi Maloomat
+
+- Namaz ki farziyat aur ahmiyat.
+- Namaz ki sharaait.
+- Namaz ka mukammal Sunnat tareeqa.
+- Namaz ke auqat.
+- Namaz ke faraiz aur wajibat ki daleeli wazahat.
+
+Namaz mein Ghaltiyan
+
+- Namaz mein rakat bhool jana.
+- Ruku mein ghalti.
+- Sajdah mein ghalti.
+- Qira'at mein ghalti.
+- Tashahhud bhool jana.
+- Namaz mein shak aur waswase.
+- Sajda-e-Sahw ka mukammal tareeqa.
+- Imam ki ghalti aur muqtadi ka amal.
+
+Namaz ki Mukhtalif Qisamain
+
+- Fajr.
+- Zuhr.
+- Asr.
+- Maghrib.
+- Isha.
+- Witr.
+- Jumu'ah.
+- Eid.
+- Nafl aur Sunnat.
+- Tahajjud.
+- Salat-ul-Istikhara.
+- Salat-ul-Tawbah.
+
+Additional Topics
+
+- Qaza namaz.
+- Safar mein Qasr aur Jama.
+- Bimari mein namaz.
+- Jamaat ke masail.
+- Imam aur muqtadi ke masail.
+- Masjid mein namaz.
+- Aurton ki namaz.
+- Namaz mein mobile ya Quran dekhna.
+- Namaz ke mamnoo auqat.
+- Namaz mein libas aur jagah ki taharat.
+
+03. Roza aur Ramadan
+
+- Roza ki farziyat.
+- Roza ki niyyat.
+- Sehri aur Iftar.
+- Roza kin cheezon se toot ta hai?
+- Bhool kar khana peena.
+- Janabat ki halat mein roza.
+- Bimari mein roza.
+- Safar mein roza.
+- Haiz aur Nifas ke rozay.
+- Qaza rozay.
+- Fidya.
+- Kaffara.
+- Ramadan ke aakhri ashre.
+- Aitkaf.
+- Nafli rozay.
+- Shawwal ke 6 rozay.
+- Ashura aur Arafah.
+- Roze mein aam ghaltiyan.
+
+04. Zakat aur Sadaqat
+
+- Zakat ki farziyat.
+- Nisab.
+- Zakat ka saal.
+- Gold aur Silver ki Zakat.
+- Cash aur bank balance.
+- Business aur stock.
+- Property aur plots.
+- Qarzon ke masail.
+- Zakat ke mustahiq.
+- Rishtedaron ko Zakat.
+- Zakat organizations.
+- Sadaqah.
+- Sadaqah Jariyah.
+- Fitrana.
+- Zakat calculation mein aam ghaltiyan.
+
+05. Hajj aur Umrah
+
+- Hajj ki farziyat.
+- Hajj ki sharaait.
+- Hajj ki qisamain.
+- Ihram ka tareeqa.
+- Miqat.
+- Ihram ki pabandiyan.
+- Tawaf.
+- Sa'i.
+- Arafat.
+- Muzdalifah.
+- Rami-e-Jamarat.
+- Qurbani.
+- Halq aur Qasr.
+- Hajj mein ghaltiyan.
+- Umrah ka mukammal tareeqa.
+- Umrah mein aam ghaltiyan.
+- Aurton ke Hajj aur Umrah ke masail.
+
+06. Qurbani, Aqeeqah aur Eid
+
+Qurbani
+
+- Qurbani ki farziyat aur ahmiyat.
+- Qurbani ke Qur'anic aur Hadith references.
+- Qurbani ka waqt.
+- Qurbani ke janwar ki sharaait.
+- Janwar mein aib ke masail.
+- Qurbani mein hissay.
+- Qurbani karne ka Sunnat tareeqa.
+- Qurbani ki niyyat.
+- Qurbani ke gosht ki taqseem.
+- Qurbani ki khaal.
+- Qurbani ke waqt aam ghaltiyan.
+
+Aqeeqah
+
+- Aqeeqah ki ahmiyat.
+- Aqeeqah ka waqt.
+- Aqeeqah ke janwar.
+- Larke aur larki ke Aqeeqah ke masail.
+- Aqeeqah ka gosht taqseem karna.
+
+Eid
+
+- Eid-ul-Fitr ke Adaab.
+- Eid-ul-Adha ke Adaab.
+- Eid ki namaz.
+- Takbeerat-e-Tashreeq.
+- Eid ke din ke Sunnat Adaab.
+
+07. Aqeedah (Islamic Beliefs)
+
+- Tawheed ki samajh.
+- Allah ki sifaat.
+- Risalat aur Nubuwwat.
+- Farishton par Iman.
+- Aasmani Kitabon par Iman.
+- Aakhirat par Iman.
+- Qadr aur Taqdeer.
+- Shirk ki samajh.
+- Dua aur Ibadat ka talluq.
+- Tawakkul.
+- Rizq aur Taqdeer.
+- Jannat aur Jahannam.
+- Qabar aur Aakhirat.
+- Islamic beliefs se related common misunderstandings.
+
+Aqeedah ke topics mein Qur'an aur authentic Hadith ki direct evidence ko priority dein. Kisi shakhs ya group ke khilaf sectarian material create na karein.
+
+08. Nikah, Talaq aur Khandani Masail
+
+Nikah
+
+- Nikah ki sharaait.
+- Nikah ka Sunnat tareeqa.
+- Mehr.
+- Wali aur gawah.
+- Walima.
+- Zabardasti ka nikah.
+- Online nikah.
+- Nikah mein aam ghaltiyan.
+
+Talaq aur Khula
+
+- Talaq ka Quranic concept.
+- Talaq ke alfaaz.
+- Gusse mein talaq.
+- Ek aur multiple talaq ke masail.
+- Ruju.
+- Khula.
+- Iddat.
+- Rukhsati se pehle talaq.
+- Bachon ke huqooq.
+
+Khandani Masail
+
+- Shohar ke huqooq.
+- Biwi ke huqooq.
+- Walidain ke huqooq.
+- Bachon ki tarbiyat.
+- Rishtedaron ke huqooq.
+- Padosiyon ke huqooq.
+- Nafaqah.
+- Yateem ke huqooq.
+
+09. Aurton ke Khaas Masail
+
+- Haiz.
+- Nifas.
+- Istihaza.
+- Haiz ke baad ghusl.
+- Haiz mein namaz aur roza.
+- Qaza rozay.
+- Iddat.
+- Hijab.
+- Niqab.
+- Libas aur haya.
+- Safar aur Mahram.
+- Pregnancy aur ibadat.
+- Bachon ki tarbiyat.
+- Ghar aur naukri se related masail.
+
+10. Halal, Haram aur Khana Peena
+
+- Halal aur Haram ki pehchan.
+- Zabiha ke masail.
+- Khane ke ingredients.
+- Mashkook food products.
+- Khane peene ke Adaab.
+- Pani aur mashroobat.
+- Israf.
+- Haram kamai.
+- Dawat aur mehman-nawazi.
+- Khane mein milawat aur dhoka.
+
+11. Tijarat, Business aur Maali Masail
+
+- Halal kamai.
+- Sood aur Riba.
+- Bank interest.
+- Qarza aur udhaar.
+- Loan aur financing.
+- Business partnership.
+- Kharid-o-farokht.
+- Online business.
+- Freelancing.
+- Commission aur brokerage.
+- Salary aur job.
+- Amanat.
+- Dhoka aur fraud.
+- Naap tol.
+- Shares aur dividends.
+- Prize bonds.
+- Digital currency.
+- Property buying aur selling.
+- Kiraya aur rent.
+- Employee aur employer ke huqooq.
+
+12. Wirasat aur Jaidad
+
+- Wirasat ki bunyadi samajh.
+- Waris ki pehchan.
+- Beta aur beti ka hissa.
+- Biwi aur shohar ka hissa.
+- Walidain ka hissa.
+- Bhai aur behan ka hissa.
+- Qarzon ki adaigi.
+- Wasiyyat.
+- Jaidad ki taqseem.
+- Wirasat rokne ke masail.
+- Zindagi mein property gift karna.
+- Yateem ke maal ke masail.
+
+Integrate relevant topics with the existing Al Noor Inheritance Calculator without duplicating its calculation functionality.
+
+13. Janazah aur Wafat
+
+- Wafat ke waqt ke Adaab.
+- Mayyat ko ghusl dena.
+- Kafan.
+- Namaz-e-Janazah.
+- Janazah ki Duain.
+- Dafan ka Sunnat tareeqa.
+- Qabar ke masail.
+- Taziyat.
+- Marhoom ke liye dua.
+- Wasiyyat aur qarz.
+- Faut shuda walidain ke huqooq.
+- Janazah mein aam ghaltiyan.
+
+14. Safar aur Musafir ke Masail
+
+- Qasr namaz.
+- Jama namaz.
+- Safar mein roza.
+- Train aur airplane mein namaz.
+- Safar mein Qibla.
+- Wuzu aur Tayammum.
+- Mahram.
+- Safar ki Duain.
+- Musafir ke Adaab.
+
+15. Akhlaq aur Muashrati Masail
+
+- Jhoot.
+- Gheebat.
+- Bohtan.
+- Chughli.
+- Hasad.
+- Takabbur.
+- Gussa.
+- Maafi.
+- Amanat.
+- Wada khilafi.
+- Kisi ka haq maarna.
+- Bad-zabani.
+- Mazaaq mein jhoot.
+- Padosiyon ke huqooq.
+- Musalman ke huqooq.
+- Social media par ghalat information share karna.
+
+16. Qasam, Mannat aur Tawbah
+
+- Qasam ke masail.
+- Qasam tootne ka Kaffara.
+- Mannat.
+- Mannat ki qisamain.
+- Ghalti se qasam.
+- Sachchi Tawbah.
+- Huqooq-ul-Ibad.
+- Istighfar.
+- Gunah ke baad islah.
+- Kisi ka haq wapas karna.
+
+17. Masjid aur Ibadat ke Additional Masail
+
+- Masjid ke Adaab.
+- Tahiyyatul Masjid.
+- Azan aur Iqamah.
+- Imam aur Moazzin ke huqooq.
+- Jumu'ah ke khutbe ke Adaab.
+- I'tikaf.
+- Quran ki tilawat.
+- Sajda-e-Tilawat.
+- Dua ke Adaab.
+- Masjid ki safai.
+- Safon ki durusti.
+
+18. Libas, Safai aur Personal Life
+
+- Satr aur libas.
+- Kapron ki taharat.
+- Socks aur shoes.
+- Personal hygiene.
+- Baal aur nakhun.
+- Sone aur jagne ke Adaab.
+- Salam aur Musafaha.
+- Ghar mein dakhil hone ke Adaab.
+- Mehman-nawazi.
+- Khane ke Sunnat Adaab.
+
+19. Dua, Zikr aur Ruqyah
+
+- Dua ka Sunnat tareeqa.
+- Dua ki qabooliyat.
+- Subah aur shaam ke Azkar.
+- Sone aur jagne ki Duain.
+- Khane aur safar ki Duain.
+- Istighfar.
+- Masnoon Ruqyah.
+- Bimari ki Duain.
+- Quran se dam.
+- Dua mein aam ghaltiyan.
+
+20. Taleem, Rozgar aur Social Media
+
+- Job aur employment.
+- Student ki zimmedariyan.
+- Exam mein cheating.
+- Copyright aur software usage.
+- Online earning.
+- Social media content.
+- Deeni information share karna.
+- Professional responsibility.
+- Workplace interaction.
+- Online buying aur selling.
+
+This is the initial master catalogue. Add additional verified topics discovered during research, but do not create duplicate or irrelevant entries.
+
+---
+
+PART 4: COMPLETE INDIVIDUAL MASLA ARTICLE STRUCTURE
+
+THIS IS THE MOST IMPORTANT REQUIREMENT.
+
+Every individual masla must open as a full educational article, not as a short FAQ.
+
+Use the following exact content structure.
+
+1. Maslay ka Title
+
+Display a clear and understandable Urdu title, with an English equivalent.
+
+Example:
+
+"Qurbani ki Farziyat aur Ahmiyat"
+
+2. Mukhtasar Taaruf
+
+Explain what the issue is, why Muslims need to understand it, and what the article will cover.
+
+3. Complete Detailed Explanation
+
+Explain the complete issue in simple language.
+
+Include:
+
+- Background and Islamic context.
+- Relevant Quranic guidance.
+- Relevant Sunnah.
+- Conditions and requirements.
+- Different practical situations.
+- What is allowed and what is prohibited.
+- Exceptions and special circumstances.
+- Important distinctions.
+- Common misunderstandings.
+- Correct practical procedure.
+- Mistakes people commonly make.
+- What a person should do if a mistake occurs.
+
+Do not assume that the reader has any previous Islamic knowledge.
+
+Explain unfamiliar Islamic terminology in simple language.
+
+Use meaningful headings, subheadings, numbered steps, examples and short paragraphs.
+
+Do not unnecessarily shorten important explanations.
+
+4. Practical Step-by-Step Guidance
+
+Where the topic involves an action, provide a clear step-by-step guide.
+
+For example, under Qurbani:
+
+1. Understand the conditions.
+2. Select an eligible animal.
+3. Verify the animal's eligibility.
+4. Understand the relevant time.
+5. Understand the procedure.
+6. Understand meat distribution.
+7. Understand common mistakes.
+
+Every step must be supported by verified Islamic guidance.
+
+5. Qur'an References
+
+Create a dedicated section titled:
+
+"Qur'an ki Roshni Mein"
+
+For every relevant reference, display:
+
+- Arabic Ayah text.
+- Accurate Urdu translation.
+- English translation.
+- Surah name.
+- Surah number.
+- Exact Ayah number.
+- A short explanation of how the Ayah relates to the issue.
+
+Do not use an unrelated Ayah merely to make the article appear well-referenced.
+
+If a particular ruling is based on Sunnah rather than a direct Quranic statement, explain that distinction.
+
+6. Authentic Hadith References
+
+Create a dedicated section titled:
+
+"Sahih Hadith ki Roshni Mein"
+
+Every Hadith entry must contain:
+
+- Original Arabic Hadith text.
+- Accurate Urdu translation.
+- Accurate English translation.
+- Hadith collection name.
+- Exact Hadith number.
+- Book and chapter where available.
+- Authenticity grading.
+- A short explanation of its relevance to the masla.
+
+Prioritise Sahih Bukhari and Sahih Muslim where relevant.
+
+Other Hadith collections may also be used when the narration is authentic and relevant.
+
+Do not automatically label every narration in a Hadith collection as Sahih.
+
+Verify the narration and grading individually.
+
+7. Common Questions & Answers
+
+This section is compulsory for every individual masla.
+
+Add at least 5 to 10 meaningful questions where the topic supports them.
+
+Each question must have a complete, easy-to-understand answer.
+
+Examples for Qurbani:
+
+- Kya Qurbani har Musalman par farz hai?
+- Qurbani ke liye janwar ki kya sharaait hain?
+- Kya ek janwar mein multiple log share kar sakte hain?
+- Agar Qurbani ka janwar aib wala ho to kya karein?
+- Qurbani ka gosht kis tarah taqseem karna chahiye?
+- Kya Qurbani ka gosht khud istemal kar sakte hain?
+- Qurbani ki khaal ka kya hukm hai?
+- Qurbani ka waqt kab shuru aur kab khatam hota hai?
+
+These are example questions. Their answers must be independently researched and verified.
+
+Every answer should include relevant references where applicable.
+
+Do not give unsupported one-line answers.
+
+8. Common Mistakes
+
+Create a separate section identifying frequently encountered mistakes and misconceptions.
+
+Explain the correct position with references.
+
+9. Important Notes
+
+Where relevant, explain special cases, genuine differences in scholarly interpretation, and situations that require an individual scholar's assessment.
+
+10. Sources and Research References
+
+Display:
+
+- Relevant official Engineer Muhammad Ali Mirza lecture title.
+- Official YouTube video link.
+- Relevant timestamp or timestamp range.
+- Quran references.
+- Hadith references.
+- Other reliable source links.
+
+Keep research references separate from primary Islamic evidence.
+
+---
+
+PART 5: ENGINEER MUHAMMAD ALI MIRZA VIDEO RESEARCH SYSTEM
+
+Use Engineer Muhammad Ali Mirza's official YouTube channel as an important research source.
+
+Official channel:
+https://www.youtube.com/@EngineerMuhammadAliMirzaOfficial
+
+Research all relevant available videos for the master categories and individual topics.
+
+Research procedure:
+
+1. Search for the exact masla on the official channel.
+2. Identify all relevant lectures and Q&A sessions.
+3. Open the original video.
+4. Inspect its complete discussion whenever accessible.
+5. Review the relevant timestamps.
+6. Identify the actual question and explanation.
+7. Record the Qur'an and Hadith references mentioned in the video.
+8. Independently verify those references.
+9. Prepare a complete original explanation for Al Noor.
+10. Attach the original video as a research reference.
+
+IMPORTANT RESTRICTIONS:
+
+- Do not fabricate video titles, IDs, timestamps or URLs.
+- Do not claim that an entire video was watched when only its title or description was available.
+- If the transcript is unavailable, clearly mark the video research as pending.
+- Do not treat a speaker's opinion as an automatically verified Islamic ruling.
+- Do not copy complete video transcripts.
+- Use original writing and proper source attribution.
+- Do not publish unverified content as authenticated.
+
+Research status labels:
+
+Verified: Relevant video discussion and references inspected.
+
+Pending: Video identified but full discussion not verified.
+
+Reference Found: Only title, description or partial information available.
+
+Not Found: No relevant official video identified.
+
+Where no relevant video is available, research the topic independently through reliable primary Islamic sources. Never leave a fabricated reference to fill the gap.
+
+---
+
+PART 6: AUTHENTICITY AND REFERENCE VERIFICATION
+
+All Islamic content must follow strict verification.
+
+Quran
+
+Use reliable Quranic text sources.
+
+Verify:
+
+- Arabic text.
+- Surah.
+- Ayah number.
+- Urdu translation.
+- English translation.
+- Context and relevance.
+
+Hadith
+
+Use reliable Hadith databases and original collection references.
+
+Suggested sources:
+
+- https://sunnah.com/
+- https://dorar.net/
+- https://quran.com/
+
+Verify:
+
+- Original Arabic matn.
+- Exact collection.
+- Hadith numbering.
+- Authenticity grading.
+- Relevant chapter.
+- Translation accuracy.
+
+If numbering differs between editions, explain the numbering convention.
+
+Never invent a Hadith number, grade, Arabic text or translation.
+
+Never invent scholarly consensus.
+
+Where a ruling has a genuine disagreement among recognised scholars, explain it fairly. Do not artificially suppress relevant differences to create an appearance of consensus.
+
+For particularly sensitive matters such as Talaq, inheritance disputes, financial contracts and individual family situations, clearly indicate when personal scholarly consultation is necessary.
+
+---
+
+PART 7: URDU AND ENGLISH LANGUAGE SYSTEM
+
+Implement the same language behaviour already established in the existing Al Noor Namaz Guide.
+
+Do not create a separate or conflicting language system.
+
+There must be two supported content languages:
+
+1. Urdu
+2. English
+
+Urdu Mode
+
+When the user selects Urdu:
+
+- All Fiqhi Masail navigation labels must switch to Urdu.
+- Category names must appear in Urdu.
+- Subcategory names must appear in Urdu.
+- Individual masla titles must appear in Urdu.
+- All article headings must appear in Urdu.
+- Complete explanations must appear in Urdu.
+- Common Questions & Answers must appear in Urdu.
+- Buttons, navigation, search, filters and controls must appear in Urdu.
+
+Use proper Urdu script, right-to-left layout, correct text alignment and appropriate Urdu typography.
+
+English Mode
+
+When the user selects English:
+
+- All category labels must switch to English.
+- Subcategories must switch to English.
+- Individual titles must switch to English.
+- Complete explanations must switch to English.
+- Common Questions & Answers must switch to English.
+- All controls and navigation must switch to English.
+
+Use proper left-to-right layout.
+
+Important Language Rules
+
+Arabic Quranic Ayat and original Arabic Hadith text must remain Arabic in both languages.
+
+In Urdu mode:
+
+- Arabic original text.
+- Urdu translation.
+- Urdu explanation.
+
+In English mode:
+
+- Arabic original text.
+- English translation.
+- English explanation.
+
+Proper names, Arabic religious terminology, Surah names and Hadith collection names must remain correctly represented.
+
+Do not translate proper names incorrectly.
+
+Do not mix Urdu and English explanations randomly.
+
+Language switching must update the entire feature immediately without reloading the app.
+
+Preserve the user's selected language when navigating between categories, articles and returning to previous pages.
+
+Use the existing global language preference and shared translation infrastructure.
+
+---
+
+PART 8: USER INTERFACE AND EXPERIENCE
+
+The interface must be extremely simple, clean and easy to understand.
+
+A user with no technical knowledge should be able to navigate it comfortably.
+
+Main Fiqhi Masail Screen
+
+Display:
+
+- Page title.
+- Short introduction.
+- Search bar.
+- Main category cards.
+- Number of available topics where accurate.
+- Clean category icons.
+- Existing application theme.
+
+Organise categories into visually clear cards.
+
+Avoid unnecessarily large cards or excessive decoration.
+
+Category Screen
+
+When a category opens:
+
+Display:
+
+- Category title.
+- Short introduction.
+- Subcategory sections.
+- Individual masla titles.
+- Search within category.
+- Easy navigation back.
+
+Individual Masla Screen
+
+Use a readable article layout.
+
+Display:
+
+- Masla title.
+- Category and subcategory.
+- Brief introduction.
+- Article contents/navigation where useful.
+- Detailed explanation.
+- Practical guidance.
+- Quran references.
+- Hadith references.
+- Common Questions & Answers.
+- Common mistakes.
+- Sources and research references.
+
+Use expandable/collapsible sections for lengthy references and FAQs where helpful.
+
+Keep the main explanation readable without forcing the user to open too many sections.
+
+Search
+
+Implement search across:
+
+- Category names.
+- Subcategory names.
+- Urdu masla titles.
+- English masla titles.
+- Article keywords.
+- Common questions.
+
+Search must work correctly in both Urdu and English.
+
+Navigation
+
+- Clear back button.
+- Consistent page titles.
+- Proper category hierarchy.
+- No broken routes.
+- No duplicate pages.
+- Preserve navigation state where practical.
+
+Saved Masail
+
+If the existing application supports saved/bookmarked content, integrate Fiqhi Masail with it.
+
+Users should be able to bookmark individual articles and find them later.
+
+Do not build a duplicate saved-content system if a shared one already exists.
+
+Visual Design
+
+- Follow the existing Al Noor visual identity.
+- Respect Light and Dark themes.
+- Use existing typography and spacing conventions.
+- Use appropriate Islamic visual elements subtly.
+- Avoid excessive animations, neon effects and unnecessary gradients.
+- Avoid crowded screens.
+- Ensure excellent readability on small Android phones.
+
+---
+
+PART 9: CONTENT DATA ARCHITECTURE
+
+Build a scalable, maintainable structure for the content.
+
+Separate the data into:
+
+1. Main categories.
+2. Subcategories.
+3. Individual masail.
+4. Urdu content.
+5. English content.
+6. Quran references.
+7. Hadith references.
+8. Common Questions & Answers.
+9. Video research references.
+10. Verification metadata.
+
+Every individual masla must have a unique and stable ID.
+
+Each article should support:
+
+- Urdu title.
+- English title.
+- Urdu explanation.
+- English explanation.
+- Category ID.
+- Subcategory ID.
+- Quran reference list.
+- Hadith reference list.
+- FAQ list.
+- Practical guidance.
+- Common mistakes.
+- Video references.
+- Research status.
+- Publication status.
+
+Do not put all content into one enormous component or one hardcoded page.
+
+Use reusable components and structured data.
+
+Keep the architecture ready for adding hundreds of additional articles without redesigning the application.
+
+If a backend or database already exists, reuse the established architecture.
+
+Do not introduce unnecessary external services or API dependencies.
+
+The core reading experience must work with the application's established offline and online data strategy. Do not silently depend on a Gemini API call for every article.
+
+---
+
+PART 10: CONTENT QUALITY RULES
+
+These requirements are mandatory.
+
+1. No fabricated Islamic rulings.
+2. No fabricated Quranic references.
+3. No fabricated Hadith references.
+4. No fabricated Hadith grading.
+5. No fabricated YouTube links.
+6. No incomplete content presented as complete.
+7. No unrelated references.
+8. No sectarian attacks.
+9. No unsupported claims of Ijma.
+10. No misleading simplification of complex issues.
+
+The aim is to cover common, useful and broadly applicable Islamic matters, not to create controversy.
+
+Where a topic has genuine scholarly disagreement, do not hide that fact.
+
+Where a ruling cannot be conclusively established from the available verified evidence, mark it for further research rather than inventing an answer.
+
+Every article must be understandable to an ordinary Muslim without requiring them to research multiple websites separately.
+
+---
+
+PART 11: PERFORMANCE AND ANDROID COMPATIBILITY
+
+- Keep the feature lightweight.
+- Avoid unnecessary API requests.
+- Avoid loading every article simultaneously.
+- Use efficient lazy loading or pagination where appropriate.
+- Prevent repeated rendering and unnecessary state updates.
+- Ensure smooth scrolling.
+- Ensure proper Android status bar and safe-area spacing.
+- Ensure no content is hidden behind navigation bars.
+- Ensure Arabic, Urdu and English fonts render correctly.
+- Avoid layout shifts while switching languages.
+- Avoid blank screens and loading loops.
+- Ensure bookmarks and navigation work correctly.
+- Ensure the feature works in the installed Android APK, not just the browser preview.
+
+---
+
+PART 12: TESTING AND FINAL VERIFICATION
+
+After implementation, thoroughly test the feature.
+
+Navigation Testing
+
+- Open Fiqhi Masail.
+- Open every main category.
+- Open every subcategory.
+- Open individual masail.
+- Navigate back.
+- Verify breadcrumbs and routes.
+- Verify search results.
+
+Language Testing
+
+- Switch to Urdu.
+- Verify all interface labels.
+- Verify full article Urdu content.
+- Verify Arabic text remains Arabic.
+- Switch to English.
+- Verify the complete interface and article content.
+- Navigate between multiple categories and verify the language remains consistent.
+
+Content Testing
+
+- Verify article completeness.
+- Verify Quranic references.
+- Verify Hadith references and grading.
+- Verify Common Questions & Answers.
+- Verify video URLs.
+- Verify research status.
+- Verify that no placeholder or fabricated references are published as verified.
+
+Android Testing
+
+- Test on mobile-sized screens.
+- Test Light and Dark themes.
+- Test scrolling.
+- Test back navigation.
+- Test saved articles.
+- Test search.
+- Test long articles.
+- Test Arabic and Urdu text rendering.
+- Test for crashes and blank screens.
+
+FINAL IMPLEMENTATION REPORT
+
+After completing the work, provide:
+
+1. Files created.
+2. Files modified.
+3. Existing components reused.
+4. Main categories implemented.
+5. Subcategories implemented.
+6. Individual articles actually added.
+7. Urdu and English language verification.
+8. Quran and Hadith reference verification status.
+9. Official video research verification status.
+10. Android testing results.
+11. Any incomplete content or remaining research tasks.
+
+Clearly distinguish between features implemented, content researched, and content still pending verification.
+
+Do not claim that all videos or all references have been verified unless that work has actually been completed.
+
+---
+
+FINAL EXECUTION INSTRUCTION
+
+First inspect the existing Al Noor application and understand its current architecture and Namaz Guide implementation.
+
+Then implement the complete Fiqhi Masail hierarchical system while preserving the rest of the application.
+
+Build the feature as a professional, comprehensive, easy-to-understand Islamic knowledge library.
+
+The final experience must follow this structure:
+
+Fiqhi Masail → Main Category → Subcategory → Individual Masla → Complete Explanation → Practical Guidance → Quran References → Authentic Hadith References → Common Questions & Answers → Research Sources.
+
+Do not replace detailed Islamic explanations with short summaries.
+
+Do not populate the library with fake content simply to make it look complete.
+
+Prioritise accuracy, clarity, authenticity, completeness, usability and long-term maintainability.
+
+The objective is to make Al Noor Fiqhi Masail a reliable, deeply researched and user-friendly Islamic educational resource in both Urdu and English.
+
+Complete the implementation within the existing project architecture without disturbing unrelated Al Noor features.
