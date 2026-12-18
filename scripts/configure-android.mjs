@@ -471,6 +471,9 @@ public class JamaatAlarmService extends Service {
     private Vibrator vibrator;
     private AudioManager audioManager;
     private AudioFocusRequest audioFocusRequest;
+    // Declare callback dependencies before the listener that references them.
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable autoStopRunnable = () -> stopSelf();
     private final AudioManager.OnAudioFocusChangeListener focusChangeListener = (focusChange) -> {
         if (focusChange == AudioManager.AUDIOFOCUS_LOSS
                 || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
@@ -480,8 +483,6 @@ public class JamaatAlarmService extends Service {
             stopSelf();
         }
     };
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable autoStopRunnable = () -> stopSelf();
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -1848,4 +1849,28 @@ fs.writeFileSync(path.join(javaPackageDir, 'JamaatAlarmReceiver.java'), receiver
 fs.writeFileSync(path.join(javaPackageDir, 'JamaatAlarmService.java'), serviceSource, 'utf8');
 fs.writeFileSync(path.join(javaPackageDir, 'JamaatAlarmActivity.java'), alarmActivitySource, 'utf8');
 fs.writeFileSync(path.join(javaPackageDir, 'BootCompletedReceiver.java'), bootReceiverSource, 'utf8');
+
+// Ensure the AndroidX PrintHelper API used by Card Studio is available in every
+// freshly generated Capacitor Android project.
+const appGradlePath = path.join(androidDir, 'app', 'build.gradle');
+const appGradleKtsPath = path.join(androidDir, 'app', 'build.gradle.kts');
+const gradlePath = fs.existsSync(appGradlePath) ? appGradlePath : appGradleKtsPath;
+if (!fs.existsSync(gradlePath)) {
+  throw new Error('[configure-android] Android app Gradle file not found; cannot configure Card Studio printing dependency.');
+}
+let appGradle = fs.readFileSync(gradlePath, 'utf8');
+if (!appGradle.includes('androidx.print:print:')) {
+  const dependencyLine = gradlePath.endsWith('.kts')
+    ? '    implementation("androidx.print:print:1.1.0")'
+    : "    implementation 'androidx.print:print:1.1.0'";
+  const dependenciesBlock = /dependencies\\s*\\{/;
+  if (!dependenciesBlock.test(appGradle)) {
+    throw new Error('[configure-android] Could not find dependencies block in Android app Gradle file.');
+  }
+  appGradle = appGradle.replace(dependenciesBlock, (match) => `${match}\\n${dependencyLine}`);
+  fs.writeFileSync(gradlePath, appGradle, 'utf8');
+  console.log('[configure-android] Added AndroidX PrintHelper dependency for Card Studio.');
+} else {
+  console.log('[configure-android] AndroidX PrintHelper dependency already present.');
+}
 console.log(`[configure-android] Updated ${javaPackageDir} with AlNoorNative permissions, GPS, Compass, and AlarmManager classes.`);
