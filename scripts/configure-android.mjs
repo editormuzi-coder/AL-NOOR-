@@ -1863,11 +1863,11 @@ if (!appGradle.includes('androidx.print:print:')) {
   const dependencyLine = gradlePath.endsWith('.kts')
     ? '    implementation("androidx.print:print:1.1.0")'
     : "    implementation 'androidx.print:print:1.1.0'";
-  const dependenciesBlock = /dependencies\\s*\\{/;
+  const dependenciesBlock = /dependencies\s*\{/;
   if (!dependenciesBlock.test(appGradle)) {
     throw new Error('[configure-android] Could not find dependencies block in Android app Gradle file.');
   }
-  appGradle = appGradle.replace(dependenciesBlock, (match) => `${match}\\n${dependencyLine}`);
+  appGradle = appGradle.replace(dependenciesBlock, (match) => `${match}\n${dependencyLine}`);
   fs.writeFileSync(gradlePath, appGradle, 'utf8');
   console.log('[configure-android] Added AndroidX PrintHelper dependency for Card Studio.');
 } else {
