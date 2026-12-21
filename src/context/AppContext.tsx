@@ -56,6 +56,7 @@ import type {
 export type QuranTranslationMode = 'auto' | 'ur' | 'en';
 export type QuranTranslationLanguage = 'ur' | 'en';
 export type HadithTranslationLanguage = 'ur' | 'en';
+export type CelebrationAnimationMode = 'full' | 'reduced' | 'off';
 
 export interface AppSettings {
   theme: string;
@@ -75,6 +76,7 @@ export interface AppSettings {
   tafseerLanguage: TafseerLanguage;
   hadithTranslationLanguage: HadithTranslationLanguage;
   hadithArabicEnabled: boolean;
+  celebrationAnimations: CelebrationAnimationMode;
 }
 
 export interface CustomThemeColors {
@@ -333,7 +335,7 @@ export const DEFAULT_QURAN_FONT_SETTINGS = {
 
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'mushaf',
-  lang: 'ur',
+  lang: 'en',
   arabicSize: DEFAULT_QURAN_FONT_SETTINGS.arabicSize,
   urduSize: DEFAULT_QURAN_FONT_SETTINGS.urduSize,
   translationSize: DEFAULT_QURAN_FONT_SETTINGS.translationSize,
@@ -346,9 +348,10 @@ const DEFAULT_SETTINGS: AppSettings = {
   urduTranslationEdition: DEFAULT_QURAN_FONT_SETTINGS.urduTranslationEdition,
   tafseerEnabled: false,
   tafseerCollection: 'bayan-ul-quran',
-  tafseerLanguage: 'ur',
-  hadithTranslationLanguage: 'ur',
+  tafseerLanguage: 'en',
+  hadithTranslationLanguage: 'en',
   hadithArabicEnabled: true,
+  celebrationAnimations: 'full',
 };
 
 interface GregorianDateSnapshot {
@@ -443,22 +446,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       : null;
     const normalizedSelected =
       rawSelected && rawSelected.length === 1 ? rawSelected : null;
+    const normalizedLang: Lang =
+      loaded.lang === 'ur' || loaded.lang === 'en' || loaded.lang === 'roman'
+        ? loaded.lang
+        : 'en';
     const rawHadithLang = (loaded as Partial<AppSettings>).hadithTranslationLanguage;
     const normalizedHadithLang: HadithTranslationLanguage =
       rawHadithLang === 'en' || rawHadithLang === 'ur'
         ? rawHadithLang
-        : loaded.lang === 'en'
-          ? 'en'
-          : 'ur';
+        : normalizedLang === 'ur'
+          ? 'ur'
+          : 'en';
 
     return {
       ...loaded,
+      lang: normalizedLang,
       theme: normalizeThemeId(loaded.theme),
       reciter: normalizeReciterId(loaded.reciter),
       quranTranslation: normalizedQTrans,
       quranSelectedTranslations: normalizedSelected,
       hadithTranslationLanguage: normalizedHadithLang,
       hadithArabicEnabled: (loaded as Partial<AppSettings>).hadithArabicEnabled !== false,
+      celebrationAnimations:
+        loaded.celebrationAnimations === 'reduced' || loaded.celebrationAnimations === 'off'
+          ? loaded.celebrationAnimations
+          : 'full',
     };
   });
   const [customTheme, setCustomThemeState] = useState<CustomThemeColors>(() =>

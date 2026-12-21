@@ -1,16 +1,19 @@
-import { useApp } from '@/src/context/AppContext';
+import { useStoredState } from '@/src/lib/storage';
 import type { BilingualText, FiqhLang } from '@/src/types/fiqh';
 
 export function useFiqhLang() {
-  const { lang: appLang, setSetting } = useApp();
-  const fiqhLang: FiqhLang = appLang === 'ur' ? 'ur' : 'en';
+  const [storedFiqhLang, setStoredFiqhLang] = useStoredState<FiqhLang>(
+    'alnoor:fiqh-lang-v1',
+    'en'
+  );
+  const fiqhLang: FiqhLang = storedFiqhLang === 'ur' ? 'ur' : 'en';
   const isUr = fiqhLang === 'ur';
 
   const pick = (text: BilingualText) => (isUr ? text.ur : text.en);
 
   return {
     fiqhLang,
-    setFiqhLang: (next: FiqhLang) => setSetting('lang', next),
+    setFiqhLang: (next: FiqhLang) => setStoredFiqhLang(next === 'ur' ? 'ur' : 'en'),
     isUr,
     pick,
   };

@@ -19,7 +19,7 @@ const ROUTE_LOADERS: Record<string, () => Promise<unknown>> = {
   '/features/tajweed': () => import('@/src/pages/FeaturesPages'),
   '/features/quiz': () => import('@/src/pages/IslamicQuizPage'),
   '/features/learn': () => import('@/src/pages/LearnPage'),
-  '/features/habits': () => import('@/src/pages/RoutineTrackerPage'),
+  '/features/deen-journey': () => import('@/src/pages/DeenJourneyPage'),
   '/features/card-studio': () => import('@/src/pages/CardStudioPage'),
   '/agent': () => import('@/src/pages/AgentAndAccountPages'),
   '/settings': () => import('@/src/pages/AgentAndAccountPages'),

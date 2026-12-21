@@ -125,15 +125,15 @@ export function SupplicationCarousel({ cards, lang, stepId }: SupplicationCarous
 
           return (
             <div key={card.id} className="w-full shrink-0 snap-start">
-              <div className="ayah-frame flex h-full flex-col justify-between !p-4 sm:!p-5">
-                <div>
+              <div className="ayah-frame flex h-full min-w-0 flex-col justify-between overflow-hidden !p-4 sm:!p-5">
+                <div className="min-w-0">
                   {/* Item 8: Supplication sub-heading ALWAYS stays in English */}
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2" dir="ltr">
-                    <span className="text-[11px] font-bold text-primary">
+                    <span className="min-w-0 break-words text-[11px] font-bold text-primary">
                       {card.labelEn}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${getGradeBadgeStyle(card.reference.grade)}`}
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${getGradeBadgeStyle(card.reference.grade)}`}
                     >
                       {card.reference.grade}
                     </span>
@@ -141,7 +141,7 @@ export function SupplicationCarousel({ cards, lang, stepId }: SupplicationCarous
 
                   {/* Item 9: Arabic script ALWAYS rendered in clean Arabic typography */}
                   <p
-                    className={`font-arabic text-center text-xl leading-[2.2] sm:text-2xl ${textColorClass}`}
+                    className={`font-arabic break-words text-center text-xl leading-[2.2] sm:text-2xl ${textColorClass}`}
                     dir="rtl"
                     lang="ar"
                   >
@@ -150,7 +150,7 @@ export function SupplicationCarousel({ cards, lang, stepId }: SupplicationCarous
 
                   {card.transliteration && (
                     <p
-                      className="mt-2.5 text-center text-[12px] font-medium italic leading-relaxed text-primary/90"
+                      className="mt-2.5 break-words text-center text-[12px] font-medium italic leading-relaxed text-primary/90"
                       dir="ltr"
                     >
                       {card.transliteration}

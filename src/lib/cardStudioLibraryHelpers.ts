@@ -259,8 +259,9 @@ export function resolveDuaPurpose(
   purposeUr: string;
 } {
   const cat = categories.find((c) => c.id === dua.category);
-  const sub = dua.subcategoryId
-    ? subcategories.find((s) => s.id === dua.subcategoryId)
+  const subId = dua.subcategoryId ?? dua.subcategories?.[0];
+  const sub = subId != null
+    ? subcategories.find((s) => String(s.id) === String(subId))
     : undefined;
 
   const titleEn = (dua.title || '').trim();

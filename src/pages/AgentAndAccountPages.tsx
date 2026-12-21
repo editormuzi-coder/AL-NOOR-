@@ -1,9 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { RichIslamicMessageText } from '@/src/components/ArabicText';
 import { DownloadManagerPanel } from '@/src/components/DownloadManagerPanel';
-import { PageHeader, PWAInstallButton } from '@/src/components/Layout';
-import { useBackHandler } from '@/src/lib/backNavigation';
+import { PWAInstallButton } from '@/src/components/Layout';
+import {
+  performSmartBack,
+  restoreSubViewScroll,
+  saveSubViewScroll,
+  useBackHandler,
+} from '@/src/lib/backNavigation';
 import { useApp } from '@/src/context/AppContext';
 import { useCollection } from '@/src/context/CollectionContext';
 import { CALC_METHODS, LANGUAGES, PRAYER_LABELS, RECITERS, THEMES } from '@/src/data/coreMeta';
@@ -798,10 +803,19 @@ function AgentChatView() {
 const THEME_SWATCHES: Record<string, { bg: string; primary: string; accent: string; nav?: string }> = {
   mushaf: { bg: '#FAF7EE', primary: '#145C48', accent: '#BE9137' },
   'premium-dark': { bg: '#0D1014', primary: '#36B084', accent: '#D6AE62', nav: '#12161B' },
-  balanced: { bg: '#DDE2DC', primary: '#14604A', accent: '#B0802A', nav: '#D6DDD4' },
+  balanced: { bg: '#E6E2D8', primary: '#145E4A', accent: '#A97822', nav: '#1E3A30' },
 };
 
 const FEATURED_THEME_ORDER = ['mushaf', 'premium-dark', 'balanced'];
+
+type SettingsCategoryId =
+  | 'appearance'
+  | 'language'
+  | 'typography'
+  | 'prayer'
+  | 'hijri'
+  | 'permissions'
+  | 'offline';
 
 export function SettingsPage() {
   const {
@@ -817,8 +831,27 @@ export function SettingsPage() {
     setPrefs,
   } = useApp();
 
+  const navigate = useNavigate();
+  const [activeCategory, setActiveCategory] = useState<SettingsCategoryId | null>(null);
   const [locatingPrayer, setLocatingPrayer] = useState(false);
   const [permSnapshot, setPermSnapshot] = useState<AppPermissionSnapshot | null>(null);
+
+  const handleCloseSettings = () => {
+    performSmartBack(navigate, '/settings');
+  };
+
+  const handleOpenCategory = (catId: SettingsCategoryId) => {
+    saveSubViewScroll('settings:hub');
+    setActiveCategory(catId);
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleBackToHub = () => {
+    setActiveCategory(null);
+    restoreSubViewScroll('settings:hub');
+  };
+
+  useBackHandler(Boolean(activeCategory), handleBackToHub);
 
   useEffect(() => {
     let cancelled = false;
@@ -953,206 +986,680 @@ export function SettingsPage() {
     showToast(lang === 'ur' ? 'بنیادی تھیم (لائٹ تھیم) بحال ہو گئی' : 'Restored default Light Theme');
   };
 
+  const activeThemeMeta = THEMES.find((x) => x.id === settings.theme);
+  const activeLangMeta = LANGUAGES.find((l) => l.id === lang);
+  const activeMethodMeta = CALC_METHODS.find((m) => m.id === prefs.method);
+
+  const settingsCategories: Array<{
+    id: SettingsCategoryId;
+    icon: string;
+    title: string;
+    description: string;
+    summary: string;
+  }> = [
+    {
+      id: 'appearance',
+      icon: 'ri-palette-line',
+      title: lang === 'ur' ? 'ظاہری شکل و تھیم' : 'Appearance & Theme',
+      description:
+        lang === 'ur'
+          ? 'لائٹ، ڈارک اور متوازن تھیم میں سے انتخاب کریں'
+          : 'Switch between Light, Dark, and Balanced reading themes',
+      summary: lang === 'ur'
+        ? (activeThemeMeta?.nameUr ?? 'لائٹ تھیم')
+        : (activeThemeMeta?.name ?? 'Light Theme'),
+    },
+    {
+      id: 'language',
+      icon: 'ri-translate-2',
+      title: lang === 'ur' ? 'ایپ کی زبان' : 'Language',
+      description:
+        lang === 'ur'
+          ? 'انٹرفیس کی زبان اردو، انگلش یا رومن اردو میں تبدیل کریں'
+          : 'Change the interface language across the entire application',
+      summary: activeLangMeta?.native ?? 'English',
+    },
+    {
+      id: 'typography',
+      icon: 'ri-font-size-2',
+      title: lang === 'ur' ? 'قراءت اور فونٹ سائز' : 'Reading & Typography',
+      description:
+        lang === 'ur'
+          ? 'بنیادی قاری، عربی اور اردو فونٹ کے سائز ترتیب دیں'
+          : 'Default reciter, Arabic & Urdu text size sliders with live preview',
+      summary: `${settings.arabicSize}px / ${settings.urduSize}px`,
+    },
+    {
+      id: 'prayer',
+      icon: 'ri-compass-3-line',
+      title: lang === 'ur' ? 'نماز اور قبلہ حساب' : 'Prayer & Qibla Calculation',
+      description:
+        lang === 'ur'
+          ? 'مقام، حساب کا طریقہ، عصر کا مسلک اور منٹوں کی مطابقت'
+          : 'Location, calculation method, Asr madhab, high-latitude & minute offsets',
+      summary: lang === 'ur'
+        ? (activeMethodMeta?.nameUr ?? place.nameUr)
+        : place.name,
+    },
+    {
+      id: 'hijri',
+      icon: 'ri-calendar-2-line',
+      title: lang === 'ur' ? 'ہجری کیلنڈر اور تاریخ' : 'Hijri Calendar & Dates',
+      description:
+        lang === 'ur'
+          ? 'ہجری حساب کا طریقہ اور رویتِ ہلال کے مطابق دنوں کی مطابقت'
+          : 'Calendar method and ±2 day adjustment for local moon sighting',
+      summary: `${islamicDate.formatted}${settings.hijriAdjustment ? ` (${settings.hijriAdjustment > 0 ? `+${settings.hijriAdjustment}` : settings.hijriAdjustment}d)` : ''}`,
+    },
+    ...(permSnapshot
+      ? [
+          {
+            id: 'permissions' as const,
+            icon: 'ri-shield-check-line',
+            title: lang === 'ur' ? 'ایپ کی اجازتیں' : 'App Permissions',
+            description:
+              lang === 'ur'
+                ? 'لوکیشن، مائیکروفون اور جماعت الارم نوٹیفکیشن کی حالت'
+                : 'Manage Location, Microphone, and Notification permissions',
+            summary: `${[permSnapshot.location, permSnapshot.microphone, permSnapshot.notifications].filter((s) => s === 'granted').length}/3 ${lang === 'ur' ? 'فعال' : 'allowed'}`,
+          },
+        ]
+      : []),
+    {
+      id: 'offline',
+      icon: 'ri-download-cloud-2-line',
+      title: lang === 'ur' ? 'آف لائن پیک اور انسٹال' : 'Offline Packs & App Install',
+      description:
+        lang === 'ur'
+          ? 'آف لائن مواد ڈاؤن لوڈ کریں اور النور کو ہوم اسکرین پر شامل کریں'
+          : 'Manage offline downloads and install Al-Noor on your device',
+      summary: lang === 'ur' ? 'آف لائن رسائی' : 'PWA & Offline Data',
+    },
+  ];
+
+  const activeCategoryMeta = activeCategory
+    ? settingsCategories.find((c) => c.id === activeCategory)
+    : null;
+
+  const isRtlUi = lang === 'ur';
+
   return (
-    <div className="space-y-5">
-      <PageHeader
-        eyebrow={lang === 'ur' ? 'ایپ ترتیبات' : 'App Settings'}
-        title={t('settingsTitle')}
-        subtitle={t('settingsSub')}
-        icon="ri-settings-3-line"
-        actions={<span className="noor-pill">{lang === 'ur' ? '۳ تھیمز' : '3 themes'}</span>}
-      />
-
-      {/* PWA Install Card */}
-      <section className="noor-card flex flex-wrap items-center justify-between gap-3 p-4">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-bold text-foreground">
-            {lang === 'ur' ? 'النور ایپ انسٹال کریں' : 'Install Al-Noor App (PWA)'}
-          </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {lang === 'ur'
-              ? 'اپنے موبائل یا کمپیوٹر کی ہوم اسکرین پر انسٹال کر کے مکمل آف لائن استعمال کریں۔'
-              : 'Add Al-Noor to your home screen for native full-screen launch and offline access.'}
-          </p>
-        </div>
-        <PWAInstallButton />
-      </section>
-
-      {/* Consolidated Language Selector Card */}
-      <section className="noor-card p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-              {t('languageTitle')}
-            </h2>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
-              {lang === 'ur'
-                ? 'پوری ایپ کی زبان یہاں سے فوری تبدیل کریں'
-                : 'Switch the interface language across the entire application'}
-            </p>
-          </div>
-          <span className="noor-pill">
-            <i className="ri-translate-2 text-primary" />
-            {LANGUAGES.find((l) => l.id === lang)?.native}
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {LANGUAGES.map((l) => {
-            const active = lang === l.id;
-            return (
-              <button
-                key={l.id}
-                type="button"
-                onClick={() => setSetting('lang', l.id)}
-                className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all ${
-                  active
-                    ? 'noor-btn-selected shadow-soft'
-                    : 'border-border bg-surface/70 text-foreground hover:border-primary/40 hover:bg-muted/60'
-                }`}
-              >
-                <span>
-                  <span className="block text-xs font-bold">{l.native}</span>
-                  <span
-                    className={`block text-[10px] ${
-                      active ? 'opacity-80' : 'text-muted-foreground'
-                    }`}
-                  >
-                    {l.label}
-                  </span>
-                </span>
-                <i className={active ? 'ri-check-double-line text-base' : 'ri-arrow-right-s-line opacity-50'} />
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Theme Center */}
-      <section className="noor-card p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-              {t('themesTitle')}
-            </h2>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{t('themesSub')}</p>
-          </div>
-          {settings.theme !== 'mushaf' && (
+    <div className="space-y-4" dir={isRtlUi ? 'rtl' : 'ltr'}>
+      {/* Settings Header: No Back button on hub; crisp top-right Cross (X) closes Settings back to exact caller */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          {activeCategory ? (
             <button
               type="button"
-              onClick={handleRestoreDefault}
-              className="cursor-pointer rounded-btn border border-border bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-muted"
+              onClick={handleBackToHub}
+              aria-label={lang === 'ur' ? 'ترتیبات پر واپس جائیں' : 'Back to Settings'}
+              className="mt-0.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-colors hover:border-primary/45 hover:bg-muted"
             >
-              <i className="ri-restart-line mr-1" />
-              {lang === 'ur' ? 'ڈیفالٹ بحال کریں' : 'Restore Default'}
+              <i className="ri-arrow-left-line text-lg rtl:rotate-180" />
             </button>
+          ) : (
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+              <i className="ri-settings-3-line text-xl" />
+            </span>
           )}
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+              {activeCategory
+                ? t('settingsTitle')
+                : lang === 'ur'
+                  ? 'ایپ ترتیبات'
+                  : 'App Settings'}
+            </p>
+            <h1
+              className={`mt-0.5 break-words text-xl font-bold text-foreground sm:text-2xl ${
+                isRtlUi ? 'font-urdu leading-snug' : 'font-display'
+              }`}
+            >
+              {activeCategoryMeta ? activeCategoryMeta.title : t('settingsTitle')}
+            </h1>
+            <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+              {activeCategoryMeta ? activeCategoryMeta.description : t('settingsSub')}
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          {orderedThemes.map((theme) => {
-            const active = settings.theme === theme.id;
-            const swatch = THEME_SWATCHES[theme.id] ?? THEME_SWATCHES.mushaf;
-            const isDefault = theme.id === 'mushaf';
-            const subtitle =
-              theme.id === 'balanced'
-                ? lang === 'ur'
-                  ? 'نرم متوازن رنگ، آنکھوں کے لیے آرام دہ مطالعہ'
-                  : 'Soft eye-comfort contrast for extended reading'
-                : theme.id === 'premium-dark'
-                  ? lang === 'ur'
-                    ? 'رات کے مطالعہ کے لیے گہرا رنگ'
-                    : 'Low-light dark atmosphere'
-                  : lang === 'ur'
-                    ? 'کلاسک روشن مصحف کاغذ'
-                    : 'Classic warm bright parchment';
+        <button
+          type="button"
+          onClick={handleCloseSettings}
+          aria-label={lang === 'ur' ? 'ترتیبات بند کریں' : 'Close Settings'}
+          title={lang === 'ur' ? 'بند کریں' : 'Close Settings'}
+          className="mt-0.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:border-primary/50 hover:bg-muted hover:text-primary"
+        >
+          <i className="ri-close-line text-xl" />
+        </button>
+      </div>
 
-            return (
+      {/* MAIN SETTINGS HUB */}
+      {!activeCategory && (
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {settingsCategories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => handleOpenCategory(cat.id)}
+              className="noor-card group flex w-full min-w-0 cursor-pointer items-center gap-3.5 p-4 text-left transition-all hover:border-primary/50 rtl:text-right"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary transition-transform group-hover:scale-105">
+                <i className={`${cat.icon} text-xl`} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2">
+                  <span
+                    className={`truncate text-sm font-bold text-foreground ${
+                      isRtlUi ? 'font-urdu leading-relaxed' : ''
+                    }`}
+                  >
+                    {cat.title}
+                  </span>
+                </span>
+                <span className="mt-0.5 block truncate text-[11px] font-medium text-primary">
+                  {cat.summary}
+                </span>
+                <span className="mt-0.5 block line-clamp-1 text-[11px] text-muted-foreground">
+                  {cat.description}
+                </span>
+              </span>
+              <i className="ri-arrow-right-s-line shrink-0 text-lg text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* SUB-CATEGORY: APPEARANCE & THEME */}
+      {activeCategory === 'appearance' && (
+        <section className="noor-card p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                {t('themesTitle')}
+              </h2>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">{t('themesSub')}</p>
+            </div>
+            {settings.theme !== 'mushaf' && (
               <button
-                key={theme.id}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setSetting('theme', theme.id)}
-                className={`relative flex cursor-pointer items-center gap-2.5 rounded-card border p-2.5 text-left transition-all rtl:text-right ${
-                  active
-                    ? 'border-[rgb(var(--n-selected,var(--n-primary)))] bg-[rgb(var(--n-selected,var(--n-primary))/0.12)] ring-1 ring-[rgb(var(--n-selected,var(--n-primary))/0.4)]'
-                    : 'border-border bg-surface/70 hover:border-primary/40'
-                }`}
+                onClick={handleRestoreDefault}
+                className="cursor-pointer rounded-btn border border-border bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-muted"
               >
-                <span
-                  className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-black/15"
-                  style={{ backgroundColor: swatch.bg }}
+                <i className="ri-restart-line mr-1" />
+                {lang === 'ur' ? 'ڈیفالٹ بحال کریں' : 'Restore Default'}
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {orderedThemes.map((theme) => {
+              const active = settings.theme === theme.id;
+              const swatch = THEME_SWATCHES[theme.id] ?? THEME_SWATCHES.mushaf;
+              const isDefault = theme.id === 'mushaf';
+              const subtitle =
+                theme.id === 'balanced'
+                  ? lang === 'ur'
+                    ? 'نرم متوازن رنگ، آنکھوں کے لیے آرام دہ مطالعہ'
+                    : 'Soft warm linen-stone contrast with forest-slate frame'
+                  : theme.id === 'premium-dark'
+                    ? lang === 'ur'
+                      ? 'رات کے مطالعہ کے لیے گہرا رنگ'
+                      : 'Low-light dark atmosphere'
+                    : lang === 'ur'
+                      ? 'کلاسک روشن مصحف کاغذ'
+                      : 'Classic warm bright parchment';
+
+              return (
+                <button
+                  key={theme.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSetting('theme', theme.id)}
+                  className={`relative flex cursor-pointer items-center gap-2.5 rounded-card border p-3 text-left transition-all rtl:text-right ${
+                    active
+                      ? 'border-[rgb(var(--n-selected,var(--n-primary)))] bg-[rgb(var(--n-selected,var(--n-primary))/0.12)] ring-1 ring-[rgb(var(--n-selected,var(--n-primary))/0.4)]'
+                      : 'border-border bg-surface/70 hover:border-primary/40'
+                  }`}
                 >
                   <span
-                    className="absolute -bottom-3 -right-3 h-8 w-8 rounded-full opacity-85"
-                    style={{ backgroundColor: swatch.accent }}
-                  />
-                  <span
-                    className="absolute -left-2 -top-2 h-7 w-7 rounded-full opacity-90"
-                    style={{ backgroundColor: swatch.primary }}
-                  />
-                  {swatch.nav && (
+                    className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-black/15"
+                    style={{ backgroundColor: swatch.bg }}
+                  >
                     <span
-                      className="absolute inset-x-0 bottom-0 h-2"
-                      style={{ backgroundColor: swatch.nav }}
+                      className="absolute -bottom-3 -right-3 h-8 w-8 rounded-full opacity-85"
+                      style={{ backgroundColor: swatch.accent }}
                     />
-                  )}
-                </span>
-                <span className="min-w-0 flex-1 pr-4 rtl:pl-4 rtl:pr-0">
-                  <span className="block truncate text-xs font-semibold leading-tight text-foreground">
-                    {lang === 'ur' ? theme.nameUr : theme.name}
+                    <span
+                      className="absolute -left-2 -top-2 h-7 w-7 rounded-full opacity-90"
+                      style={{ backgroundColor: swatch.primary }}
+                    />
+                    {swatch.nav && (
+                      <span
+                        className="absolute inset-x-0 bottom-0 h-2.5"
+                        style={{ backgroundColor: swatch.nav }}
+                      />
+                    )}
                   </span>
-                  <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
-                    {subtitle}
-                  </span>
-                  {isDefault && (
-                    <span className="mt-1 inline-block rounded bg-primary/15 px-1.5 py-0.2 text-[9px] font-bold text-primary">
-                      {lang === 'ur' ? 'بنیادی' : 'Default'}
+                  <span className="min-w-0 flex-1 pr-4 rtl:pl-4 rtl:pr-0">
+                    <span className="block truncate text-xs font-semibold leading-tight text-foreground">
+                      {lang === 'ur' ? theme.nameUr : theme.name}
                     </span>
+                    <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">
+                      {subtitle}
+                    </span>
+                    {isDefault && (
+                      <span className="mt-1 inline-block rounded bg-primary/15 px-1.5 py-0.2 text-[9px] font-bold text-primary">
+                        {lang === 'ur' ? 'بنیادی' : 'Default'}
+                      </span>
+                    )}
+                  </span>
+                  {active && (
+                    <i className="ri-check-line absolute right-2 top-2 text-sm text-[rgb(var(--n-selected,var(--n-primary)))] rtl:left-2 rtl:right-auto" />
                   )}
-                </span>
-                {active && (
-                  <i className="ri-check-line absolute right-2 top-2 text-sm text-[rgb(var(--n-selected,var(--n-primary)))] rtl:left-2 rtl:right-auto" />
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </section>
+                </button>
+              );
+            })}
+          </div>
 
-      {/* Reciter, Hijri Adjustment & Typography */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className="noor-card min-w-0 p-3.5 sm:p-4">
-          <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            {t('reciterTitle')}
-          </h2>
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface/80 px-3.5 py-2.5 text-sm font-medium text-foreground">
-            <span className="flex min-w-0 items-center gap-2">
-              <i className="ri-volume-up-line shrink-0 text-primary" />
-              <span className="truncate">
-                {lang === 'ur' ? RECITERS[0]?.nameUr : RECITERS[0]?.name}
-              </span>
+          <div className="mt-5 border-t border-border/80 pt-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  {lang === 'ur' ? 'تکمیل کی اینیمیشنز' : 'Completion Animations'}
+                </h3>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  {lang === 'ur'
+                    ? 'میرا دینی سفر میں عبادت مکمل ہونے پر مبارکباد اور اینیمیشن کی شدت منتخب کریں۔'
+                    : 'Adjust or disable celebration animations in My Deen Journey.'}
+                </p>
+              </div>
+              <div
+                className="inline-flex shrink-0 rounded-btn border border-border bg-surface p-0.5"
+                role="group"
+                aria-label={lang === 'ur' ? 'تکمیل کی اینیمیشنز' : 'Completion Animations'}
+              >
+                {(
+                  [
+                    { id: 'full', en: 'Full', ur: 'مکمل' },
+                    { id: 'reduced', en: 'Reduced', ur: 'مختصر' },
+                    { id: 'off', en: 'Off', ur: 'بند' },
+                  ] as const
+                ).map((opt) => {
+                  const active = (settings.celebrationAnimations ?? 'full') === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSetting('celebrationAnimations', opt.id)}
+                      className={`min-h-[38px] cursor-pointer rounded-[8px] px-3 text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {lang === 'ur' ? opt.ur : opt.en}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SUB-CATEGORY: LANGUAGE */}
+      {activeCategory === 'language' && (
+        <section className="noor-card p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                {t('languageTitle')}
+              </h2>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">
+                {lang === 'ur'
+                  ? 'پوری ایپ کی زبان یہاں سے فوری تبدیل کریں'
+                  : 'Switch the interface language across the entire application'}
+              </p>
+            </div>
+            <span className="noor-pill">
+              <i className="ri-translate-2 text-primary" />
+              {activeLangMeta?.native}
             </span>
-            <span className="shrink-0 rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-semibold text-primary">
-              {lang === 'ur' ? 'بنیادی قاری' : 'Default'}
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {LANGUAGES.map((l) => {
+              const active = lang === l.id;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setSetting('lang', l.id)}
+                  className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all rtl:text-right ${
+                    active
+                      ? 'noor-btn-selected shadow-soft'
+                      : 'border-border bg-surface/70 text-foreground hover:border-primary/40 hover:bg-muted/60'
+                  }`}
+                >
+                  <span>
+                    <span className="block text-sm font-bold">{l.native}</span>
+                    <span
+                      className={`block text-[11px] ${
+                        active ? 'opacity-85' : 'text-muted-foreground'
+                      }`}
+                    >
+                      {l.label}
+                    </span>
+                  </span>
+                  <i className={active ? 'ri-check-double-line text-base' : 'ri-arrow-right-s-line opacity-50 rtl:rotate-180'} />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* SUB-CATEGORY: READING & TYPOGRAPHY */}
+      {activeCategory === 'typography' && (
+        <div className="space-y-4">
+          <section className="noor-card min-w-0 p-4">
+            <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              {t('reciterTitle')}
+            </h2>
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface/80 px-3.5 py-2.5 text-sm font-medium text-foreground">
+              <span className="flex min-w-0 items-center gap-2">
+                <i className="ri-volume-up-line shrink-0 text-primary" />
+                <span className="truncate">
+                  {lang === 'ur' ? RECITERS[0]?.nameUr : RECITERS[0]?.name}
+                </span>
+              </span>
+              <span className="shrink-0 rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                {lang === 'ur' ? 'بنیادی قاری' : 'Default'}
+              </span>
+            </div>
+          </section>
+
+          <section className="noor-card min-w-0 p-4">
+            <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              {t('typographyTitle')}
+            </h2>
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-foreground">{t('arabicSize')}</span>
+                  <span className="text-[11px] font-bold text-primary">{settings.arabicSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={22}
+                  max={44}
+                  value={settings.arabicSize}
+                  onChange={(e) => setSetting('arabicSize', Number(e.target.value))}
+                  className="mt-2 w-full cursor-pointer accent-[rgb(var(--n-primary))]"
+                />
+                <p
+                  className="font-arabic mt-2 overflow-hidden break-words rounded-lg border border-border bg-surface/60 p-3 text-center leading-[2.2] text-foreground"
+                  style={{ fontSize: `${settings.arabicSize}px` }}
+                  dir="rtl"
+                >
+                  {formatQuranArabicDisplay('بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ')}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-foreground">{t('urduSize')}</span>
+                  <span className="text-[11px] font-bold text-primary">{settings.urduSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={15}
+                  max={30}
+                  value={settings.urduSize}
+                  onChange={(e) => setSetting('urduSize', Number(e.target.value))}
+                  className="mt-2 w-full cursor-pointer accent-[rgb(var(--n-primary))]"
+                />
+                <p
+                  className="font-urdu mt-2 overflow-hidden break-words rounded-lg border border-border bg-surface/60 p-3 text-center leading-loose text-foreground"
+                  style={{ fontSize: `${settings.urduSize}px` }}
+                  dir="rtl"
+                >
+                  تمام تعریفیں اللہ کے لیے ہیں
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSetting('theme', 'mushaf');
+                setSetting('arabicSize', 30);
+                setSetting('urduSize', 20);
+                setSetting('translationSize', 16);
+                setSetting('quranTranslation', 'auto');
+                setSetting('quranSelectedTranslations', null);
+                setSetting('lang', 'ur');
+                setSetting('hijriAdjustment', 0);
+                setSetting('hijriCalendarMethod', 'umalqura');
+                showToast(lang === 'ur' ? 'ترتیبات بنیادی حالت پر آ گئیں' : 'Settings reset to default');
+              }}
+              className="noor-btn-ghost mt-4 w-full !text-xs"
+            >
+              <i className="ri-restart-line" /> {t('reset')}
+            </button>
+          </section>
+        </div>
+      )}
+
+      {/* SUB-CATEGORY: PRAYER & QIBLA CALCULATION */}
+      {activeCategory === 'prayer' && (
+        <section className="noor-card min-w-0 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              {lang === 'ur' ? 'نماز اور قبلہ حساب کی ترتیبات' : 'Prayer & Qibla Calculation Settings'}
+            </h2>
+            <button
+              type="button"
+              onClick={handleDetectPrayerLocation}
+              disabled={locatingPrayer}
+              className="noor-btn-ghost !px-2.5 !py-1 !text-[11px]"
+            >
+              <i className={locatingPrayer ? 'ri-loader-4-line animate-spin' : 'ri-crosshair-2-line'} />
+              {locatingPrayer
+                ? lang === 'ur'
+                  ? 'تلاش…'
+                  : 'Detecting…'
+                : t('detectLocation')}
+            </button>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-3">
+            <div>
+              <label className="noor-label">{t('city')}</label>
+              <select
+                value={prefs.coords ? '__gps__' : prefs.city}
+                onChange={(e) => {
+                  if (e.target.value === '__gps__') return;
+                  const city = ALL_CITIES.find((c) => c.id === e.target.value);
+                  setPrefs({
+                    ...prefs,
+                    city: e.target.value,
+                    coords: null,
+                    placeLabel: '',
+                    placeLabelUr: '',
+                    placeLocality: '',
+                    tzName: city?.tzName,
+                    tzOffsetMinutes: undefined,
+                    accuracyMeters: undefined,
+                    locationMode: 'manual',
+                  });
+                }}
+                className="noor-input cursor-pointer !py-2 !text-xs"
+              >
+                {prefs.coords && (
+                  <option value="__gps__" className="bg-background">
+                    {lang === 'ur' ? place.nameUr : place.name}
+                  </option>
+                )}
+                {ALL_CITIES.map((c) => (
+                  <option key={c.id} value={c.id} className="bg-background">
+                    {lang === 'ur' ? c.nameUr : c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="noor-label">{t('method')}</label>
+              <select
+                value={prefs.method}
+                onChange={(e) => setPrefs({ ...prefs, method: e.target.value })}
+                className="noor-input cursor-pointer !py-2 !text-xs"
+              >
+                {CALC_METHODS.map((m) => (
+                  <option key={m.id} value={m.id} className="bg-background">
+                    {lang === 'ur' ? m.nameUr : m.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="noor-label">
+                {lang === 'ur' ? 'بلند عرضِ بلد' : 'High-Latitude Rule'}
+              </label>
+              <select
+                value={prefs.highLatitudeRule ?? 'auto'}
+                onChange={(e) =>
+                  setPrefs({
+                    ...prefs,
+                    highLatitudeRule: e.target.value as HighLatRuleSetting,
+                  })
+                }
+                className="noor-input cursor-pointer !py-2 !text-xs"
+              >
+                <option value="auto" className="bg-background">
+                  {lang === 'ur' ? 'خودکار (تجویز کردہ)' : 'Automatic (Recommended)'}
+                </option>
+                <option value="middleofthenight" className="bg-background">
+                  {lang === 'ur' ? 'نصف اللیل' : 'Middle of Night'}
+                </option>
+                <option value="seventhofthenight" className="bg-background">
+                  {lang === 'ur' ? 'ساتواں حصہ' : 'One-Seventh of Night'}
+                </option>
+                <option value="twilightangle" className="bg-background">
+                  {lang === 'ur' ? 'زاویہ کی بنیاد پر' : 'Twilight Angle'}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-surface/60 px-3 py-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <span className="font-semibold text-foreground">
+                {lang === 'ur' ? 'عصر مسلک:' : 'Asr Juristic Method:'}
+              </span>
+              {(['hanafi', 'shafi'] as AsrMadhab[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setPrefs({ ...prefs, madhab: m })}
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    effectiveMadhab === m
+                      ? 'noor-btn-selected'
+                      : 'border-border bg-card text-foreground hover:bg-muted'
+                  }`}
+                >
+                  {m === 'hanafi'
+                    ? lang === 'ur'
+                      ? 'حنفی (۲ مثل)'
+                      : 'Hanafi (2x)'
+                    : lang === 'ur'
+                      ? 'شافعی (۱ مثل)'
+                      : "Shafi'i (1x)"}
+                </button>
+              ))}
+            </div>
+            <span className="text-[10px] text-muted-foreground" dir="ltr">
+              {formatCoordinates(place.lat, place.lng, 3)} ·{' '}
+              {formatTimezoneSummary(place.tzName, place.tz)}
             </span>
           </div>
 
-          <h2 className="mb-2 mt-4 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="mt-3">
+            <div className="mb-1.5 flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-muted-foreground">
+                {lang === 'ur' ? 'دستی منٹوں کی مطابقت (±60m)' : 'Prayer Minute Offsets (±60m)'}
+              </span>
+              {Object.values(prayerAdjustments).some((v) => v !== 0) && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPrefs({ ...prefs, adjustments: { ...DEFAULT_PRAYER_ADJUSTMENTS } })
+                  }
+                  className="cursor-pointer text-[10px] font-semibold text-primary hover:underline"
+                >
+                  {t('reset')}
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 min-[420px]:grid-cols-3 sm:grid-cols-6">
+              {PRAYER_LABELS.map((item) => (
+                <div
+                  key={item.key}
+                  className="rounded-lg border border-border/60 bg-surface/65 p-1.5 text-center"
+                >
+                  <span className="block truncate text-[10px] font-semibold text-muted-foreground">
+                    {lang === 'ur' ? item.ur : item.en}
+                  </span>
+                  <div className="mt-1 flex items-center justify-center gap-1" dir="ltr">
+                    <button
+                      type="button"
+                      onClick={() => setPrayerOffset(item.key, prayerAdjustments[item.key] - 1)}
+                      className="flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-border bg-card text-[11px] font-bold hover:bg-muted"
+                    >
+                      -
+                    </button>
+                    <span className="min-w-[20px] font-display text-[10px] font-bold tabular-nums text-foreground">
+                      {prayerAdjustments[item.key] > 0
+                        ? `+${prayerAdjustments[item.key]}`
+                        : prayerAdjustments[item.key]}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPrayerOffset(item.key, prayerAdjustments[item.key] + 1)}
+                      className="flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-border bg-card text-[11px] font-bold hover:bg-muted"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* SUB-CATEGORY: HIJRI CALENDAR & DATES */}
+      {activeCategory === 'hijri' && (
+        <section className="noor-card min-w-0 p-4">
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
             {lang === 'ur' ? 'ہجری تاریخ کی مطابقت' : 'Hijri Date Adjustment'}
           </h2>
-          <div className="rounded-xl border border-border bg-surface/60 p-3">
+          <div className="rounded-xl border border-border bg-surface/60 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="min-w-0 flex-1 text-xs font-semibold text-foreground">
+              <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
                 {islamicDate.formatted}
               </span>
-              <span className="shrink-0 text-[11px] font-bold text-primary">
+              <span className="shrink-0 text-xs font-bold text-primary">
                 {settings.hijriAdjustment > 0
                   ? `+${settings.hijriAdjustment}`
                   : settings.hijriAdjustment}{' '}
                 {lang === 'ur' ? 'دن' : 'days'}
               </span>
             </div>
-            <div className="mt-2.5 grid grid-cols-1 gap-1.5 min-[380px]:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-2 min-[380px]:grid-cols-3">
               {HIJRI_CALENDAR_METHODS.map((cal) => {
                 const active = settings.hijriCalendarMethod === cal.id;
                 return (
@@ -1160,7 +1667,7 @@ export function SettingsPage() {
                     key={cal.id}
                     type="button"
                     onClick={() => setSetting('hijriCalendarMethod', cal.id)}
-                    className={`cursor-pointer truncate rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                    className={`cursor-pointer truncate rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                       active
                         ? 'noor-btn-selected'
                         : 'border-border bg-card text-foreground hover:bg-muted'
@@ -1172,7 +1679,7 @@ export function SettingsPage() {
                 );
               })}
             </div>
-            <div className="mt-2 grid grid-cols-5 gap-1 sm:gap-1.5">
+            <div className="mt-2.5 grid grid-cols-5 gap-1.5">
               {[-2, -1, 0, 1, 2].map((offset) => {
                 const active = settings.hijriAdjustment === offset;
                 return (
@@ -1180,7 +1687,7 @@ export function SettingsPage() {
                     key={offset}
                     type="button"
                     onClick={() => setSetting('hijriAdjustment', offset)}
-                    className={`cursor-pointer rounded-lg border py-1.5 text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-lg border py-2 text-xs font-semibold transition-colors ${
                       active
                         ? 'noor-btn-selected'
                         : 'border-border bg-card text-foreground hover:bg-muted'
@@ -1191,275 +1698,18 @@ export function SettingsPage() {
                 );
               })}
             </div>
-            <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
               {lang === 'ur'
                 ? `ہجری تاریخ مقامی مغرب (${islamicDate.maghribTime} · ${place.nameUr}) پر تبدیل ہوتی ہے۔ فلکی حساب مقامی رویتِ ہلال سے ۱ دن مختلف ہو سکتا ہے۔`
                 : `Advances at local Maghrib (${islamicDate.maghribTime} · ${place.name}). Astronomical calculation is an estimate and may differ from local crescent moon sighting.`}
             </p>
           </div>
         </section>
+      )}
 
-        <section className="noor-card min-w-0 p-3.5 sm:p-4">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            {t('typographyTitle')}
-          </h2>
-          <div className="space-y-4">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-foreground">{t('arabicSize')}</span>
-                <span className="text-[11px] font-bold text-primary">{settings.arabicSize}px</span>
-              </div>
-              <input
-                type="range"
-                min={22}
-                max={44}
-                value={settings.arabicSize}
-                onChange={(e) => setSetting('arabicSize', Number(e.target.value))}
-                className="mt-2 w-full cursor-pointer accent-[rgb(var(--n-primary))]"
-              />
-              <p
-                className="font-arabic mt-2 overflow-hidden break-words rounded-lg border border-border bg-surface/60 p-2 text-center leading-[2.2] text-foreground"
-                style={{ fontSize: `${settings.arabicSize}px` }}
-                dir="rtl"
-              >
-                {formatQuranArabicDisplay('بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ')}
-              </p>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-foreground">{t('urduSize')}</span>
-                <span className="text-[11px] font-bold text-primary">{settings.urduSize}px</span>
-              </div>
-              <input
-                type="range"
-                min={15}
-                max={30}
-                value={settings.urduSize}
-                onChange={(e) => setSetting('urduSize', Number(e.target.value))}
-                className="mt-2 w-full cursor-pointer accent-[rgb(var(--n-primary))]"
-              />
-              <p
-                className="font-urdu mt-2 overflow-hidden break-words rounded-lg border border-border bg-surface/60 p-2 text-center leading-loose text-foreground"
-                style={{ fontSize: `${settings.urduSize}px` }}
-                dir="rtl"
-              >
-                تمام تعریفیں اللہ کے لیے ہیں
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setSetting('theme', 'mushaf');
-              setSetting('arabicSize', 30);
-              setSetting('urduSize', 20);
-              setSetting('translationSize', 16);
-              setSetting('quranTranslation', 'auto');
-              setSetting('quranSelectedTranslations', null);
-              setSetting('lang', 'ur');
-              setSetting('hijriAdjustment', 0);
-              setSetting('hijriCalendarMethod', 'umalqura');
-              showToast(lang === 'ur' ? 'ترتیبات بنیادی حالت پر آ گئیں' : 'Settings reset to default');
-            }}
-            className="noor-btn-ghost mt-4 w-full !text-xs"
-          >
-            <i className="ri-restart-line" /> {t('reset')}
-          </button>
-        </section>
-      </div>
-
-      {/* Prayer & Qibla Calculation Settings */}
-      <section className="noor-card min-w-0 p-3.5 sm:p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            {lang === 'ur' ? 'نماز اور قبلہ حساب کی ترتیبات' : 'Prayer & Qibla Calculation Settings'}
-          </h2>
-          <button
-            type="button"
-            onClick={handleDetectPrayerLocation}
-            disabled={locatingPrayer}
-            className="noor-btn-ghost !px-2.5 !py-1 !text-[11px]"
-          >
-            <i className={locatingPrayer ? 'ri-loader-4-line animate-spin' : 'ri-crosshair-2-line'} />
-            {locatingPrayer
-              ? lang === 'ur'
-                ? 'تلاش…'
-                : 'Detecting…'
-              : t('detectLocation')}
-          </button>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-3">
-          <div>
-            <label className="noor-label">{t('city')}</label>
-            <select
-              value={prefs.coords ? '__gps__' : prefs.city}
-              onChange={(e) => {
-                if (e.target.value === '__gps__') return;
-                const city = ALL_CITIES.find((c) => c.id === e.target.value);
-                setPrefs({
-                  ...prefs,
-                  city: e.target.value,
-                  coords: null,
-                  placeLabel: '',
-                  placeLabelUr: '',
-                  placeLocality: '',
-                  tzName: city?.tzName,
-                  tzOffsetMinutes: undefined,
-                  accuracyMeters: undefined,
-                  locationMode: 'manual',
-                });
-              }}
-              className="noor-input cursor-pointer !py-2 !text-xs"
-            >
-              {prefs.coords && (
-                <option value="__gps__" className="bg-background">
-                  📍 {lang === 'ur' ? place.nameUr : place.name}
-                </option>
-              )}
-              {ALL_CITIES.map((c) => (
-                <option key={c.id} value={c.id} className="bg-background">
-                  {lang === 'ur' ? c.nameUr : c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="noor-label">{t('method')}</label>
-            <select
-              value={prefs.method}
-              onChange={(e) => setPrefs({ ...prefs, method: e.target.value })}
-              className="noor-input cursor-pointer !py-2 !text-xs"
-            >
-              {CALC_METHODS.map((m) => (
-                <option key={m.id} value={m.id} className="bg-background">
-                  {lang === 'ur' ? m.nameUr : m.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="noor-label">
-              {lang === 'ur' ? 'بلند عرضِ بلد' : 'High-Latitude Rule'}
-            </label>
-            <select
-              value={prefs.highLatitudeRule ?? 'auto'}
-              onChange={(e) =>
-                setPrefs({
-                  ...prefs,
-                  highLatitudeRule: e.target.value as HighLatRuleSetting,
-                })
-              }
-              className="noor-input cursor-pointer !py-2 !text-xs"
-            >
-              <option value="auto" className="bg-background">
-                {lang === 'ur' ? 'خودکار (تجویز کردہ)' : 'Automatic (Recommended)'}
-              </option>
-              <option value="middleofthenight" className="bg-background">
-                {lang === 'ur' ? 'نصف اللیل' : 'Middle of Night'}
-              </option>
-              <option value="seventhofthenight" className="bg-background">
-                {lang === 'ur' ? 'ساتواں حصہ' : 'One-Seventh of Night'}
-              </option>
-              <option value="twilightangle" className="bg-background">
-                {lang === 'ur' ? 'زاویہ کی بنیاد پر' : 'Twilight Angle'}
-              </option>
-            </select>
-          </div>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-surface/60 px-3 py-2.5">
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="font-semibold text-foreground">
-              {lang === 'ur' ? 'عصر مسلک:' : 'Asr Juristic Method:'}
-            </span>
-            {(['hanafi', 'shafi'] as AsrMadhab[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setPrefs({ ...prefs, madhab: m })}
-                className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                  effectiveMadhab === m
-                    ? 'noor-btn-selected'
-                    : 'border-border bg-card text-foreground hover:bg-muted'
-                }`}
-              >
-                {m === 'hanafi'
-                  ? lang === 'ur'
-                    ? 'حنفی (۲ مثل)'
-                    : 'Hanafi (2x)'
-                  : lang === 'ur'
-                    ? 'شافعی (۱ مثل)'
-                    : "Shafi'i (1x)"}
-              </button>
-            ))}
-          </div>
-          <span className="text-[10px] text-muted-foreground" dir="ltr">
-            {formatCoordinates(place.lat, place.lng, 3)} ·{' '}
-            {formatTimezoneSummary(place.tzName, place.tz)}
-          </span>
-        </div>
-
-        <div className="mt-3">
-          <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-muted-foreground">
-              {lang === 'ur' ? 'دستی منٹوں کی مطابقت (±60m)' : 'Prayer Minute Offsets (±60m)'}
-            </span>
-            {Object.values(prayerAdjustments).some((v) => v !== 0) && (
-              <button
-                type="button"
-                onClick={() =>
-                  setPrefs({ ...prefs, adjustments: { ...DEFAULT_PRAYER_ADJUSTMENTS } })
-                }
-                className="cursor-pointer text-[10px] font-semibold text-primary hover:underline"
-              >
-                {t('reset')}
-              </button>
-            )}
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 min-[420px]:grid-cols-3 sm:grid-cols-6">
-            {PRAYER_LABELS.map((item) => (
-              <div
-                key={item.key}
-                className="rounded-lg border border-border/60 bg-surface/65 p-1.5 text-center"
-              >
-                <span className="block truncate text-[10px] font-semibold text-muted-foreground">
-                  {lang === 'ur' ? item.ur : item.en}
-                </span>
-                <div className="mt-1 flex items-center justify-center gap-1" dir="ltr">
-                  <button
-                    type="button"
-                    onClick={() => setPrayerOffset(item.key, prayerAdjustments[item.key] - 1)}
-                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-border bg-card text-[11px] font-bold hover:bg-muted"
-                  >
-                    -
-                  </button>
-                  <span className="min-w-[20px] font-display text-[10px] font-bold tabular-nums text-foreground">
-                    {prayerAdjustments[item.key] > 0
-                      ? `+${prayerAdjustments[item.key]}`
-                      : prayerAdjustments[item.key]}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setPrayerOffset(item.key, prayerAdjustments[item.key] + 1)}
-                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-border bg-card text-[11px] font-bold hover:bg-muted"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* App Permissions Section */}
-      {permSnapshot && (
-        <section className="noor-card min-w-0 p-3.5 sm:p-4">
+      {/* SUB-CATEGORY: APP PERMISSIONS */}
+      {activeCategory === 'permissions' && permSnapshot && (
+        <section className="noor-card min-w-0 p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
@@ -1512,7 +1762,7 @@ export function SettingsPage() {
             ].map((item) => (
               <div
                 key={item.key}
-                className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5"
+                className="flex flex-wrap items-center justify-between gap-2 px-3 py-3"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <i className={`${item.icon} shrink-0 text-base text-primary`} />
@@ -1589,8 +1839,26 @@ export function SettingsPage() {
         </section>
       )}
 
-      {/* Offline Download Manager */}
-      <DownloadManagerPanel />
+      {/* SUB-CATEGORY: OFFLINE PACKS & APP INSTALL */}
+      {activeCategory === 'offline' && (
+        <div className="space-y-4">
+          <section className="noor-card flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-bold text-foreground">
+                {lang === 'ur' ? 'النور ایپ انسٹال کریں' : 'Install Al-Noor App (PWA)'}
+              </h2>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {lang === 'ur'
+                  ? 'اپنے موبائل یا کمپیوٹر کی ہوم اسکرین پر انسٹال کر کے مکمل آف لائن استعمال کریں۔'
+                  : 'Add Al-Noor to your home screen for native full-screen launch and offline access.'}
+              </p>
+            </div>
+            <PWAInstallButton />
+          </section>
+
+          <DownloadManagerPanel />
+        </div>
+      )}
     </div>
   );
 }

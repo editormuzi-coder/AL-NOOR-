@@ -19,7 +19,7 @@ let loadPromise: Promise<MasnoonDuaDataset> | null = null;
 
 export function getSyncBundledDuasDataset(): MasnoonDuaDataset {
   return {
-    source: 'islamicapi/masnun-dua',
+    source: 'alnoor-verified-masnoon-v4',
     totalCount: DUA_ITEMS.length,
     integratedLanguages: ['ar', 'en', 'ur'],
     categories: DUA_CATEGORIES,
@@ -41,7 +41,7 @@ export async function loadMasnoonDuasDataset(): Promise<MasnoonDuaDataset> {
           const parsed = (await res.json()) as Partial<MasnoonDuaDataset>;
           if (Array.isArray(parsed?.items) && parsed.items.length > 0) {
             cachedDataset = {
-              source: parsed.source || 'islamicapi/masnun-dua',
+              source: parsed.source || 'alnoor-verified-masnoon-v4',
               sourceUrl: parsed.sourceUrl,
               totalCount: parsed.items.length,
               integratedLanguages: Array.isArray(parsed.integratedLanguages)
@@ -62,30 +62,39 @@ export async function loadMasnoonDuasDataset(): Promise<MasnoonDuaDataset> {
       }
     }
 
-    // 2. Check IndexedDB offline pack store if populated
+    // 2. Check IndexedDB offline pack store only if it matches the normalized v3 dataset
     try {
       const pack = await getOfflinePack('duas');
       const rawPayload = pack?.payload as
         | {
+            source?: string;
             categories?: DuaCategory[];
             subcategories?: DuaSubcategory[];
             items?: DuaItem[];
           }
         | DuaItem[]
         | undefined;
+      const metaObj = Array.isArray(rawPayload) ? undefined : rawPayload;
       const payloadItems = Array.isArray(rawPayload)
         ? rawPayload
         : Array.isArray(rawPayload?.items)
           ? rawPayload.items
           : null;
-      if (payloadItems && payloadItems.length > 0) {
-        const metaObj = Array.isArray(rawPayload) ? undefined : rawPayload;
+      const hasLegacyOrClonedItems = Boolean(
+        payloadItems?.some(
+          (item) =>
+            typeof item.id === 'string' &&
+            (item.id.startsWith('masnun-') || item.id.includes('--'))
+        )
+      );
+      const isCurrentV4 = metaObj?.source === 'alnoor-verified-masnoon-v4';
+      if (payloadItems && payloadItems.length > 0 && !hasLegacyOrClonedItems && isCurrentV4) {
         cachedDataset = {
-          source: 'islamicapi/masnun-dua',
+          source: metaObj.source || 'alnoor-verified-masnoon-v4',
           totalCount: payloadItems.length,
           integratedLanguages: ['ar', 'en', 'ur'],
-          categories: metaObj?.categories ?? DUA_CATEGORIES,
-          subcategories: metaObj?.subcategories ?? DUA_SUBCATEGORIES,
+          categories: metaObj.categories ?? DUA_CATEGORIES,
+          subcategories: metaObj.subcategories ?? DUA_SUBCATEGORIES,
           items: payloadItems,
         };
         return cachedDataset;

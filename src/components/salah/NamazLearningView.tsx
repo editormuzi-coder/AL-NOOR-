@@ -22,7 +22,11 @@ import {
   type HajjUmrahGuideId,
 } from '@/src/data/hajjUmrahMeta';
 import type { NamazCategoryCard } from '@/src/data/salahLearningData';
-import { useBackHandler } from '@/src/lib/backNavigation';
+import {
+  restoreSubViewScroll,
+  saveSubViewScroll,
+  useBackHandler,
+} from '@/src/lib/backNavigation';
 import { useStoredState } from '@/src/lib/storage';
 import { getHadithTextColorClasses } from '@/src/lib/hadithData';
 import { getGradeBadgeStyle, SupplicationCarousel } from './SupplicationCarousel';
@@ -283,10 +287,12 @@ export function NamazLearningView() {
     setSettingsOpen(false);
     setStepsDrawerOpen(false);
     setScreen('categories');
+    restoreSubViewScroll(`namaz:categories:${activeSection}`);
   });
   useBackHandler(screen === 'categories', () => {
     setSettingsOpen(false);
     setScreen('root');
+    restoreSubViewScroll('namaz:root');
   });
 
   // Close settings popover on outside pointer tap
@@ -322,12 +328,13 @@ export function NamazLearningView() {
   const handleCategoryClick = (
     cat: NamazCategoryCard | TaharatCategoryCard | HajjUmrahCategoryCard
   ) => {
+    saveSubViewScroll(`namaz:categories:${activeSection}`);
     setActiveGuideId(cat.id);
     setStepsDrawerOpen(false);
     setSettingsOpen(false);
     setScreen('guide');
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   };
 
@@ -357,6 +364,7 @@ export function NamazLearningView() {
             onTouchStart={() => prefetchGuideAssets('namaz-ka-tareeqa')}
             onFocus={() => prefetchGuideAssets('namaz-ka-tareeqa')}
             onClick={() => {
+              saveSubViewScroll('namaz:root');
               setActiveSection('namaz');
               setScreen('categories');
               if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -437,6 +445,7 @@ export function NamazLearningView() {
             onTouchStart={() => prefetchGuideAssets('wuzu')}
             onFocus={() => prefetchGuideAssets('wuzu')}
             onClick={() => {
+              saveSubViewScroll('namaz:root');
               setActiveSection('taharat');
               setScreen('categories');
               if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -520,6 +529,7 @@ export function NamazLearningView() {
             onTouchStart={() => prefetchGuideAssets('hajj-ka-tareeqa')}
             onFocus={() => prefetchGuideAssets('hajj-ka-tareeqa')}
             onClick={() => {
+              saveSubViewScroll('namaz:root');
               setActiveSection('hajj');
               setScreen('categories');
               if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -605,6 +615,7 @@ export function NamazLearningView() {
             onTouchStart={() => prefetchGuideAssets('umrah-ka-tareeqa')}
             onFocus={() => prefetchGuideAssets('umrah-ka-tareeqa')}
             onClick={() => {
+              saveSubViewScroll('namaz:root');
               setActiveSection('umrah');
               setScreen('categories');
               if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -765,7 +776,10 @@ export function NamazLearningView() {
         <div className="mb-4 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setScreen('root')}
+            onClick={() => {
+              setScreen('root');
+              restoreSubViewScroll('namaz:root');
+            }}
             className="noor-btn-ghost !px-3 !py-2 !text-xs"
           >
             <i className="ri-arrow-left-line rtl:rotate-180" />
@@ -868,7 +882,10 @@ export function NamazLearningView() {
         <div className="flex items-center justify-between" dir="ltr">
           <button
             type="button"
-            onClick={() => setScreen('categories')}
+            onClick={() => {
+              setScreen('categories');
+              restoreSubViewScroll(`namaz:categories:${activeSection}`);
+            }}
             className="noor-btn-ghost !px-3 !py-2 !text-xs"
           >
             <i className="ri-arrow-left-line" />
@@ -899,6 +916,7 @@ export function NamazLearningView() {
               setSettingsOpen(false);
               setStepsDrawerOpen(false);
               setScreen('categories');
+              restoreSubViewScroll(`namaz:categories:${activeSection}`);
             }}
             className="noor-btn-ghost shrink-0 !px-2.5 !py-1.5 !text-xs"
           >
@@ -1191,7 +1209,7 @@ export function NamazLearningView() {
       </div>
 
       {/* Below Animation: Simple Beginner Instructions, Supplication Carousel & Authentic References */}
-      <article className="noor-card p-4 sm:p-5" dir={isUr ? 'rtl' : 'ltr'}>
+      <article className="noor-card min-w-0 overflow-hidden p-4 sm:p-5" dir={isUr ? 'rtl' : 'ltr'}>
         {currentStep.isPostSalah && (
           <div className="mb-3 flex items-start gap-2 rounded-xl border border-primary/35 bg-primary/10 px-3 py-2 text-xs text-primary">
             <i className="ri-information-line mt-0.5 text-sm shrink-0" />
@@ -1211,23 +1229,23 @@ export function NamazLearningView() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
+            <p className="break-words text-[11px] font-bold uppercase tracking-wider text-primary">
               {isUr
                 ? `مرحلہ ${currentStep.stepNumber} · ${currentStep.sectionUr}`
                 : `Step ${currentStep.stepNumber} · ${currentStep.sectionEn}`}
             </p>
             <h1
-              className={`mt-1 text-lg font-bold leading-snug text-foreground sm:text-xl ${
-                isUr ? 'font-urdu' : 'font-display'
+              className={`mt-1 break-words text-lg font-bold leading-snug text-foreground sm:text-xl ${
+                isUr ? 'font-urdu leading-relaxed' : 'font-display'
               }`}
             >
               {isUr ? currentStep.titleUr : currentStep.titleEn}
             </h1>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
             {(() => {
               const stepKey = `learning:${activeGuideId}:${currentStep.id}`;
               const stepSaved = isItemSaved(stepKey);
@@ -1454,23 +1472,23 @@ export function NamazLearningView() {
             {currentStep.azkarSections.map((section) => (
               <section
                 key={section.id}
-                className="rounded-2xl border border-primary/25 bg-surface/75 p-3.5 sm:p-4"
+                className="min-w-0 overflow-hidden rounded-2xl border border-primary/25 bg-surface/75 p-3.5 sm:p-4"
                 aria-label={isUr ? section.titleUr : section.titleEn}
               >
-                <div className="mb-3 border-b border-border/60 pb-2.5">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-                    <i className="ri-sparkling-2-line" />
-                    <span>{isUr ? section.badgeUr : section.badgeEn}</span>
+                <div className="mb-3 min-w-0 border-b border-border/60 pb-2.5">
+                  <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                    <i className="ri-sparkling-2-line shrink-0" />
+                    <span className="break-words">{isUr ? section.badgeUr : section.badgeEn}</span>
                   </span>
                   <h2
-                    className={`mt-1.5 text-base font-bold text-foreground sm:text-lg ${
-                      isUr ? 'font-urdu' : 'font-display'
+                    className={`mt-1.5 break-words text-base font-bold leading-snug text-foreground sm:text-lg ${
+                      isUr ? 'font-urdu leading-relaxed' : 'font-display'
                     }`}
                   >
                     {isUr ? section.titleUr : section.titleEn}
                   </h2>
                   <p
-                    className={`mt-0.5 text-xs leading-relaxed text-muted-foreground ${
+                    className={`mt-0.5 break-words text-xs leading-relaxed text-muted-foreground ${
                       isUr ? 'font-urdu leading-loose' : ''
                     }`}
                   >
@@ -1491,40 +1509,40 @@ export function NamazLearningView() {
                       : 'text-foreground/90';
 
                     return (
-                    <div key={item.id} className="ayah-frame !p-3.5 sm:!p-4">
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="flex min-w-0 flex-1 items-center gap-2">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                    <div key={item.id} className="ayah-frame min-w-0 overflow-hidden !p-3.5 sm:!p-4">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="flex min-w-0 items-start gap-2">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground tabular-nums">
                             {item.number}
                           </span>
                           <h3
-                            className={`text-sm font-bold text-foreground ${
-                              isUr ? 'font-urdu' : ''
+                            className={`min-w-0 flex-1 break-words text-sm font-bold leading-snug text-foreground ${
+                              isUr ? 'font-urdu leading-relaxed' : ''
                             }`}
                           >
                             {isUr ? item.titleUr : item.titleEn}
                           </h3>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1.5">
+                        <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:justify-end">
                           {(isUr ? item.timingTagsUr : item.timingTagsEn)?.map((tag) => (
                             <span
                               key={tag}
-                              className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/12 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300"
+                              className="inline-flex max-w-full items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/12 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300"
                             >
-                              <i className="ri-time-line" />
-                              <span>{tag}</span>
+                              <i className="ri-time-line shrink-0" />
+                              <span className="break-words">{tag}</span>
                             </span>
                           ))}
-                          <span className="inline-flex items-center gap-1 rounded-full border border-primary/35 bg-primary/12 px-2.5 py-0.5 text-[10px] font-bold text-primary">
-                            <i className="ri-repeat-line" />
-                            <span>{isUr ? item.countUr : item.countEn}</span>
+                          <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-primary/35 bg-primary/12 px-2.5 py-0.5 text-[10px] font-bold text-primary">
+                            <i className="ri-repeat-line shrink-0" />
+                            <span className="break-words">{isUr ? item.countUr : item.countEn}</span>
                           </span>
                         </div>
                       </div>
 
                       <p
-                        className={`font-arabic mt-3 text-center text-xl leading-[2.2] sm:text-2xl ${dhikrTextClass}`}
+                        className={`font-arabic mt-3 break-words text-center text-xl leading-[2.2] sm:text-2xl ${dhikrTextClass}`}
                         dir="rtl"
                         lang="ar"
                       >
@@ -1532,7 +1550,7 @@ export function NamazLearningView() {
                       </p>
 
                       <p
-                        className="mt-2 text-center text-[12px] font-medium italic leading-relaxed text-primary/90"
+                        className="mt-2 break-words text-center text-[12px] font-medium italic leading-relaxed text-primary/90"
                         dir="ltr"
                       >
                         {item.transliteration}
@@ -1541,7 +1559,7 @@ export function NamazLearningView() {
                       <div className="ornament-divider my-2.5" />
 
                       <p
-                        className={`text-center leading-relaxed ${dhikrTransClass} ${
+                        className={`break-words text-center leading-relaxed ${dhikrTransClass} ${
                           isUr ? 'font-urdu text-sm leading-loose' : 'text-xs sm:text-[13px]'
                         }`}
                       >
@@ -1550,7 +1568,7 @@ export function NamazLearningView() {
 
                       {(isUr ? item.noteUr : item.noteEn) && (
                         <p
-                          className={`mt-2.5 rounded-xl border border-border/60 bg-muted/40 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground ${
+                          className={`mt-2.5 break-words rounded-xl border border-border/60 bg-muted/40 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground ${
                             isUr ? 'font-urdu leading-loose' : ''
                           }`}
                         >
@@ -1559,17 +1577,17 @@ export function NamazLearningView() {
                       )}
 
                       {item.scholarGradings && item.scholarGradings.length > 0 && (
-                        <div className="mt-2.5 rounded-xl border border-border/70 bg-surface/80 p-2.5" dir="ltr">
+                        <div className="mt-2.5 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-surface/80 p-2.5" dir="ltr">
                           <p className="mb-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                            <i className="ri-scales-3-line" />
-                            <span>Scholarly Verification Breakdown</span>
+                            <i className="ri-scales-3-line shrink-0" />
+                            <span className="break-words">Scholarly Verification Breakdown</span>
                           </p>
                           <ul className="space-y-1.5">
                             {item.scholarGradings.map((sg) => (
                               <li
                                 key={sg.scholar}
                                 dir="ltr"
-                                className="flex items-start justify-between gap-2 text-[11px] text-foreground/90"
+                                className="flex flex-wrap items-start justify-between gap-2 text-[11px] text-foreground/90"
                               >
                                 {isUr ? (
                                   <>
@@ -1578,12 +1596,12 @@ export function NamazLearningView() {
                                     >
                                       {sg.grade}
                                     </span>
-                                    <div className="min-w-0 flex-1 text-right" dir="rtl">
-                                      <bdi dir="ltr" className="font-semibold">
+                                    <div className="min-w-0 flex-1 break-words text-right" dir="rtl">
+                                      <bdi dir="ltr" className="break-words font-semibold">
                                         {sg.scholar}
                                       </bdi>
                                       {(sg.noteUr ?? sg.noteEn) && (
-                                        <span className="mr-1.5 font-urdu text-[10px] text-muted-foreground">
+                                        <span className="mr-1.5 break-words font-urdu text-[10px] text-muted-foreground">
                                           {' '}
                                           — {sg.noteUr ?? sg.noteEn}
                                         </span>
@@ -1592,10 +1610,10 @@ export function NamazLearningView() {
                                   </>
                                 ) : (
                                   <>
-                                    <div className="min-w-0 flex-1 text-left" dir="ltr">
-                                      <span className="font-semibold">{sg.scholar}</span>
+                                    <div className="min-w-0 flex-1 break-words text-left" dir="ltr">
+                                      <span className="break-words font-semibold">{sg.scholar}</span>
                                       {sg.noteEn && (
-                                        <span className="ml-1.5 text-[10px] text-muted-foreground">
+                                        <span className="ml-1.5 break-words text-[10px] text-muted-foreground">
                                           {' '}
                                           — {sg.noteEn}
                                         </span>
@@ -1621,14 +1639,14 @@ export function NamazLearningView() {
                         {item.references.map((ref, idx) => (
                           <div
                             key={`${item.id}-${ref.book}-${ref.reference}-${idx}`}
-                            className="flex flex-wrap items-center gap-1.5"
+                            className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-1.5"
                           >
-                            <i className="ri-bookmark-3-line text-primary" />
-                            <span className="font-semibold text-foreground/85">
+                            <i className="ri-bookmark-3-line shrink-0 text-primary" />
+                            <span className="break-words font-semibold text-foreground/85">
                               {ref.book} {ref.reference}
                             </span>
                             <span
-                              className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${getGradeBadgeStyle(ref.grade)}`}
+                              className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${getGradeBadgeStyle(ref.grade)}`}
                             >
                               {ref.grade}
                             </span>
@@ -1699,9 +1717,9 @@ export function NamazLearningView() {
         )}
 
         {/* Verified References (Heading & badges ALWAYS English; Urdu notes RTL with badge on LEFT) */}
-        <div className="mt-4 rounded-xl border border-border/70 bg-surface/70 p-3.5" dir="ltr">
+        <div className="mt-4 min-w-0 overflow-hidden rounded-xl border border-border/70 bg-surface/70 p-3.5" dir="ltr">
           <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
-            <i className="ri-book-2-line" />
+            <i className="ri-book-2-line shrink-0" />
             <span>Authentic References</span>
           </p>
           <ul className="space-y-2">
@@ -1709,7 +1727,7 @@ export function NamazLearningView() {
               <li
                 key={`${ref.book}-${ref.reference}-${idx}`}
                 dir="ltr"
-                className="flex items-start justify-between gap-2.5 text-xs text-foreground/90"
+                className="flex flex-wrap items-start justify-between gap-2 text-xs text-foreground/90"
               >
                 {isUr ? (
                   <>
@@ -1718,12 +1736,12 @@ export function NamazLearningView() {
                     >
                       {ref.grade}
                     </span>
-                    <div className="min-w-0 flex-1 text-right" dir="rtl">
-                      <bdi dir="ltr" className="font-semibold">
+                    <div className="min-w-0 flex-1 break-words text-right" dir="rtl">
+                      <bdi dir="ltr" className="break-words font-semibold">
                         {ref.book} {ref.reference}
                       </bdi>
                       {(ref.noteUr || ref.noteEn) && (
-                        <span className="mr-1.5 font-urdu text-[11px] leading-relaxed text-muted-foreground">
+                        <span className="mr-1.5 break-words font-urdu text-[11px] leading-relaxed text-muted-foreground">
                           {' '}
                           — {ref.noteUr ?? ref.noteEn}
                         </span>
@@ -1732,8 +1750,8 @@ export function NamazLearningView() {
                   </>
                 ) : (
                   <>
-                    <div className="min-w-0 flex-1 text-left" dir="ltr">
-                      <span className="font-semibold">
+                    <div className="min-w-0 flex-1 break-words text-left" dir="ltr">
+                      <span className="break-words font-semibold">
                         {ref.book} {ref.reference}
                       </span>
                       {ref.noteEn && (

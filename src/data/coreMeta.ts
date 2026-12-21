@@ -138,23 +138,41 @@ export interface DuaCategory {
   id: string;
   name: string;
   nameUr: string;
+  icon?: string;
+}
+
+export interface DuaPlacement {
+  categoryId: string;
+  subcategoryId?: string;
+  ref: string;
+  refUr?: string;
+  inBookRef?: string;
+  contextEn?: string;
+  contextUr?: string;
+  repetitions?: string;
+  authenticity?: string;
 }
 
 export interface DuaSubcategory {
-  id: number;
-  category: string;
+  id: string | number;
+  categoryId?: string;
+  category?: string;
   name: string;
   nameUr: string;
-  duaIds: number[];
+  icon?: string;
+  duaIds?: number[];
 }
 
 export interface DuaItem {
   id: string;
+  canonicalId?: string;
   sourceId?: number;
   sourceName?: string;
   category: string;
   categories?: string[];
-  subcategoryId?: number;
+  subcategories?: string[];
+  placements?: DuaPlacement[];
+  subcategoryId?: string | number;
   title: string;
   titleUr: string;
   titleAr?: string;
@@ -168,6 +186,14 @@ export interface DuaItem {
   ref: string;
   refUr?: string;
   refAr?: string;
+  inBookRef?: string;
+  altRefs?: string[];
+  authenticity?: string;
+  gradingDetail?: string;
+  repetitions?: string;
+  variantOf?: string;
+  variantLabel?: string;
+  variantLabelUr?: string;
   needsReferenceVerification?: boolean;
 }
 

@@ -99,30 +99,36 @@
 
 [data-theme="balanced"] {
   color-scheme: light;
-  --n-bg: 221 226 220;
-  --n-surface: 234 237 232;
-  --n-card: 242 243 238;
-  --n-fg: 26 37 32;
-  --n-heading: 16 28 22;
-  --n-muted: 207 214 205;
-  --n-muted-fg: 76 90 82;
-  --n-border: 184 192 182;
-  --n-primary: 20 96 74;
-  --n-primary-fg: 248 252 250;
-  --n-accent: 176 128 42;
+  --n-bg: 230 226 216;
+  --n-surface: 239 236 228;
+  --n-card: 247 245 238;
+  --n-fg: 29 43 36;
+  --n-heading: 17 36 28;
+  --n-muted: 221 216 204;
+  --n-muted-fg: 82 97 88;
+  --n-border: 203 196 180;
+  --n-primary: 20 94 74;
+  --n-primary-fg: 248 251 249;
+  --n-accent: 169 120 34;
   --n-accent-fg: 28 20 6;
-  --n-secondary: 86 106 96;
-  --n-secondary-fg: 248 252 250;
-  --n-icon: 20 96 74;
-  --n-nav: 214 221 212;
-  --n-nav-fg: 22 34 28;
-  --n-nav-muted-fg: 74 88 80;
-  --n-nav-active-fg: 20 96 74;
-  --n-nav-btn: 232 236 230;
-  --n-nav-border: 178 188 176;
-  --n-selected: 20 96 74;
-  --n-selected-fg: 248 252 250;
-  --n-glow: 20 96 74;
+  --n-secondary: 92 113 101;
+  --n-secondary-fg: 248 251 249;
+  --n-icon: 20 94 74;
+  --n-nav: 30 58 48;
+  --n-nav-fg: 242 240 232;
+  --n-nav-muted-fg: 184 199 190;
+  --n-nav-active-fg: 220 186 108;
+  --n-nav-btn: 42 74 62;
+  --n-nav-border: 52 86 73;
+  --n-selected: 20 94 74;
+  --n-selected-fg: 248 251 249;
+  --n-glow: 20 94 74;
+}
+
+[data-theme="balanced"] body {
+  background-image:
+    radial-gradient(64rem 48rem at 8% -10%, rgb(20 94 74 / 0.08), transparent 62%),
+    radial-gradient(50rem 40rem at 92% 0%, rgb(169 120 34 / 0.07), transparent 60%);
 }
 
 [data-theme="balanced"] :is(h1, h2, h3, h4, .noor-title):not(.text-white):not(.text-primary):not(.text-accent):not(.text-muted-foreground) {
@@ -132,6 +138,61 @@
 [data-theme="balanced"] :not(.noor-btn-primary):not(.noor-btn-selected) > i[class*="ri-"].text-primary {
   color: rgb(var(--n-icon, var(--n-primary)));
 }
+
+[data-theme="balanced"] .noor-card {
+  background-color: rgb(var(--n-card));
+  background-image: linear-gradient(180deg, rgb(251 250 245 / 0.96) 0%, rgb(243 240 232 / 0.98) 100%);
+  border-color: rgb(var(--n-border) / 0.9);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.65) inset,
+    0 14px 32px -22px rgb(17 36 28 / 0.28);
+}
+
+[data-theme="balanced"] .noor-card::before {
+  background: linear-gradient(rgb(255 255 255 / 0.35), transparent 36%);
+}
+
+[data-theme="balanced"] .noor-nav-glass {
+  background: rgb(var(--n-nav) / 0.97);
+  border-color: rgb(var(--n-nav-border) / 0.9);
+  color: rgb(var(--n-nav-fg));
+  box-shadow: 0 10px 28px -18px rgb(10 24 19 / 0.55);
+}
+
+[data-theme="balanced"] .noor-btn-ghost {
+  background-color: rgb(var(--n-surface) / 0.92);
+  border-color: rgb(var(--n-border));
+  color: rgb(var(--n-heading));
+}
+
+[data-theme="balanced"] .noor-btn-ghost:hover {
+  background-color: rgb(var(--n-muted));
+  border-color: rgb(var(--n-primary) / 0.45);
+}
+
+[data-theme="balanced"] .noor-input {
+  background-color: rgb(250 248 242);
+  border-color: rgb(var(--n-border));
+}
+
+[data-theme="balanced"] .noor-inset {
+  background-color: rgb(var(--n-muted) / 0.48);
+  border-color: rgb(var(--n-border) / 0.8);
+}
+
+[data-theme="balanced"] .noor-pill {
+  background-color: rgb(var(--n-surface));
+  border-color: rgb(var(--n-border) / 0.9);
+  color: rgb(var(--n-muted-fg));
+}
+
+[data-theme="balanced"] .ayah-frame {
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgb(20 94 74 / 0.08), transparent 55%),
+    rgb(var(--n-card));
+  border-color: rgb(20 94 74 / 0.24);
+}
+
 
 select option {
   background-color: rgb(var(--n-card));

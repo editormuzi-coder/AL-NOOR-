@@ -39,11 +39,14 @@ export function FeaturesHubPage() {
           : 'Test your Islamic knowledge across Quran, Hadith, Seerah & Fiqh.',
     },
     {
-      to: '/features/habits',
-      icon: 'ri-calendar-check-line',
-      badge: lang === 'ur' ? 'روٹین' : 'Daily',
-      title: t('habitsTitle'),
-      desc: t('habitsSub'),
+      to: '/features/deen-journey',
+      icon: 'ri-compass-3-line',
+      badge: lang === 'ur' ? 'روزمرہ' : 'Daily',
+      title: lang === 'ur' ? 'میرا دینی سفر' : 'My Deen Journey',
+      desc:
+        lang === 'ur'
+          ? 'فرض نمازیں، سنن، اذکار، قرآن، ۳۶۰° صدقہ، نیک اعمال اور ہفتہ وار کارکردگی۔'
+          : 'Farz Salah, Sunnah, Daily Azkar, Quran, 360° Sadaqah, Good Deeds & Weekly Insights.',
     },
     {
       to: '/features/card-studio',

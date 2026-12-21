@@ -22,11 +22,11 @@ import { getHadithGradeBadgeClasses, getHadithTextColorClasses } from '@/src/lib
 import { prefetchRoute } from '@/src/lib/routePrefetch';
 import { useStoredState } from '@/src/lib/storage';
 import {
-  computeDailySummary,
-  formatReadableDate,
+  computeDaySummary,
   toLocalDateKey,
-  useRoutineStore,
-} from '@/src/lib/routineTracker';
+  useDeenJourneyStore,
+} from '@/src/lib/deenJourneyStore';
+import { getSmartPendingReminders } from '@/src/lib/deenJourneyReminders';
 
 const QUICK_ACTION_CATALOG = [
   { id: 'tasbeeh', to: '/tools/tasbeeh', icon: 'ri-fingerprint-line', label: 'Tasbeeh', labelUr: 'تسبیح' },
@@ -36,7 +36,7 @@ const QUICK_ACTION_CATALOG = [
   { id: 'quran', to: '/library/quran', icon: 'ri-book-open-line', label: 'Quran', labelUr: 'قرآن' },
   { id: 'hadith', to: '/library/hadith', icon: 'ri-quill-pen-line', label: 'Hadith', labelUr: 'حدیث' },
   { id: 'prayer', to: '/tools/prayer', icon: 'ri-time-line', label: 'Prayer', labelUr: 'نماز' },
-  { id: 'habits', to: '/features/habits', icon: 'ri-calendar-check-line', label: 'Routine', labelUr: 'روٹین' },
+  { id: 'deen-journey', to: '/features/deen-journey', icon: 'ri-compass-3-line', label: 'Deen Journey', labelUr: 'دینی سفر' },
   { id: 'zakat', to: '/tools/zakat', icon: 'ri-hand-coin-line', label: 'Zakat', labelUr: 'زکوۃ' },
   { id: 'learn', to: '/features/learn', icon: 'ri-graduation-cap-line', label: 'Learn', labelUr: 'سیکھیں' },
 ];
@@ -289,75 +289,106 @@ const NextPrayerCard = memo(function NextPrayerCard() {
 });
 
 const DailyTrackerHomeCard = memo(function DailyTrackerHomeCard() {
-  const { lang } = useApp();
-  const [routineState] = useRoutineStore();
+  const { lang, gregorianDate, times } = useApp();
+  const [journeyState] = useDeenJourneyStore();
   const todayKey = toLocalDateKey();
   const summary = useMemo(
-    () => computeDailySummary(routineState, todayKey),
-    [routineState, todayKey]
+    () => computeDaySummary(journeyState, todayKey),
+    [journeyState, todayKey]
   );
-  const dateInfo = useMemo(() => formatReadableDate(todayKey, lang), [todayKey, lang]);
+  const topReminder = useMemo(() => {
+    const list = getSmartPendingReminders(journeyState, times, new Date());
+    return list[0] ?? null;
+  }, [journeyState, times]);
 
   return (
-    <section aria-label={lang === 'ur' ? 'آج کی روٹین ٹریکر' : 'Daily Routine Tracker'}>
-      <div className="noor-card flex flex-col gap-3.5 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
-                <i className="ri-calendar-check-line text-lg" />
+    <section aria-label={lang === 'ur' ? 'میرا دینی سفر' : 'My Deen Journey'}>
+      <div className="noor-card space-y-3 p-4">
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                  <i className="ri-compass-3-line text-lg" />
+                </span>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                    {lang === 'ur' ? 'میرا دینی سفر' : 'My Deen Journey'}
+                  </p>
+                  <p className="text-xs font-semibold text-muted-foreground">
+                    {gregorianDate.weekday} · {gregorianDate.day} {gregorianDate.month}
+                  </p>
+                </div>
+              </div>
+
+              <span className="font-display text-lg font-bold text-primary tabular-nums">
+                {summary.pillars.faraiz.done}/{summary.pillars.faraiz.total}{' '}
+                <span className="text-xs font-medium text-muted-foreground">
+                  {lang === 'ur' ? 'فرائض' : 'Faraiz'}
+                </span>
               </span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                  {lang === 'ur' ? 'روزمرہ روٹین اور ٹریکر' : 'Daily Routine & Tracker'}
+            </div>
+
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-primary transition-all duration-300"
+                style={{ width: `${summary.pillars.faraiz.pct}%` }}
+              />
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
+              <span className="font-medium text-foreground">
+                {summary.pillars.faraiz.complete
+                  ? lang === 'ur'
+                    ? 'آج کے تمام فرائض مکمل ✓'
+                    : 'All Faraiz complete today ✓'
+                  : summary.isFriday
+                    ? lang === 'ur'
+                      ? 'فرائض (جمعہ سمیت) · سنن اور نوافل الگ'
+                      : 'Faraiz (incl. Jumu‘ah) · Sunnah & Nawafil separate'
+                    : lang === 'ur'
+                      ? 'فرائض، سنن اور نوافل الگ الگ شمار ہوتے ہیں'
+                      : 'Faraiz, Sunnah & Nawafil tracked separately'}
+              </span>
+              <span className="text-[11px]">
+                {lang === 'ur'
+                  ? `سنن ${summary.pillars.sunnah.done}/${summary.pillars.sunnah.total} · نوافل ${summary.pillars.nawafil.done}/${summary.pillars.nawafil.total}`
+                  : `Sunnah ${summary.pillars.sunnah.done}/${summary.pillars.sunnah.total} · Nawafil ${summary.pillars.nawafil.done}/${summary.pillars.nawafil.total}`}
+              </span>
+            </div>
+          </div>
+
+          <Link
+            to="/features/deen-journey"
+            onPointerEnter={() => prefetchRoute('/features/deen-journey')}
+            onTouchStart={() => prefetchRoute('/features/deen-journey')}
+            className="noor-btn-primary min-h-[44px] w-full shrink-0 !px-4 !py-2.5 !text-xs sm:w-auto"
+          >
+            <i className="ri-compass-3-line" />
+            {lang === 'ur' ? 'سفر کھولیں' : 'Open Journey'}
+          </Link>
+        </div>
+
+        {topReminder && (
+          <Link
+            to={`/features/deen-journey?view=${topReminder.targetView}${topReminder.targetAzkarCat ? `&cat=${topReminder.targetAzkarCat}` : ''}`}
+            onPointerEnter={() => prefetchRoute('/features/deen-journey')}
+            className="flex min-h-[48px] items-center justify-between gap-3 rounded-card border border-accent/35 bg-accent/8 px-3.5 py-2 text-xs transition-colors hover:border-primary/45 hover:bg-primary/8"
+          >
+            <div className="flex min-w-0 items-center gap-2.5">
+              <i className={`${topReminder.icon} shrink-0 text-base text-accent`} />
+              <div className="min-w-0">
+                <p className="truncate font-bold text-foreground">
+                  {lang === 'ur' ? topReminder.titleUr : topReminder.titleEn}
                 </p>
-                <p className="text-xs font-semibold text-muted-foreground">
-                  {dateInfo.weekday} · {dateInfo.dateText}
+                <p className="truncate text-[11px] text-muted-foreground">
+                  {lang === 'ur' ? topReminder.subUr : topReminder.subEn}
                 </p>
               </div>
             </div>
-
-            <span className="font-display text-xl font-bold text-primary tabular-nums">
-              {summary.percentage}%
-            </span>
-          </div>
-
-          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
-              style={{ width: `${summary.percentage}%` }}
-            />
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
-            <span className="font-medium text-foreground">
-              {summary.totalItems > 0
-                ? lang === 'ur'
-                  ? `${summary.totalItems} میں سے ${summary.completedItems} مکمل`
-                  : `${summary.completedItems} of ${summary.totalItems} Completed`
-                : lang === 'ur'
-                  ? 'آج کے کام اور عادتیں ترتیب دیں'
-                  : 'Set up your tasks & daily habits'}
-            </span>
-            {summary.totalItems > 0 && (
-              <span className="text-[11px]">
-                {lang === 'ur'
-                  ? `کام ${summary.tasksCompleted}/${summary.tasksTotal} · عادتیں ${summary.habitsCompleted}/${summary.habitsTotal}`
-                  : `Tasks ${summary.tasksCompleted}/${summary.tasksTotal} · Habits ${summary.habitsCompleted}/${summary.habitsTotal}`}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <Link
-          to="/features/habits"
-          onPointerEnter={() => prefetchRoute('/features/habits')}
-          onTouchStart={() => prefetchRoute('/features/habits')}
-          className="noor-btn-primary min-h-[44px] w-full shrink-0 !px-4 !py-2.5 !text-xs sm:w-auto"
-        >
-          <i className="ri-list-check-3" />
-          {lang === 'ur' ? 'میری روٹین دیکھیں' : 'View My Routine'}
-        </Link>
+            <i className="ri-arrow-right-s-line shrink-0 text-base text-muted-foreground rtl:rotate-180" />
+          </Link>
+        )}
       </div>
     </section>
   );

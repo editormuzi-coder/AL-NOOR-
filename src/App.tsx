@@ -74,8 +74,8 @@ const TajweedPage = lazy(() =>
 const LearnPage = lazy(() =>
   import('@/src/pages/LearnPage').then((m) => ({ default: m.LearnPage }))
 );
-const HabitsPage = lazy(() =>
-  import('@/src/pages/RoutineTrackerPage').then((m) => ({ default: m.RoutineTrackerPage }))
+const DeenJourneyPage = lazy(() =>
+  import('@/src/pages/DeenJourneyPage').then((m) => ({ default: m.DeenJourneyPage }))
 );
 const IslamicQuizPage = lazy(() =>
   import('@/src/pages/IslamicQuizPage').then((m) => ({ default: m.IslamicQuizPage }))
@@ -140,7 +140,7 @@ export default function App() {
                   <Route path="features/tajweed" element={<TajweedPage />} />
                   <Route path="features/quiz" element={<IslamicQuizPage />} />
                   <Route path="features/learn" element={<LearnPage />} />
-                  <Route path="features/habits" element={<HabitsPage />} />
+                  <Route path="features/deen-journey" element={<DeenJourneyPage />} />
                   <Route path="features/card-studio" element={<CardStudioPage />} />
                   <Route path="agent" element={<AgentPage />} />
                   <Route path="settings" element={<SettingsPage />} />

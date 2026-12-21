@@ -4,7 +4,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useApp } from '@/src/context/AppContext';
 import { useCollection } from '@/src/context/CollectionContext';
 import type { DuaCategory, DuaItem, DuaSubcategory } from '@/src/data/coreMeta';
-import { resolveUniversalBackTarget, useBackHandler } from '@/src/lib/backNavigation';
+import {
+  performSmartBack,
+  restoreSubViewScroll,
+  saveSubViewScroll,
+  useBackHandler,
+} from '@/src/lib/backNavigation';
 import { getSyncBundledDuasDataset, loadMasnoonDuasDataset } from '@/src/lib/duasData';
 import { buildDuaCardPayload } from '@/src/lib/cardStudioLibraryHelpers';
 import { persistCardStudioSessionPayload } from '@/src/lib/cardStudioTypes';
@@ -73,11 +78,30 @@ export function DuasPage() {
 
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [selectedSubcategoryId, setSelectedSubcategoryId] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_BATCH_SIZE);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   useBackHandler(settingsOpen, () => setSettingsOpen(false));
+  useBackHandler(
+    !settingsOpen && Boolean(selectedSubcategoryId) && !query.trim(),
+    () => {
+      const catId = selectedCategoryId;
+      setSelectedSubcategoryId(null);
+      setExpanded(null);
+      if (catId) restoreSubViewScroll(`duas:cat:${catId}`);
+    }
+  );
+  useBackHandler(
+    !settingsOpen && Boolean(selectedCategoryId) && !selectedSubcategoryId && !query.trim(),
+    () => {
+      setSelectedCategoryId(null);
+      setExpanded(null);
+      restoreSubViewScroll('duas:root');
+    }
+  );
 
   useEffect(() => {
     let active = true;
@@ -102,23 +126,61 @@ export function DuasPage() {
 
   useEffect(() => {
     if (!targetDuaId || !dataset.items.length) return;
-    const idx = dataset.items.findIndex((d) => d.id === targetDuaId);
-    if (idx < 0) return;
+    let preferredCat: string | null = null;
+    let foundItem = dataset.items.find((d) => d.id === targetDuaId);
+    if (!foundItem && targetDuaId.includes('--')) {
+      const [legacyCat, legacySlug] = targetDuaId.split('--');
+      foundItem = dataset.items.find((d) => d.id === legacySlug || d.canonicalId === legacySlug);
+      if (foundItem) preferredCat = legacyCat || null;
+    }
+    if (!foundItem) return;
+    const itemCats = foundItem.categories?.length ? foundItem.categories : [foundItem.category];
+    let targetCat =
+      preferredCat && itemCats.includes(preferredCat) ? preferredCat : foundItem.category;
+    let targetSub: string | null = null;
+    if (preferredCat && !itemCats.includes(preferredCat)) {
+      const matchedSub = dataset.subcategories.find((s) => String(s.id) === preferredCat);
+      if (matchedSub?.categoryId && itemCats.includes(matchedSub.categoryId)) {
+        targetCat = matchedSub.categoryId;
+        targetSub = String(matchedSub.id);
+      }
+    }
+    if (!targetSub) {
+      const placement = foundItem.placements?.find((p) => p.categoryId === targetCat);
+      if (placement?.subcategoryId) {
+        targetSub = placement.subcategoryId;
+      } else {
+        const subInCat = dataset.subcategories.find(
+          (s) =>
+            (s.categoryId || s.category) === targetCat &&
+            (foundItem.subcategories ?? []).includes(String(s.id))
+        );
+        if (subInCat) targetSub = String(subInCat.id);
+      }
+    }
     setQuery('');
-    setExpanded(targetDuaId);
-    setVisibleLimit((prev) => Math.max(prev, idx + 10));
+    setSelectedCategoryId(targetCat);
+    setSelectedSubcategoryId(targetSub);
+    setExpanded(foundItem.id);
+    const listItems = dataset.items.filter((d) =>
+      targetSub
+        ? (d.subcategories ?? []).includes(targetSub)
+        : (d.categories?.length ? d.categories : [d.category]).includes(targetCat)
+    );
+    const itemIdx = listItems.findIndex((d) => d.id === foundItem.id);
+    setVisibleLimit((prev) => Math.max(prev, (itemIdx >= 0 ? itemIdx : 0) + 10));
     const timer = window.setTimeout(() => {
-      document.getElementById(`dua-entry-${targetDuaId}`)?.scrollIntoView({
+      document.getElementById(`dua-entry-${foundItem.id}`)?.scrollIntoView({
         behavior: 'smooth',
         block: 'center',
       });
-    }, 100);
+    }, 120);
     return () => window.clearTimeout(timer);
-  }, [targetDuaId, dataset.items]);
+  }, [targetDuaId, dataset.items, dataset.subcategories]);
 
   useEffect(() => {
     setVisibleLimit(PAGE_BATCH_SIZE);
-  }, [query]);
+  }, [query, selectedCategoryId, selectedSubcategoryId]);
 
   const rawHeadingSetting = duasSettings.headingLang ?? duasSettings.uiLang;
   const headingLang: 'en' | 'ur' = rawHeadingSetting === 'ur' ? 'ur' : 'en';
@@ -133,13 +195,76 @@ export function DuasPage() {
   );
 
   const subcategoryMap = useMemo(
-    () => new Map(dataset.subcategories.map((s) => [s.id, s])),
+    () => new Map(dataset.subcategories.map((s) => [String(s.id), s])),
     [dataset.subcategories]
   );
 
+  const subcategoriesByCat = useMemo(() => {
+    const map = new Map<string, DuaSubcategory[]>();
+    for (const sub of dataset.subcategories) {
+      const parentId = sub.categoryId || sub.category;
+      if (!parentId) continue;
+      const list = map.get(parentId) ?? [];
+      list.push(sub);
+      map.set(parentId, list);
+    }
+    return map;
+  }, [dataset.subcategories]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of dataset.items) {
+      const linkedCats = Array.from(
+        new Set(item.categories?.length ? item.categories : [item.category])
+      );
+      for (const catId of linkedCats) {
+        counts.set(catId, (counts.get(catId) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [dataset.items]);
+
+  const subcategoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of dataset.items) {
+      const linkedSubs = Array.from(new Set(item.subcategories ?? []));
+      for (const subId of linkedSubs) {
+        counts.set(subId, (counts.get(subId) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [dataset.items]);
+
+  const activeCategory = selectedCategoryId ? categoryMap.get(selectedCategoryId) ?? null : null;
+  const activeCategorySubcategories = activeCategory
+    ? subcategoriesByCat.get(activeCategory.id) ?? []
+    : [];
+  const activeSubcategory = selectedSubcategoryId
+    ? subcategoryMap.get(selectedSubcategoryId) ?? null
+    : null;
+  const showingSubcategoryHub =
+    !deferredQuery.trim() &&
+    Boolean(activeCategory) &&
+    activeCategorySubcategories.length > 0 &&
+    !activeSubcategory;
+
+  const isSearching = deferredQuery.trim().length > 0;
+
   const filtered = useMemo(() => {
     const rawQ = deferredQuery.trim();
-    if (!rawQ) return dataset.items;
+    if (!rawQ) {
+      if (selectedSubcategoryId) {
+        return dataset.items.filter((d) =>
+          (d.subcategories ?? []).includes(selectedSubcategoryId)
+        );
+      }
+      if (selectedCategoryId) {
+        return dataset.items.filter((d) =>
+          (d.categories?.length ? d.categories : [d.category]).includes(selectedCategoryId)
+        );
+      }
+      return dataset.items;
+    }
 
     const qLower = rawQ.toLowerCase();
     const qNorm = normalizeSearchText(rawQ);
@@ -156,12 +281,19 @@ export function DuasPage() {
         );
       });
 
-      const subMeta = d.subcategoryId ? subcategoryMap.get(d.subcategoryId) : undefined;
-      const subMatch = subMeta
-        ? subMeta.name.toLowerCase().includes(qLower) ||
+      const subIds = [
+        ...(d.subcategoryId != null ? [String(d.subcategoryId)] : []),
+        ...(d.subcategories ?? []),
+      ];
+      const subMatch = subIds.some((id) => {
+        const subMeta = subcategoryMap.get(id);
+        if (!subMeta) return false;
+        return (
+          subMeta.name.toLowerCase().includes(qLower) ||
           subMeta.nameUr.includes(rawQ) ||
           normalizeSearchText(subMeta.nameUr).includes(qNorm)
-        : false;
+        );
+      });
 
       return (
         catMatch ||
@@ -169,7 +301,10 @@ export function DuasPage() {
         d.title.toLowerCase().includes(qLower) ||
         d.en.toLowerCase().includes(qLower) ||
         d.ref.toLowerCase().includes(qLower) ||
+        Boolean(d.authenticity && d.authenticity.toLowerCase().includes(qLower)) ||
         Boolean(d.introEn && d.introEn.toLowerCase().includes(qLower)) ||
+        Boolean(d.variantLabel && d.variantLabel.toLowerCase().includes(qLower)) ||
+        Boolean(d.variantLabelUr && d.variantLabelUr.includes(rawQ)) ||
         d.titleUr.includes(rawQ) ||
         Boolean(d.titleAr && (d.titleAr.includes(rawQ) || normalizeSearchText(d.titleAr).includes(qNorm))) ||
         d.ar.includes(rawQ) ||
@@ -183,7 +318,7 @@ export function DuasPage() {
         normalizeSearchText(d.ref).includes(qNorm)
       );
     });
-  }, [deferredQuery, dataset.items, categoryMap, subcategoryMap]);
+  }, [deferredQuery, selectedCategoryId, selectedSubcategoryId, dataset.items, categoryMap, subcategoryMap]);
 
   const visibleItems = useMemo(
     () => filtered.slice(0, visibleLimit),
@@ -241,14 +376,31 @@ export function DuasPage() {
       };
 
   return (
-    <div dir={dir}>
+    <div dir={dir} className="min-w-0">
       <div className="mb-3 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => {
-            navigate(resolveUniversalBackTarget('/library/duas', '/library'), { replace: true });
+            if (isSearching) {
+              setQuery('');
+              return;
+            }
+            if (selectedSubcategoryId) {
+              const catId = selectedCategoryId;
+              setSelectedSubcategoryId(null);
+              setExpanded(null);
+              if (catId) restoreSubViewScroll(`duas:cat:${catId}`);
+              return;
+            }
+            if (selectedCategoryId) {
+              setSelectedCategoryId(null);
+              setExpanded(null);
+              restoreSubViewScroll('duas:root');
+              return;
+            }
+            performSmartBack(navigate, '/library/duas', '/library');
           }}
-          className="group flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface/70 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+          className="group flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface/70 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/15 text-primary">
             <i className="ri-arrow-left-line text-sm rtl:rotate-180" />
@@ -299,119 +451,317 @@ export function DuasPage() {
         </div>
       )}
 
-      <div className="space-y-2.5">
-        {filtered.length === 0 && (
-          <div className="noor-card p-6 text-center text-xs text-muted-foreground">
-            {labels.noResults}
+      {!isSearching && !activeCategory ? (
+        <section aria-label={headingLang === 'ur' ? 'مسنون دعاؤں کے زمرے' : 'Masnoon Dua Categories'} className="space-y-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {dataset.categories.map((cat) => {
+              const count = categoryCounts.get(cat.id) ?? 0;
+              const subCount = (subcategoriesByCat.get(cat.id) ?? []).length;
+              const catLabel = headingLang === 'ur' ? (cat.nameUr || cat.name) : (cat.name || cat.nameUr);
+              const countLabel =
+                appUiLang === 'ur'
+                  ? subCount > 0
+                    ? `${subCount} ذیلی زمرے · ${count} ${count === 1 ? 'دعا' : 'دعائیں'}`
+                    : `${count} ${count === 1 ? 'دعا' : 'دعائیں'}`
+                  : subCount > 0
+                    ? `${subCount} sections · ${count} ${count === 1 ? 'dua' : 'duas'}`
+                    : `${count} ${count === 1 ? 'dua' : 'duas'}`;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    saveSubViewScroll('duas:root');
+                    setSelectedCategoryId(cat.id);
+                    setSelectedSubcategoryId(null);
+                    setExpanded(null);
+                    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+                  }}
+                  className="noor-card group flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden p-3 text-left transition-colors hover:border-primary/45 sm:p-3.5 rtl:text-right"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary transition-transform group-hover:scale-105">
+                    <i className={`${cat.icon || 'ri-book-open-line'} text-lg`} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span
+                      dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
+                      className={`block break-words text-sm font-semibold text-foreground ${
+                        headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                      }`}
+                    >
+                      {catLabel}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] font-medium text-muted-foreground tabular-nums">
+                      {countLabel}
+                    </span>
+                  </span>
+                  <i className="ri-arrow-right-s-line shrink-0 text-lg text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                </button>
+              );
+            })}
           </div>
-        )}
-
-        {visibleItems.map((dua) => {
-          const isOpen = expanded === dua.id;
-          const saved = isItemSaved(`dua:${dua.id}`);
-          const displayTitle =
-            headingLang === 'ur' ? (dua.titleUr || dua.title) : (dua.title || dua.titleUr);
-          const rawRefSource =
-            appUiLang === 'ur'
-              ? (dua.refUr || dua.ref || dua.refAr || '')
-              : (dua.ref || dua.refUr || dua.refAr || '');
-          const rawRef = rawRefSource ? toEnglishDigits(rawRefSource) : '';
-          const displayRef = rawRef || labels.pendingRef;
-
-          const primaryArabic = dua.ar.trim().length > 0 ? dua.ar : (dua.introAr ?? '');
-          const hasArabic = primaryArabic.trim().length > 0;
-          const selectedTranslation =
-            translationLang === 'ur'
-              ? (dua.ur.trim().length > 0 ? dua.ur : (dua.introUr ?? ''))
-              : (dua.en.trim().length > 0 ? dua.en : (dua.introEn ?? ''));
-          const contextIntro =
-            dua.ar.trim().length > 0
-              ? (translationLang === 'ur' ? dua.introUr : dua.introEn)
-              : undefined;
-
-          return (
-            <article
-              key={dua.id}
-              id={`dua-entry-${dua.id}`}
-              className="noor-card ayah-card-optimize overflow-hidden"
-            >
-              <button
-                type="button"
-                onClick={() => setExpanded(isOpen ? null : dua.id)}
-                aria-expanded={isOpen}
-                className="flex w-full cursor-pointer items-center gap-3 p-3 sm:p-3.5"
+        </section>
+      ) : showingSubcategoryHub && activeCategory ? (
+        <section aria-label={headingLang === 'ur' ? activeCategory.nameUr : activeCategory.name} className="space-y-3">
+          <div className="noor-card flex min-w-0 items-center gap-3 overflow-hidden p-3.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+              <i className={`${activeCategory.icon || 'ri-book-open-line'} text-lg`} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h1
+                dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
+                className={`break-words text-base font-bold text-foreground ${
+                  headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                }`}
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
-                  <i className="ri-hand-heart-line text-base" />
-                </span>
-                <span className="min-w-0 flex-1 text-left rtl:text-right">
-                  <span
-                    dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
-                    className={`block break-words text-sm font-semibold text-foreground ${
-                      headingLang === 'ur' ? 'font-urdu leading-relaxed' : ''
-                    }`}
-                  >
-                    {displayTitle}
-                  </span>
-                  <span className="block truncate text-[10px] text-muted-foreground tabular-nums">
-                    {displayRef}
-                  </span>
-                </span>
-                <i
-                  className={`${
-                    isOpen ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'
-                  } shrink-0 text-lg text-muted-foreground`}
-                />
-              </button>
+                {headingLang === 'ur'
+                  ? activeCategory.nameUr || activeCategory.name
+                  : activeCategory.name || activeCategory.nameUr}
+              </h1>
+              <p className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                {appUiLang === 'ur'
+                  ? `${activeCategorySubcategories.length} ذیلی زمرے · ${categoryCounts.get(activeCategory.id) ?? 0} مصدقہ دعائیں`
+                  : `${activeCategorySubcategories.length} sections · ${categoryCounts.get(activeCategory.id) ?? 0} verified duas`}
+              </p>
+            </div>
+          </div>
 
-              {isOpen && (
-                <div className="animate-pop border-t border-border/60 px-3 pb-3.5 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
-                  {contextIntro && (
-                    <p
-                      dir={translationLang === 'ur' ? 'rtl' : 'ltr'}
-                      className={`mb-2 text-xs text-muted-foreground ${
-                        translationLang === 'ur' ? 'font-urdu urdu-line' : 'leading-relaxed'
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {activeCategorySubcategories.map((sub, idx) => {
+              const subId = String(sub.id);
+              const subDuaCount = subcategoryCounts.get(subId) ?? 0;
+              const seqNumber = String(idx + 1).padStart(2, '0');
+              const subLabel = headingLang === 'ur' ? (sub.nameUr || sub.name) : (sub.name || sub.nameUr);
+              const subCountLabel =
+                appUiLang === 'ur'
+                  ? `${subDuaCount} ${subDuaCount === 1 ? 'مصدقہ دعا' : 'مصدقہ دعائیں'}`
+                  : `${subDuaCount} ${subDuaCount === 1 ? 'verified dua' : 'verified duas'}`;
+              return (
+                <button
+                  key={subId}
+                  type="button"
+                  onClick={() => {
+                    if (activeCategory) saveSubViewScroll(`duas:cat:${activeCategory.id}`);
+                    setSelectedSubcategoryId(subId);
+                    setExpanded(null);
+                    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+                  }}
+                  className="noor-card group flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden p-3 text-left transition-colors hover:border-primary/45 sm:p-3.5 rtl:text-right"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-xs font-bold text-primary tabular-nums">
+                    {seqNumber}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span
+                      dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
+                      className={`block break-words text-sm font-semibold text-foreground ${
+                        headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
                       }`}
                     >
-                      {contextIntro}
-                    </p>
-                  )}
+                      {subLabel}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] font-medium text-muted-foreground tabular-nums">
+                      {subCountLabel}
+                    </span>
+                  </span>
+                  <i className="ri-arrow-right-s-line shrink-0 text-lg text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+        <div className="space-y-2.5">
+          {!isSearching && activeCategory && (
+            <div className="noor-card flex min-w-0 items-center gap-3 overflow-hidden p-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+                <i className={`${activeCategory.icon || 'ri-book-open-line'} text-lg`} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h1
+                  dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
+                  className={`break-words text-base font-bold text-foreground ${
+                    headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                  }`}
+                >
+                  {activeSubcategory
+                    ? headingLang === 'ur'
+                      ? activeSubcategory.nameUr || activeSubcategory.name
+                      : activeSubcategory.name || activeSubcategory.nameUr
+                    : headingLang === 'ur'
+                      ? activeCategory.nameUr || activeCategory.name
+                      : activeCategory.name || activeCategory.nameUr}
+                </h1>
+                <p className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                  {activeSubcategory
+                    ? `${headingLang === 'ur' ? activeCategory.nameUr : activeCategory.name} · `
+                    : ''}
+                  {appUiLang === 'ur'
+                    ? `${filtered.length} ${filtered.length === 1 ? 'مصدقہ دعا' : 'مصدقہ دعائیں'}`
+                    : `${filtered.length} ${filtered.length === 1 ? 'verified dua' : 'verified duas'}`}
+                </p>
+              </div>
+            </div>
+          )}
 
-                  {hasArabic && (
-                    <>
+          {filtered.length === 0 && (
+            <div className="noor-card p-6 text-center text-xs text-muted-foreground">
+              {labels.noResults}
+            </div>
+          )}
+
+          {visibleItems.map((dua, index) => {
+            const isOpen = expanded === dua.id;
+            const saved = isItemSaved(`dua:${dua.id}`);
+            const seqNumber = String(index + 1).padStart(2, '0');
+            const displayTitle =
+              headingLang === 'ur' ? (dua.titleUr || dua.title) : (dua.title || dua.titleUr);
+            const activePlacement = !isSearching
+              ? dua.placements?.find(
+                  (p) =>
+                    (selectedSubcategoryId && p.subcategoryId === selectedSubcategoryId) ||
+                    (!selectedSubcategoryId && selectedCategoryId && p.categoryId === selectedCategoryId)
+                ) ??
+                dua.placements?.find((p) => selectedCategoryId && p.categoryId === selectedCategoryId)
+              : undefined;
+            const rawRefSource =
+              appUiLang === 'ur'
+                ? (activePlacement?.refUr || activePlacement?.ref || dua.refUr || dua.ref || dua.refAr || '')
+                : (activePlacement?.ref || dua.ref || dua.refUr || dua.refAr || '');
+            const rawRef = rawRefSource ? toEnglishDigits(rawRefSource) : '';
+            const displayRef = rawRef || labels.pendingRef;
+            const displayAuth = activePlacement?.authenticity || dua.authenticity;
+            const displayReps = activePlacement?.repetitions || dua.repetitions;
+            const displayVariant =
+              appUiLang === 'ur'
+                ? (dua.variantLabelUr || dua.variantLabel)
+                : (dua.variantLabel || dua.variantLabelUr);
+
+            const primaryArabic = dua.ar.trim().length > 0 ? dua.ar : (dua.introAr ?? '');
+            const hasArabic = primaryArabic.trim().length > 0;
+            const selectedTranslation =
+              translationLang === 'ur'
+                ? (dua.ur.trim().length > 0 ? dua.ur : (dua.introUr ?? ''))
+                : (dua.en.trim().length > 0 ? dua.en : (dua.introEn ?? ''));
+            const placementContext =
+              translationLang === 'ur' ? activePlacement?.contextUr : activePlacement?.contextEn;
+            const contextIntro =
+              dua.ar.trim().length > 0
+                ? (placementContext || (translationLang === 'ur' ? dua.introUr : dua.introEn))
+                : undefined;
+
+            return (
+              <article
+                key={dua.id}
+                id={`dua-entry-${dua.id}`}
+                className="noor-card ayah-card-optimize min-w-0 overflow-hidden"
+              >
+                <button
+                  type="button"
+                  onClick={() => setExpanded(isOpen ? null : dua.id)}
+                  aria-expanded={isOpen}
+                  className="flex w-full min-w-0 cursor-pointer items-center gap-3 p-3 sm:p-3.5"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-xs font-bold text-primary tabular-nums">
+                    {seqNumber}
+                  </span>
+                  <span className="min-w-0 flex-1 text-left rtl:text-right">
+                    <span
+                      dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
+                      className={`block break-words text-sm font-semibold text-foreground ${
+                        headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                      }`}
+                    >
+                      {displayTitle}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[10px] text-muted-foreground tabular-nums">
+                      {displayRef}
+                    </span>
+                  </span>
+                  <i
+                    className={`${
+                      isOpen ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'
+                    } shrink-0 text-lg text-muted-foreground`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="animate-pop min-w-0 border-t border-border/60 px-3 pb-3.5 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
+                    {contextIntro && (
                       <p
-                        className="font-arabic text-right leading-[2.3] text-foreground"
-                        style={{ fontSize: `${arabicSize}px` }}
-                        dir="rtl"
+                        dir={translationLang === 'ur' ? 'rtl' : 'ltr'}
+                        className={`mb-2 break-words text-xs text-muted-foreground ${
+                          translationLang === 'ur' ? 'font-urdu urdu-line' : 'leading-relaxed'
+                        }`}
                       >
-                        {primaryArabic}
-                      </p>
-                      <div className="ornament-divider my-3" />
-                    </>
-                  )}
-
-                  {selectedTranslation && (
-                    <p
-                      className={`text-muted-foreground ${
-                        translationLang === 'ur'
-                          ? 'font-urdu urdu-line'
-                          : 'leading-relaxed'
-                      }`}
-                      style={{ fontSize: `${translationSize}px` }}
-                      dir={translationLang === 'ur' ? 'rtl' : 'ltr'}
-                    >
-                      {selectedTranslation}
-                    </p>
-                  )}
-
-                  <div className="mt-3 rounded-xl border border-border/70 bg-surface/65 px-3 py-2 text-[11px] text-muted-foreground">
-                    <span className="font-semibold text-foreground tabular-nums">{displayRef}</span>
-                    {dua.needsReferenceVerification && (
-                      <p className="mt-0.5 text-[10px] text-amber-600 dark:text-amber-400">
-                        {labels.pendingRefDetail}
+                        {contextIntro}
                       </p>
                     )}
-                  </div>
+
+                    {hasArabic && (
+                      <>
+                        <p
+                          className="font-arabic break-words text-right leading-[2.3] text-foreground"
+                          style={{ fontSize: `${arabicSize}px` }}
+                          dir="rtl"
+                        >
+                          {primaryArabic}
+                        </p>
+                        <div className="ornament-divider my-3" />
+                      </>
+                    )}
+
+                    {selectedTranslation && (
+                      <p
+                        className={`break-words text-muted-foreground ${
+                          translationLang === 'ur'
+                            ? 'font-urdu urdu-line'
+                            : 'leading-relaxed'
+                        }`}
+                        style={{ fontSize: `${translationSize}px` }}
+                        dir={translationLang === 'ur' ? 'rtl' : 'ltr'}
+                      >
+                        {selectedTranslation}
+                      </p>
+                    )}
+
+                    <div className="mt-3 min-w-0 rounded-xl border border-border/70 bg-surface/65 px-3 py-2 text-[11px] text-muted-foreground">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="min-w-0 break-words font-semibold text-foreground tabular-nums">
+                          {displayRef}
+                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {displayReps && (
+                            <span className="shrink-0 rounded-md border border-border bg-card px-1.5 py-0.5 text-[10px] font-semibold text-foreground tabular-nums">
+                              {displayReps}
+                            </span>
+                          )}
+                          {displayAuth && (
+                            <span className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+                              {displayAuth}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      {(displayVariant || activePlacement?.inBookRef || dua.inBookRef || dua.gradingDetail) && (
+                        <p className="mt-1 break-words text-[10px] text-muted-foreground tabular-nums">
+                          {[displayVariant, activePlacement?.inBookRef || dua.inBookRef, dua.gradingDetail]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                      )}
+                      {Array.isArray(dua.altRefs) && dua.altRefs.length > 0 && (
+                        <p className="mt-0.5 break-words text-[10px] text-muted-foreground tabular-nums">
+                          {appUiLang === 'ur' ? 'دیگر حوالے: ' : 'Also in: '}
+                          {dua.altRefs.join(' · ')}
+                        </p>
+                      )}
+                      {dua.needsReferenceVerification && (
+                        <p className="mt-0.5 text-[10px] text-amber-600 dark:text-amber-400">
+                          {labels.pendingRefDetail}
+                        </p>
+                      )}
+                    </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
                     <button
@@ -499,7 +849,8 @@ export function DuasPage() {
             </button>
           </div>
         )}
-      </div>
+        </div>
+      )}
 
       {settingsOpen &&
         typeof document !== 'undefined' &&

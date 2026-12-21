@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useApp, useToastMessage } from '@/src/context/AppContext';
 import { useOnlineStatus } from '@/src/hooks/useOnlineStatus';
 import { usePWAInstall } from '@/src/hooks/usePWAInstall';
@@ -9,11 +9,14 @@ import {
   subscribeAdhanPlayback,
   type AdhanPlaybackSnapshot,
 } from '@/src/lib/prayerAlarms';
-import { RoutineReminderHost } from '@/src/components/routine/RoutineReminderHost';
 import {
   exitApplicationSafely,
+  getCurrentScrollY,
   normalizePathname,
-  resolveUniversalBackTarget,
+  performSmartBack,
+  recordNavVisit,
+  saveScrollPosition,
+  scheduleScrollRestore,
   setupCapacitorBackButtonHost,
   useBackHandler,
 } from '@/src/lib/backNavigation';
@@ -255,7 +258,8 @@ const ToastBanner = memo(function ToastBanner() {
 });
 
 export function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, search, key: locationKey } = useLocation();
+  const navType = useNavigationType();
   const navigate = useNavigate();
   const { showToast, dir, lang, activeAlarm, dismissActiveAlarm } = useApp();
   const [exitConfirmOpen, setExitConfirmOpen] = useState(false);
@@ -264,16 +268,84 @@ export function AppShell() {
     mode: 'alarm',
   });
   const pathnameRef = useRef(pathname);
+  const fullPathRef = useRef(`${pathname}${search}`);
+  const locationKeyRef = useRef(locationKey);
+  const lastScrollYRef = useRef(0);
+  const restoreCleanupRef = useRef<(() => void) | null>(null);
+  const prevRenderedKeyRef = useRef<string | null>(null);
+
   pathnameRef.current = pathname;
+  fullPathRef.current = `${pathname}${search}`;
+  locationKeyRef.current = locationKey;
 
   useEffect(() => subscribeAdhanPlayback(setAdhanPlayback), []);
 
   useBackHandler(Boolean(activeAlarm), dismissActiveAlarm);
   useBackHandler(exitConfirmOpen && !activeAlarm, () => setExitConfirmOpen(false));
 
-  // Scroll to top synchronously & instantaneously before child route mount effects (preserving deep-link/resume scroll restoration)
+  // Take over scroll restoration globally so web & Android WebView never fight our stack
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    } catch {
+      // ignore restricted history APIs
+    }
+
+    let rafPending = false;
+    const recordScroll = () => {
+      const y = getCurrentScrollY();
+      lastScrollYRef.current = y;
+      saveScrollPosition(locationKeyRef.current, fullPathRef.current, y);
+    };
+
+    const onScroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        rafPending = false;
+        recordScroll();
+      });
+    };
+
+    // Capture exact scrollY synchronously before any link/button triggers navigation
+    const onCapturePointer = () => {
+      recordScroll();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pointerdown', onCapturePointer, { capture: true, passive: true });
+    window.addEventListener('click', onCapturePointer, { capture: true, passive: true });
+    window.addEventListener('pagehide', recordScroll);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pointerdown', onCapturePointer, true);
+      window.removeEventListener('click', onCapturePointer, true);
+      window.removeEventListener('pagehide', recordScroll);
+    };
+  }, []);
+
+  // Application-wide history tracking & exact scroll restoration on route transitions
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    restoreCleanupRef.current?.();
+    restoreCleanupRef.current = null;
+
+    const fullPath = `${pathname}${search}`;
+    const isSameKey = prevRenderedKeyRef.current === `${locationKey}:${fullPath}`;
+    const outgoingScrollY = lastScrollYRef.current;
+
+    const { isBackRestore, restoreScrollY } = recordNavVisit(
+      locationKey,
+      pathname,
+      search,
+      navType,
+      isSameKey ? undefined : outgoingScrollY
+    );
+    prevRenderedKeyRef.current = `${locationKey}:${fullPath}`;
+
     const normalized = normalizePathname(pathname);
     if (routeTrail[routeTrail.length - 1] !== normalized) {
       routeTrail.push(normalized);
@@ -282,7 +354,25 @@ export function AppShell() {
     if (normalized !== '/') {
       setExitConfirmOpen(false);
     }
-  }, [pathname]);
+
+    // Honor explicit deep-link resume scroll (?resume=1 or ?scroll=...) handled by reader pages
+    const params = new URLSearchParams(search);
+    const hasExplicitDeepLinkScroll =
+      params.get('resume') === '1' || Number(params.get('scroll') || 0) > 0;
+
+    if (isBackRestore && restoreScrollY !== null && !hasExplicitDeepLinkScroll) {
+      lastScrollYRef.current = restoreScrollY;
+      restoreCleanupRef.current = scheduleScrollRestore(restoreScrollY);
+    } else if (!hasExplicitDeepLinkScroll) {
+      lastScrollYRef.current = 0;
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+
+    return () => {
+      restoreCleanupRef.current?.();
+      restoreCleanupRef.current = null;
+    };
+  }, [pathname, search, locationKey, navType]);
 
   useEffect(() => {
     return setupCapacitorBackButtonHost({
@@ -395,7 +485,6 @@ export function AppShell() {
         <Outlet />
       </main>
       {(!isAgentRoute || !agentViewport.keyboardOpen) && <BottomNav />}
-      <RoutineReminderHost />
       <ToastBanner />
       {exitConfirmOpen && (
         <div
@@ -534,8 +623,7 @@ export function PageHeader({
       return;
     }
 
-    const target = resolveUniversalBackTarget(pathname, backTo);
-    navigate(target, { replace: true });
+    performSmartBack(navigate, pathname, backTo);
   };
 
   return (

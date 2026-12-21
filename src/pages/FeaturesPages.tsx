@@ -1656,4 +1656,3 @@ function TajweedWorkbench() {
 
 export { FeaturesHubPage } from '@/src/pages/FeaturesHubPage';
 export { LearnPage } from '@/src/pages/LearnPage';
-export { RoutineTrackerPage as HabitsPage } from '@/src/pages/RoutineTrackerPage';
