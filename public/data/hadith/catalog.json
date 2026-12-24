@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:46:09.450Z",
+  "generatedAt": "2026-12-23T16:07:53.000Z",
   "collections": [
     {
       "id": "bukhari",
@@ -222,8 +222,8 @@
       "repeatedCount": 631,
       "totalBooks": 227,
       "arabicCount": 27647,
-      "englishCount": 12626,
-      "urduCount": 317,
+      "englishCount": 14971,
+      "urduCount": 26111,
       "narratorCount": 4,
       "gradedCount": 26522,
       "ungradedCount": 1125,
@@ -238,7 +238,7 @@
       },
       "edition": "Hadith.to + Hadith Knowledge Graph (CC BY 4.0)",
       "referenceTargetCount": 27647,
-      "knownLimitations": "Complete 27,648 Arabic narrations across 227 Musnad chapters with 26,515 isnad gradings and 12,626 English translations. Open public Urdu coverage is currently partial (317 verified entries).",
+      "knownLimitations": "Complete 27,647 Arabic records (27,636 full narrations + 11 source cross-ref/placeholder slots) across 227 chapters. English: 14,971 / 27,647 (54.2%) — 12,626 original + 2,345 cross-source parallel translations. Urdu: 26,111 / 27,647 (94.4%) — 317 HadeethEnc + 25,333 musnad.db + 404 IslamicUrduBooks.com + 57 cross-source parallel. Both languages: 14,449 (52.3%). Remaining gaps require licensed complete print edition or scholarly translation review.",
       "chunkCount": 47
     },
     {

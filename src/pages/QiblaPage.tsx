@@ -151,6 +151,7 @@ export function QiblaPage() {
       placeLabel: result.placeLabel,
       placeLabelUr: result.placeLabelUr,
       placeLocality: result.placeLocality,
+      locationHierarchy: result.hierarchy,
       tzName: result.tzName,
       tzOffsetMinutes: result.tzOffsetMinutes,
       accuracyMeters: result.accuracyMeters,

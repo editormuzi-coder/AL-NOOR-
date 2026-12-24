@@ -1031,7 +1031,7 @@ export function CollectionPage() {
             : 'Saved verses, hadith, duas, personal notes & custom folders'
         }
         backTo="/library"
-        icon="ri-folder-heart-line"
+        icon="ri-bookmark-line"
         actions={
           <div className="flex flex-wrap items-center gap-1.5">
             <button

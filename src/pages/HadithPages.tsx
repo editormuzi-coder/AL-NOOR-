@@ -379,7 +379,7 @@ export function HadithBookPage() {
             <LastSeenBanner
               className="mb-3.5"
               lang={lang}
-              icon="ri-book-mark-line"
+              icon="ri-book-marked-line"
               label={lang === 'ur' ? `${book.urdu} میں آخری مطالعہ` : `Last Seen · ${book.name}`}
               mode={bookLastSeenInfo.mode}
               title={`${t('hadith')} #${bookLastSeenInfo.active.hadithNumber}`}
@@ -845,7 +845,7 @@ const HadithCard = React.memo(function HadithCard({
       <div className="mt-3 space-y-1 rounded-xl border border-border/60 bg-surface/40 px-3 py-2 text-[11px] text-muted-foreground">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="min-w-0 break-words font-medium text-foreground/85">
-            <i className="ri-book-mark-line mr-1 text-primary/80" />
+            <i className="ri-book-marked-line mr-1 text-primary/80" />
             <MixedArabicText
               text={h.ref || `${bookName} · ${chapterName} · #${primaryNumberLabel}`}
             />

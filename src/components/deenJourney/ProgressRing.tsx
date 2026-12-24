@@ -6,6 +6,7 @@ interface ProgressRingProps {
   stroke?: number;
   label?: string;
   sublabel?: string;
+  tone?: 'primary' | 'secondary' | 'accent';
   className?: string;
 }
 
@@ -15,12 +16,19 @@ export const ProgressRing = memo(function ProgressRing({
   stroke = 10,
   label,
   sublabel,
+  tone = 'primary',
   className = '',
 }: ProgressRingProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (clamped / 100) * circumference;
+  const strokeColor =
+    tone === 'accent'
+      ? 'rgb(var(--n-accent))'
+      : tone === 'secondary'
+        ? 'rgb(var(--n-secondary))'
+        : 'rgb(var(--n-primary))';
 
   return (
     <div
@@ -51,7 +59,7 @@ export const ProgressRing = memo(function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgb(var(--n-primary))"
+          stroke={strokeColor}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}

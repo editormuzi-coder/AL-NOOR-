@@ -59,6 +59,9 @@ export interface DayRecord {
   dateKey: string;
   salah: Record<FarzSalahId, boolean>;
   salahMode: Partial<Record<FarzSalahId, SalahMode>>;
+  salahOnTime: Partial<Record<FarzSalahId, boolean>>;
+  conditionalApplicable: Record<string, boolean>;
+  conditionalDone: Record<string, boolean>;
   witrTiming: WitrTiming | null;
   tahajjudNote: TahajjudNote;
   sunnah: Record<string, boolean>;
@@ -142,6 +145,12 @@ export interface DaySummary {
     sunnah: CategoryProgress;
     nawafil: CategoryProgress;
   };
+  /** Exact 12 regular Sunnah Rawatib Rak'ahs completed today */
+  rawatibRakahsDone: number;
+  rawatibRakahsTotal: number;
+  /** Unique completed activities across today (Duha/Tahajjud never counted twice) */
+  uniqueDone: number;
+  uniqueAvailable: number;
   isFriday: boolean;
   overallDone: number;
   overallTotal: number;
@@ -288,6 +297,9 @@ export function createEmptyDayRecord(dateKey: string): DayRecord {
     dateKey,
     salah: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
     salahMode: {},
+    salahOnTime: {},
+    conditionalApplicable: {},
+    conditionalDone: {},
     witrTiming: null,
     tahajjudNote: { surah: '', ayahRange: '' },
     sunnah: {},
@@ -343,6 +355,23 @@ function sanitizeDayRecord(dateKey: string, raw: unknown): DayRecord {
     for (const item of FARZ_SALAH_ITEMS) {
       const m = src.salahMode[item.id];
       if (m === 'individual' || m === 'congregation') base.salahMode[item.id] = m;
+    }
+  }
+  if (src.salahOnTime && typeof src.salahOnTime === 'object') {
+    for (const item of FARZ_SALAH_ITEMS) {
+      if (typeof src.salahOnTime[item.id] === 'boolean') {
+        base.salahOnTime[item.id] = Boolean(src.salahOnTime[item.id]);
+      }
+    }
+  }
+  if (src.conditionalApplicable && typeof src.conditionalApplicable === 'object') {
+    for (const [k, v] of Object.entries(src.conditionalApplicable)) {
+      if (typeof k === 'string' && v === true) base.conditionalApplicable[k] = true;
+    }
+  }
+  if (src.conditionalDone && typeof src.conditionalDone === 'object') {
+    for (const [k, v] of Object.entries(src.conditionalDone)) {
+      if (typeof k === 'string' && v === true) base.conditionalDone[k] = true;
     }
   }
   if (src.witrTiming === 'after_isha' || src.witrTiming === 'after_tahajjud') {
@@ -659,6 +688,48 @@ export function computeDaySummary(
     overallTotal += 1;
   }
 
+  const rawatibRakahsDone = rawatibItems.reduce(
+    (sum, item) => sum + (rec.sunnah[item.id] ? Number(item.rakahs) || 0 : 0),
+    0
+  );
+  const rawatibRakahsTotal = 12;
+
+  // Deduplicated unique count of core daily trackable activities (Duha & Tahajjud counted strictly once).
+  // Numerator and denominator intentionally share the exact same scope so uniqueDone <= uniqueAvailable always.
+  const validSadaqahIds = new Set(SADAQAH_EXAMPLES.map((item) => item.id));
+  const uniqueCompletedIds = new Set<string>();
+  for (const item of FARZ_SALAH_ITEMS) {
+    if (rec.salah[item.id]) uniqueCompletedIds.add(`salah:${item.id}`);
+  }
+  for (const item of SUNNAH_PRAYER_ITEMS) {
+    if (rec.sunnah[item.id]) uniqueCompletedIds.add(`prayer:${item.id}`);
+  }
+  for (const catId of coreSunnahAzkarCats) {
+    if (azkarByCategory[catId].complete) uniqueCompletedIds.add(`azkar_cat:${catId}`);
+  }
+  if (q.pages > 0 || q.recitation) uniqueCompletedIds.add('quran:daily');
+  for (const sid of effectiveSadaqahSet) {
+    if (sid === 'sd_duha') {
+      uniqueCompletedIds.add('prayer:nafl_duha'); // shared key prevents duplicate counting
+    } else if (validSadaqahIds.has(sid)) {
+      uniqueCompletedIds.add(`sadaqah:${sid}`);
+    }
+  }
+  const deedsCompletedForUnique = rec.goodDeedIds
+    .filter((did) => availableDeedIds.has(did))
+    .slice(0, deedsGoal);
+  for (const did of deedsCompletedForUnique) {
+    uniqueCompletedIds.add(`deed:${did}`);
+  }
+
+  const uniqueAvailable =
+    FARZ_SALAH_ITEMS.length + // 5 Faraiz
+    SUNNAH_PRAYER_ITEMS.length + // 5 Rawatib + Witr + Duha + Tahajjud + Ishraq + Awwabin + Before-Asr
+    coreSunnahAzkarCats.length + // 4 core Sunnah Azkar sets
+    1 + // Daily Quran
+    (SADAQAH_EXAMPLES.length - 1) + // 360-Joint ways excluding sd_duha (shared with nafl_duha)
+    deedsGoal;
+
   const overallPct = makePct(overallDone, overallTotal);
   const coreGoalMet = salah.complete && (!state.goals.trackQuran || q.pages >= qGoal || q.recitation);
 
@@ -679,6 +750,10 @@ export function computeDaySummary(
       sunnah: sunnahPillar,
       nawafil: nawafilPillar,
     },
+    rawatibRakahsDone,
+    rawatibRakahsTotal,
+    uniqueDone: uniqueCompletedIds.size,
+    uniqueAvailable,
     isFriday,
     overallDone,
     overallTotal,
@@ -1033,6 +1108,62 @@ export function setSalahMode(
   });
 }
 
+export function setSalahOnTime(
+  state: DeenJourneyState,
+  dateKey: string,
+  salahId: FarzSalahId,
+  onTime: boolean
+): DeenJourneyState {
+  const rec = getDayRecord(state, dateKey);
+  return putDayRecord(state, dateKey, {
+    ...rec,
+    salahOnTime: { ...rec.salahOnTime, [salahId]: onTime },
+  });
+}
+
+export function setConditionalApplicable(
+  state: DeenJourneyState,
+  dateKey: string,
+  id: string,
+  applicable: boolean
+): DeenJourneyState {
+  const rec = getDayRecord(state, dateKey);
+  const nextApp = { ...rec.conditionalApplicable };
+  const nextDone = { ...rec.conditionalDone };
+  if (applicable) {
+    nextApp[id] = true;
+  } else {
+    delete nextApp[id];
+    delete nextDone[id];
+  }
+  return putDayRecord(state, dateKey, {
+    ...rec,
+    conditionalApplicable: nextApp,
+    conditionalDone: nextDone,
+  });
+}
+
+export function toggleConditionalDone(
+  state: DeenJourneyState,
+  dateKey: string,
+  id: string
+): DeenJourneyState {
+  const rec = getDayRecord(state, dateKey);
+  const nextDone = { ...rec.conditionalDone };
+  const nextApp = { ...rec.conditionalApplicable };
+  if (nextDone[id]) {
+    delete nextDone[id];
+  } else {
+    nextApp[id] = true;
+    nextDone[id] = true;
+  }
+  return putDayRecord(state, dateKey, {
+    ...rec,
+    conditionalApplicable: nextApp,
+    conditionalDone: nextDone,
+  });
+}
+
 export function setWitrTiming(
   state: DeenJourneyState,
   dateKey: string,
@@ -1126,6 +1257,8 @@ export function toggleSunnahPrayer(
         arabic: meta.virtue.arabic,
         translationEn: meta.virtue.translation.en,
         translationUr: meta.virtue.translation.ur,
+        virtueEn: 'Alhamdulillah! You have completed this Sunnah practice. May Allah grant you consistency and accept your efforts.',
+        virtueUr: 'الحمد للہ! آپ نے یہ سنت عمل مکمل کیا۔ اللہ آپ کو استقامت عطا فرمائے اور آپ کی کوششیں قبول فرمائے۔',
         reference: `${meta.virtue.source} ${meta.virtue.reference}`,
         grading: meta.virtue.grading,
       });
@@ -1578,11 +1711,17 @@ export function subscribeDeenJourney(cb: () => void): () => void {
   };
 }
 
+const SERVER_SNAPSHOT: DeenJourneyState = createInitialState();
+
+function getServerSnapshot(): DeenJourneyState {
+  return SERVER_SNAPSHOT;
+}
+
 export function useDeenJourneyStore(): [DeenJourneyState, (next: DeenJourneyState) => void] {
   const state = useSyncExternalStore(
     subscribeDeenJourney,
     getDeenJourneySnapshot,
-    createInitialState
+    getServerSnapshot
   );
   return [state, commitDeenJourneyState];
 }

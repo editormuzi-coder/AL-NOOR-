@@ -1,0 +1,76 @@
+{
+  "integratedAt": "2026-12-23T15:24:35.000Z",
+  "sourceRepo": "https://github.com/editormuzi-coder/ISLAMIC-CONTENT-",
+  "sourceArchivesInspected": [
+    "AlNoor-hadith-part-1-of-3.zip (contains musnad.db: 28,199 rows + mishkat.db: 6,294 rows)",
+    "AlNoor-hadith-part-2-of-3.zip (bukhari.db, tirmazi.db, nasai.db — no Musnad Ahmad)",
+    "AlNoor-hadith-part-3-of-3.zip (muslim.db, abu_dawood.db, maja.db, silsila.db — no Musnad Ahmad)",
+    "AlNoor-supporting-data.zip (inspected fonts: standard Unicode Jameel Noori Nastaleeq & Noorehuda)"
+  ],
+  "encodingDecoding": "musnad.db hadees_languages.hadees uses deterministic reversible shift: U+0623 -> ASCII space, all other codepoints -> chr(ord(c) - 3). Two unambiguous single-char typos corrected (row 27874 داخؒ->داخل, row 10250 ٫->،).",
+  "licensingNotice": "Source README.md states third-party translations/texts may have separate copyright or redistribution terms; verify source licences before public redistribution.",
+  "beforeIntegration": {
+    "totalRecords": 27647,
+    "arabicCount": 27647,
+    "englishCount": 12626,
+    "existingUrduCount": 317,
+    "missingUrduCount": 27330
+  },
+  "matchingMethod": {
+    "description": "Matched strictly by normalized Arabic text, matn, narrator context, and SequenceMatcher(autojunk=False) — never by Hadith number alone.",
+    "sameNumberMatches": 6748,
+    "differentNumberMatches": 20163,
+    "existingHadeethEncCrossCheck": {
+      "total": 317,
+      "matched": 311,
+      "matched_full": 311,
+      "matched_stub": 0,
+      "unmatched": 6,
+      "length_outliers": 12,
+      "negation_diff_candidates": 0
+    },
+    "reclassifiedHighMatnContextToReview": 11
+  },
+  "finalStatusCounts": {
+    "VERIFIED_WITH_WORDING_DIFFERENCES": 6667,
+    "VERIFIED": 18983,
+    "NEEDS_MANUAL_REVIEW": 1577,
+    "UNMATCHED": 416,
+    "NO_RELIABLE_TRANSLATION_FOUND": 4
+  },
+  "finalActionCounts": {
+    "INTEGRATE": 25333,
+    "SKIP_NEEDS_REVIEW": 321,
+    "SKIP_STUB_OR_NOTE": 1256,
+    "KEEP_EXISTING_HADEETHENC": 317,
+    "SKIP_UNMATCHED": 416,
+    "SKIP_PLACEHOLDER_AR": 4
+  },
+  "integratedByTier": {
+    "NEAR_EXACT_ARABIC": 6363,
+    "EXACT_TIGHT_ARABIC": 1669,
+    "EXACT_FULL_ARABIC": 17084,
+    "HIGH_CONTEXT_MATCH": 217
+  },
+  "duplicateArabicSecondaryIntegrated": 164,
+  "afterIntegration": {
+    "totalRecords": 27647,
+    "preservedHadeethEncUrdu": 317,
+    "newlyIntegratedUrdu": 25333,
+    "totalUrdu": 25650,
+    "urduCoveragePercent": 92.78,
+    "remainingWithoutUrdu": 1997,
+    "chaptersSumUrdu": 25650
+  },
+  "placeholderArabicIdsInAlNoor": [
+    "ahmad-4040",
+    "ahmad-10746",
+    "ahmad-18562",
+    "ahmad-18949"
+  ],
+  "spotCheckedExternally": [
+    "ahmad-1 (Abu Bakr sermon on Surah al-Ma'idah 5:105)",
+    "ahmad-13800 (Abu Talha shielding the Prophet SAW at Uhud)",
+    "ahmad-27647 (Ba'jah ibn Abdullah on fasting Ashura & Banu Amr ibn Awf)"
+  ]
+}

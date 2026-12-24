@@ -43,7 +43,7 @@
       "id": "inside-salah",
       "name": "Duas Inside Salah",
       "nameUr": "نماز کے اندر کی دعائیں",
-      "icon": "ri-compasses-2-line",
+      "icon": "ri-hand-heart-line",
       "duaCount": 46,
       "subcategoryCount": 10,
       "subcategories": [
@@ -113,7 +113,7 @@
       "id": "after-salah",
       "name": "After Obligatory Prayers",
       "nameUr": "فرض نمازوں کے بعد کے اذکار",
-      "icon": "ri-check-double-line",
+      "icon": "ri-checkbox-circle-line",
       "duaCount": 15,
       "subcategoryCount": 2,
       "subcategories": [
@@ -144,7 +144,7 @@
       "id": "evening-adhkar",
       "name": "Evening Adhkar",
       "nameUr": "شام کے اذکار",
-      "icon": "ri-moon-line",
+      "icon": "ri-moon-clear-line",
       "duaCount": 18,
       "subcategoryCount": 0,
       "subcategories": []
@@ -153,7 +153,7 @@
       "id": "waking-sleeping",
       "name": "Waking Up & Sleeping",
       "nameUr": "بیداری اور نیند کے اذکار",
-      "icon": "ri-zzz-line",
+      "icon": "ri-hotel-bed-line",
       "duaCount": 21,
       "subcategoryCount": 3,
       "subcategories": [
@@ -209,7 +209,7 @@
       "id": "adhan-mosque",
       "name": "Adhan & Mosque",
       "nameUr": "اذان اور مسجد کی دعائیں",
-      "icon": "ri-community-line",
+      "icon": "ri-ancient-gate-line",
       "duaCount": 9,
       "subcategoryCount": 2,
       "subcategories": [
@@ -284,7 +284,7 @@
       "id": "forgiveness-distress-debt",
       "name": "Forgiveness, Distress & Debt",
       "nameUr": "استغفار، غم، قرض اور رزق",
-      "icon": "ri-mental-health-line",
+      "icon": "ri-heart-3-line",
       "duaCount": 76,
       "subcategoryCount": 3,
       "subcategories": [
@@ -383,7 +383,7 @@
       "id": "hajj-umrah",
       "name": "Hajj & Umrah",
       "nameUr": "حج اور عمرہ کی دعائیں",
-      "icon": "ri-map-pin-2-line",
+      "icon": "ri-compass-3-line",
       "duaCount": 11,
       "subcategoryCount": 0,
       "subcategories": []
@@ -401,7 +401,7 @@
       "id": "comprehensive-praise",
       "name": "Comprehensive Duas, Knowledge & Praise",
       "nameUr": "جامع نبوی دعائیں، علم اور تسبیح",
-      "icon": "ri-award-line",
+      "icon": "ri-sparkling-line",
       "duaCount": 82,
       "subcategoryCount": 3,
       "subcategories": [
@@ -429,7 +429,7 @@
       "id": "quranic-supplications",
       "name": "Quranic Supplications (Rabbana & Rabbi)",
       "nameUr": "قرآنی دعائیں (ربنا اور ربی)",
-      "icon": "ri-book-mark-line",
+      "icon": "ri-book-open-line",
       "duaCount": 46,
       "subcategoryCount": 0,
       "subcategories": []

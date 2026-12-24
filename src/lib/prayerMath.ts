@@ -48,6 +48,15 @@ export interface PrayerAlarmRule {
 
 export type PrayerAdjustmentsMap = Record<PrayerKey, number>;
 
+export interface StoredLocationHierarchy {
+  country?: string;
+  state?: string;
+  district?: string;
+  city?: string;
+  town?: string;
+  locality?: string;
+}
+
 export interface PrayerPrefs {
   city: string;
   method: string;
@@ -60,6 +69,7 @@ export interface PrayerPrefs {
   placeLabel: string;
   placeLabelUr: string;
   placeLocality?: string;
+  locationHierarchy?: StoredLocationHierarchy;
   tzName?: string;
   tzOffsetMinutes?: number;
   accuracyMeters?: number;
@@ -1111,14 +1121,192 @@ const trimTime = (val: string): string => {
   return `${pad2(Number(m[1]))}:${pad2(Number(m[2]))}`;
 };
 
+const ALADHAN_METHOD_IDS: Record<string, number> = {
+  karachi: 1,
+  isna: 2,
+  mwl: 3,
+  umm: 4,
+  egypt: 5,
+  tehran: 7,
+  kuwait: 9,
+  qatar: 10,
+  singapore: 11,
+  turkey: 13,
+  moonsighting: 15,
+  dubai: 16,
+  custom: 99,
+};
+
+const ALADHAN_CACHE_KEY = 'alnoor:prayer-api-cache';
+
+interface CachedPrayerApiEntry {
+  cacheKey: string;
+  dateKey: string;
+  times: PrayerTimesMap;
+  tzName?: string;
+  fetchedAt: number;
+  source: 'aladhan';
+}
+
+function readPrayerApiCache(cacheKey: string): CachedPrayerApiEntry | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(ALADHAN_CACHE_KEY);
+    if (!raw) return null;
+    const map = JSON.parse(raw) as Record<string, CachedPrayerApiEntry>;
+    const hit = map?.[cacheKey];
+    if (!hit || !hit.times || !hit.dateKey) return null;
+    return hit;
+  } catch {
+    return null;
+  }
+}
+
+function writePrayerApiCache(entry: CachedPrayerApiEntry): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    const raw = window.localStorage.getItem(ALADHAN_CACHE_KEY);
+    const map = raw ? (JSON.parse(raw) as Record<string, CachedPrayerApiEntry>) : {};
+    const keys = Object.keys(map);
+    if (keys.length > 24) {
+      keys
+        .sort((a, b) => (map[a]?.fetchedAt ?? 0) - (map[b]?.fetchedAt ?? 0))
+        .slice(0, keys.length - 18)
+        .forEach((k) => delete map[k]);
+    }
+    map[entry.cacheKey] = entry;
+    window.localStorage.setItem(ALADHAN_CACHE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function sanitizeApiTime(raw: unknown): string {
+  const m = String(raw ?? '')
+    .trim()
+    .match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return '';
+  const hh = Number(m[1]);
+  const mm = Number(m[2]);
+  if (!Number.isFinite(hh) || !Number.isFinite(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+    return '';
+  }
+  return `${pad2(hh)}:${pad2(mm)}`;
+}
+
+function isValidTimeZoneName(tz?: string): tz is string {
+  if (!tz || typeof tz !== 'string') return false;
+  try {
+    Intl.DateTimeFormat('en-US', { timeZone: tz.trim() });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function fetchAlAdhanTimings(params: {
+  lat: number;
+  lng: number;
+  wall: WallClockParts;
+  method: string;
+  madhab: AsrMadhab;
+  highLatitudeRule: HighLatRuleSetting;
+  adjustments: PrayerAdjustmentsMap;
+  customFajrAngle: number;
+  customIshaAngle: number;
+}): Promise<{ times: PrayerTimesMap; tzName?: string } | null> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+
+  const methodId = ALADHAN_METHOD_IDS[params.method] ?? 1;
+  const school = params.madhab === 'hanafi' ? 1 : 0;
+  const dateSeg = `${pad2(params.wall.day)}-${pad2(params.wall.month)}-${params.wall.year}`;
+  const query = new URLSearchParams({
+    latitude: params.lat.toFixed(5),
+    longitude: params.lng.toFixed(5),
+    method: String(methodId),
+    school: String(school),
+  });
+
+  if (params.method === 'custom') {
+    query.set('methodSettings', `${params.customFajrAngle},null,${params.customIshaAngle}`);
+  }
+
+  if (params.highLatitudeRule === 'middleofthenight') {
+    query.set('latitudeAdjustmentMethod', '1');
+  } else if (params.highLatitudeRule === 'seventhofthenight') {
+    query.set('latitudeAdjustmentMethod', '2');
+  } else if (params.highLatitudeRule === 'twilightangle') {
+    query.set('latitudeAdjustmentMethod', '3');
+  }
+
+  // AlAdhan tune order: Imsak,Fajr,Sunrise,Dhuhr,Asr,Maghrib,Sunset,Isha,Midnight
+  const a = params.adjustments;
+  if (Object.values(a).some((v) => v !== 0)) {
+    query.set('tune', `0,${a.fajr},${a.sunrise},${a.dhuhr},${a.asr},${a.maghrib},0,${a.isha},0`);
+  }
+
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`https://api.aladhan.com/v1/timings/${dateSeg}?${query.toString()}`, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+    const payload = (await res.json()) as {
+      code?: number;
+      data?: {
+        timings?: Partial<Record<'Fajr' | 'Sunrise' | 'Dhuhr' | 'Asr' | 'Maghrib' | 'Isha', string>>;
+        meta?: { timezone?: string };
+      };
+    };
+    if (payload?.code !== 200 || !payload?.data?.timings) return null;
+    const t = payload.data.timings;
+    const fajr = sanitizeApiTime(t.Fajr);
+    const sunrise = sanitizeApiTime(t.Sunrise);
+    const dhuhr = sanitizeApiTime(t.Dhuhr);
+    const asr = sanitizeApiTime(t.Asr);
+    const maghrib = sanitizeApiTime(t.Maghrib);
+    const isha = sanitizeApiTime(t.Isha);
+    if (!fajr || !sunrise || !dhuhr || !asr || !maghrib || !isha) return null;
+    const apiTz = payload.data.meta?.timezone?.trim();
+    return {
+      times: { fajr, sunrise, dhuhr, asr, maghrib, isha },
+      tzName: isValidTimeZoneName(apiTz) ? apiTz : undefined,
+    };
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+export interface PrayerSourceMeta {
+  provider: 'aladhan' | 'adhan';
+  status: 'live' | 'loading' | 'offline';
+  verifiedDateKey?: string;
+  fetchedAt?: number;
+  tzName?: string;
+}
+
 export function useResolvedPrayerTimes(prefs: PrayerPrefs, referenceDate?: Date) {
   const [liveDateTick, setLiveDateTick] = useState<number>(() => Date.now());
+  const [refreshNonce, setRefreshNonce] = useState<number>(0);
+  const [apiState, setApiState] = useState<{
+    cacheKey: string;
+    times: PrayerTimesMap;
+    tzName?: string;
+    dateKey: string;
+    fetchedAt: number;
+  } | null>(null);
+  const [apiLoading, setApiLoading] = useState(false);
+
   const effectiveNow = useMemo(
     () => referenceDate ?? new Date(liveDateTick),
     [referenceDate, liveDateTick]
   );
 
-  const place = useMemo(
+  const basePlace = useMemo(
     () =>
       resolvePlace(
         prefs.city,
@@ -1140,6 +1328,28 @@ export function useResolvedPrayerTimes(prefs: PrayerPrefs, referenceDate?: Date)
     ]
   );
 
+  const resolvedTzName = useMemo(() => {
+    if (
+      apiState &&
+      apiState.tzName &&
+      apiState.cacheKey.startsWith(`${basePlace.lat.toFixed(2)},${basePlace.lng.toFixed(2)}|`)
+    ) {
+      return apiState.tzName;
+    }
+    return basePlace.tzName;
+  }, [apiState, basePlace.lat, basePlace.lng, basePlace.tzName]);
+
+  const place = useMemo<CityEntry>(() => {
+    if (resolvedTzName && resolvedTzName !== basePlace.tzName) {
+      return {
+        ...basePlace,
+        tzName: resolvedTzName,
+        tz: getUtcOffsetHoursForZone(effectiveNow, resolvedTzName, basePlace.tz),
+      };
+    }
+    return basePlace;
+  }, [basePlace, resolvedTzName, effectiveNow]);
+
   const wall = useMemo(
     () => getWallClockParts(effectiveNow, place.tz, place.tzName),
     [effectiveNow, place.tz, place.tzName]
@@ -1150,7 +1360,33 @@ export function useResolvedPrayerTimes(prefs: PrayerPrefs, referenceDate?: Date)
     [wall.year, wall.month, wall.day]
   );
 
-  const times = useMemo(
+  const effectiveMadhab = resolveEffectiveMadhab(prefs.method, prefs.madhab);
+  const fullAdj = useMemo<PrayerAdjustmentsMap>(
+    () => ({ ...DEFAULT_PRAYER_ADJUSTMENTS, ...(prefs.adjustments ?? {}) }),
+    [prefs.adjustments]
+  );
+  const highLatRule: HighLatRuleSetting = prefs.highLatitudeRule ?? 'auto';
+  const customFajrAngle = prefs.customFajrAngle ?? 18;
+  const customIshaAngle = prefs.customIshaAngle ?? 18;
+
+  const cacheKey = useMemo(() => {
+    const adjSig = `${fullAdj.fajr},${fullAdj.sunrise},${fullAdj.dhuhr},${fullAdj.asr},${fullAdj.maghrib},${fullAdj.isha}`;
+    const customSig = prefs.method === 'custom' ? `:${customFajrAngle}:${customIshaAngle}` : '';
+    return `${place.lat.toFixed(2)},${place.lng.toFixed(2)}|${wall.dateKey}|${prefs.method}${customSig}|${effectiveMadhab}|${highLatRule}|${adjSig}`;
+  }, [
+    place.lat,
+    place.lng,
+    wall.dateKey,
+    prefs.method,
+    effectiveMadhab,
+    highLatRule,
+    fullAdj,
+    customFajrAngle,
+    customIshaAngle,
+  ]);
+
+  // Immediate offline-first astronomical calculation using `adhan` library
+  const calculatedTimes = useMemo(
     () =>
       calculatePrayerTimes(place.lat, place.lng, place.tz, stableDayDate, prefs.method, {
         madhab: prefs.madhab,
@@ -1176,6 +1412,105 @@ export function useResolvedPrayerTimes(prefs: PrayerPrefs, referenceDate?: Date)
     ]
   );
 
+  // Sync with AlAdhan API for the current date & coordinates (cached locally per day; skips when offline)
+  useEffect(() => {
+    if (!prefs.locationSetupDone) return;
+    let cancelled = false;
+
+    const cached = readPrayerApiCache(cacheKey);
+    if (cached && cached.dateKey === wall.dateKey && refreshNonce === 0) {
+      setApiState({
+        cacheKey: cached.cacheKey,
+        times: cached.times,
+        tzName: cached.tzName,
+        dateKey: cached.dateKey,
+        fetchedAt: cached.fetchedAt,
+      });
+      setApiLoading(false);
+      return;
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setApiLoading(false);
+      return;
+    }
+
+    setApiLoading(true);
+    void fetchAlAdhanTimings({
+      lat: place.lat,
+      lng: place.lng,
+      wall,
+      method: prefs.method,
+      madhab: effectiveMadhab,
+      highLatitudeRule: highLatRule,
+      adjustments: fullAdj,
+      customFajrAngle,
+      customIshaAngle,
+    }).then((res) => {
+      if (cancelled) return;
+      setApiLoading(false);
+      if (!res) return;
+      const entry: CachedPrayerApiEntry = {
+        cacheKey,
+        dateKey: wall.dateKey,
+        times: res.times,
+        tzName: res.tzName,
+        fetchedAt: Date.now(),
+        source: 'aladhan',
+      };
+      writePrayerApiCache(entry);
+      setApiState({
+        cacheKey: entry.cacheKey,
+        times: entry.times,
+        tzName: entry.tzName,
+        dateKey: entry.dateKey,
+        fetchedAt: entry.fetchedAt,
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    prefs.locationSetupDone,
+    cacheKey,
+    refreshNonce,
+    place.lat,
+    place.lng,
+    wall.year,
+    wall.month,
+    wall.day,
+    wall.dateKey,
+    prefs.method,
+    effectiveMadhab,
+    highLatRule,
+    fullAdj,
+    customFajrAngle,
+    customIshaAngle,
+  ]);
+
+  const activeApiHit = apiState && apiState.cacheKey === cacheKey && apiState.dateKey === wall.dateKey
+    ? apiState
+    : null;
+
+  const times = activeApiHit ? activeApiHit.times : calculatedTimes;
+  const status: 'live' | 'loading' | 'offline' = activeApiHit
+    ? 'live'
+    : apiLoading
+      ? 'loading'
+      : 'offline';
+
+  const sourceMeta = useMemo<PrayerSourceMeta>(
+    () => ({
+      provider: activeApiHit ? 'aladhan' : 'adhan',
+      status,
+      verifiedDateKey: activeApiHit?.dateKey ?? wall.dateKey,
+      fetchedAt: activeApiHit?.fetchedAt,
+      tzName: place.tzName,
+    }),
+    [activeApiHit, status, wall.dateKey, place.tzName]
+  );
+
   useEffect(() => {
     if (referenceDate) return;
     const bump = () => setLiveDateTick(Date.now());
@@ -1196,12 +1531,14 @@ export function useResolvedPrayerTimes(prefs: PrayerPrefs, referenceDate?: Date)
 
   const refresh = useCallback(() => {
     setLiveDateTick(Date.now());
+    setRefreshNonce((n) => n + 1);
   }, []);
 
   return {
     times,
     place,
-    status: 'offline' as const,
+    status,
+    sourceMeta,
     refresh,
   };
 }

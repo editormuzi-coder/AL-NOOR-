@@ -353,7 +353,7 @@ export function NamazLearningView() {
               : 'Step-by-step interactive 3D demonstrations with simple guidance & authentic references'
           }
           backTo="/features"
-          icon="ri-3d-cube-sphere-line"
+          icon="ri-compass-3-line"
         />
 
         <div className="space-y-4">

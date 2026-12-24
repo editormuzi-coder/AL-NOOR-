@@ -1,5 +1,5 @@
-import type { AzkarCategoryId } from '@/src/lib/deenJourneyData';
-import type { PrayerTimesMap } from '@/src/lib/prayerMath';
+import type { AzkarCategoryId, FarzSalahId } from '@/src/lib/deenJourneyData';
+import { getWallClockParts, type PrayerTimesMap } from '@/src/lib/prayerMath';
 import { isValidHHMM } from '@/src/lib/prayerAlarms';
 import {
   computeDaySummary,
@@ -154,7 +154,7 @@ export function getSmartPendingReminders(
       id: 'rem-azkar-evening',
       targetView: 'azkar',
       targetAzkarCat: 'evening',
-      icon: 'ri-sunset-line',
+      icon: 'ri-haze-2-line',
       priority: 78,
       titleEn: 'Evening Azkar for protection & peace',
       titleUr: 'شام کے اذکار — سکون اور حفاظت کا ذریعہ',
@@ -395,7 +395,7 @@ export function computeDailyRoutineSections(
       labelUr: 'شام',
       hintEn: 'Asr, Maghrib & evening protection Azkar',
       hintUr: 'عصر، مغرب اور شام کے حفاظتی اذکار',
-      icon: 'ri-sunset-line',
+      icon: 'ri-haze-2-line',
       isCurrent: currentPeriod === 'evening',
       items: [
         {
@@ -413,7 +413,7 @@ export function computeDailyRoutineSections(
           labelUr: 'مغرب فرض',
           status: rec.salah.maghrib ? 'completed' : 'pending',
           targetView: 'salah',
-          icon: 'ri-sunset-line',
+          icon: 'ri-haze-2-line',
           classification: 'fard',
         },
         {
@@ -523,7 +523,7 @@ export function computeDailyRoutineTimeline(
       status: summary.azkarByCategory.evening.complete ? 'completed' : 'encouraged',
       targetView: 'azkar',
       targetAzkarCat: 'evening',
-      icon: 'ri-sunset-line',
+      icon: 'ri-haze-2-line',
       classification: 'sunnah',
     },
     {
@@ -545,4 +545,335 @@ export function computeDailyRoutineTimeline(
       classification: 'nafl',
     },
   ];
+}
+
+export type ActivePrayerPeriodId =
+  | 'tahajjud'
+  | 'fajr'
+  | 'duha'
+  | 'dhuhr'
+  | 'asr'
+  | 'maghrib'
+  | 'isha';
+
+export interface PrayerPeriodActionItem {
+  id: string;
+  kind: 'salah' | 'sunnah' | 'azkar_cat' | 'sadaqah' | 'special';
+  targetId: string;
+  rakahs?: number;
+  labelEn: string;
+  labelUr: string;
+  classification: 'fard' | 'sunnah' | 'nafl';
+  done: boolean;
+  icon: string;
+}
+
+export interface PrayerPeriodPanelData {
+  periodId: ActivePrayerPeriodId;
+  dateKey: string;
+  labelEn: string;
+  labelUr: string;
+  subtitleEn: string;
+  subtitleUr: string;
+  nextLabelEn: string;
+  nextLabelUr: string;
+  nextTime?: string;
+  icon: string;
+  isFriday: boolean;
+  actions: PrayerPeriodActionItem[];
+}
+
+/**
+ * Determines the currently active prayer period using the app's existing
+ * `times` and location timezone (`getWallClockParts`) — zero duplicate math.
+ */
+export function getCurrentPrayerPeriodPanel(
+  state: DeenJourneyState,
+  times: PrayerTimesMap,
+  now: Date = new Date(),
+  tzOpts?: { tz?: number; tzName?: string }
+): PrayerPeriodPanelData {
+  const clock = getWallClockParts(now, tzOpts?.tz, tzOpts?.tzName);
+  const dateKey = clock.dateKey;
+  const nowMin = clock.hours * 60 + clock.minutes;
+  const isFriday = clock.weekdayIndex === 5;
+  const rec = getDayRecord(state, dateKey);
+  const summary = computeDaySummary(state, dateKey);
+
+  const fajrMin = hhmmToMinutes(times.fajr) ?? 5 * 60;
+  const sunriseMin = hhmmToMinutes(times.sunrise) ?? fajrMin + 75;
+  const dhuhrMin = hhmmToMinutes(times.dhuhr) ?? 12 * 60 + 30;
+  const asrMin = hhmmToMinutes(times.asr) ?? 15 * 60 + 45;
+  const maghribMin = hhmmToMinutes(times.maghrib) ?? 18 * 60 + 15;
+  const ishaMin = hhmmToMinutes(times.isha) ?? 19 * 60 + 45;
+
+  const salahAction = (
+    id: FarzSalahId,
+    labelEn: string,
+    labelUr: string,
+    icon: string
+  ): PrayerPeriodActionItem => ({
+    id: `pa-salah-${id}`,
+    kind: 'salah',
+    targetId: id,
+    labelEn,
+    labelUr,
+    classification: 'fard',
+    done: Boolean(rec.salah[id]),
+    icon,
+  });
+
+  const sunnahAction = (
+    id: string,
+    labelEn: string,
+    labelUr: string,
+    rakahs: number,
+    icon: string,
+    classification: 'sunnah' | 'nafl' = 'sunnah'
+  ): PrayerPeriodActionItem => ({
+    id: `pa-sun-${id}`,
+    kind: 'sunnah',
+    targetId: id,
+    rakahs,
+    labelEn,
+    labelUr,
+    classification,
+    done: Boolean(rec.sunnah[id]),
+    icon,
+  });
+
+  // Pre-Fajr (after midnight until Fajr)
+  if (nowMin < fajrMin) {
+    return {
+      periodId: 'tahajjud',
+      dateKey,
+      labelEn: 'Pre-Fajr & Tahajjud',
+      labelUr: 'تہجد اور قبلِ فجر',
+      subtitleEn: 'Quiet hours before dawn for night prayer & Witr',
+      subtitleUr: 'فجر سے پہلے تہجد، وتر اور دعا کا پُرسکون وقت',
+      nextLabelEn: 'Fajr',
+      nextLabelUr: 'فجر',
+      nextTime: times.fajr,
+      icon: 'ri-sparkling-2-line',
+      isFriday,
+      actions: [
+        sunnahAction('nafl_tahajjud', 'Tahajjud', 'نمازِ تہجد', 2, 'ri-moon-clear-line', 'nafl'),
+        sunnahAction('nafl_witr', 'Witr', 'نمازِ وتر', rec.sunnahRakahs.nafl_witr ?? 3, 'ri-moon-line', 'sunnah'),
+        {
+          id: 'pa-az-sleep',
+          kind: 'azkar_cat',
+          targetId: 'waking_up',
+          labelEn: 'Waking Azkar',
+          labelUr: 'جاگنے کے اذکار',
+          classification: 'sunnah',
+          done: summary.azkarByCategory.waking_up.complete,
+          icon: 'ri-sun-foggy-line',
+        },
+      ],
+    };
+  }
+
+  // Fajr window (Fajr -> Sunrise)
+  if (nowMin < sunriseMin) {
+    return {
+      periodId: 'fajr',
+      dateKey,
+      labelEn: 'Fajr Time',
+      labelUr: 'وقتِ فجر',
+      subtitleEn: 'Start your day with Fajr & morning protection',
+      subtitleUr: 'فجر، دو سنتیں اور صبح کے اذکار سے دن کا آغاز',
+      nextLabelEn: 'Sunrise',
+      nextLabelUr: 'طلوعِ آفتاب',
+      nextTime: times.sunrise,
+      icon: 'ri-sun-foggy-line',
+      isFriday,
+      actions: [
+        salahAction('fajr', 'Fajr Farz', 'فجر فرض', 'ri-sun-foggy-line'),
+        sunnahAction('rawatib_fajr_before', '2 Sunnah Fajr', '۲ سنتِ فجر', 2, 'ri-sparkling-line'),
+        {
+          id: 'pa-az-morning',
+          kind: 'azkar_cat',
+          targetId: 'morning',
+          labelEn: 'Morning Azkar',
+          labelUr: 'صبح کے اذکار',
+          classification: 'sunnah',
+          done: summary.azkarByCategory.morning.complete,
+          icon: 'ri-sun-line',
+        },
+      ],
+    };
+  }
+
+  // Morning after Sunrise until Dhuhr (Ishraq / Duha)
+  if (nowMin < dhuhrMin) {
+    return {
+      periodId: 'duha',
+      dateKey,
+      labelEn: 'Morning · Duha Window',
+      labelUr: 'صبح · وقتِ چاشت',
+      subtitleEn: 'Fajr check-in, Duha prayer & morning remembrance',
+      subtitleUr: 'اشراق، چاشت اور صبح کے اذکار کا وقت',
+      nextLabelEn: isFriday ? 'Jumu‘ah' : 'Dhuhr',
+      nextLabelUr: isFriday ? 'جمعہ' : 'ظہر',
+      nextTime: times.dhuhr,
+      icon: 'ri-sun-line',
+      isFriday,
+      actions: [
+        salahAction('fajr', 'Fajr Farz', 'فجر فرض', 'ri-sun-foggy-line'),
+        sunnahAction('nafl_duha', 'Duha (2 Rak‘ahs)', 'نمازِ چاشت', 2, 'ri-sun-fill', 'nafl'),
+        {
+          id: 'pa-az-morning',
+          kind: 'azkar_cat',
+          targetId: 'morning',
+          labelEn: 'Morning Azkar',
+          labelUr: 'صبح کے اذکار',
+          classification: 'sunnah',
+          done: summary.azkarByCategory.morning.complete,
+          icon: 'ri-fingerprint-line',
+        },
+      ],
+    };
+  }
+
+  // Dhuhr / Jumu'ah window
+  if (nowMin < asrMin) {
+    return {
+      periodId: 'dhuhr',
+      dateKey,
+      labelEn: isFriday ? 'Jumu‘ah Time' : 'Dhuhr Time',
+      labelUr: isFriday ? 'وقتِ جمعہ' : 'وقتِ ظہر',
+      subtitleEn: isFriday
+        ? 'Friday congregational prayer & recommended Sunnahs'
+        : 'Midday Fard & regular Rawatib Sunnah prayers',
+      subtitleUr: isFriday
+        ? 'نمازِ جمعہ اور جمعہ کے مسنون اعمال'
+        : 'فرض ظہر اور سننِ مؤکدہ کا وقت',
+      nextLabelEn: 'Asr',
+      nextLabelUr: 'عصر',
+      nextTime: times.asr,
+      icon: isFriday ? 'ri-building-2-line' : 'ri-sun-line',
+      isFriday,
+      actions: isFriday
+        ? [
+            salahAction('dhuhr', 'Jumu‘ah Farz', 'جمعہ فرض', 'ri-building-2-line'),
+            {
+              id: 'pa-sp-kahf',
+              kind: 'special',
+              targetId: 'sp_kahf',
+              labelEn: 'Surah Al-Kahf',
+              labelUr: 'سورۃ الکہف',
+              classification: 'sunnah',
+              done: rec.specialWorshipIds.includes('sp_kahf'),
+              icon: 'ri-book-open-line',
+            },
+            {
+              id: 'pa-sp-salawat',
+              kind: 'special',
+              targetId: 'sp_friday_salawat',
+              labelEn: 'Friday Salawat',
+              labelUr: 'جمعہ کا درود',
+              classification: 'sunnah',
+              done: rec.specialWorshipIds.includes('sp_friday_salawat'),
+              icon: 'ri-heart-3-line',
+            },
+          ]
+        : [
+            salahAction('dhuhr', 'Dhuhr Farz', 'ظہر فرض', 'ri-sun-line'),
+            sunnahAction('rawatib_dhuhr_before', '4 Before Dhuhr', '۴ سنت قبل ظہر', 4, 'ri-sparkling-line'),
+            sunnahAction('rawatib_dhuhr_after', '2 After Dhuhr', '۲ سنت بعد ظہر', 2, 'ri-sparkling-line'),
+          ],
+    };
+  }
+
+  // Asr window
+  if (nowMin < maghribMin) {
+    return {
+      periodId: 'asr',
+      dateKey,
+      labelEn: 'Asr Time',
+      labelUr: 'وقتِ عصر',
+      subtitleEn: 'Guard Asr & begin your evening remembrance',
+      subtitleUr: 'فرض عصر کی حفاظت اور شام کے اذکار',
+      nextLabelEn: 'Maghrib',
+      nextLabelUr: 'مغرب',
+      nextTime: times.maghrib,
+      icon: 'ri-sun-cloudy-line',
+      isFriday,
+      actions: [
+        salahAction('asr', 'Asr Farz', 'عصر فرض', 'ri-sun-cloudy-line'),
+        sunnahAction('sunnah_asr_before', '4 Before Asr', '۴ سنت قبل عصر', 4, 'ri-sparkling-line', 'nafl'),
+        {
+          id: 'pa-az-evening',
+          kind: 'azkar_cat',
+          targetId: 'evening',
+          labelEn: 'Evening Azkar',
+          labelUr: 'شام کے اذکار',
+          classification: 'sunnah',
+          done: summary.azkarByCategory.evening.complete,
+          icon: 'ri-haze-2-line',
+        },
+      ],
+    };
+  }
+
+  // Maghrib window
+  if (nowMin < ishaMin) {
+    return {
+      periodId: 'maghrib',
+      dateKey,
+      labelEn: 'Maghrib Time',
+      labelUr: 'وقتِ مغرب',
+      subtitleEn: 'Sunset prayer, 2 Sunnah & evening Adhkar',
+      subtitleUr: 'فرض مغرب، ۲ سنتیں اور شام کے اذکار',
+      nextLabelEn: 'Isha',
+      nextLabelUr: 'عشاء',
+      nextTime: times.isha,
+      icon: 'ri-haze-2-line',
+      isFriday,
+      actions: [
+        salahAction('maghrib', 'Maghrib Farz', 'مغرب فرض', 'ri-haze-2-line'),
+        sunnahAction('rawatib_maghrib_after', '2 After Maghrib', '۲ سنت بعد مغرب', 2, 'ri-sparkling-line'),
+        {
+          id: 'pa-az-evening',
+          kind: 'azkar_cat',
+          targetId: 'evening',
+          labelEn: 'Evening Azkar',
+          labelUr: 'شام کے اذکار',
+          classification: 'sunnah',
+          done: summary.azkarByCategory.evening.complete,
+          icon: 'ri-moon-foggy-line',
+        },
+      ],
+    };
+  }
+
+  // Isha / Night window
+  return {
+    periodId: 'isha',
+    dateKey,
+    labelEn: 'Isha & Night',
+    labelUr: 'وقتِ عشاء و شب',
+    subtitleEn: 'Close your day with Isha, Witr & bedtime Azkar',
+    subtitleUr: 'عشاء، ۲ سنتیں، وتر اور سونے سے پہلے کے اذکار',
+    nextLabelEn: 'Fajr',
+    nextLabelUr: 'فجر',
+    nextTime: times.fajr,
+    icon: 'ri-moon-clear-line',
+    isFriday,
+    actions: [
+      salahAction('isha', 'Isha Farz', 'عشاء فرض', 'ri-moon-clear-line'),
+      sunnahAction('rawatib_isha_after', '2 After Isha', '۲ سنت بعد عشاء', 2, 'ri-sparkling-line'),
+      sunnahAction('nafl_witr', 'Witr', 'نمازِ وتر', rec.sunnahRakahs.nafl_witr ?? 3, 'ri-moon-line', 'sunnah'),
+      {
+        id: 'pa-az-sleep',
+        kind: 'azkar_cat',
+        targetId: 'before_sleep',
+        labelEn: 'Bedtime Azkar',
+        labelUr: 'سونے کے اذکار',
+        classification: 'sunnah',
+        done: summary.azkarByCategory.before_sleep.complete,
+        icon: 'ri-zzz-line',
+      },
+    ],
+  };
 }

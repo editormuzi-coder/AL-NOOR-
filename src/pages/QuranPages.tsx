@@ -38,7 +38,6 @@ import {
   getPreferredTafseerForLanguage,
   getTafseerMeta,
   getUrduTranslationMeta,
-  useBayanAudioTracks,
   useSurahTafseer,
   useUrduTranslationEdition,
   type TafseerCollectionId,
@@ -1407,9 +1406,8 @@ export function SurahReaderPage() {
   const translationEnabled = settings.translationEnabled ?? true;
   const urduEdition: UrduTranslationId = settings.urduTranslationEdition ?? 'ur.jalandhry';
   const tafseerEnabled = settings.tafseerEnabled ?? false;
-  const tafseerCollection: TafseerCollectionId = settings.tafseerCollection ?? 'bayan-ul-quran';
-  const tafseerLanguage: TafseerLanguage =
-    settings.tafseerLanguage ?? (lang === 'en' ? 'en' : 'ur');
+  const tafseerCollection: TafseerCollectionId = 'tafheem-ul-quran';
+  const tafseerLanguage: TafseerLanguage = 'ur';
 
   const autoResolvedTrans: QuranTranslationLanguage = lang === 'ur' ? 'ur' : 'en';
   const singleResolvedTrans: QuranTranslationLanguage =
@@ -1766,11 +1764,7 @@ export function SurahReaderPage() {
     retry: retryTafseer,
   } = useSurahTafseer(tafseerCollection, surahId, resolvedTafseerLanguage, tafseerEnabled);
 
-  const bayanAudioTracks = useBayanAudioTracks(
-    surahId,
-    resolvedTafseerLanguage,
-    tafseerEnabled && tafseerCollection === 'bayan-ul-quran'
-  );
+
 
   const activeUrduMeta = getUrduTranslationMeta(urduEdition);
 
@@ -2217,7 +2211,6 @@ export function SurahReaderPage() {
               tafseerData={tafseerData}
               loading={tafseerLoading}
               error={tafseerError}
-              bayanTracks={bayanAudioTracks}
               onChangeTafseerLang={handleSelectTafseerLanguage}
               onOpenTafseerModal={() => setTafseerPickerOpen(true)}
               onRetry={retryTafseer}

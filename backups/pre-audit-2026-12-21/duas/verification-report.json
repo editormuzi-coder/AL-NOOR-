@@ -1,0 +1,822 @@
+{
+  "datasetSource": "alnoor-verified-masnoon-v4",
+  "version": "4.0.0",
+  "generatedAt": "2026-12-19",
+  "schema": "hierarchical-single-record-v4 (18 main categories, narration-backed subcategories, 1 unique record per Dua with per-placement supporting references[])",
+  "previousAudit": {
+    "source": "alnoor-verified-masnoon-v4",
+    "version": "4.0.0",
+    "totalRows": 233,
+    "uniqueDuaCount": 233,
+    "categoryCount": 18,
+    "subcategoryCount": 37
+  },
+  "backupFile": "scripts/backups/masnoon-duas-v3-backup.json",
+  "summary": {
+    "mainCategories": 18,
+    "subcategories": 37,
+    "uniqueCategoryIcons": 18,
+    "totalDatabaseRecords": 296,
+    "uniqueVerifiedDuas": 296,
+    "clonedDuplicateRecords": 0,
+    "totalCategoryLinks": 535,
+    "totalPlacements": 568,
+    "multiCategoryLinkedDuas": 184,
+    "distinctWordingVariants": 26,
+    "bundledFallbackUniqueCount": 38,
+    "newlyAddedCount": 63,
+    "removedOrExcludedFromPreviousCount": 0,
+    "emptyCategories": 0,
+    "emptySubcategories": 0
+  },
+  "authenticityBreakdown": {
+    "Sahih": 208,
+    "Quran": 35,
+    "Hasan": 34,
+    "Quran (Sahih Hadith Virtue)": 12,
+    "Sahih (Athar)": 5,
+    "Hasan / Sahih (Athar)": 1,
+    "Hasan Sahih": 1
+  },
+  "categories": [
+    {
+      "id": "inside-salah",
+      "name": "Duas Inside Salah",
+      "nameUr": "نماز کے اندر کی دعائیں",
+      "icon": "ri-compasses-2-line",
+      "duaCount": 46,
+      "subcategoryCount": 10,
+      "subcategories": [
+        {
+          "id": "salah-istiftah",
+          "name": "Opening Supplications (Sana / Istiftah)",
+          "nameUr": "نماز کی ثنا اور افتتاحی دعائیں",
+          "duaCount": 9
+        },
+        {
+          "id": "salah-ruku",
+          "name": "Ruku Tasbih & Supplications",
+          "nameUr": "رکوع کی تسبیحات اور دعائیں",
+          "duaCount": 5
+        },
+        {
+          "id": "salah-itidal",
+          "name": "Rising from Ruku (I‘tidal)",
+          "nameUr": "رکوع سے اٹھنے کی دعائیں",
+          "duaCount": 2
+        },
+        {
+          "id": "salah-sujud",
+          "name": "Sujud Tasbih & Supplications",
+          "nameUr": "سجدے کی تسبیحات اور دعائیں",
+          "duaCount": 7
+        },
+        {
+          "id": "salah-between-sujud",
+          "name": "Between Two Prostrations (Jalsah)",
+          "nameUr": "دو سجدوں کے درمیان کی دعائیں",
+          "duaCount": 2
+        },
+        {
+          "id": "salah-tashahhud",
+          "name": "Tashahhud (All Authentic Variants)",
+          "nameUr": "تشہد کی مختلف صحیح روایات",
+          "duaCount": 3
+        },
+        {
+          "id": "salah-durood",
+          "name": "Durood / Salawat (Authentic Variants)",
+          "nameUr": "درودِ ابراہیمی اور دیگر صحیح روایات",
+          "duaCount": 4
+        },
+        {
+          "id": "salah-before-salam",
+          "name": "After Tashahhud & Before Salam",
+          "nameUr": "تشہد کے بعد اور سلام سے پہلے کی دعائیں",
+          "duaCount": 10
+        },
+        {
+          "id": "salah-witr-qunut",
+          "name": "Witr & Qunut",
+          "nameUr": "وتر اور دعائے قنوت",
+          "duaCount": 4
+        },
+        {
+          "id": "salah-special-positions",
+          "name": "Sujud at-Tilawah & Istikharah",
+          "nameUr": "سجدۂ تلاوت اور دعائے استخارہ",
+          "duaCount": 3
+        }
+      ]
+    },
+    {
+      "id": "after-salah",
+      "name": "After Obligatory Prayers",
+      "nameUr": "فرض نمازوں کے بعد کے اذکار",
+      "icon": "ri-check-double-line",
+      "duaCount": 15,
+      "subcategoryCount": 2,
+      "subcategories": [
+        {
+          "id": "after-salah-immediate",
+          "name": "Istighfar, Tahlil & Tasbih",
+          "nameUr": "استغفار، تہلیل اور تسبیحات",
+          "duaCount": 7
+        },
+        {
+          "id": "after-salah-specific",
+          "name": "Post-Fajr, Refuges & Quranic Recitations",
+          "nameUr": "فجر کے بعد، پناہ اور قرآنی آیات",
+          "duaCount": 8
+        }
+      ]
+    },
+    {
+      "id": "morning-adhkar",
+      "name": "Morning Adhkar",
+      "nameUr": "صبح کے اذکار",
+      "icon": "ri-sun-line",
+      "duaCount": 18,
+      "subcategoryCount": 0,
+      "subcategories": []
+    },
+    {
+      "id": "evening-adhkar",
+      "name": "Evening Adhkar",
+      "nameUr": "شام کے اذکار",
+      "icon": "ri-moon-line",
+      "duaCount": 18,
+      "subcategoryCount": 0,
+      "subcategories": []
+    },
+    {
+      "id": "waking-sleeping",
+      "name": "Waking Up & Sleeping",
+      "nameUr": "بیداری اور نیند کے اذکار",
+      "icon": "ri-zzz-line",
+      "duaCount": 21,
+      "subcategoryCount": 3,
+      "subcategories": [
+        {
+          "id": "waking-up",
+          "name": "Upon Waking Up",
+          "nameUr": "نیند سے بیدار ہونے کی دعائیں",
+          "duaCount": 3
+        },
+        {
+          "id": "before-sleep",
+          "name": "Before Going to Sleep",
+          "nameUr": "سونے سے پہلے کی دعائیں",
+          "duaCount": 15
+        },
+        {
+          "id": "night-dreams",
+          "name": "Waking at Night & Dreams",
+          "nameUr": "رات میں آنکھ کھلنے اور خوابوں کی دعائیں",
+          "duaCount": 4
+        }
+      ]
+    },
+    {
+      "id": "daily-purification-home",
+      "name": "Wudu, Clothing & Home",
+      "nameUr": "وضو، لباس اور گھر کی دعائیں",
+      "icon": "ri-home-heart-line",
+      "duaCount": 14,
+      "subcategoryCount": 3,
+      "subcategories": [
+        {
+          "id": "wudu-purification",
+          "name": "Wudu & Purification",
+          "nameUr": "وضو اور طہارت کی دعائیں",
+          "duaCount": 3
+        },
+        {
+          "id": "restroom-clothing",
+          "name": "Restroom, Clothing & Mirror",
+          "nameUr": "بیت الخلا، لباس اور آئینہ کی دعائیں",
+          "duaCount": 8
+        },
+        {
+          "id": "home-entry",
+          "name": "Entering & Leaving Home",
+          "nameUr": "گھر میں داخل ہونے اور نکلنے کی دعائیں",
+          "duaCount": 3
+        }
+      ]
+    },
+    {
+      "id": "adhan-mosque",
+      "name": "Adhan & Mosque",
+      "nameUr": "اذان اور مسجد کی دعائیں",
+      "icon": "ri-community-line",
+      "duaCount": 9,
+      "subcategoryCount": 2,
+      "subcategories": [
+        {
+          "id": "adhan-iqamah",
+          "name": "Adhan & Call to Prayer",
+          "nameUr": "اذان سننے اور بعد کی دعائیں",
+          "duaCount": 5
+        },
+        {
+          "id": "mosque-entry",
+          "name": "Going to, Entering & Leaving Mosque",
+          "nameUr": "مسجد جانے، داخل ہونے اور نکلنے کی دعائیں",
+          "duaCount": 4
+        }
+      ]
+    },
+    {
+      "id": "food-fasting",
+      "name": "Eating, Fasting & Eid",
+      "nameUr": "کھانا پینا، روزہ اور عید",
+      "icon": "ri-restaurant-line",
+      "duaCount": 18,
+      "subcategoryCount": 2,
+      "subcategories": [
+        {
+          "id": "eating-drinking",
+          "name": "Eating, Drinking & Hosting",
+          "nameUr": "کھانے پینے اور میزبانی کی دعائیں",
+          "duaCount": 12
+        },
+        {
+          "id": "fasting-ramadan-eid",
+          "name": "Fasting, Laylat al-Qadr & Eid",
+          "nameUr": "روزہ، شبِ قدر اور عید کی دعائیں",
+          "duaCount": 7
+        }
+      ]
+    },
+    {
+      "id": "travelling",
+      "name": "Travelling & Returning",
+      "nameUr": "سفر اور واپسی کی دعائیں",
+      "icon": "ri-route-line",
+      "duaCount": 13,
+      "subcategoryCount": 0,
+      "subcategories": []
+    },
+    {
+      "id": "protection-trials",
+      "name": "Protection, Waswasah & Trials",
+      "nameUr": "حفاظت، وسوسے اور فتنوں سے پناہ",
+      "icon": "ri-shield-check-line",
+      "duaCount": 67,
+      "subcategoryCount": 2,
+      "subcategories": [
+        {
+          "id": "protection-harm",
+          "name": "Protection from Harm, Illness & Evil",
+          "nameUr": "ہر شر اور نقصان سے حفاظت",
+          "duaCount": 60
+        },
+        {
+          "id": "waswasah-trials",
+          "name": "Doubts, Shirk, Waswasah & Enemies",
+          "nameUr": "وسوسے، شرک، فتنوں اور دشمنوں سے پناہ",
+          "duaCount": 14
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-distress-debt",
+      "name": "Forgiveness, Distress & Debt",
+      "nameUr": "استغفار، غم، قرض اور رزق",
+      "icon": "ri-mental-health-line",
+      "duaCount": 76,
+      "subcategoryCount": 3,
+      "subcategories": [
+        {
+          "id": "forgiveness-repentance",
+          "name": "Istighfar & Repentance",
+          "nameUr": "استغفار اور توبہ کی دعائیں",
+          "duaCount": 39
+        },
+        {
+          "id": "anxiety-distress",
+          "name": "Anxiety, Grief & Calamity",
+          "nameUr": "غم، پریشانی اور مصیبت کی دعائیں",
+          "duaCount": 28
+        },
+        {
+          "id": "debt-provision",
+          "name": "Debt Relief & Lawful Provision",
+          "nameUr": "قرض کی ادائیگی اور رزقِ حلال",
+          "duaCount": 12
+        }
+      ]
+    },
+    {
+      "id": "illness-death-funeral",
+      "name": "Illness, Death, Janazah & Graves",
+      "nameUr": "بیماری، موت، جنازہ اور قبور",
+      "icon": "ri-heart-pulse-line",
+      "duaCount": 27,
+      "subcategoryCount": 4,
+      "subcategories": [
+        {
+          "id": "illness-sick",
+          "name": "Illness, Pain & Visiting the Sick",
+          "nameUr": "بیماری، درد اور عیادت کی دعائیں",
+          "duaCount": 8
+        },
+        {
+          "id": "death-dying",
+          "name": "Death & Moments of Passing",
+          "nameUr": "موت اور نزع کے اوقات کی دعائیں",
+          "duaCount": 9
+        },
+        {
+          "id": "funeral-prayer",
+          "name": "Funeral Prayer (Janazah)",
+          "nameUr": "نمازِ جنازہ کی دعائیں",
+          "duaCount": 3
+        },
+        {
+          "id": "deceased-burial",
+          "name": "Condolences, Burial & Visiting Graves",
+          "nameUr": "تعزیت، تدفین اور زیارتِ قبور",
+          "duaCount": 11
+        }
+      ]
+    },
+    {
+      "id": "parents-family-marriage",
+      "name": "Parents, Family & Marriage",
+      "nameUr": "والدین، خاندان اور نکاح",
+      "icon": "ri-parent-line",
+      "duaCount": 16,
+      "subcategoryCount": 3,
+      "subcategories": [
+        {
+          "id": "parents",
+          "name": "Duas for Parents",
+          "nameUr": "والدین کے لیے دعائیں",
+          "duaCount": 5
+        },
+        {
+          "id": "family-children",
+          "name": "Family & Children",
+          "nameUr": "خاندان اور اولاد کی دعائیں",
+          "duaCount": 10
+        },
+        {
+          "id": "marriage-newlyweds",
+          "name": "Marriage & Newlyweds",
+          "nameUr": "نکاح اور شادی کی دعائیں",
+          "duaCount": 5
+        }
+      ]
+    },
+    {
+      "id": "weather-nature",
+      "name": "Rain, Wind, Thunder & Moon",
+      "nameUr": "بارش، آندھی، گرج اور نیا چاند",
+      "icon": "ri-rainy-line",
+      "duaCount": 10,
+      "subcategoryCount": 0,
+      "subcategories": []
+    },
+    {
+      "id": "hajj-umrah",
+      "name": "Hajj & Umrah",
+      "nameUr": "حج اور عمرہ کی دعائیں",
+      "icon": "ri-map-pin-2-line",
+      "duaCount": 11,
+      "subcategoryCount": 0,
+      "subcategories": []
+    },
+    {
+      "id": "manners-gatherings",
+      "name": "Greetings, Manners & Gatherings",
+      "nameUr": "سلام، آداب، مجالس اور بازار",
+      "icon": "ri-chat-smile-3-line",
+      "duaCount": 28,
+      "subcategoryCount": 0,
+      "subcategories": []
+    },
+    {
+      "id": "comprehensive-praise",
+      "name": "Comprehensive Duas, Knowledge & Praise",
+      "nameUr": "جامع نبوی دعائیں، علم اور تسبیح",
+      "icon": "ri-award-line",
+      "duaCount": 82,
+      "subcategoryCount": 3,
+      "subcategories": [
+        {
+          "id": "comprehensive-prophetic",
+          "name": "Comprehensive Prophetic Duas (Jawami‘ al-Du‘a)",
+          "nameUr": "جامع نبوی دعائیں (جوامع الدعا)",
+          "duaCount": 25
+        },
+        {
+          "id": "knowledge-guidance",
+          "name": "Knowledge, Heart & Guidance",
+          "nameUr": "علم، دل اور ہدایت کی دعائیں",
+          "duaCount": 20
+        },
+        {
+          "id": "praise-salawat",
+          "name": "Praise, Tasbih & Salawat",
+          "nameUr": "حمد، تسبیح اور درود",
+          "duaCount": 46
+        }
+      ]
+    },
+    {
+      "id": "quranic-supplications",
+      "name": "Quranic Supplications (Rabbana & Rabbi)",
+      "nameUr": "قرآنی دعائیں (ربنا اور ربی)",
+      "icon": "ri-book-mark-line",
+      "duaCount": 46,
+      "subcategoryCount": 0,
+      "subcategories": []
+    }
+  ],
+  "excludedEntries": [
+    {
+      "id": "after-salam-muawwidhat-note",
+      "ref": "Sunan Abu Dawud 5079",
+      "previousGrading": "Disputed (Hasan / Da‘if)",
+      "reason": "Scholarly disagreement over chain strength for reciting \"Allahumma ajirni minan-nar\" 7x after Fajr and Maghrib (graded weak by al-Albani, hasan by Ibn Hajar). Excluded from main authenticated collection."
+    },
+    {
+      "id": "hasbiyallahu-7",
+      "ref": "Sunan Abu Dawud 5081 (7x morning/evening count)",
+      "previousGrading": "Quranic Verse (disputed 7x hadith chain)",
+      "reason": "The 7x morning/evening narration chain in Abu Dawud 5081 is disputed. The Quranic verse itself (Surah at-Tawbah 9:129) is retained independently as \"hasbiyallahu-quran-9-129\" without the disputed count claim."
+    },
+    {
+      "id": "wudu-before-salutation",
+      "ref": "Unattributed post-Wudu phrase",
+      "previousGrading": "General Dhikr",
+      "reason": "Wording \"Alhamdulillahilladhi ja‘alal-ma‘a tahura\" lacks an authentic prophetic post-Wudu chain. Core verified post-Wudu supplications (Muslim 234 & Nasai Amal al-Yawm 81) remain included."
+    },
+    {
+      "id": "congrats-newborn",
+      "ref": "Athar of al-Hasan al-Basri (al-Adhkar)",
+      "previousGrading": "Athar (Scholarly Report)",
+      "reason": "Well-known traditional blessing attributed to al-Hasan al-Basri rather than a prophetic marfu‘ hadith. Excluded so the main library stays strictly focused on Quranic, prophetic, and major Sahabah athar reports."
+    },
+    {
+      "id": "candidate-tirmidhi-3483",
+      "ref": "Jami at-Tirmidhi 3483 (\"Allahumma alhimni rushdi...\")",
+      "previousGrading": "Da‘if (Darussalam)",
+      "reason": "Rejected during research: graded weak (Da‘if) in local canonical Jami at-Tirmidhi."
+    },
+    {
+      "id": "candidate-tirmidhi-3500",
+      "ref": "Jami at-Tirmidhi 3500 & Musnad Ahmad 16599 (\"Allahumma-ghfir li dhanbi wa wassi‘ li fi dari...\")",
+      "previousGrading": "Da‘if / Da‘if al-Isnad",
+      "reason": "Rejected during local canonical audit: Tirmidhi 3500 is Da‘if and Musnad Ahmad 16599 is Da‘if al-Isnad (contains majhul narrator Humayd ibn al-Qa‘qa‘). Also caught and removed a v4 draft entry that had mistakenly attributed this wording to Sahih al-Bukhari 6383 (which actually records the Prophet’s ﷺ wudu dua for ‘Ubayd Abi ‘Amir)."
+    },
+    {
+      "id": "candidate-tirmidhi-3431",
+      "ref": "Jami at-Tirmidhi 3431 (seeing an afflicted person)",
+      "previousGrading": "Da‘if (Darussalam)",
+      "reason": "Rejected during research: chain at 3431 is weak (Da‘if). Independent supporting narration Tirmidhi 3432 is included transparently with grading note."
+    },
+    {
+      "id": "home-seeking-blessing-entering",
+      "ref": "Jami at-Tirmidhi 2698 (greeting family upon entering home)",
+      "previousGrading": "Hasan Sahih (previous v3)",
+      "reason": "Removed during v4 local canonical DB audit: graded Da‘if Isnaad / Da‘if across all 3 local graders (Ahmad Shakir, al-Albani, Zubair Ali Zai)."
+    },
+    {
+      "id": "khayr-ma-saalaka-nabiyyuka",
+      "ref": "Jami at-Tirmidhi 3521",
+      "previousGrading": "Hasan (previous v3)",
+      "reason": "Removed during v4 local canonical DB audit: graded Da‘if across all 3 local graders (Ahmad Shakir, al-Albani, Zubair Ali Zai)."
+    },
+    {
+      "id": "hubbuka-dua-dawud",
+      "ref": "Jami at-Tirmidhi 3490",
+      "previousGrading": "Hasan (previous v3)",
+      "reason": "Excluded from main authenticated set during v4 local canonical DB audit: graded Da‘if by Ahmad Shakir & al-Albani (vs. Hasan by Bashar Awad & Zubair Ali Zai)."
+    },
+    {
+      "id": "thabata-fil-amr",
+      "ref": "Sunan an-Nasai 1304",
+      "previousGrading": "Hasan (previous v3)",
+      "reason": "Excluded from main authenticated set during v4 local canonical DB audit: graded Da‘if by Abu Ghuddah & al-Albani (vs. Hasan by Zubair Ali Zai)."
+    },
+    {
+      "id": "entering-home-abudawud-5096",
+      "ref": "Sunan Abu Dawud 5096 (\"Bismillahi walajna...\")",
+      "previousGrading": "Hasan (previous v3)",
+      "reason": "Longer wording removed during v4 local canonical DB audit: graded Da‘if across all 3 local graders (al-Albani, Abdul Hamid, Zubair Ali Zai). Replaced by Sahih Muslim 2018 (saying Bismillah upon entering home)."
+    },
+    {
+      "id": "afiyah-best-dua-tirmidhi-3512",
+      "ref": "Jami at-Tirmidhi 3512",
+      "previousGrading": "Primary ref in previous v3",
+      "reason": "Weak primary ref removed: Tirmidhi 3512 is Da‘if across all 3 local graders. Retained \"afiyah-best-dua\" using Sunan Ibn Majah 3849 (Sahih across all 4 local graders)."
+    },
+    {
+      "id": "waking-bad-dream-abudawud-3893",
+      "ref": "Sunan Abu Dawud 3893",
+      "previousGrading": "Primary ref in previous v3",
+      "reason": "Weak chain removed as primary (Da‘if by al-Albani & Zubair Ali Zai). Retained \"waking-bad-dream\" with Jami at-Tirmidhi 3528 (Hasan by Shakir, al-Albani & Bashar Awad; Da‘if by Zubair Ali Zai noted transparently)."
+    },
+    {
+      "id": "candidate-abudawud-5069",
+      "ref": "Sunan Abu Dawud 5069 (\"Allahumma inni asbahtu ushhiduka...\")",
+      "previousGrading": "Disputed (Da‘if by al-Albani & Abdul Hamid)",
+      "reason": "Rejected during v4 local DB screening due to weak chain grading by al-Albani & Abdul Hamid (vs. Hasan by Zubair Ali Zai)."
+    },
+    {
+      "id": "candidate-abudawud-5076",
+      "ref": "Sunan Abu Dawud 5076 (\"Subhanallahi hina tumsuna...\")",
+      "previousGrading": "Very Da‘if across all 3 local graders",
+      "reason": "Rejected during v4 local DB screening."
+    },
+    {
+      "id": "candidate-abudawud-1555",
+      "ref": "Sunan Abu Dawud 1555 (Abu Umamah debt dua)",
+      "previousGrading": "Da‘if across all 4 local graders",
+      "reason": "Rejected during v4 local DB screening. Authentic debt/anxiety supplication Sahih al-Bukhari 6369 (same core wording) remains included."
+    }
+  ],
+  "pdfIntegrationAudit": {
+    "pdfFile": "public/assets/aistudio/text_to_pdf_Imagetotext__1__5d834a45.pdf",
+    "pdfTitle": "MASNOON DUAS BY LET'S LEARN ISLAM",
+    "pdfPagesProcessed": 113,
+    "pdfAddedUniqueCount": 63,
+    "pdfExtraPlacementsAddedCount": 5,
+    "pdfExtraPlacementsTargets": [
+      "sujud-audhu-biridaka",
+      "morning-evil-self",
+      "debt-repaying-thanks",
+      "before-salam-maatham-maghram",
+      "wedding-night-spouse"
+    ],
+    "pdfReferenceCorrectionsCount": 9,
+    "pdfReferenceCorrections": [
+      {
+        "pdfPage": "p.20–21",
+        "slug": "new-garment-ish-hamida",
+        "pdfCited": "Sunan Abu Dawud 3558",
+        "verifiedRef": "Sunan Ibn Majah 3558",
+        "note": "Abu Dawud 3558 is actually about life-tenancy (al-‘Umra). Verified narration is Ibn Majah 3558."
+      },
+      {
+        "pdfPage": "p.49",
+        "slug": "ism-azam-baqarah-163",
+        "pdfCited": "Sunan Ibn Majah 3155",
+        "verifiedRef": "Sunan Ibn Majah 3855",
+        "note": "Ibn Majah 3155 is Anas on slaughtering sacrifice. Verified narration is Ibn Majah 3855."
+      },
+      {
+        "pdfPage": "p.50–51, p.91",
+        "slug": "ism-azam-wahid-ahad-samad",
+        "pdfCited": "Sunan an-Nasai 1302",
+        "verifiedRef": "Sunan an-Nasai 1301",
+        "note": "Nasai 1302 is Abu Bakr’s dua in Salah. Verified narration of Mihjan ibn al-Adra‘ is Nasai 1301 (Sahih across all 3 local graders)."
+      },
+      {
+        "pdfPage": "p.51, p.91",
+        "slug": "ism-azam-badi-samawat",
+        "pdfCited": "Sunan Abu Dawud 792; Ibn Majah 3858",
+        "verifiedRef": "Sunan an-Nasai 1300; Sunan Abu Dawud 1495; Sunan Ibn Majah 3858",
+        "note": "Abu Dawud 792 is the Jannah/Nar dua; the Ism al-Azam wording of Anas RA is Abu Dawud 1495 & Nasai 1300."
+      },
+      {
+        "pdfPage": "p.70–71",
+        "slug": "leaving-mosque",
+        "pdfCited": "Abu Dawud 465; Tirmidhi 314 (in PDF leaving-mosque note)",
+        "verifiedRef": "Sahih Muslim 713; Sunan Ibn Majah 773",
+        "note": "PDF Urdu note repeated entering-mosque references and \"mercy\" phrasing on leaving-mosque."
+      },
+      {
+        "pdfPage": "p.78–79",
+        "slug": "salah-taawwudh-nafkhihi",
+        "pdfCited": "Sunan Abu Dawud 776",
+        "verifiedRef": "Sunan Abu Dawud 775; Jami at-Tirmidhi 242",
+        "note": "Abu Dawud 776 is the Thana (Subhanaka); the Ta‘awwudh narration is Abu Dawud 775 (Sahih across all local graders)."
+      },
+      {
+        "pdfPage": "p.96–97",
+        "slug": "sujud-audhu-biridaka",
+        "pdfCited": "Sunan an-Nasai 1748; Sunan Ibn Majah 1779",
+        "verifiedRef": "Sunan Abu Dawud 1427; Jami at-Tirmidhi 3566; Sunan an-Nasai 1747; Sunan Ibn Majah 1179",
+        "note": "Nasai 1748 is raising hands in Istisqa and Ibn Majah 1779 is Safiyyah visiting in I‘tikaf."
+      },
+      {
+        "pdfPage": "p.101",
+        "slug": "waswasah-in-salah-khinzab",
+        "pdfCited": "Sahih Muslim 2203 (Abd al-Baqi)",
+        "verifiedRef": "Sahih Muslim 2203 (local sequential #5738)",
+        "note": "Numbering convention mapping noted cleanly."
+      },
+      {
+        "pdfPage": "p.104",
+        "slug": "pdf-p104-nimah-morning-evening-5073",
+        "pdfCited": "Muslim 6907; Abu Dawud 5071; Tirmidhi 3390",
+        "verifiedRef": "Sunan Abu Dawud 5073 (Da‘if locally)",
+        "note": "PDF mistakenly copied the Asbahna al-Mulk citations underneath the morning Ni‘mah wording."
+      }
+    ],
+    "pdfFlaggedOrExcludedCount": 13,
+    "pdfFlaggedOrExcluded": [
+      {
+        "id": "pdf-p11-praise-self-abu-bakr",
+        "pdfPages": "p.11",
+        "heading": "When a Muslim hears praise about himself (Athar of Abu Bakr RA)",
+        "ar": "اللَّهُمَّ لَا تُؤَاخِذْنِي بِمَا يَقُولُونَ وَاغْفِرْ لِي مَا لَا يَعْلَمُونَ وَاجْعَلْنِي خَيْرًا مِمَّا يَظُنُّونَ",
+        "ref": "al-Adab al-Mufrad 761 (PDF cites 585 / Shu‘ab al-Iman 4876)",
+        "previousGrading": "Athar (Mauquf) — chain debated",
+        "reason": "Attributed to Abu Bakr as-Siddiq (RA); al-Albani graded the chain in al-Adab al-Mufrad as Da‘if/Mauquf while others mention its sound meaning. Flagged for review rather than placed in the main Sahih/Hasan list."
+      },
+      {
+        "id": "pdf-p12-congrats-reply",
+        "pdfPages": "p.12–13",
+        "heading": "Reply to congratulations (Traditional scholarly wording)",
+        "ar": "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَزَاكَ اللَّهُ خَيْرًا وَرَزَقَكَ اللَّهُ مِثْلَهُ وَأَجْزَلَ ثَوَابَكَ",
+        "ref": "al-Adhkar 349; Tuhfat al-Mawdud 52; al-Mughni 11/126",
+        "previousGrading": "Non-marfu‘ scholarly wording",
+        "reason": "Traditional scholarly response rather than a prophetic marfu‘ hadith. Documented for review so the main library remains strictly Quranic, prophetic, and major Sahabah athar reports."
+      },
+      {
+        "id": "pdf-p13-congrats-newborn",
+        "pdfPages": "p.13",
+        "heading": "Congratulating on a newborn child (Athar of al-Hasan al-Basri)",
+        "ar": "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ وَشَكَرْتَ الْوَاهِبَ وَبَلَغَ أَشُدَّهُ وَرُزِقْتَ بِرَّهُ",
+        "ref": "al-Adhkar 349",
+        "previousGrading": "Athar (al-Hasan al-Basri)",
+        "reason": "Already documented in v4 excludedEntries. Traditional blessing attributed to al-Hasan al-Basri rather than a prophetic marfu‘ hadith."
+      },
+      {
+        "id": "pdf-p18-entering-home-5096",
+        "pdfPages": "p.18",
+        "heading": "Entering home longer wording (\"Allahumma inni as’aluka khayral-mawlij...\")",
+        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+        "ref": "Sunan Abu Dawud 5096",
+        "previousGrading": "Da‘if across all 3 local graders",
+        "reason": "Already excluded in v4 audit (al-Albani, Abdul Hamid & Zubair Ali Zai all grade 5096 Da‘if). Verified alternative \"entering-home\" (Sahih Muslim 2018) remains in the library."
+      },
+      {
+        "id": "pdf-p25-slaughter-wajjahtu-2795",
+        "pdfPages": "p.25",
+        "heading": "Qurbani slaughter long wording (\"Inni wajjahtu wajhiya... ‘an Muhammadin wa ummatih\")",
+        "ref": "Sunan Abu Dawud 2795",
+        "previousGrading": "Da‘if across all 3 local graders",
+        "reason": "Local canonical DB grades Abu Dawud 2795 as Da‘if across al-Albani, Abdul Hamid & Zubair Ali Zai. The authentic Sahih Muslim 1967 (#5087/#5091) slaughter supplication is added instead as \"slaughter-sacrifice-bismillah\"."
+      },
+      {
+        "id": "pdf-p34-bad-omen-tayra",
+        "pdfPages": "p.34–35",
+        "heading": "Seeking protection from bad omens (\"Allahumma la tayra illa tayruka...\")",
+        "ar": "اللَّهُمَّ لَا طَيْرَ إِلَّا طَيْرُكَ وَلَا خَيْرَ إِلَّا خَيْرُكَ وَلَا إِلَهَ غَيْرُكَ",
+        "ref": "Musnad Ahmad 7045 (2/220); Ibn as-Sunni 292",
+        "previousGrading": "Da‘if al-Isnad (local Ahmad HKG — Ibn Lahi‘ah)",
+        "reason": "Local Musnad Ahmad Knowledge Graph flags Ahmad 7045 as Da‘if al-Isnad due to Ibn Lahi‘ah. Documented for review pending corroboration verification (note: PDF also cites Silsilah Sahihah 726)."
+      },
+      {
+        "id": "pdf-p40-afflicted-tirmidhi-3431",
+        "pdfPages": "p.40–41",
+        "heading": "Upon seeing someone afflicted (PDF cited Tirmidhi 3431)",
+        "ref": "Jami at-Tirmidhi 3431",
+        "previousGrading": "Da‘if (Darussalam)",
+        "reason": "Already excluded in v4 audit. The independent supporting chain Jami at-Tirmidhi 3432 remains active as \"seeing-afflicted-person\"."
+      },
+      {
+        "id": "pdf-p59-istighfar-tirmidhi-3397",
+        "pdfPages": "p.59",
+        "heading": "Astaghfirullah al-Hayy al-Qayyum (PDF cited Tirmidhi 3397)",
+        "ref": "Jami at-Tirmidhi 3397",
+        "previousGrading": "Da‘if across all 3 local graders",
+        "reason": "Tirmidhi 3397 is Da‘if locally; the authentic narration \"istighfar-al-hayy-qayyum\" (Abu Dawud 1517; Jami at-Tirmidhi 3577) is already active in v4."
+      },
+      {
+        "id": "pdf-p99-condolence-adzama",
+        "pdfPages": "p.99–100",
+        "heading": "Traditional condolence wording (\"A‘zamallahu ajraka...\")",
+        "ar": "أَعْظَمَ اللَّهُ أَجْرَكَ وَأَحْسَنَ عَزَاءَكَ وَغَفَرَ لِمَيِّتِكَ",
+        "ref": "al-Adhkar (an-Nawawi) 190",
+        "previousGrading": "Non-marfu‘ scholarly wording",
+        "reason": "Well-known traditional wording from Imam an-Nawawi’s al-Adhkar rather than a prophetic marfu‘ hadith. Primary Sahih condolence \"condolence-taziya\" (Bukhari 1284; Muslim 923) remains active."
+      },
+      {
+        "id": "pdf-p103-hasbiyallahu-7x-5081",
+        "pdfPages": "p.103",
+        "heading": "Hasbiyallahu 7× morning & evening count",
+        "ref": "Sunan Abu Dawud 5081",
+        "previousGrading": "Disputed / Da‘if hadith count chain",
+        "reason": "Already documented in v4 excludedEntries. The Quranic verse itself (Surah at-Tawbah 9:129) remains active as \"hasbiyallahu-quran-9-129\" without the disputed 7× hadith count claim."
+      },
+      {
+        "id": "pdf-p104-nimah-morning-evening-5073",
+        "pdfPages": "p.104–105",
+        "heading": "Morning/Evening blessing acknowledgement (\"Allahumma ma asbaha/amsa bi min ni‘mah...\")",
+        "ar": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+        "ref": "Sunan Abu Dawud 5073 (PDF p.104 mistakenly repeated Muslim 6907 / Abu Dawud 5071 / Tirmidhi 3390)",
+        "previousGrading": "Da‘if across all 4 local graders",
+        "reason": "PDF p.104 mistakenly copied Muslim 6907 / Abu Dawud 5071 / Tirmidhi 3390 under the morning wording. Local DB grades the real source (Abu Dawud 5073) as Da‘if across al-Albani, Abdul Hamid, Shuaib & Zubair Ali Zai."
+      },
+      {
+        "id": "pdf-p106-fathahu-nasrahu-5084",
+        "pdfPages": "p.106–107",
+        "heading": "Morning/Evening dominion & victory (\"Asbahna... fathahu wa nasrahu wa nurahu...\")",
+        "ar": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ",
+        "ref": "Sunan Abu Dawud 5084",
+        "previousGrading": "Da‘if across all 4 local graders",
+        "reason": "Local canonical DB grades Abu Dawud 5084 as Da‘if across all 4 graders (al-Albani, Abdul Hamid, Shuaib al-Arna‘ut & Zubair Ali Zai)."
+      },
+      {
+        "id": "pdf-p110-ushhiduka-4x-5069",
+        "pdfPages": "p.110–111",
+        "heading": "Morning/Evening 4× witnessing (\"Allahumma inni asbahtu ushhiduka...\")",
+        "ref": "Sunan Abu Dawud 5069, 5078; Jami at-Tirmidhi 3501",
+        "previousGrading": "Disputed / Da‘if by al-Albani & Abdul Hamid",
+        "reason": "Already excluded in v4 audit (`candidate-abudawud-5069`) due to weak chain grading by al-Albani & Abdul Hamid."
+      }
+    ],
+    "v4BackupFile": "scripts/backups/masnoon-duas-v4-backup.json"
+  },
+  "newlyAddedIds": [
+    "despair-rafiq-ala",
+    "despair-tahlil-tirmidhi-3430",
+    "windstorm-short",
+    "rain-istisqa-ghaythan-mughithan",
+    "rain-istisqa-ibadaka-bahaimaka",
+    "majlis-rabbighfir-li-ghafur",
+    "reply-barakallahu-fika",
+    "love-for-allah-expression",
+    "good-news-tatimmus-salihat",
+    "alhamdulillah-ala-kulli-hal",
+    "non-muslim-sneezing-reply",
+    "iftar-birahmatika-ibn-majah",
+    "new-garment-ish-hamida",
+    "seeing-first-fruit",
+    "meal-barik-khayran-minhu",
+    "slaughter-sacrifice-bismillah",
+    "hajj-rami-jamarat-takbir",
+    "hajj-mashar-haram-dhikr",
+    "hajj-safa-abda-bima-badaa",
+    "traveller-farewell-to-resident",
+    "farewell-zawwadakallah-taqwa",
+    "returning-from-travel-long",
+    "travel-morning-sammaa-sami",
+    "mount-stumbles-bismillah",
+    "riding-mount-ali-ra",
+    "waswasah-faith-hadid-57-3",
+    "against-enemy-munzil-kitab",
+    "tyrant-kun-li-jara",
+    "tyrant-allahu-aazzu",
+    "enemy-anta-adudi-nasiri",
+    "fear-alarm-la-ilaha-illallah",
+    "devils-tammat-barr-fajir",
+    "waswasah-in-salah-khinzab",
+    "when-overtaken-qaddarallah",
+    "debt-bedtime-rabbas-samawat",
+    "distress-allahu-allahu-rabbi",
+    "grief-ibnu-abdika-quran-rabia",
+    "ism-azam-baqarah-163",
+    "ism-azam-ali-imran-1-2",
+    "ism-azam-taha-111",
+    "ism-azam-wahid-ahad-samad",
+    "ism-azam-badi-samawat",
+    "subhanallahil-azim-palm-jannah",
+    "baqiyat-salihat-five",
+    "bedouin-dhikr-kabira",
+    "bedouin-dua-four-words",
+    "new-muslim-five-words",
+    "best-dua-alhamdulillah",
+    "best-dhikr-la-ilaha-illallah",
+    "thousand-hasanat-subhanallah-100",
+    "sleep-khalaqta-nafsi",
+    "turning-at-night-qahhar",
+    "adhan-words-complete",
+    "iqamah-words-complete",
+    "salah-taawwudh-nafkhihi",
+    "before-salam-qaddamtu-akhkhartu",
+    "salah-ending-salam",
+    "after-salam-takbir-ibn-abbas",
+    "after-fajr-maghrib-tahlil-10x",
+    "qunut-nazilah-umar",
+    "sujud-tilawah-aktub-li-ajra",
+    "morning-evening-tahlil-10x",
+    "surah-fatihah-salah"
+  ],
+  "removedOrExcludedFromPreviousIds": [],
+  "numberingConventionNote": "Primary references use Dar al-Salam / Abd al-Baqi numbering matching sunnah.com and Hisn al-Muslim. Where the local Sahih Muslim database (public/data/hadith/muslim/) uses sequential 7,535 numbering, local record numbers are noted in inBookRef where helpful.",
+  "primarySourcesConsulted": [
+    "Local canonical Hadith DB: Sahih al-Bukhari (7,586), Sahih Muslim (7,535), Sunan Abu Dawud (5,274), Jami at-Tirmidhi (3,989), Sunan an-Nasa‘i (5,765), Sunan Ibn Majah (4,343), Mishkat al-Masabih (6,294), Musnad Ahmad (27,647), 40 Hadith Nawawi (42)",
+    "sunnah.com/hisn",
+    "sunnah.com/muslim/48",
+    "sunnah.com/abudawud/8",
+    "sunnah.com/riyadussalihin/16",
+    "Muwatta Malik",
+    "Local verified Quranic IndoPak text (public/data/quran-indopak.json)"
+  ],
+  "caveatsAndTransparencyNotes": [
+    "Quranic Arabic text is extracted verbatim from local public/data/quran-indopak.json.",
+    "This collection represents a thoroughly verified, high-authenticity core Masnoon Duain library rather than an exhaustive catalog of every narration ever compiled across all Islamic literature.",
+    "Distinct authentic wording variants (such as Tashahhud narrations of Ibn Mas‘ud/Ibn ‘Abbas/Abu Musa, Salawat variants of Ka‘b/Abu Humayd/Abu Mas‘ud/Abu Sa‘id, and Morning vs. Evening variants) are stored as separate records linked via variantOf.",
+    "Every placement in a main category or subcategory carries its own verified supporting reference inside placements[].",
+    "Where recognized scholars differ in grading a specific chain (e.g., Abu Dawud 870, Abu Dawud 1547, Abu Dawud 5090, Tirmidhi 3432, Tirmidhi 3528), the disagreement is documented honestly inside gradingDetail rather than hidden.",
+    "Weak (Da‘if), mismatched, or disputed entries caught during the v4 local canonical DB audit were removed from the active dataset and listed in excludedEntries."
+  ]
+}

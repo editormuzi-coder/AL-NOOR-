@@ -3,20 +3,11 @@ import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { warmUpIslamicCorpora } from './server/islamicResearch.ts';
-import { generateScholarResponse, type IncomingChatTurn } from './server/scholarAgent.ts';
-import {
-  analyzeTajweedOnServer,
-  BUILTIN_QURAN_ASR_MODEL,
-  isTajweedModelCachedOnDisk,
-  warmUpTajweedModel,
-} from './server/tajweedAnalyzer.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const MODEL_NAME = 'gemini-4-hydrogen';
 
 async function createServer() {
   const app = express();
@@ -36,9 +27,7 @@ async function createServer() {
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
-    const configured = Boolean(apiKey && apiKey !== 'MY_GEMINI_API_KEY');
-    res.json({ ok: true, model: MODEL_NAME, configured });
+    res.json({ ok: true });
   });
 
   // In-memory cache for external Quran translations, Tafseer texts, and official audio catalogs
@@ -120,24 +109,6 @@ async function createServer() {
     return { text: cleaned, footnotes };
   }
 
-  function parseVerseRangeFromMap(
-    fallbackKey: string,
-    versesMap?: Record<string, unknown> | null
-  ): { startAyah: number; endAyah: number } {
-    const nums: number[] = [];
-    if (versesMap && typeof versesMap === 'object') {
-      for (const k of Object.keys(versesMap)) {
-        const part = Number(k.split(':')[1]);
-        if (Number.isFinite(part) && part > 0) nums.push(part);
-      }
-    }
-    if (nums.length > 0) {
-      return { startAyah: Math.min(...nums), endAyah: Math.max(...nums) };
-    }
-    const single = Number(fallbackKey.split(':')[1]) || 1;
-    return { startAyah: single, endAyah: single };
-  }
-
   app.get('/api/quran/translation/:edition/:surah', async (req: Request, res: Response) => {
     const edition = String(req.params.edition || '').trim();
     const surah = Number(req.params.surah);
@@ -148,10 +119,7 @@ async function createServer() {
 
     const allowedEditions = new Set([
       'ur.jalandhry',
-      'urdu_junagarhi',
-      'ur.taqiusmani',
       'ur.maududi',
-      'ur.kanzuliman',
       'en.sahih',
     ]);
     if (!allowedEditions.has(edition)) {
@@ -175,47 +143,7 @@ async function createServer() {
         ayahs: Array<{ ayah: number; text: string; footnotes?: string; footnoteNumbers?: number[] }>;
       };
 
-      if (edition === 'urdu_junagarhi') {
-        const r = await fetch(
-          `https://quranenc.com/api/v1/translation/sura/urdu_junagarhi/${surah}`,
-          { headers: EXTERNAL_HEADERS, signal: AbortSignal.timeout(12000) }
-        );
-        if (!r.ok) throw new Error(`QuranEnc HTTP ${r.status}`);
-        const json = (await r.json()) as {
-          result?: Array<{ aya: string; translation: string; footnotes?: string }>;
-        };
-        const list = Array.isArray(json?.result) ? json.result : [];
-        payload = {
-          edition,
-          surah,
-          version: '1.1.3',
-          source: 'QuranEnc (Rowwad Translation Center)',
-          ayahs: list.map((item) => ({
-            ayah: Number(item.aya),
-            text: String(item.translation || '').trim(),
-            footnotes: item.footnotes ? String(item.footnotes).trim() : undefined,
-          })),
-        };
-      } else if (edition === 'ur.taqiusmani') {
-        const r = await fetch(
-          `https://raw.githubusercontent.com/fawazahmed0/quran-api/1/editions/urd-muhammadtaqiusm/${surah}.json`,
-          { headers: EXTERNAL_HEADERS, signal: AbortSignal.timeout(12000) }
-        );
-        if (!r.ok) throw new Error(`Aasan Tarjuma source HTTP ${r.status}`);
-        const json = (await r.json()) as {
-          chapter?: Array<{ verse: number; text: string }>;
-        };
-        const list = Array.isArray(json?.chapter) ? json.chapter : [];
-        payload = {
-          edition,
-          surah,
-          source: 'Aasan Tarjuma-e-Quran (Mufti Muhammad Taqi Usmani)',
-          ayahs: list.map((item) => ({
-            ayah: Number(item.verse),
-            text: String(item.text || '').trim(),
-          })),
-        };
-      } else if (edition === 'ur.maududi') {
+      if (edition === 'ur.maududi') {
         let builtAyahs: Array<{
           ayah: number;
           text: string;
@@ -321,90 +249,6 @@ async function createServer() {
     }
 
     try {
-      if (collection === 'bayan-ul-quran') {
-        if (langParam === 'en') {
-          res.status(404).json({
-            error: 'Bayan-ul-Quran written Tafseer is only available in Urdu.',
-          });
-          return;
-        }
-        const r = await fetch(
-          `https://api.quran.com/api/v4/tafsirs/159/by_chapter/${surah}?per_page=300`,
-          { headers: EXTERNAL_HEADERS, signal: AbortSignal.timeout(14000) }
-        );
-        if (!r.ok) throw new Error(`Quran.com Bayan-ul-Quran HTTP ${r.status}`);
-        const json = (await r.json()) as {
-          tafsirs?: Array<{
-            verse_key: string;
-            text: string;
-            verses?: Record<string, unknown>;
-          }>;
-        };
-        const entries = (json?.tafsirs ?? []).map((item) => {
-          const range = parseVerseRangeFromMap(item.verse_key, item.verses);
-          return {
-            verseKey: item.verse_key,
-            startAyah: range.startAyah,
-            endAyah: range.endAyah,
-            paragraphs: htmlToParagraphs(item.text || ''),
-          };
-        });
-        const payload = {
-          collection,
-          surah,
-          language: 'ur',
-          source: 'api.quran.com (Tafsir 159 — Dr. Israr Ahmad)',
-          audioAvailable: true,
-          entries,
-        };
-        setCachedExternal(cacheKey, payload);
-        res.json(payload);
-        return;
-      }
-
-      if (collection === 'maariful-quran') {
-        if (langParam === 'ur') {
-          res.status(404).json({
-            error: 'Maariful-Quran is only available in English here (no Urdu digital edition).',
-          });
-          return;
-        }
-        const r = await fetch(
-          `https://api.quran.com/api/v4/tafsirs/168/by_chapter/${surah}?per_page=300`,
-          { headers: EXTERNAL_HEADERS, signal: AbortSignal.timeout(14000) }
-        );
-        if (!r.ok) throw new Error(`Quran.com Maariful-Quran HTTP ${r.status}`);
-        const json = (await r.json()) as {
-          tafsirs?: Array<{
-            verse_key: string;
-            text: string;
-            verses?: Record<string, unknown>;
-          }>;
-        };
-        const entries = (json?.tafsirs ?? []).map((item) => {
-          const range = parseVerseRangeFromMap(item.verse_key, item.verses);
-          return {
-            verseKey: item.verse_key,
-            startAyah: range.startAyah,
-            endAyah: range.endAyah,
-            paragraphs: htmlToParagraphs(item.text || ''),
-          };
-        });
-        const payload = {
-          collection,
-          surah,
-          language: 'en',
-          requestedLanguage: langParam,
-          urduAvailable: false,
-          source: 'api.quran.com (Tafsir 168) & islamicdatabase.org',
-          officialReferenceUrl: 'https://www.islamicdatabase.org/book/export/html/133',
-          entries,
-        };
-        setCachedExternal(cacheKey, payload);
-        res.json(payload);
-        return;
-      }
-
       if (collection === 'tafheem-ul-quran') {
         if (langParam === 'en') {
           res.status(404).json({
@@ -537,350 +381,10 @@ async function createServer() {
         return;
       }
 
-      if (collection === 'aasan-tarjuma-notes') {
-        if (langParam === 'en') {
-          res.status(404).json({
-            error: 'Aasan Tarjuma-e-Quran explanatory notes are only available in Urdu.',
-          });
-          return;
-        }
-        let jamiatIndex = getCachedExternal<Record<number, string>>('jamiat:audio-index');
-        if (!jamiatIndex) {
-          jamiatIndex = {};
-          try {
-            const r = await fetch('https://www.jamiat.org.in/masters/Aasan_Tarjuma_Quran/', {
-              headers: EXTERNAL_HEADERS,
-              signal: AbortSignal.timeout(10000),
-            });
-            if (r.ok) {
-              const html = await r.text();
-              const matches = html.matchAll(/\/media\/media\/audio\/tu_mr_s_(\d{3})[^"'\s<]*\.mp3/gi);
-              for (const m of matches) {
-                const sId = Number(m[1]);
-                if (sId >= 1 && sId <= 114 && !jamiatIndex[sId]) {
-                  jamiatIndex[sId] = `https://www.jamiat.org.in${m[0]}`;
-                }
-              }
-              setCachedExternal('jamiat:audio-index', jamiatIndex);
-            }
-          } catch {
-            // Keep empty index on network timeout
-          }
-        }
-
-        const audioUrl = jamiatIndex[surah] ?? null;
-        const payload = {
-          collection,
-          surah,
-          language: 'ur',
-          isExplanatoryNotesOnly: true,
-          copyrightRestrictedNotes: true,
-          audioUrl,
-          source: 'Mufti Muhammad Taqi Usmani (muftitaqiusmani.com & jamiat.org.in)',
-          officialReferenceUrl: 'https://www.jamiat.org.in/masters/Aasan_Tarjuma_Quran/',
-          secondaryReferenceUrl: 'https://muftitaqiusmani.com/en/',
-          availabilityNote:
-            'Aasan Tarjuma-e-Quran provides a clear Urdu translation with brief explanatory notes (Tafseeri Hawashi), not an exhaustive classical Tafseer. While the Urdu translation text is integrated in the Translation panel, the printed Urdu marginal explanatory notes (published by Maktaba Maariful Quran, Karachi) remain under publisher copyright and are not redistributed via public open APIs. Official Surah-wise audio recordings by Jamiat Ulama-i-Hind are provided below.',
-          entries: [],
-        };
-        setCachedExternal(cacheKey, payload);
-        res.json(payload);
-        return;
-      }
-
-      if (collection === 'khazain-ul-irfan') {
-        if (langParam === 'en') {
-          res.status(404).json({
-            error: 'Khazain-ul-Irfan is only available in Urdu.',
-          });
-          return;
-        }
-        const payload = {
-          collection,
-          surah,
-          language: 'ur',
-          copyrightOrOcrNotice: true,
-          source: 'Ridawi / AlaHazrat Digital Archive (ridawi.org)',
-          officialReferenceUrl: 'https://www.ridawi.org/alahazrat-books-download/',
-          secondaryReferenceUrl: 'https://www.ridawi.org/kanz/',
-          pdfLinks: [
-            {
-              label: 'Kanz-ul-Iman & Khazain-ul-Irfan (Print PDF · Archive.org)',
-              url: 'https://archive.org/download/kanzul-iman-and-khazayin-noorul-irfan/kanzul%20iman%20and%20khazayin%20irfan%2C%20new%20print.pdf',
-            },
-            {
-              label: 'AlaHazrat Published Works Library (ridawi.org)',
-              url: 'https://www.ridawi.org/alahazrat-books-download/',
-            },
-          ],
-          availabilityNote:
-            'Khazain-ul-Irfan by Sadr-ul-Afazil Allama Naeemuddin Muradabadi is the classical Urdu Tafseer accompanying Kanz-ul-Iman (translated by Imam Ahmad Raza Khan Barelvi). No verified, non-OCR structured digital per-ayah Urdu API/dataset is publicly published without risk of OCR corruption. Verified official print PDF editions are linked directly above to preserve scholarly accuracy.',
-          entries: [],
-        };
-        setCachedExternal(cacheKey, payload);
-        res.json(payload);
-        return;
-      }
-
       res.status(400).json({ error: 'Unsupported Tafseer collection.' });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Unable to load Tafseer';
       res.status(502).json({ error: msg });
-    }
-  });
-
-  app.get('/api/quran/tafseer-ayah/:collection/:surah/:ayah', async (req: Request, res: Response) => {
-    const collection = String(req.params.collection || '').trim();
-    const surah = Number(req.params.surah);
-    const ayah = Number(req.params.ayah);
-    if (!Number.isInteger(surah) || surah < 1 || surah > 114 || !Number.isInteger(ayah) || ayah < 1) {
-      res.status(400).json({ error: 'Invalid surah or ayah.' });
-      return;
-    }
-
-    const tafsirId = collection === 'bayan-ul-quran' ? 159 : collection === 'maariful-quran' ? 168 : null;
-    if (!tafsirId) {
-      res.status(400).json({ error: 'Ayah-range lookup only applies to Bayan-ul-Quran and Maariful-Quran.' });
-      return;
-    }
-
-    const cacheKey = `tafayah:${collection}:${surah}:${ayah}`;
-    const cached = getCachedExternal(cacheKey);
-    if (cached) {
-      res.json(cached);
-      return;
-    }
-
-    try {
-      const r = await fetch(
-        `https://api.quran.com/api/v4/tafsirs/${tafsirId}/by_ayah/${surah}:${ayah}`,
-        { headers: EXTERNAL_HEADERS, signal: AbortSignal.timeout(12000) }
-      );
-      if (!r.ok) throw new Error(`Quran.com by_ayah HTTP ${r.status}`);
-      const json = (await r.json()) as {
-        tafsir?: { text?: string; verses?: Record<string, unknown> };
-      };
-      const range = parseVerseRangeFromMap(`${surah}:${ayah}`, json?.tafsir?.verses);
-      const entry = {
-        verseKey: `${surah}:${ayah}`,
-        startAyah: range.startAyah,
-        endAyah: range.endAyah,
-        paragraphs: htmlToParagraphs(json?.tafsir?.text || ''),
-      };
-      setCachedExternal(cacheKey, entry);
-      res.json(entry);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unable to resolve grouped Tafseer ayah';
-      res.status(502).json({ error: msg });
-    }
-  });
-
-  app.post('/api/scholar/chat', async (req: Request, res: Response) => {
-    try {
-      const body = req.body as {
-        message?: unknown;
-        history?: unknown;
-        lang?: unknown;
-      };
-
-      const message = typeof body?.message === 'string' ? body.message.trim() : '';
-      if (!message) {
-        res.status(400).json({ error: 'Please enter a question before sending.' });
-        return;
-      }
-      if (message.length > 4000) {
-        res.status(400).json({ error: 'Your question is too long (maximum 4,000 characters).' });
-        return;
-      }
-
-      const rawHistory = Array.isArray(body?.history) ? body.history : [];
-      const sanitizedHistory: IncomingChatTurn[] = rawHistory
-        .filter(
-          (item): item is IncomingChatTurn =>
-            Boolean(item) &&
-            typeof item === 'object' &&
-            (item.role === 'user' || item.role === 'assistant') &&
-            typeof item.text === 'string' &&
-            item.text.trim().length > 0
-        )
-        .slice(-24)
-        .map((turn) => ({
-          role: turn.role,
-          text: turn.text.trim().slice(0, 6000),
-        }));
-
-      const langHint = typeof body?.lang === 'string' ? body.lang : undefined;
-      const result = await generateScholarResponse(message, sanitizedHistory, langHint);
-      res.json(result);
-    } catch (err) {
-      const errObj = err as { status?: number; name?: string; message?: string };
-      const isTimeout =
-        errObj?.name === 'AbortError' ||
-        errObj?.name === 'TimeoutError' ||
-        /timeout|aborted/i.test(errObj?.message || '');
-      const status = isTimeout
-        ? 504
-        : typeof errObj?.status === 'number' && errObj.status >= 400 && errObj.status < 600
-          ? errObj.status
-          : 500;
-
-      console.error(`[Al-Noor API] /api/scholar/chat error (${status}): ${errObj?.message || 'Unknown error'}`);
-
-      let clientMessage =
-        'Unable to verify and generate an answer right now. Please try again in a moment.';
-      if (status === 400) {
-        clientMessage = 'Your request could not be processed. Please refine your question and try again.';
-      } else if (status === 429) {
-        clientMessage = 'Al-Noor Scholar is temporarily busy due to high demand. Please wait a moment and retry.';
-      } else if (status === 503) {
-        clientMessage = 'The AI Scholar service is temporarily unavailable right now. Please try again later.';
-      } else if (status === 504) {
-        clientMessage = 'Research took longer than expected. Please retry your question.';
-      }
-
-      res.status(status).json({ error: clientMessage });
-    }
-  });
-
-  const tajweedJsonParser = express.json({ limit: '16mb' });
-  const ALLOWED_AUDIO_MIMES = new Set([
-    'audio/webm',
-    'video/webm',
-    'audio/mp4',
-    'video/mp4',
-    'audio/mpeg',
-    'audio/mp3',
-    'audio/ogg',
-    'audio/opus',
-    'audio/wav',
-    'audio/x-wav',
-    'audio/wave',
-    'audio/x-m4a',
-    'audio/m4a',
-    'audio/mp4a-latm',
-    'audio/aac',
-    'audio/x-aac',
-    'audio/flac',
-    'audio/x-flac',
-    'audio/3gpp',
-    'audio/3gp',
-    'audio/amr',
-  ]);
-
-  function normalizeAudioMime(raw: string): string {
-    const base = raw.split(';')[0]?.trim().toLowerCase() || 'audio/webm';
-    if (base === 'audio/x-wav' || base === 'audio/wave') return 'audio/wav';
-    if (base === 'audio/x-m4a' || base === 'audio/m4a' || base === 'video/mp4' || base === 'audio/mp4a-latm') {
-      return 'audio/mp4';
-    }
-    if (base === 'video/webm') return 'audio/webm';
-    if (base === 'audio/x-aac') return 'audio/aac';
-    if (base === 'audio/3gp') return 'audio/3gpp';
-    if (base === 'audio/x-flac') return 'audio/flac';
-    if (base === 'audio/mp3') return 'audio/mpeg';
-    return base;
-  }
-
-  app.get('/api/tajweed/status', (_req: Request, res: Response) => {
-    res.json({
-      ok: true,
-      independent: true,
-      usesGemini: false,
-      model: BUILTIN_QURAN_ASR_MODEL,
-      cachedOnDisk: isTajweedModelCachedOnDisk(),
-    });
-  });
-
-  app.post('/api/tajweed/analyze', tajweedJsonParser, async (req: Request, res: Response) => {
-    try {
-      const body = req.body as {
-        audioBase64?: unknown;
-        mimeType?: unknown;
-        verseAr?: unknown;
-        words?: unknown;
-        lang?: unknown;
-        pcm16kBase64?: unknown;
-      };
-
-      const verseAr = typeof body?.verseAr === 'string' ? body.verseAr.trim() : '';
-      if (!verseAr || verseAr.length > 4000) {
-        res.status(400).json({ error: 'Valid target Arabic verse text is required.' });
-        return;
-      }
-
-      const rawBase64 = typeof body?.audioBase64 === 'string' ? body.audioBase64.trim() : '';
-      let prebuiltPcm16k: Float32Array | undefined;
-      if (typeof body?.pcm16kBase64 === 'string' && body.pcm16kBase64.trim().length > 0) {
-        const pcmRaw = body.pcm16kBase64.trim().replace(/\s+/g, '');
-        if (/^[A-Za-z0-9+/=]+$/.test(pcmRaw)) {
-          const pcmBytes = Buffer.from(pcmRaw, 'base64');
-          if (pcmBytes.byteLength >= 3200 && pcmBytes.byteLength % 4 === 0 && pcmBytes.byteLength <= 10 * 1024 * 1024) {
-            const aligned = pcmBytes.buffer.slice(
-              pcmBytes.byteOffset,
-              pcmBytes.byteOffset + pcmBytes.byteLength
-            );
-            prebuiltPcm16k = new Float32Array(aligned);
-          }
-        }
-      }
-
-      if (!prebuiltPcm16k && (!rawBase64 || !/^[A-Za-z0-9+/=\s]+$/.test(rawBase64))) {
-        res.status(400).json({ error: 'Valid recorded audio data is required.' });
-        return;
-      }
-
-      const cleanBase64 = rawBase64 ? rawBase64.replace(/\s+/g, '') : '';
-      const decodedBytes = cleanBase64 ? Buffer.from(cleanBase64, 'base64') : Buffer.alloc(0);
-      if (!prebuiltPcm16k && decodedBytes.length < 512) {
-        res.status(400).json({
-          error: 'Recording is too short or empty. Please recite the verse clearly and try again.',
-        });
-        return;
-      }
-      if (decodedBytes.length > 10 * 1024 * 1024) {
-        res.status(400).json({ error: 'Audio recording exceeds the 10 MB limit.' });
-        return;
-      }
-
-      const rawMime = typeof body?.mimeType === 'string' ? body.mimeType.trim().toLowerCase() : '';
-      const rawBase = rawMime.split(';')[0]?.trim() || 'audio/webm';
-      if (!prebuiltPcm16k && !ALLOWED_AUDIO_MIMES.has(rawBase)) {
-        res.status(400).json({ error: `Unsupported audio format: ${rawBase}` });
-        return;
-      }
-      const baseMime = normalizeAudioMime(rawBase);
-
-      const uiLang: 'en' | 'ur' | 'roman' =
-        body?.lang === 'ur' ? 'ur' : body?.lang === 'roman' ? 'roman' : 'en';
-
-      const providedWords = Array.isArray(body?.words)
-        ? body.words
-            .filter((w): w is string => typeof w === 'string' && w.trim().length > 0)
-            .map((w) => w.trim())
-            .slice(0, 260)
-        : [];
-      const targetWords = providedWords.length > 0 ? providedWords : verseAr.split(/\s+/).filter(Boolean);
-
-      const result = await analyzeTajweedOnServer({
-        audioBytes: decodedBytes,
-        mimeType: baseMime,
-        verseAr,
-        targetWords,
-        lang: uiLang,
-        prebuiltPcm16k,
-      });
-
-      res.json({ ...result, usesGemini: false });
-    } catch (err) {
-      const msgRaw = err instanceof Error ? err.message : 'Unable to analyze Tajweed audio right now.';
-      const isDecodeError =
-        /ffmpeg|moov atom|invalid data found|no valid pcm|could not find codec|ebml/i.test(msgRaw);
-      const status = isDecodeError ? 400 : 500;
-      const clientMessage = isDecodeError
-        ? 'This audio file appears corrupted or unsupported. Please record again or upload a valid MP3, WAV, M4A, OGG, FLAC, or WEBM file.'
-        : 'The built-in Tajweed analyzer encountered an audio processing error. Your recording is safe — please retry.';
-      console.error(`[Al-Noor API] /api/tajweed/analyze error (${status}): ${msgRaw}`);
-      res.status(status).json({ error: clientMessage });
     }
   });
 
@@ -1178,14 +682,6 @@ export class ErrorOverlay extends BaseErrorOverlay {}
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Al-Noor server listening on http://0.0.0.0:${PORT}`);
-    setTimeout(() => {
-      void warmUpIslamicCorpora().catch((e) =>
-        console.error('[Al-Noor Research] Background warmup failed:', e)
-      );
-      void warmUpTajweedModel().catch((e) =>
-        console.error('[Al-Noor Tajweed] Background model warmup note:', e)
-      );
-    }, 50);
   });
 }
 

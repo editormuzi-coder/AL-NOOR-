@@ -18,11 +18,14 @@ import {
   resetDayOnly,
   setAzkarContentLang,
   setAzkarTranslationEnabled,
+  setConditionalApplicable,
   setSalahMode,
+  setSalahOnTime,
   setSunnahRakahCount,
   setWitrTiming,
   stepAzkarCount,
   stepWbwWordCount,
+  toggleConditionalDone,
   toggleFarzSalah,
   toggleGoodDeed,
   toggleSadaqahItem,
@@ -43,9 +46,14 @@ import {
   type CelebrationMode,
 } from '@/src/components/deenJourney/CelebrationOverlay';
 import {
+  hasSeenDeenJourneyIntro,
+  markDeenJourneyIntroSeen,
+} from '@/src/lib/deenJourneyGuides';
+import {
   DeenJourneyDashboard,
   type DeenJourneyView,
 } from '@/src/components/deenJourney/DeenJourneyDashboard';
+import { FirstTimeIntro } from '@/src/components/deenJourney/FirstTimeIntro';
 import { GoodDeedsScreen } from '@/src/components/deenJourney/GoodDeedsScreen';
 import { QuranJourneyScreen } from '@/src/components/deenJourney/QuranJourneyScreen';
 import { RemindersSheet } from '@/src/components/deenJourney/RemindersSheet';
@@ -90,6 +98,7 @@ export function DeenJourneyPage() {
   const [todayKey, setTodayKey] = useState(() => toLocalDateKey());
   const [celebration, setCelebration] = useState<CelebrationEvent | null>(null);
   const [remindersOpen, setRemindersOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState<boolean>(() => !hasSeenDeenJourneyIntro());
 
   const initialViewParam = searchParams.get('view') as DeenJourneyView | null;
   const initialCatParam = searchParams.get('cat') as AzkarCategoryId | null;
@@ -105,14 +114,21 @@ export function DeenJourneyPage() {
   useEffect(() => {
     const param = searchParams.get('view') as DeenJourneyView | null;
     const cat = searchParams.get('cat') as AzkarCategoryId | null;
-    if (param && VALID_VIEWS.has(param) && param !== view) {
-      setView(param);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    if (param && VALID_VIEWS.has(param)) {
+      setView((prev) => {
+        if (prev !== param) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          return param;
+        }
+        return prev;
+      });
+    } else if (!param) {
+      setView((prev) => (prev !== 'dashboard' ? 'dashboard' : prev));
     }
     if (cat && VALID_AZKAR_CATS.has(cat)) {
       setAzkarInitialCat(cat);
     }
-  }, [searchParams, view]);
+  }, [searchParams]);
 
   // Automatic local midnight rollover without losing history
   useEffect(() => {
@@ -151,32 +167,50 @@ export function DeenJourneyPage() {
     [view, setSearchParams]
   );
 
+  const handleCloseIntro = useCallback(() => {
+    markDeenJourneyIntroSeen();
+    setShowIntro(false);
+  }, []);
+
   useBackHandler(
-    view !== 'dashboard' || remindersOpen,
+    view !== 'dashboard' || remindersOpen || (view === 'dashboard' && showIntro),
     useCallback(() => {
       if (remindersOpen) {
         setRemindersOpen(false);
         return true;
       }
+      if (view === 'dashboard' && showIntro) {
+        handleCloseIntro();
+        return true;
+      }
       navigateView('dashboard');
       return true;
-    }, [remindersOpen, navigateView])
+    }, [remindersOpen, view, showIntro, handleCloseIntro, navigateView])
   );
 
   const celebrationMode: CelebrationMode = settings.celebrationAnimations ?? 'full';
 
   const applyMutation = useCallback(
-    (result: MutationResult) => {
+    (result: MutationResult, preferQuietToast = false) => {
       setState(result.nextState);
-      if (result.events.length > 0 && celebrationMode !== 'off') {
-        const priority = { daily_goal: 3, category: 2, item: 1 };
-        const best = [...result.events].sort(
-          (a, b) => priority[b.level] - priority[a.level]
-        )[0];
+      if (result.events.length === 0) return;
+      const priority = { daily_goal: 3, category: 2, item: 1 };
+      const best = [...result.events].sort(
+        (a, b) => priority[b.level] - priority[a.level]
+      )[0];
+      if (preferQuietToast && best.level === 'item') {
+        showToast(
+          isUr
+            ? 'الحمد للہ! اللہ آپ کا یہ نیک عمل قبول فرمائے۔'
+            : 'Alhamdulillah! May Allah accept your good deed.'
+        );
+        return;
+      }
+      if (celebrationMode !== 'off') {
         setCelebration(best);
       }
     },
-    [setState, celebrationMode]
+    [setState, celebrationMode, showToast, isUr]
   );
 
   const record = useMemo(() => getDayRecord(state, todayKey), [state, todayKey]);
@@ -270,15 +304,35 @@ export function DeenJourneyPage() {
         </div>
       )}
 
-      {view === 'dashboard' && (
+      {view === 'dashboard' && showIntro && (
+        <FirstTimeIntro
+          isUr={isUr}
+          onComplete={handleCloseIntro}
+          onSkip={handleCloseIntro}
+        />
+      )}
+
+      {view === 'dashboard' && !showIntro && (
         <DeenJourneyDashboard
           state={state}
           record={record}
           summary={summary}
           goals={state.goals}
           onNavigate={navigateView}
-          onQuickToggleSalah={(id) => applyMutation(toggleFarzSalah(state, todayKey, id))}
+          onQuickToggleSalah={(id) => applyMutation(toggleFarzSalah(state, todayKey, id), true)}
+          onToggleSunnah={(id, rakahs) =>
+            applyMutation(toggleSunnahPrayer(state, todayKey, id, rakahs), true)
+          }
+          onChangeSunnahRakahs={(id, rakahs) =>
+            setState(setSunnahRakahCount(state, todayKey, id, rakahs))
+          }
+          onSetWitrTiming={(timing) => setState(setWitrTiming(state, todayKey, timing))}
+          onToggleSadaqah={(id) => applyMutation(toggleSadaqahItem(state, todayKey, id), true)}
+          onToggleAzkarComplete={(id) => applyMutation(completeAzkarItem(state, todayKey, id), true)}
+          onToggleGoodDeed={(id) => applyMutation(toggleGoodDeed(state, todayKey, id), true)}
+          onToggleSpecial={(id) => applyMutation(toggleSpecialWorship(state, todayKey, id), true)}
           onOpenReminders={() => setRemindersOpen(true)}
+          onOpenGuide={() => setShowIntro(true)}
           onResetToday={handleResetToday}
         />
       )}
@@ -289,6 +343,11 @@ export function DeenJourneyPage() {
           summary={summary}
           onToggleSalah={(id) => applyMutation(toggleFarzSalah(state, todayKey, id))}
           onSetSalahMode={(id, mode) => setState(setSalahMode(state, todayKey, id, mode))}
+          onSetSalahOnTime={(id, onTime) => setState(setSalahOnTime(state, todayKey, id, onTime))}
+          onSetConditionalApplicable={(id, applicable) =>
+            setState(setConditionalApplicable(state, todayKey, id, applicable))
+          }
+          onToggleConditionalDone={(id) => setState(toggleConditionalDone(state, todayKey, id))}
           onToggleSunnah={(id, rakahs) =>
             applyMutation(toggleSunnahPrayer(state, todayKey, id, rakahs))
           }

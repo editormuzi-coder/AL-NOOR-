@@ -35,7 +35,13 @@ import {
   toggleAdhanPreviewAudio,
   type AdhanPlaybackSnapshot,
 } from '@/src/lib/prayerAlarms';
-import { detectCurrentLocation, getAccuracyQuality } from '@/src/lib/locationService';
+import {
+  detectCurrentLocation,
+  formatHierarchyDisplay,
+  getAccuracyQuality,
+  searchLocationsOnline,
+  type SearchedLocation,
+} from '@/src/lib/locationService';
 import { getAlNoorNativeBridge } from '@/src/lib/runtime';
 import { useBackHandler } from '@/src/lib/backNavigation';
 
@@ -70,6 +76,8 @@ export function PrayerToolPage() {
     showToast,
     times,
     place,
+    prayerSourceMeta,
+    refreshPrayerTimes,
     islamicDate,
     gregorianDate,
     refreshIslamicDate,
@@ -81,6 +89,8 @@ export function PrayerToolPage() {
   const [locationNoticeReason, setLocationNoticeReason] = useState<string | null>(null);
   const [setupSearchMode, setSetupSearchMode] = useState(false);
   const [cityQuery, setCityQuery] = useState('');
+  const [onlinePlaces, setOnlinePlaces] = useState<SearchedLocation[]>([]);
+  const [searchingOnline, setSearchingOnline] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [showAdvancedInSettings, setShowAdvancedInSettings] = useState(false);
   const [editingAlarm, setEditingAlarm] = useState<EditingAlarmState | null>(null);
@@ -185,8 +195,31 @@ export function PrayerToolPage() {
             c.nameUr.includes(cityQuery.trim()) ||
             (c.region ?? '').toLowerCase().includes(q) ||
             c.country.toLowerCase().includes(q)
-        ).slice(0, 14)
-      : ALL_CITIES.slice(0, 10);
+        ).slice(0, 10)
+      : ALL_CITIES.slice(0, 8);
+  }, [cityQuery]);
+
+  // Debounced worldwide locality/town/district search via OpenStreetMap Nominatim
+  useEffect(() => {
+    const q = cityQuery.trim();
+    if (q.length < 3 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+      setOnlinePlaces([]);
+      setSearchingOnline(false);
+      return;
+    }
+    let cancelled = false;
+    setSearchingOnline(true);
+    const timer = window.setTimeout(() => {
+      void searchLocationsOnline(q, 6).then((rows) => {
+        if (cancelled) return;
+        setSearchingOnline(false);
+        setOnlinePlaces(rows);
+      });
+    }, 380);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [cityQuery]);
 
   const effectiveMadhab = resolveEffectiveMadhab(prefs.method, prefs.madhab);
@@ -199,6 +232,7 @@ export function PrayerToolPage() {
     setLocationNotice('');
     setLocationNoticeReason(null);
     setCityQuery('');
+    setOnlinePlaces([]);
     setSetupSearchMode(false);
     setPrefs((prev) => ({
       ...prev,
@@ -206,7 +240,12 @@ export function PrayerToolPage() {
       coords: null,
       placeLabel: c.name,
       placeLabelUr: c.nameUr,
-      placeLocality: undefined,
+      placeLocality: [c.region, c.country].filter(Boolean).join(', ') || undefined,
+      locationHierarchy: {
+        city: c.name,
+        state: c.region || undefined,
+        country: c.country || undefined,
+      },
       tzName: c.tzName,
       tzOffsetMinutes: undefined,
       accuracyMeters: undefined,
@@ -215,6 +254,33 @@ export function PrayerToolPage() {
       locationSetupDone: true,
     }));
     showToast(`${lang === 'ur' ? c.nameUr : c.name}`);
+  };
+
+  const handleSelectOnlinePlace = (loc: SearchedLocation) => {
+    setLocationNotice('');
+    setLocationNoticeReason(null);
+    setCityQuery('');
+    setOnlinePlaces([]);
+    setSetupSearchMode(false);
+    setPrefs((prev) => ({
+      ...prev,
+      coords: loc.coords,
+      placeLabel: loc.labelEn,
+      placeLabelUr: loc.labelUr,
+      placeLocality: loc.locality,
+      locationHierarchy: loc.hierarchy,
+      tzName: undefined,
+      tzOffsetMinutes: undefined,
+      accuracyMeters: undefined,
+      detectedAt: Date.now(),
+      locationMode: 'manual',
+      locationSetupDone: true,
+    }));
+    showToast(
+      lang === 'ur'
+        ? `مقام منتخب ہو گیا: ${loc.labelUr}`
+        : `Location set: ${loc.labelEn}`
+    );
   };
 
   const handleDetectLocation = async () => {
@@ -231,6 +297,7 @@ export function PrayerToolPage() {
         placeLabel: result.placeLabel,
         placeLabelUr: result.placeLabelUr,
         placeLocality: result.placeLocality,
+        locationHierarchy: result.hierarchy,
         tzName: result.tzName,
         tzOffsetMinutes: result.tzOffsetMinutes,
         accuracyMeters: result.accuracyMeters,
@@ -249,6 +316,23 @@ export function PrayerToolPage() {
       setLocationNoticeReason(result.reason);
       showToast(msg);
     }
+  };
+
+  const hierarchySubtitle = useMemo(() => {
+    const formatted = formatHierarchyDisplay(prefs.locationHierarchy, 'local-to-broad');
+    if (formatted) return formatted;
+    if (prefs.placeLocality && prefs.placeLocality.trim() !== place.name.trim()) {
+      return prefs.placeLocality.trim();
+    }
+    return [place.region, place.country].filter(Boolean).join(', ');
+  }, [prefs.locationHierarchy, prefs.placeLocality, place.name, place.region, place.country]);
+
+  const handleManualRefresh = () => {
+    refreshPrayerTimes();
+    refreshIslamicDate();
+    showToast(
+      lang === 'ur' ? 'نماز کے اوقات اپ ڈیٹ ہو رہے ہیں...' : 'Refreshing prayer timings...'
+    );
   };
 
   const openAlarmModal = (item: (typeof PRAYER_LABELS)[number]) => {
@@ -501,7 +585,31 @@ export function PrayerToolPage() {
                   />
                 </div>
 
-                <div className="max-h-60 divide-y divide-border/50 overflow-y-auto rounded-xl border border-border bg-surface/60">
+                <div className="max-h-64 divide-y divide-border/50 overflow-y-auto rounded-xl border border-border bg-surface/60">
+                  {searchingOnline && (
+                    <p className="flex items-center gap-2 px-3 py-2 text-[11px] text-muted-foreground">
+                      <i className="ri-loader-4-line animate-spin text-primary" />
+                      {lang === 'ur' ? 'مقامات تلاش کیے جا رہے ہیں...' : 'Searching localities worldwide...'}
+                    </p>
+                  )}
+                  {onlinePlaces.map((loc) => (
+                    <button
+                      key={loc.id}
+                      type="button"
+                      onClick={() => handleSelectOnlinePlace(loc)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-muted/70 rtl:text-right"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-foreground">
+                          {loc.labelEn}
+                        </p>
+                        <p className="truncate text-[10px] text-muted-foreground">
+                          {loc.locality}
+                        </p>
+                      </div>
+                      <i className="ri-map-pin-line shrink-0 text-sm text-primary" />
+                    </button>
+                  ))}
                   {matchingCities.length > 0 ? (
                     matchingCities.map((c) => (
                       <button
@@ -522,11 +630,11 @@ export function PrayerToolPage() {
                         <i className="ri-arrow-right-s-line shrink-0 text-base text-muted-foreground rtl:rotate-180" />
                       </button>
                     ))
-                  ) : (
+                  ) : !searchingOnline && onlinePlaces.length === 0 ? (
                     <p className="p-4 text-center text-xs text-muted-foreground">
-                      {lang === 'ur' ? 'کوئی شہر نہیں ملا' : 'No matching city found'}
+                      {lang === 'ur' ? 'کوئی مقام نہیں ملا' : 'No matching location found'}
                     </p>
-                  )}
+                  ) : null}
                 </div>
               </div>
             )}
@@ -544,26 +652,41 @@ export function PrayerToolPage() {
       <PageHeader
         backTo="/tools"
         actions={
-          <button
-            type="button"
-            onClick={() => setSettingsOpen(true)}
-            aria-label={lang === 'ur' ? 'نماز کے اوقات کی ترتیبات' : 'Prayer Settings'}
-            title={lang === 'ur' ? 'ترتیبات' : 'Prayer Settings'}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-emerald-600/40 bg-emerald-600 text-white shadow-soft transition-colors hover:bg-emerald-700 active:scale-[0.97]"
-          >
-            <i className="ri-settings-3-line text-lg leading-none" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleManualRefresh}
+              aria-label={lang === 'ur' ? 'اوقات تازہ کریں' : 'Refresh prayer times'}
+              title={lang === 'ur' ? 'تازہ کریں' : 'Refresh'}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:border-primary/45 hover:text-primary active:scale-[0.97]"
+            >
+              <i
+                className={`ri-refresh-line text-lg leading-none ${
+                  prayerSourceMeta.status === 'loading' ? 'animate-spin text-primary' : ''
+                }`}
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-label={lang === 'ur' ? 'نماز کے اوقات کی ترتیبات' : 'Prayer Settings'}
+              title={lang === 'ur' ? 'ترتیبات' : 'Prayer Settings'}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-primary/40 bg-primary text-primary-foreground shadow-soft transition-colors hover:brightness-110 active:scale-[0.97]"
+            >
+              <i className="ri-settings-3-line text-lg leading-none" />
+            </button>
+          </div>
         }
       />
 
-      {/* Location + Date Header */}
+      {/* Location + Hierarchy + Date Header */}
       <div className="mb-4 px-0.5">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <h1 className="noor-title flex min-w-0 items-center gap-2 text-xl font-bold text-foreground sm:text-2xl">
             <i className="ri-map-pin-line shrink-0 text-primary" />
             <span className="truncate">{lang === 'ur' ? place.nameUr : place.name}</span>
           </h1>
-          <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             {effectiveMadhab === 'hanafi'
               ? lang === 'ur'
                 ? 'حنفی'
@@ -573,9 +696,15 @@ export function PrayerToolPage() {
                 : "Shafi'i"}
           </span>
         </div>
+        {hierarchySubtitle && (
+          <p className="mt-0.5 text-xs text-muted-foreground/95" dir="ltr">
+            {hierarchySubtitle}
+          </p>
+        )}
         <p className="mt-1 text-xs text-muted-foreground">
           {islamicDate.formatted}
           {gregorianSummary ? ` · ${gregorianSummary}` : ''}
+          {place.tzName ? ` · ${formatTimezoneSummary(place.tzName, place.tz)}` : ''}
         </p>
       </div>
 
@@ -609,8 +738,23 @@ export function PrayerToolPage() {
 
       {/* Clean 6-Row Daily Prayer Timetable */}
       <div className="noor-card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
-          <h2 className="text-sm font-bold text-foreground">{t('prayerTimes')}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-4 py-3">
+          <div>
+            <h2 className="text-sm font-bold text-foreground">{t('prayerTimes')}</h2>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              {prayerSourceMeta.provider === 'aladhan'
+                ? lang === 'ur'
+                  ? `AlAdhan API · تصدیق شدہ (${prayerSourceMeta.verifiedDateKey})`
+                  : `Verified via AlAdhan API · ${prayerSourceMeta.verifiedDateKey}`
+                : prayerSourceMeta.status === 'loading'
+                  ? lang === 'ur'
+                    ? 'اوقات کی تصدیق ہو رہی ہے...'
+                    : 'Syncing verified timings...'
+                  : lang === 'ur'
+                    ? 'آف لائن فلکیاتی حساب (Adhan انجن)'
+                    : 'Offline astronomical calculation (Adhan)'}
+            </p>
+          </div>
           <span className="text-[11px] text-muted-foreground">
             {lang === 'ur' ? activeMethodObj?.nameUr : activeMethodObj?.name}
           </span>
@@ -834,7 +978,31 @@ export function PrayerToolPage() {
                       />
                     </div>
                     {cityQuery.trim().length > 0 && (
-                      <div className="mt-2 max-h-44 divide-y divide-border/50 overflow-y-auto rounded-xl border border-border bg-surface">
+                      <div className="mt-2 max-h-52 divide-y divide-border/50 overflow-y-auto rounded-xl border border-border bg-surface">
+                        {searchingOnline && (
+                          <p className="flex items-center gap-2 px-3 py-2 text-[11px] text-muted-foreground">
+                            <i className="ri-loader-4-line animate-spin text-primary" />
+                            {lang === 'ur'
+                              ? 'مقامات تلاش کیے جا رہے ہیں...'
+                              : 'Searching towns & localities...'}
+                          </p>
+                        )}
+                        {onlinePlaces.map((loc) => (
+                          <button
+                            key={loc.id}
+                            type="button"
+                            onClick={() => handleSelectOnlinePlace(loc)}
+                            className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs hover:bg-muted rtl:text-right"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate font-medium text-foreground">{loc.labelEn}</p>
+                              <p className="truncate text-[10px] text-muted-foreground">
+                                {loc.locality}
+                              </p>
+                            </div>
+                            <i className="ri-map-pin-line shrink-0 text-sm text-primary" />
+                          </button>
+                        ))}
                         {matchingCities.length > 0 ? (
                           matchingCities.map((c) => (
                             <button
@@ -849,11 +1017,11 @@ export function PrayerToolPage() {
                               <span className="text-[10px] text-muted-foreground">{c.country}</span>
                             </button>
                           ))
-                        ) : (
+                        ) : !searchingOnline && onlinePlaces.length === 0 ? (
                           <p className="p-3 text-center text-xs text-muted-foreground">
-                            {lang === 'ur' ? 'کوئی شہر نہیں ملا' : 'No matching city'}
+                            {lang === 'ur' ? 'کوئی مقام نہیں ملا' : 'No matching location'}
                           </p>
-                        )}
+                        ) : null}
                       </div>
                     )}
                   </div>

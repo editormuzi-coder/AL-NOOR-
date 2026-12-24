@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom';
 import { useApp } from '@/src/context/AppContext';
 import { SUNNAH_PRAYER_ITEMS, VERIFIED_HADITH_QUOTES } from '@/src/lib/deenJourneyData';
+import { CLEANLINESS_SUNNAH_TIPS } from '@/src/lib/deenJourneyGuides';
 import type { DayRecord, DaySummary, WitrTiming } from '@/src/lib/deenJourneyStore';
 import { ProgressRing } from './ProgressRing';
 
@@ -255,7 +257,7 @@ export function SunnahScreen({
           <p
             className={
               isUr
-                ? 'font-urdu mt-1.5 text-xs leading-relaxed text-muted-foreground'
+                ? 'font-urdu mt-1.5 text-xs leading-[1.9] text-muted-foreground'
                 : 'mt-1.5 text-xs leading-relaxed text-muted-foreground'
             }
           >
@@ -406,6 +408,49 @@ export function SunnahScreen({
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Cleanliness & Everyday Sunnah Practices */}
+      <section className="noor-card space-y-3 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3
+              className={
+                isUr
+                  ? 'font-urdu text-base font-bold text-foreground'
+                  : 'font-display text-base font-bold text-foreground'
+              }
+            >
+              {isUr ? 'پاکیزگی اور روزمرہ مسنون آداب' : 'Cleanliness & Daily Sunnah'}
+            </h3>
+            <p className="text-xs text-muted-foreground">
+              {isUr
+                ? 'طہارت، مسواک اور روزمرہ کی مسنون عادات۔'
+                : 'Taharah, Siwak, and everyday Prophetic etiquette.'}
+            </p>
+          </div>
+          <Link
+            to="/library/duas"
+            className="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          >
+            {isUr ? 'مسنون دعائیں' : 'Masnoon Duas'}
+            <i className="ri-arrow-right-up-line" />
+          </Link>
+        </div>
+
+        <div className="divide-y divide-border/60 border-t border-border/65">
+          {CLEANLINESS_SUNNAH_TIPS.map((tip) => (
+            <div key={tip.id} className="space-y-0.5 py-2.5 last:pb-0">
+              <p className="text-xs font-bold text-foreground">
+                {isUr ? tip.title.ur : tip.title.en}
+              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {isUr ? tip.detail.ur : tip.detail.en}
+              </p>
+              <p className="text-[11px] font-medium text-primary">{tip.reference}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

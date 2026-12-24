@@ -1,0 +1,6423 @@
+{
+  "unresolved_en_count": 12676,
+  "unresolved_en_sample_ids": [
+    "ahmad-3078",
+    "ahmad-3534",
+    "ahmad-4040",
+    "ahmad-10746",
+    "ahmad-11778",
+    "ahmad-11779",
+    "ahmad-11780",
+    "ahmad-11781",
+    "ahmad-11782",
+    "ahmad-11783",
+    "ahmad-11786",
+    "ahmad-11787",
+    "ahmad-11789",
+    "ahmad-11790",
+    "ahmad-11791",
+    "ahmad-11793",
+    "ahmad-11794",
+    "ahmad-11796",
+    "ahmad-11797",
+    "ahmad-11798",
+    "ahmad-11799",
+    "ahmad-11801",
+    "ahmad-11802",
+    "ahmad-11803",
+    "ahmad-11804",
+    "ahmad-11805",
+    "ahmad-11806",
+    "ahmad-11807",
+    "ahmad-11808",
+    "ahmad-11809",
+    "ahmad-11810",
+    "ahmad-11811",
+    "ahmad-11812",
+    "ahmad-11814",
+    "ahmad-11815",
+    "ahmad-11816",
+    "ahmad-11817",
+    "ahmad-11818",
+    "ahmad-11820",
+    "ahmad-11821",
+    "ahmad-11822",
+    "ahmad-11823",
+    "ahmad-11824",
+    "ahmad-11825",
+    "ahmad-11826",
+    "ahmad-11829",
+    "ahmad-11830",
+    "ahmad-11831",
+    "ahmad-11832",
+    "ahmad-11836",
+    "ahmad-11839",
+    "ahmad-11840",
+    "ahmad-11841",
+    "ahmad-11842",
+    "ahmad-11844",
+    "ahmad-11845",
+    "ahmad-11846",
+    "ahmad-11847",
+    "ahmad-11848",
+    "ahmad-11849",
+    "ahmad-11850",
+    "ahmad-11851",
+    "ahmad-11852",
+    "ahmad-11853",
+    "ahmad-11854",
+    "ahmad-11855",
+    "ahmad-11856",
+    "ahmad-11857",
+    "ahmad-11858",
+    "ahmad-11859",
+    "ahmad-11860",
+    "ahmad-11861",
+    "ahmad-11862",
+    "ahmad-11863",
+    "ahmad-11864",
+    "ahmad-11866",
+    "ahmad-11867",
+    "ahmad-11868",
+    "ahmad-11869",
+    "ahmad-11870",
+    "ahmad-11872",
+    "ahmad-11873",
+    "ahmad-11875",
+    "ahmad-11876",
+    "ahmad-11877",
+    "ahmad-11878",
+    "ahmad-11880",
+    "ahmad-11881",
+    "ahmad-11882",
+    "ahmad-11883",
+    "ahmad-11884",
+    "ahmad-11885",
+    "ahmad-11887",
+    "ahmad-11888",
+    "ahmad-11889",
+    "ahmad-11890",
+    "ahmad-11891",
+    "ahmad-11892",
+    "ahmad-11893",
+    "ahmad-11894",
+    "ahmad-11895",
+    "ahmad-11896",
+    "ahmad-11897",
+    "ahmad-11898",
+    "ahmad-11899",
+    "ahmad-11900",
+    "ahmad-11901",
+    "ahmad-11903",
+    "ahmad-11904",
+    "ahmad-11905",
+    "ahmad-11906",
+    "ahmad-11908",
+    "ahmad-11909",
+    "ahmad-11911",
+    "ahmad-11912",
+    "ahmad-11913",
+    "ahmad-11914",
+    "ahmad-11915",
+    "ahmad-11917",
+    "ahmad-11918",
+    "ahmad-11919",
+    "ahmad-11920",
+    "ahmad-11922",
+    "ahmad-11923",
+    "ahmad-11924",
+    "ahmad-11926",
+    "ahmad-11927",
+    "ahmad-11929",
+    "ahmad-11932",
+    "ahmad-11933",
+    "ahmad-11935",
+    "ahmad-11936",
+    "ahmad-11937",
+    "ahmad-11938",
+    "ahmad-11940",
+    "ahmad-11941",
+    "ahmad-11943",
+    "ahmad-11944",
+    "ahmad-11945",
+    "ahmad-11946",
+    "ahmad-11949",
+    "ahmad-12759",
+    "ahmad-12760",
+    "ahmad-12761",
+    "ahmad-12762",
+    "ahmad-12763",
+    "ahmad-12764",
+    "ahmad-12767",
+    "ahmad-12769",
+    "ahmad-12772",
+    "ahmad-12773",
+    "ahmad-12774",
+    "ahmad-12775",
+    "ahmad-12776",
+    "ahmad-12777",
+    "ahmad-12778",
+    "ahmad-12779",
+    "ahmad-12780",
+    "ahmad-12781",
+    "ahmad-12782",
+    "ahmad-12783",
+    "ahmad-12784",
+    "ahmad-12785",
+    "ahmad-12786",
+    "ahmad-12787",
+    "ahmad-12788",
+    "ahmad-12789",
+    "ahmad-12790",
+    "ahmad-12791",
+    "ahmad-12792",
+    "ahmad-12793",
+    "ahmad-12794",
+    "ahmad-12795",
+    "ahmad-12796",
+    "ahmad-12797",
+    "ahmad-12798",
+    "ahmad-12799",
+    "ahmad-12800",
+    "ahmad-12801",
+    "ahmad-12803",
+    "ahmad-12804",
+    "ahmad-12806",
+    "ahmad-12807",
+    "ahmad-12808",
+    "ahmad-12810",
+    "ahmad-12811",
+    "ahmad-12815",
+    "ahmad-12817",
+    "ahmad-12819",
+    "ahmad-12820",
+    "ahmad-12821",
+    "ahmad-12822",
+    "ahmad-12823",
+    "ahmad-12824",
+    "ahmad-12825",
+    "ahmad-12826",
+    "ahmad-12827",
+    "ahmad-12828",
+    "ahmad-12829",
+    "ahmad-12830"
+  ],
+  "unresolved_ur_count": 1536,
+  "unresolved_ur_reason_counts": {
+    "STUB_OR_ABBREV_WITHHELD": 54,
+    "CHAIN_REF_STUB_WITHHELD": 700,
+    "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.49)": 26,
+    "NO_IUB_AR_MATCH (best_sf=0.4)": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.32)": 7,
+    "NO_IUB_AR_MATCH (best_sf=0.79)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.81)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.26)": 6,
+    "NO_IUB_AR_MATCH (best_sf=0.71)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.37)": 12,
+    "STUB_LOW_AR_CONF": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.47)": 33,
+    "NO_IUB_AR_MATCH (best_sf=0.41)": 15,
+    "NO_IUB_AR_MATCH (best_sf=0.56)": 25,
+    "NO_IUB_AR_MATCH (best_sf=0.59)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.67)": 13,
+    "NO_IUB_AR_MATCH (best_sf=0.62)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.3)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.51)": 26,
+    "NO_IUB_AR_MATCH (best_sf=0.52)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.46)": 23,
+    "NO_IUB_AR_MATCH (best_sf=0.6)": 25,
+    "NO_IUB_AR_MATCH (best_sf=0.83)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.57)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.61)": 16,
+    "NO_IUB_AR_MATCH (best_sf=0.77)": 4,
+    "NO_IUB_AR_MATCH (best_sf=0.63)": 14,
+    "NO_IUB_AR_MATCH (best_sf=0.28)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.55)": 20,
+    "NO_IUB_AR_MATCH (best_sf=0.38)": 15,
+    "NO_IUB_AR_MATCH (best_sf=0.5)": 22,
+    "NO_IUB_AR_MATCH (best_sf=0.76)": 7,
+    "NO_IUB_AR_MATCH (best_sf=0.65)": 14,
+    "NO_IUB_AR_MATCH (best_sf=0.53)": 22,
+    "NO_IUB_AR_MATCH (best_sf=0.42)": 10,
+    "NO_IUB_AR_MATCH (best_sf=0.8)": 4,
+    "NO_IUB_AR_MATCH (best_sf=0.45)": 27,
+    "NO_IUB_AR_MATCH (best_sf=0.68)": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.29)": 6,
+    "NO_IUB_AR_MATCH (best_sf=0.66)": 14,
+    "NO_IUB_AR_MATCH (best_sf=0.44)": 21,
+    "NO_IUB_AR_MATCH (best_sf=0.34)": 9,
+    "NO_IUB_AR_MATCH (best_sf=0.7)": 9,
+    "NO_IUB_AR_MATCH (best_sf=0.48)": 27,
+    "NO_IUB_AR_MATCH (best_sf=0.35)": 9,
+    "NO_IUB_AR_MATCH (best_sf=0.54)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.43)": 16,
+    "NO_IUB_AR_MATCH (best_sf=0.72)": 4,
+    "NO_IUB_AR_MATCH (best_sf=0.39)": 12,
+    "NO_IUB_AR_MATCH (best_sf=0.33)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.36)": 12,
+    "NO_IUB_AR_MATCH (best_sf=0.85)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.75)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.73)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.64)": 13,
+    "NO_IUB_AR_MATCH (best_sf=0.58)": 20,
+    "NO_IUB_AR_MATCH (best_sf=0.31)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.69)": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.27)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.82)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.74)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.23)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.84)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.18)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.24)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.25)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.16)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.78)": 2
+  },
+  "unresolved_ur_records": [
+    {
+      "id": "ahmad-48",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-52",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-103",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-137",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-225",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-236",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-245",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-267",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-271",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-278",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-280",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-320",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-357",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-368",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-413",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-417",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-419",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-438",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-445",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-456",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-482",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-515",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-559",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-589",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-638",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-658",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-669",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-674",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-749",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-804",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-805",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-850",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-862",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-901",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-907",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-952",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-968",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1003",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1015",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1022",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1029",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1047",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1068",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1081",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1090",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1138",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1144",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1156",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1163",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1174",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1177",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1202",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1237",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1248",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1282",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1301",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1305",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1326",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1344",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1368",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1394",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1400",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1427",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1431",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1432",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1451",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1478",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1486",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1560",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1572",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1592",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1636",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1663",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1669",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1701",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1721",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1753",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1765",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1767",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1771",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1773",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1813",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1899",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1915",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1969",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1979",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-1981",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2114",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2120",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2122",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2160",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2172",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2226",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2237",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2261",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2282",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2326",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2331",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2343",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2345",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2351",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2371",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2372",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2381",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2389",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2395",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2401",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2408",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2417",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2444",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2449",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2457",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2478",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2515",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2699",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2708",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2726",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2786",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2797",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2807",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2809",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2822",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2823",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2824",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2826",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2848",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2850",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2864",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2872",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2881",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2884",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2928",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2934",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2971",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-2981",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3027",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3055",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3062",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3082",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3091",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3100",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3107",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3138",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3156",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3183",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3196",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3232",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3314",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-3378",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3392",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3407",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3431",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3432",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3447",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3477",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3535",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3619",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3628",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3633",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3634",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3678",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3705",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3723",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3731",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3757",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3786",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3795",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3799",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3836",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3858",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3888",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3928",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3932",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3967",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3988",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3989",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-3993",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4000",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4005",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4010",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4028",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4040",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-4052",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4067",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4078",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4079",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4116",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4120",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4132",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4133",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4134",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4138",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4169",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4185",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4191",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4214",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4220",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4222",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4232",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4259",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4274",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4275",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4287",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4291",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4324",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4341",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4344",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4369",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4443",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4604",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4633",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4699",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4777",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4824",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4888",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4890",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4896",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4911",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4930",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4940",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4950",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-4968",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5034",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5048",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5094",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5139",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5204",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5207",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5209",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5219",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5278",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5352",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5363",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5380",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-5391",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5570",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5627",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5695",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5749",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5769",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5787",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5813",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5831",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5857",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5872",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5903",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5904",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5909",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5952",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-5974",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6023",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6104",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6143",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6164",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6204",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6219",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6229",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6230",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6248",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6333",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6334",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6344",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6361",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6362",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6364",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6435",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6500",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6542",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6560",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6585",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6607",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6649",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6728",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6752",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6762",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6788",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6794",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6812",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6826",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6836",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6857",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6927",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6945",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-6965",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7009",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7031",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7100",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7190",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7272",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7277",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7347",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-7385",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7393",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7394",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7425",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7426",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7439",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7440",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7489",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7526",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7589",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7602",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7619",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7636",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7651",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7658",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7659",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7663",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7673",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7735",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7740",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7767",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7768",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7773",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7774",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7782",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7783",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7797",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7800",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7809",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7837",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7838",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7850",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7854",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7866",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7894",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-7895",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8004",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8044",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8091",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8105",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8269",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8285",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8296",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8400",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8405",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8420",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8421",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8469",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8476",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8578",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8605",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-8705",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8727",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8777",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8806",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8907",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8925",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8962",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8967",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8978",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8979",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-8992",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9021",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9024",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9025",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9028",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9043",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9044",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9046",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9050",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9055",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9071",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9085",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9100",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9146",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9154",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9165",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9180",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9189",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9334",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9336",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9342",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9371",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9429",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9450",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9473",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9506",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9541",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9544",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9547",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9579",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9590",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9592",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9633",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9634",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9653",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9656",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9811",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9812",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9814",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9823",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9824",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9842",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9864",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9877",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9903",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9972",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9973",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9981",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-9990",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-9994",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10018",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10023",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10024",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10025",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10026",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10062",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10066",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10069",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10070",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10082",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10113",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10118",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10124",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10157",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10159",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10176",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10181",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10215",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10232",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10249",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10258",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10260",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10278",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10285",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10301",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10328",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10334",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10351",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10352",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10380",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10382",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10387",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10389",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10390",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10393",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10395",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10397",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10426",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10432",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-10454",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10574",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10601",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10602",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10604",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-10613",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-10630",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10633",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10644",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10657",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-10660",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10671",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10672",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10682",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10686",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10746",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-10784",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-10807",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-10900",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10905",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-10929",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10934",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-10954",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-11024",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11037",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-11061",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11124",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11135",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11136",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11139",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11171",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11173",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11199",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11201",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11202",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11316",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11321",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11402",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11410",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11431",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11442",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11446",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11485",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11500",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11501",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11517",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11518",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11522",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-11553",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11569",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11572",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11576",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11630",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11653",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-11671",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11727",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-11763",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11789",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11798",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11840",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11848",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11856",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11866",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11872",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11891",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11913",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11933",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11935",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-11969",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12029",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12039",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12158",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12174",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12213",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12216",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12241",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12330",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12386",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12413",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12433",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12435",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12437",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12455",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12456",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12462",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12470",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12500",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12562",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12577",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12616",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-12767",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12793",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12804",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12879",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12891",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12916",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12931",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12978",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-12997",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13024",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13029",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13030",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13108",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13129",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13152",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13166",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13299",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13328",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13406",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13419",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13449",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13463",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13464",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13485",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13513",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13530",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13587",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13609",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13634",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13651",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13691",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13700",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13722",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13759",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13762",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13791",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13809",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.79)"
+    },
+    {
+      "id": "ahmad-13810",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13837",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13877",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13878",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13891",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-13898",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.81)"
+    },
+    {
+      "id": "ahmad-13906",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-13907",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.26)"
+    },
+    {
+      "id": "ahmad-13929",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.71)"
+    },
+    {
+      "id": "ahmad-13960",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14016",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-14054",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14062",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14066",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14146",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14151",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14196",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14223",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14239",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14257",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14288",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14396",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14421",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14429",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14457",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14458",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14516",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14528",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14530",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14797",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14920",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-14981",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-14991",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15003",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15057",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15142",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15228",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15254",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15268",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15295",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15328",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15331",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15357",
+      "reason": "STUB_LOW_AR_CONF"
+    },
+    {
+      "id": "ahmad-15377",
+      "reason": "STUB_OR_ABBREV_WITHHELD"
+    },
+    {
+      "id": "ahmad-15390",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15413",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15475",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15514",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15534",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15542",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15544",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15570",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15591",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15640",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15665",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15671",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15683",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15690",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15707",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15711",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15712",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15726",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15739",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15840",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15873",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15884",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15919",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-15946",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15966",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15982",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15983",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15993",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15994",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15995",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-15999",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16003",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16017",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16030",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16031",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16036",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16053",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16083",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16084",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16114",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16115",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16152",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16164",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16174",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16212",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16217",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16263",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16264",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16282",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16302",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16328",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16351",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16360",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16364",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16394",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16420",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.26)"
+    },
+    {
+      "id": "ahmad-16429",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16483",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16515",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16635",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16652",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16688",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16697",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16700",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16727",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16752",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16778",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16808",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16868",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16875",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-16891",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-16904",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16920",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16942",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16946",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16950",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16951",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16956",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16963",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-16994",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-16997",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-17060",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-17061",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-17066",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-17069",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.3)"
+    },
+    {
+      "id": "ahmad-17081",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17088",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-17106",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-17107",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-17133",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-17148",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-17149",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.83)"
+    },
+    {
+      "id": "ahmad-17153",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-17154",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17168",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17171",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.3)"
+    },
+    {
+      "id": "ahmad-17178",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-17185",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.77)"
+    },
+    {
+      "id": "ahmad-17200",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-17202",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17225",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-17228",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-17232",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-17237",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-17244",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17277",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-17279",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17297",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-17339",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-17340",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.28)"
+    },
+    {
+      "id": "ahmad-17354",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-17370",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-17389",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-17445",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-17454",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-17462",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-17463",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-17479",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-17487",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17492",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17500",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-17508",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-17511",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-17516",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-17522",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-17526",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-17533",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-17547",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-17549",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17556",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-17579",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.28)"
+    },
+    {
+      "id": "ahmad-17580",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-17581",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17582",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17613",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17614",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.8)"
+    },
+    {
+      "id": "ahmad-17623",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-17655",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-17660",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-17672",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-17673",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.29)"
+    },
+    {
+      "id": "ahmad-17698",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-17716",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-17720",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-17721",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-17727",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-17729",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17748",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-17766",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-17822",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-17827",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-17832",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-17838",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-17839",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-17845",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-17847",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17855",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-17859",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-17896",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-17900",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-17903",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-17911",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-17913",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17924",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-17926",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-17943",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-17944",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-17956",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-17965",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-17966",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-17975",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-17979",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-17989",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-17990",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-17998",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-18020",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.8)"
+    },
+    {
+      "id": "ahmad-18021",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-18027",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-18028",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.72)"
+    },
+    {
+      "id": "ahmad-18029",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18032",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-18042",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-18060",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-18061",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-18089",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-18090",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.29)"
+    },
+    {
+      "id": "ahmad-18096",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-18101",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18102",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-18110",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-18112",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18113",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.71)"
+    },
+    {
+      "id": "ahmad-18124",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-18125",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-18142",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-18145",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-18158",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-18163",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-18167",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-18171",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-18189",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-18190",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-18191",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.29)"
+    },
+    {
+      "id": "ahmad-18194",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-18197",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-18234",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-18243",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-18258",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-18265",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-18266",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-18270",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-18271",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-18298",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-18304",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-18305",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-18310",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-18328",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-18335",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-18346",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-18373",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-18374",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-18377",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-18427",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-18439",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-18465",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-18467",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18481",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-18482",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-18494",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.33)"
+    },
+    {
+      "id": "ahmad-18507",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-18509",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18518",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-18537",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-18538",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-18545",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-18556",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-18562",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-18571",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-18573",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18574",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.81)"
+    },
+    {
+      "id": "ahmad-18576",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18587",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-18599",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-18614",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-18638",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-18647",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-18657",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-18658",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-18661",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-18678",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-18697",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-18706",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-18725",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-18734",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-18774",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-18790",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-18793",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-18808",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-18809",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-18813",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.79)"
+    },
+    {
+      "id": "ahmad-18845",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-18877",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-18878",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-18895",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-18898",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-18919",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-18921",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18925",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.71)"
+    },
+    {
+      "id": "ahmad-18940",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-18949",
+      "reason": "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR"
+    },
+    {
+      "id": "ahmad-18950",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-18951",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18952",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-18968",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-18979",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.85)"
+    },
+    {
+      "id": "ahmad-18985",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-19013",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-19017",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-19035",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-19050",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-19052",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19067",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-19073",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-19074",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-19087",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-19089",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-19092",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-19093",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-19107",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-19121",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-19133",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-19137",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.75)"
+    },
+    {
+      "id": "ahmad-19159",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-19161",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19174",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19177",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-19179",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19208",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-19209",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-19217",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-19256",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.73)"
+    },
+    {
+      "id": "ahmad-19257",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.8)"
+    },
+    {
+      "id": "ahmad-19258",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19259",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19263",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.85)"
+    },
+    {
+      "id": "ahmad-19268",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-19277",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-19278",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-19279",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19288",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-19298",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-19299",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-19305",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.73)"
+    },
+    {
+      "id": "ahmad-19325",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-19348",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.72)"
+    },
+    {
+      "id": "ahmad-19359",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-19365",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-19376",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-19387",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-19396",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-19429",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19439",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-19442",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-19450",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.72)"
+    },
+    {
+      "id": "ahmad-19555",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-19585",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-19594",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-19595",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-19596",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19603",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-19617",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-19626",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-19630",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-19639",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-19644",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-19669",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-19703",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-19707",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-19728",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-19738",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-19746",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-19764",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-19796",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-19797",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-19801",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-19811",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-19818",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-19820",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-19835",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-19838",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-19844",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-19849",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-19855",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-19856",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-19867",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.31)"
+    },
+    {
+      "id": "ahmad-19895",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.26)"
+    },
+    {
+      "id": "ahmad-19904",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-19951",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-19960",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-19967",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-19981",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-19992",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-20013",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-20024",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-20037",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-20038",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-20045",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.83)"
+    },
+    {
+      "id": "ahmad-20067",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.75)"
+    },
+    {
+      "id": "ahmad-20068",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-20074",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-20079",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-20091",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-20097",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-20109",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-20143",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-20175",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-20188",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-20189",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-20193",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-20212",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-20234",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-20235",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-20236",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20238",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20241",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-20249",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-20252",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-20260",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-20263",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-20269",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-20272",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-20274",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20275",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-20276",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20277",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20288",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-20298",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-20305",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-20320",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-20329",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-20344",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-20348",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-20350",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20353",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-20360",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-20361",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-20368",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-20393",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-20416",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-20432",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-20439",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-20444",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.73)"
+    },
+    {
+      "id": "ahmad-20446",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20454",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-20467",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-20473",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-20478",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-20484",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.77)"
+    },
+    {
+      "id": "ahmad-20494",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-20503",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-20535",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-20536",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-20545",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-20552",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-20568",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-20572",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.81)"
+    },
+    {
+      "id": "ahmad-20573",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.83)"
+    },
+    {
+      "id": "ahmad-20596",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-20597",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-20601",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-20608",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-20610",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20616",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-20623",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-20625",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20631",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-20638",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.26)"
+    },
+    {
+      "id": "ahmad-20643",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-20646",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-20672",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.3)"
+    },
+    {
+      "id": "ahmad-20703",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.77)"
+    },
+    {
+      "id": "ahmad-20712",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-20719",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-20720",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-20725",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-20727",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-20731",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-20742",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-20756",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-20766",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-20788",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-20807",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-20848",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-20875",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-20891",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-20976",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-20986",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-21001",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-21005",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-21028",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-21029",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-21064",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-21067",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-21072",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.27)"
+    },
+    {
+      "id": "ahmad-21090",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-21095",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-21099",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21104",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-21105",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-21111",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.28)"
+    },
+    {
+      "id": "ahmad-21129",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-21131",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21135",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-21136",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-21145",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-21148",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-21149",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-21150",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21152",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21153",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.82)"
+    },
+    {
+      "id": "ahmad-21159",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-21160",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.71)"
+    },
+    {
+      "id": "ahmad-21163",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-21164",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21165",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21166",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21167",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21186",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-21189",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-21194",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-21200",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-21207",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-21222",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.75)"
+    },
+    {
+      "id": "ahmad-21223",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-21230",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-21237",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-21239",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21249",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.79)"
+    },
+    {
+      "id": "ahmad-21253",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-21265",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-21269",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-21270",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-21272",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21273",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21282",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-21288",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-21292",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-21315",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-21318",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-21343",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-21359",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-21360",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-21370",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-21371",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.26)"
+    },
+    {
+      "id": "ahmad-21375",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-21393",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-21398",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-21399",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-21400",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21407",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-21415",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-21420",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-21424",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-21433",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-21442",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-21446",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-21455",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-21476",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.33)"
+    },
+    {
+      "id": "ahmad-21488",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-21498",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.29)"
+    },
+    {
+      "id": "ahmad-21508",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-21523",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-21528",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-21531",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-21540",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-21576",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-21592",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-21595",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-21604",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-21607",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-21615",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-21621",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.75)"
+    },
+    {
+      "id": "ahmad-21664",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-21667",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-21669",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21696",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-21706",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-21710",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-21713",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-21718",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-21740",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-21741",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-21762",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-21770",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-21771",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-21775",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-21777",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21806",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-21807",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-21809",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-21834",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-21857",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-21871",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-21872",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-21881",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-21904",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-21911",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-21917",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-21918",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-21925",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-21930",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.31)"
+    },
+    {
+      "id": "ahmad-21936",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-21947",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-21971",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.74)"
+    },
+    {
+      "id": "ahmad-21989",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-21992",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-21997",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-22001",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-22003",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22013",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-22028",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-22034",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-22043",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-22051",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-22067",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-22069",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22073",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-22081",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-22099",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.81)"
+    },
+    {
+      "id": "ahmad-22100",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-22143",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22149",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-22177",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.63)"
+    },
+    {
+      "id": "ahmad-22178",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-22200",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-22207",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.29)"
+    },
+    {
+      "id": "ahmad-22212",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-22214",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22218",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-22224",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-22233",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.26)"
+    },
+    {
+      "id": "ahmad-22242",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-22265",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-22273",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-22318",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-22321",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-22351",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-22358",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-22360",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22362",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-22408",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-22418",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-22426",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-22450",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-22454",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.3)"
+    },
+    {
+      "id": "ahmad-22470",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-22533",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-22543",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-22549",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-22550",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-22558",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-22562",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-22570",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-22575",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-22607",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-22608",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-22620",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-22622",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22630",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-22631",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-22642",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-22645",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.75)"
+    },
+    {
+      "id": "ahmad-22654",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-22665",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-22666",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-22671",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-22672",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-22678",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-22684",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-22693",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-22714",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-22725",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-22733",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-22738",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-22739",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-22763",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-22771",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.23)"
+    },
+    {
+      "id": "ahmad-22779",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-22781",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22784",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.28)"
+    },
+    {
+      "id": "ahmad-22785",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.27)"
+    },
+    {
+      "id": "ahmad-22808",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-22811",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-22819",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-22829",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-22845",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-22860",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.84)"
+    },
+    {
+      "id": "ahmad-22889",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-22894",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-22911",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-22917",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-22918",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-22919",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-22920",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23037",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-23079",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-23084",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-23150",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-23180",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-23240",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.3)"
+    },
+    {
+      "id": "ahmad-23258",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-23259",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-23284",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-23286",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23294",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-23320",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-23335",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-23342",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-23353",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-23378",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-23384",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-23419",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-23426",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-23427",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-23428",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23429",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23430",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23432",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23433",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-23465",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-23473",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-23503",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-23511",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-23537",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-23542",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-23543",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-23566",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-23585",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.18)"
+    },
+    {
+      "id": "ahmad-23590",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-23595",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-23599",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-23607",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-23620",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23627",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-23628",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-23633",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-23657",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-23664",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-23670",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-23673",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-23697",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-23706",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-23711",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-23717",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-23738",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-23764",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.24)"
+    },
+    {
+      "id": "ahmad-23768",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-23774",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-23785",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-23806",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-23820",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-23832",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-23834",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-23836",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.84)"
+    },
+    {
+      "id": "ahmad-23866",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.25)"
+    },
+    {
+      "id": "ahmad-23875",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-23876",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.33)"
+    },
+    {
+      "id": "ahmad-23883",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-23925",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.16)"
+    },
+    {
+      "id": "ahmad-23932",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-23944",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-23948",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-23986",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.24)"
+    },
+    {
+      "id": "ahmad-24005",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-24011",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-24033",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-24050",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-24121",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-24172",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-24196",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-24215",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-24216",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-24244",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-24245",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.78)"
+    },
+    {
+      "id": "ahmad-24308",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-24420",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-24425",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-24439",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-24445",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-24460",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-24476",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.23)"
+    },
+    {
+      "id": "ahmad-24512",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-24577",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-24580",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.8)"
+    },
+    {
+      "id": "ahmad-24727",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-24755",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-24795",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-24844",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-24874",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-24888",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.32)"
+    },
+    {
+      "id": "ahmad-24941",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-24980",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-24988",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-25034",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-25077",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-25082",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-25097",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-25117",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-25130",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-25139",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-25140",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-25181",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-25218",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-25227",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-25248",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-25254",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-25259",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-25290",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-25293",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-25307",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-25331",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-25350",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-25353",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-25368",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-25409",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-25425",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.67)"
+    },
+    {
+      "id": "ahmad-25437",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-25462",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-25480",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-25511",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-25526",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-25556",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-25564",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-25583",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-25585",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-25589",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-25615",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-25626",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-25680",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-25696",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-25784",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-25790",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-25794",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-25809",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-25830",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-25847",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.71)"
+    },
+    {
+      "id": "ahmad-25849",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-25869",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-25874",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-25879",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.34)"
+    },
+    {
+      "id": "ahmad-25897",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-25902",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-25931",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-25952",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-25956",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-25975",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.83)"
+    },
+    {
+      "id": "ahmad-25976",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-25989",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-25992",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-26056",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-26097",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-26098",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26226",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.7)"
+    },
+    {
+      "id": "ahmad-26229",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.72)"
+    },
+    {
+      "id": "ahmad-26230",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26242",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-26267",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-26285",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-26292",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-26302",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26323",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-26347",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.4)"
+    },
+    {
+      "id": "ahmad-26413",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-26427",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-26466",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-26495",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.81)"
+    },
+    {
+      "id": "ahmad-26496",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26497",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26514",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-26535",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-26568",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-26584",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-26588",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-26589",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26605",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-26608",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-26621",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-26628",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-26650",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-26656",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-26663",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-26664",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-26671",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.35)"
+    },
+    {
+      "id": "ahmad-26692",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-26702",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-26704",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.46)"
+    },
+    {
+      "id": "ahmad-26709",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-26721",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-26734",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-26785",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.66)"
+    },
+    {
+      "id": "ahmad-26800",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.5)"
+    },
+    {
+      "id": "ahmad-26821",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-26826",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.69)"
+    },
+    {
+      "id": "ahmad-26837",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-26860",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.41)"
+    },
+    {
+      "id": "ahmad-26862",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-26868",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-26878",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-26883",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.56)"
+    },
+    {
+      "id": "ahmad-26909",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-26950",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.55)"
+    },
+    {
+      "id": "ahmad-26955",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-26960",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-26989",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-27013",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.83)"
+    },
+    {
+      "id": "ahmad-27034",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-27038",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-27040",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-27053",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-27066",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-27089",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-27099",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.68)"
+    },
+    {
+      "id": "ahmad-27101",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.28)"
+    },
+    {
+      "id": "ahmad-27113",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-27122",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-27126",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.77)"
+    },
+    {
+      "id": "ahmad-27127",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-27150",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-27156",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.85)"
+    },
+    {
+      "id": "ahmad-27159",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.39)"
+    },
+    {
+      "id": "ahmad-27192",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-27194",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    },
+    {
+      "id": "ahmad-27202",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.54)"
+    },
+    {
+      "id": "ahmad-27205",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-27211",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.48)"
+    },
+    {
+      "id": "ahmad-27235",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-27252",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.59)"
+    },
+    {
+      "id": "ahmad-27265",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.64)"
+    },
+    {
+      "id": "ahmad-27273",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.51)"
+    },
+    {
+      "id": "ahmad-27288",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.58)"
+    },
+    {
+      "id": "ahmad-27291",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.62)"
+    },
+    {
+      "id": "ahmad-27296",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.57)"
+    },
+    {
+      "id": "ahmad-27322",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.47)"
+    },
+    {
+      "id": "ahmad-27329",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-27336",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-27349",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.29)"
+    },
+    {
+      "id": "ahmad-27375",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.53)"
+    },
+    {
+      "id": "ahmad-27402",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.43)"
+    },
+    {
+      "id": "ahmad-27437",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.65)"
+    },
+    {
+      "id": "ahmad-27438",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-27449",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.49)"
+    },
+    {
+      "id": "ahmad-27459",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.42)"
+    },
+    {
+      "id": "ahmad-27469",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-27507",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.37)"
+    },
+    {
+      "id": "ahmad-27519",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.45)"
+    },
+    {
+      "id": "ahmad-27522",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.38)"
+    },
+    {
+      "id": "ahmad-27524",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.76)"
+    },
+    {
+      "id": "ahmad-27525",
+      "reason": "CHAIN_REF_STUB_WITHHELD"
+    },
+    {
+      "id": "ahmad-27540",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.61)"
+    },
+    {
+      "id": "ahmad-27542",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.6)"
+    },
+    {
+      "id": "ahmad-27547",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.36)"
+    },
+    {
+      "id": "ahmad-27567",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.78)"
+    },
+    {
+      "id": "ahmad-27617",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.52)"
+    },
+    {
+      "id": "ahmad-27628",
+      "reason": "NO_IUB_AR_MATCH (best_sf=0.44)"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "integratedAt": "2026-12-23T16:07:53.000Z",
+  "before": {
+    "total": 27647,
+    "en": 12626,
+    "ur": 25650,
+    "both": 11845,
+    "en_only": 781,
+    "ur_only": 13805,
+    "neither": 1216
+  },
+  "added": {
+    "en_parallel_verified_cross_source": 2345,
+    "en_by_collection": {
+      "ibnmajah": 387,
+      "mishkat": 136,
+      "nasai": 395,
+      "muslim": 653,
+      "bukhari": 368,
+      "abudawud": 388,
+      "tirmidhi": 18
+    },
+    "ur_islamicurdubooks_standalone": 404,
+    "ur_parallel_verified_cross_source": 57,
+    "ur_by_source": {
+      "islamicurdubooks": 404,
+      "muslim": 37,
+      "bukhari": 4,
+      "ibnmajah": 6,
+      "abudawud": 6,
+      "nasai": 2,
+      "mishkat": 2
+    }
+  },
+  "after": {
+    "total": 27647,
+    "en": 14971,
+    "en_pct": 54.15,
+    "ur": 26111,
+    "ur_pct": 94.44,
+    "both": 14449,
+    "both_pct": 52.26,
+    "en_only": 522,
+    "ur_only": 11662,
+    "neither": 1014,
+    "missing_en": 12676,
+    "missing_ur": 1536
+  },
+  "preserved": {
+    "en_kept": 12626,
+    "ur_kept": 25650
+  },
+  "placeholder_ar_count": 11,
+  "placeholder_ar_items": [
+    {
+      "id": "ahmad-4040",
+      "number": 4040,
+      "ar": "حدیث ابھی نہیں ملی"
+    },
+    {
+      "id": "ahmad-7347",
+      "number": 7347,
+      "ar": "انظر ما قبله"
+    },
+    {
+      "id": "ahmad-10604",
+      "number": 10604,
+      "ar": "وانظر ما قبله"
+    },
+    {
+      "id": "ahmad-10613",
+      "number": 10613,
+      "ar": "وانظر ما قبله"
+    },
+    {
+      "id": "ahmad-10657",
+      "number": 10657,
+      "ar": "وانظر ما قبله"
+    },
+    {
+      "id": "ahmad-10746",
+      "number": 10746,
+      "ar": "موجود نہیں"
+    },
+    {
+      "id": "ahmad-10784",
+      "number": 10784,
+      "ar": "وانظر ما قبله"
+    },
+    {
+      "id": "ahmad-10905",
+      "number": 10905,
+      "ar": "وانظر ما قبله"
+    },
+    {
+      "id": "ahmad-10954",
+      "number": 10954,
+      "ar": "وانظر ما قبله"
+    },
+    {
+      "id": "ahmad-18562",
+      "number": 18562,
+      "ar": "حَدَّثَنَا"
+    },
+    {
+      "id": "ahmad-18949",
+      "number": 18949,
+      "ar": "موجود نہیں"
+    }
+  ],
+  "unresolved_ur_reasons": {
+    "STUB_OR_ABBREV_WITHHELD": 54,
+    "CHAIN_REF_STUB_WITHHELD": 700,
+    "AL_NOOR_PLACEHOLDER_OR_CROSSREF_AR": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.49)": 26,
+    "NO_IUB_AR_MATCH (best_sf=0.4)": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.32)": 7,
+    "NO_IUB_AR_MATCH (best_sf=0.79)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.81)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.26)": 6,
+    "NO_IUB_AR_MATCH (best_sf=0.71)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.37)": 12,
+    "STUB_LOW_AR_CONF": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.47)": 33,
+    "NO_IUB_AR_MATCH (best_sf=0.41)": 15,
+    "NO_IUB_AR_MATCH (best_sf=0.56)": 25,
+    "NO_IUB_AR_MATCH (best_sf=0.59)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.67)": 13,
+    "NO_IUB_AR_MATCH (best_sf=0.62)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.3)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.51)": 26,
+    "NO_IUB_AR_MATCH (best_sf=0.52)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.46)": 23,
+    "NO_IUB_AR_MATCH (best_sf=0.6)": 25,
+    "NO_IUB_AR_MATCH (best_sf=0.83)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.57)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.61)": 16,
+    "NO_IUB_AR_MATCH (best_sf=0.77)": 4,
+    "NO_IUB_AR_MATCH (best_sf=0.63)": 14,
+    "NO_IUB_AR_MATCH (best_sf=0.28)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.55)": 20,
+    "NO_IUB_AR_MATCH (best_sf=0.38)": 15,
+    "NO_IUB_AR_MATCH (best_sf=0.5)": 22,
+    "NO_IUB_AR_MATCH (best_sf=0.76)": 7,
+    "NO_IUB_AR_MATCH (best_sf=0.65)": 14,
+    "NO_IUB_AR_MATCH (best_sf=0.53)": 22,
+    "NO_IUB_AR_MATCH (best_sf=0.42)": 10,
+    "NO_IUB_AR_MATCH (best_sf=0.8)": 4,
+    "NO_IUB_AR_MATCH (best_sf=0.45)": 27,
+    "NO_IUB_AR_MATCH (best_sf=0.68)": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.29)": 6,
+    "NO_IUB_AR_MATCH (best_sf=0.66)": 14,
+    "NO_IUB_AR_MATCH (best_sf=0.44)": 21,
+    "NO_IUB_AR_MATCH (best_sf=0.34)": 9,
+    "NO_IUB_AR_MATCH (best_sf=0.7)": 9,
+    "NO_IUB_AR_MATCH (best_sf=0.48)": 27,
+    "NO_IUB_AR_MATCH (best_sf=0.35)": 9,
+    "NO_IUB_AR_MATCH (best_sf=0.54)": 24,
+    "NO_IUB_AR_MATCH (best_sf=0.43)": 16,
+    "NO_IUB_AR_MATCH (best_sf=0.72)": 4,
+    "NO_IUB_AR_MATCH (best_sf=0.39)": 12,
+    "NO_IUB_AR_MATCH (best_sf=0.33)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.36)": 12,
+    "NO_IUB_AR_MATCH (best_sf=0.85)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.75)": 5,
+    "NO_IUB_AR_MATCH (best_sf=0.73)": 3,
+    "NO_IUB_AR_MATCH (best_sf=0.64)": 13,
+    "NO_IUB_AR_MATCH (best_sf=0.58)": 20,
+    "NO_IUB_AR_MATCH (best_sf=0.31)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.69)": 11,
+    "NO_IUB_AR_MATCH (best_sf=0.27)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.82)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.74)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.23)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.84)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.18)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.24)": 2,
+    "NO_IUB_AR_MATCH (best_sf=0.25)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.16)": 1,
+    "NO_IUB_AR_MATCH (best_sf=0.78)": 2
+  },
+  "layer_b_sunnah_en_crosschecked": 580
+}

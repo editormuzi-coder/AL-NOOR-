@@ -59,21 +59,21 @@ export function CelebrationOverlay({
     return () => window.removeEventListener('keydown', onKey);
   }, [event, onDismiss]);
 
-  if (!event || effectiveMode === 'off') return null;
-
   const isUr = lang === 'ur';
-  const copy = CELEBRATION_MESSAGES[event.level];
-  const isMajor = event.level === 'daily_goal';
-  const isCategory = event.level === 'category';
+  const isVisible = Boolean(event) && effectiveMode !== 'off';
+  const copy = event ? CELEBRATION_MESSAGES[event.level] : CELEBRATION_MESSAGES.item;
+  const isMajor = event?.level === 'daily_goal';
+  const isCategory = event?.level === 'category';
   const showParticles = effectiveMode === 'full';
   const hasFullDetails = Boolean(
-    event.arabic || event.translationEn || event.translationUr || event.virtueEn || event.virtueUr
+    event?.arabic || event?.translationEn || event?.translationUr || event?.virtueEn || event?.virtueUr
   );
-  const translationText = isUr ? event.translationUr : event.translationEn;
-  const virtueText = isUr ? event.virtueUr : event.virtueEn;
-  const showAfterSalahAction = event.category === 'salah' && Boolean(onOpenAfterSalah);
+  const translationText = isUr ? event?.translationUr : event?.translationEn;
+  const virtueText = isUr ? event?.virtueUr : event?.virtueEn;
+  const showAfterSalahAction = event?.category === 'salah' && Boolean(onOpenAfterSalah);
 
   const handleCopy = async () => {
+    if (!event) return;
     const parts = [
       event.arabic,
       event.translationEn,
@@ -91,6 +91,7 @@ export function CelebrationOverlay({
 
   return (
     <AnimatePresence>
+      {isVisible && event && (
       <div
         key={event.id}
         className="fixed inset-0 z-[90] flex items-center justify-center p-4"
@@ -315,6 +316,7 @@ export function CelebrationOverlay({
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 }

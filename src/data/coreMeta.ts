@@ -234,7 +234,7 @@ export const THEMES = globalCitiesAndMeta.Ks as Array<{
   id: string;
   name: string;
   nameUr: string;
-  mode: 'light' | 'dark' | 'balanced';
+  mode: 'light' | 'dark' | 'system';
 }>;
 
 export const RECITERS = globalCitiesAndMeta.qs as Array<{

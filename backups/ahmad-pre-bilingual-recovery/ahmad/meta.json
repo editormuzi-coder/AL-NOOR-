@@ -1,0 +1,3534 @@
+{
+  "id": "ahmad",
+  "name": "Musnad Ahmad",
+  "arabic": "مسند أحمد",
+  "urdu": "مسند امام احمد",
+  "author": "Imam Ahmad ibn Hanbal",
+  "totalHadiths": 27647,
+  "uniqueMatnCount": 27016,
+  "repeatedCount": 631,
+  "totalBooks": 227,
+  "arabicCount": 27647,
+  "englishCount": 12626,
+  "urduCount": 25650,
+  "narratorCount": 4,
+  "gradedCount": 26522,
+  "ungradedCount": 1125,
+  "skippedEmptySlots": 0,
+  "restoredSlots": 0,
+  "repairedUfffd": 0,
+  "gradeCounts": {
+    "sahih": 21129,
+    "hasan": 613,
+    "daif": 4634,
+    "other": 1271
+  },
+  "edition": "Hadith.to + Hadith Knowledge Graph (CC BY 4.0)",
+  "sourceUrl": "https://www.hadith.to/musnad-ahmad & https://github.com/emadjumaah/hadith-kg",
+  "translationAttribution": "Hadith.to (Arabic & English) + emadjumaah/hadith-kg CC BY 4.0 (Isnad Gradings) + HadeethEnc.com Official API (317 Urdu entries) + Islamic-Content musnad.db (Arabic-context matched standalone Urdu translations; verify upstream licensing before public redistribution)",
+  "lastVerifiedAt": "2026-12-23T15:24:35.000Z",
+  "referenceTargetCount": 27647,
+  "knownLimitations": "Complete 27,647 Arabic narrations across 227 Musnad chapters with 26,522 isnad gradings and 12,626 English translations. Urdu coverage: 25,650 / 27,647 (92.8%) — 317 preserved from HadeethEnc.com and 25,333 Arabic-context matched standalone translations integrated from Islamic-Content (musnad.db). Remaining 1,997 records intentionally withheld pending manual review (cross-reference stubs, ambiguous chain variants, unmatched narrations, and 4 source Arabic placeholder slots).",
+  "source": "Hadith.to + Hadith Knowledge Graph (CC BY 4.0)",
+  "chunkFiles": [
+    "chunk-0.json",
+    "chunk-1.json",
+    "chunk-2.json",
+    "chunk-3.json",
+    "chunk-4.json",
+    "chunk-5.json",
+    "chunk-6.json",
+    "chunk-7.json",
+    "chunk-8.json",
+    "chunk-9.json",
+    "chunk-10.json",
+    "chunk-11.json",
+    "chunk-12.json",
+    "chunk-13.json",
+    "chunk-14.json",
+    "chunk-15.json",
+    "chunk-16.json",
+    "chunk-17.json",
+    "chunk-18.json",
+    "chunk-19.json",
+    "chunk-20.json",
+    "chunk-21.json",
+    "chunk-22.json",
+    "chunk-23.json",
+    "chunk-24.json",
+    "chunk-25.json",
+    "chunk-26.json",
+    "chunk-27.json",
+    "chunk-28.json",
+    "chunk-29.json",
+    "chunk-30.json",
+    "chunk-31.json",
+    "chunk-32.json",
+    "chunk-33.json",
+    "chunk-34.json",
+    "chunk-35.json",
+    "chunk-36.json",
+    "chunk-37.json",
+    "chunk-38.json",
+    "chunk-39.json",
+    "chunk-40.json",
+    "chunk-41.json",
+    "chunk-42.json",
+    "chunk-43.json",
+    "chunk-44.json",
+    "chunk-45.json",
+    "chunk-46.json"
+  ],
+  "chapters": [
+    {
+      "id": "ahmad-1",
+      "bookNumber": 1,
+      "name": "Abu Bakr as-Siddiq (RA)",
+      "arabic": "Abu Bakr as-Siddiq (RA)",
+      "urdu": "Abu Bakr as-Siddiq (RA)",
+      "hadithCount": 81,
+      "firstHadith": 1,
+      "lastHadith": 81,
+      "urduCount": 78,
+      "englishCount": 81,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "ahmad-2",
+      "bookNumber": 2,
+      "name": "Umar ibn Alakhatab (RA), part 1",
+      "arabic": "Umar ibn Alakhatab (RA), part 1",
+      "urdu": "Umar ibn Alakhatab (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 82,
+      "lastHadith": 381,
+      "urduCount": 287,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "ahmad-3",
+      "bookNumber": 3,
+      "name": "Umar ibn Alakhatab (RA), part 2",
+      "arabic": "Umar ibn Alakhatab (RA), part 2",
+      "urdu": "Umar ibn Alakhatab (RA), part 2",
+      "hadithCount": 9,
+      "firstHadith": 382,
+      "lastHadith": 390,
+      "urduCount": 8,
+      "englishCount": 9,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "ahmad-4",
+      "bookNumber": 4,
+      "name": "Musnad of the Rightly-Guided Caliphs",
+      "arabic": "",
+      "urdu": "Musnad of the Rightly-Guided Caliphs",
+      "hadithCount": 8,
+      "firstHadith": 391,
+      "lastHadith": 398,
+      "urduCount": 8,
+      "englishCount": 8,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "ahmad-5",
+      "bookNumber": 5,
+      "name": "Uthman ibn 'afan (RA)",
+      "arabic": "Uthman ibn 'afan (RA)",
+      "urdu": "Uthman ibn 'afan (RA)",
+      "hadithCount": 163,
+      "firstHadith": 399,
+      "lastHadith": 561,
+      "urduCount": 154,
+      "englishCount": 163,
+      "chunkFiles": [
+        "chunk-0.json"
+      ]
+    },
+    {
+      "id": "ahmad-6",
+      "bookNumber": 6,
+      "name": "Ali ibn Abi Talib (RA), part 1",
+      "arabic": "Ali ibn Abi Talib (RA), part 1",
+      "urdu": "Ali ibn Abi Talib (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 562,
+      "lastHadith": 861,
+      "urduCount": 290,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-0.json",
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "ahmad-7",
+      "bookNumber": 7,
+      "name": "Ali ibn Abi Talib (RA), part 2",
+      "arabic": "Ali ibn Abi Talib (RA), part 2",
+      "urdu": "Ali ibn Abi Talib (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 862,
+      "lastHadith": 1161,
+      "urduCount": 279,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-1.json"
+      ]
+    },
+    {
+      "id": "ahmad-8",
+      "bookNumber": 8,
+      "name": "Ali ibn Abi Talib (RA), part 3",
+      "arabic": "Ali ibn Abi Talib (RA), part 3",
+      "urdu": "Ali ibn Abi Talib (RA), part 3",
+      "hadithCount": 219,
+      "firstHadith": 1162,
+      "lastHadith": 1380,
+      "urduCount": 203,
+      "englishCount": 219,
+      "chunkFiles": [
+        "chunk-1.json",
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-9",
+      "bookNumber": 9,
+      "name": "Abu Muhammad Talha ibn Ubayd (RA) and others",
+      "arabic": "Abu Muhammad Talha ibn Ubayd (RA) and others",
+      "urdu": "Abu Muhammad Talha ibn Ubayd (RA) and others",
+      "hadithCount": 58,
+      "firstHadith": 1381,
+      "lastHadith": 1438,
+      "urduCount": 52,
+      "englishCount": 58,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-10",
+      "bookNumber": 10,
+      "name": "Abu Asahaq Sa'd ibn Abi Wqas (RA)",
+      "arabic": "Abu Asahaq Sa'd ibn Abi Wqas (RA)",
+      "urdu": "Abu Asahaq Sa'd ibn Abi Wqas (RA)",
+      "hadithCount": 186,
+      "firstHadith": 1439,
+      "lastHadith": 1624,
+      "urduCount": 178,
+      "englishCount": 186,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-11",
+      "bookNumber": 11,
+      "name": "Sa'eed ibn Zayd ibn Amr ibn Nafyl (RA)",
+      "arabic": "Sa'eed ibn Zayd ibn Amr ibn Nafyl (RA)",
+      "urdu": "Sa'eed ibn Zayd ibn Amr ibn Nafyl (RA)",
+      "hadithCount": 30,
+      "firstHadith": 1625,
+      "lastHadith": 1654,
+      "urduCount": 28,
+      "englishCount": 30,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-12",
+      "bookNumber": 12,
+      "name": "Abdur Rahman ibn 'wf al-Zuhri (RA) and others",
+      "arabic": "Abdur Rahman ibn 'wf al-Zuhri (RA) and others",
+      "urdu": "Abdur Rahman ibn 'wf al-Zuhri (RA) and others",
+      "hadithCount": 47,
+      "firstHadith": 1655,
+      "lastHadith": 1701,
+      "urduCount": 43,
+      "englishCount": 47,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-13",
+      "bookNumber": 13,
+      "name": "Abd al-Rahman ibn Abu Bakar (RA) and others",
+      "arabic": "Abd al-Rahman ibn Abu Bakar (RA) and others",
+      "urdu": "Abd al-Rahman ibn Abu Bakar (RA) and others",
+      "hadithCount": 16,
+      "firstHadith": 1702,
+      "lastHadith": 1717,
+      "urduCount": 16,
+      "englishCount": 16,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-14",
+      "bookNumber": 14,
+      "name": "Hasan ibn Ali ibn Abi Talib (RA) and others",
+      "arabic": "Hasan ibn Ali ibn Abi Talib (RA) and others",
+      "urdu": "Hasan ibn Ali ibn Abi Talib (RA) and others",
+      "hadithCount": 45,
+      "firstHadith": 1718,
+      "lastHadith": 1762,
+      "urduCount": 41,
+      "englishCount": 45,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-15",
+      "bookNumber": 15,
+      "name": "Abbas ibn Abd al-Muttalib (RA)",
+      "arabic": "Abbas ibn Abd al-Muttalib (RA)",
+      "urdu": "Abbas ibn Abd al-Muttalib (RA)",
+      "hadithCount": 28,
+      "firstHadith": 1763,
+      "lastHadith": 1790,
+      "urduCount": 24,
+      "englishCount": 28,
+      "chunkFiles": [
+        "chunk-2.json"
+      ]
+    },
+    {
+      "id": "ahmad-16",
+      "bookNumber": 16,
+      "name": "Fadal ibn Abbas (RA) and others",
+      "arabic": "Fadal ibn Abbas (RA) and others",
+      "urdu": "Fadal ibn Abbas (RA) and others",
+      "hadithCount": 47,
+      "firstHadith": 1791,
+      "lastHadith": 1837,
+      "urduCount": 46,
+      "englishCount": 47,
+      "chunkFiles": [
+        "chunk-2.json",
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ahmad-17",
+      "bookNumber": 17,
+      "name": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 1",
+      "arabic": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 1",
+      "urdu": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 1838,
+      "lastHadith": 2137,
+      "urduCount": 288,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-3.json"
+      ]
+    },
+    {
+      "id": "ahmad-18",
+      "bookNumber": 18,
+      "name": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 2",
+      "arabic": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 2",
+      "urdu": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 2138,
+      "lastHadith": 2437,
+      "urduCount": 277,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-3.json",
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ahmad-19",
+      "bookNumber": 19,
+      "name": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 3",
+      "arabic": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 3",
+      "urdu": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 2438,
+      "lastHadith": 2737,
+      "urduCount": 288,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-4.json"
+      ]
+    },
+    {
+      "id": "ahmad-20",
+      "bookNumber": 20,
+      "name": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 4",
+      "arabic": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 4",
+      "urdu": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 4",
+      "hadithCount": 300,
+      "firstHadith": 2738,
+      "lastHadith": 3037,
+      "urduCount": 272,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-4.json",
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ahmad-21",
+      "bookNumber": 21,
+      "name": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 5",
+      "arabic": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 5",
+      "urdu": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 5",
+      "hadithCount": 300,
+      "firstHadith": 3038,
+      "lastHadith": 3337,
+      "urduCount": 281,
+      "englishCount": 299,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ahmad-22",
+      "bookNumber": 22,
+      "name": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 6",
+      "arabic": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 6",
+      "urdu": "Abd ibn Abbas ibn Abd al-Muttalib (RA), part 6",
+      "hadithCount": 210,
+      "firstHadith": 3338,
+      "lastHadith": 3547,
+      "urduCount": 198,
+      "englishCount": 209,
+      "chunkFiles": [
+        "chunk-5.json"
+      ]
+    },
+    {
+      "id": "ahmad-23",
+      "bookNumber": 23,
+      "name": "Abd ibn Mas'ud (RA), part 1",
+      "arabic": "Abd ibn Mas'ud (RA), part 1",
+      "urdu": "Abd ibn Mas'ud (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 3548,
+      "lastHadith": 3847,
+      "urduCount": 283,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-5.json",
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ahmad-24",
+      "bookNumber": 24,
+      "name": "Abd ibn Mas'ud (RA), part 2",
+      "arabic": "Abd ibn Mas'ud (RA), part 2",
+      "urdu": "Abd ibn Mas'ud (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 3848,
+      "lastHadith": 4147,
+      "urduCount": 270,
+      "englishCount": 299,
+      "chunkFiles": [
+        "chunk-6.json"
+      ]
+    },
+    {
+      "id": "ahmad-25",
+      "bookNumber": 25,
+      "name": "Abd ibn Mas'ud (RA), part 3",
+      "arabic": "Abd ibn Mas'ud (RA), part 3",
+      "urdu": "Abd ibn Mas'ud (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 4148,
+      "lastHadith": 4447,
+      "urduCount": 272,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-6.json",
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "ahmad-26",
+      "bookNumber": 26,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 1",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 1",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 4448,
+      "lastHadith": 4747,
+      "urduCount": 297,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-7.json"
+      ]
+    },
+    {
+      "id": "ahmad-27",
+      "bookNumber": 27,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 2",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 2",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 4748,
+      "lastHadith": 5047,
+      "urduCount": 286,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-7.json",
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "ahmad-28",
+      "bookNumber": 28,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 3",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 3",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 5048,
+      "lastHadith": 5347,
+      "urduCount": 291,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-8.json"
+      ]
+    },
+    {
+      "id": "ahmad-29",
+      "bookNumber": 29,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 4",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 4",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 4",
+      "hadithCount": 300,
+      "firstHadith": 5348,
+      "lastHadith": 5647,
+      "urduCount": 291,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-8.json",
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "ahmad-30",
+      "bookNumber": 30,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 5",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 5",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 5",
+      "hadithCount": 300,
+      "firstHadith": 5648,
+      "lastHadith": 5947,
+      "urduCount": 288,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-9.json"
+      ]
+    },
+    {
+      "id": "ahmad-31",
+      "bookNumber": 31,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 6",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 6",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 6",
+      "hadithCount": 300,
+      "firstHadith": 5948,
+      "lastHadith": 6247,
+      "urduCount": 287,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-9.json",
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "ahmad-32",
+      "bookNumber": 32,
+      "name": "Abd ibn Umar ibn Alakhatab (RA), part 7",
+      "arabic": "Abd ibn Umar ibn Alakhatab (RA), part 7",
+      "urdu": "Abd ibn Umar ibn Alakhatab (RA), part 7",
+      "hadithCount": 229,
+      "firstHadith": 6248,
+      "lastHadith": 6476,
+      "urduCount": 220,
+      "englishCount": 229,
+      "chunkFiles": [
+        "chunk-10.json"
+      ]
+    },
+    {
+      "id": "ahmad-33",
+      "bookNumber": 33,
+      "name": "Abd ibn Umar ibn al-As (RA), part 1",
+      "arabic": "Abd ibn Umar ibn al-As (RA), part 1",
+      "urdu": "Abd ibn Umar ibn al-As (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 6477,
+      "lastHadith": 6776,
+      "urduCount": 290,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-10.json",
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "ahmad-34",
+      "bookNumber": 34,
+      "name": "Abd ibn Umar ibn al-As (RA), part 2",
+      "arabic": "Abd ibn Umar ibn al-As (RA), part 2",
+      "urdu": "Abd ibn Umar ibn al-As (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 6777,
+      "lastHadith": 7076,
+      "urduCount": 279,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "ahmad-35",
+      "bookNumber": 35,
+      "name": "Abd ibn Umar ibn al-As (RA), part 3 and others",
+      "arabic": "Abd ibn Umar ibn al-As (RA), part 3 and others",
+      "urdu": "Abd ibn Umar ibn al-As (RA), part 3 and others",
+      "hadithCount": 42,
+      "firstHadith": 7077,
+      "lastHadith": 7118,
+      "urduCount": 41,
+      "englishCount": 42,
+      "chunkFiles": [
+        "chunk-11.json"
+      ]
+    },
+    {
+      "id": "ahmad-36",
+      "bookNumber": 36,
+      "name": "Abu Haryrah (RA), part 1",
+      "arabic": "Abu Haryrah (RA), part 1",
+      "urdu": "Abu Haryrah (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 7119,
+      "lastHadith": 7418,
+      "urduCount": 282,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-11.json",
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "ahmad-37",
+      "bookNumber": 37,
+      "name": "Abu Haryrah (RA), part 2",
+      "arabic": "Abu Haryrah (RA), part 2",
+      "urdu": "Abu Haryrah (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 7419,
+      "lastHadith": 7718,
+      "urduCount": 270,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-12.json"
+      ]
+    },
+    {
+      "id": "ahmad-38",
+      "bookNumber": 38,
+      "name": "Abu Haryrah (RA), part 3",
+      "arabic": "Abu Haryrah (RA), part 3",
+      "urdu": "Abu Haryrah (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 7719,
+      "lastHadith": 8018,
+      "urduCount": 276,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-12.json",
+        "chunk-13.json"
+      ]
+    },
+    {
+      "id": "ahmad-39",
+      "bookNumber": 39,
+      "name": "Abu Haryrah (RA), part 4",
+      "arabic": "Abu Haryrah (RA), part 4",
+      "urdu": "Abu Haryrah (RA), part 4",
+      "hadithCount": 300,
+      "firstHadith": 8019,
+      "lastHadith": 8318,
+      "urduCount": 285,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-13.json"
+      ]
+    },
+    {
+      "id": "ahmad-40",
+      "bookNumber": 40,
+      "name": "Abu Haryrah (RA), part 5",
+      "arabic": "Abu Haryrah (RA), part 5",
+      "urdu": "Abu Haryrah (RA), part 5",
+      "hadithCount": 300,
+      "firstHadith": 8319,
+      "lastHadith": 8618,
+      "urduCount": 283,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-13.json",
+        "chunk-14.json"
+      ]
+    },
+    {
+      "id": "ahmad-41",
+      "bookNumber": 41,
+      "name": "Abu Haryrah (RA), part 6",
+      "arabic": "Abu Haryrah (RA), part 6",
+      "urdu": "Abu Haryrah (RA), part 6",
+      "hadithCount": 300,
+      "firstHadith": 8619,
+      "lastHadith": 8918,
+      "urduCount": 294,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-14.json"
+      ]
+    },
+    {
+      "id": "ahmad-42",
+      "bookNumber": 42,
+      "name": "Abu Haryrah (RA), part 7",
+      "arabic": "Abu Haryrah (RA), part 7",
+      "urdu": "Abu Haryrah (RA), part 7",
+      "hadithCount": 300,
+      "firstHadith": 8919,
+      "lastHadith": 9218,
+      "urduCount": 270,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-14.json",
+        "chunk-15.json"
+      ]
+    },
+    {
+      "id": "ahmad-43",
+      "bookNumber": 43,
+      "name": "Abu Haryrah (RA), part 8",
+      "arabic": "Abu Haryrah (RA), part 8",
+      "urdu": "Abu Haryrah (RA), part 8",
+      "hadithCount": 300,
+      "firstHadith": 9219,
+      "lastHadith": 9518,
+      "urduCount": 285,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-15.json"
+      ]
+    },
+    {
+      "id": "ahmad-44",
+      "bookNumber": 44,
+      "name": "Abu Haryrah (RA), part 9",
+      "arabic": "Abu Haryrah (RA), part 9",
+      "urdu": "Abu Haryrah (RA), part 9",
+      "hadithCount": 300,
+      "firstHadith": 9519,
+      "lastHadith": 9818,
+      "urduCount": 277,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-15.json",
+        "chunk-16.json"
+      ]
+    },
+    {
+      "id": "ahmad-45",
+      "bookNumber": 45,
+      "name": "Abu Haryrah (RA), part 10",
+      "arabic": "Abu Haryrah (RA), part 10",
+      "urdu": "Abu Haryrah (RA), part 10",
+      "hadithCount": 300,
+      "firstHadith": 9819,
+      "lastHadith": 10118,
+      "urduCount": 258,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-16.json"
+      ]
+    },
+    {
+      "id": "ahmad-46",
+      "bookNumber": 46,
+      "name": "Abu Haryrah (RA), part 11",
+      "arabic": "Abu Haryrah (RA), part 11",
+      "urdu": "Abu Haryrah (RA), part 11",
+      "hadithCount": 300,
+      "firstHadith": 10119,
+      "lastHadith": 10418,
+      "urduCount": 260,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-16.json",
+        "chunk-17.json"
+      ]
+    },
+    {
+      "id": "ahmad-47",
+      "bookNumber": 47,
+      "name": "Abu Haryrah (RA), part 12",
+      "arabic": "Abu Haryrah (RA), part 12",
+      "urdu": "Abu Haryrah (RA), part 12",
+      "hadithCount": 300,
+      "firstHadith": 10419,
+      "lastHadith": 10718,
+      "urduCount": 269,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-17.json"
+      ]
+    },
+    {
+      "id": "ahmad-48",
+      "bookNumber": 48,
+      "name": "Abu Haryrah (RA), part 13",
+      "arabic": "Abu Haryrah (RA), part 13",
+      "urdu": "Abu Haryrah (RA), part 13",
+      "hadithCount": 266,
+      "firstHadith": 10719,
+      "lastHadith": 10984,
+      "urduCount": 250,
+      "englishCount": 265,
+      "chunkFiles": [
+        "chunk-17.json",
+        "chunk-18.json"
+      ]
+    },
+    {
+      "id": "ahmad-49",
+      "bookNumber": 49,
+      "name": "Abu Sa'eed Khadary (RA), part 1",
+      "arabic": "Abu Sa'eed Khadary (RA), part 1",
+      "urdu": "Abu Sa'eed Khadary (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 10985,
+      "lastHadith": 11284,
+      "urduCount": 281,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-18.json"
+      ]
+    },
+    {
+      "id": "ahmad-50",
+      "bookNumber": 50,
+      "name": "Abu Sa'eed Khadary (RA), part 2",
+      "arabic": "Abu Sa'eed Khadary (RA), part 2",
+      "urdu": "Abu Sa'eed Khadary (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 11285,
+      "lastHadith": 11584,
+      "urduCount": 280,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-18.json",
+        "chunk-19.json"
+      ]
+    },
+    {
+      "id": "ahmad-51",
+      "bookNumber": 51,
+      "name": "Abu Sa'eed Khadary (RA), part 3",
+      "arabic": "Abu Sa'eed Khadary (RA), part 3",
+      "urdu": "Abu Sa'eed Khadary (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 11585,
+      "lastHadith": 11884,
+      "urduCount": 281,
+      "englishCount": 193,
+      "chunkFiles": [
+        "chunk-19.json"
+      ]
+    },
+    {
+      "id": "ahmad-52",
+      "bookNumber": 52,
+      "name": "Abu Sa'eed Khadary (RA), part 4",
+      "arabic": "Abu Sa'eed Khadary (RA), part 4",
+      "urdu": "Abu Sa'eed Khadary (RA), part 4",
+      "hadithCount": 56,
+      "firstHadith": 11885,
+      "lastHadith": 11940,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-19.json"
+      ]
+    },
+    {
+      "id": "ahmad-53",
+      "bookNumber": 53,
+      "name": "Anas ibn Malik (RA), part 1",
+      "arabic": "Anas ibn Malik (RA), part 1",
+      "urdu": "Anas ibn Malik (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 11941,
+      "lastHadith": 12240,
+      "urduCount": 287,
+      "englishCount": 291,
+      "chunkFiles": [
+        "chunk-19.json",
+        "chunk-20.json"
+      ]
+    },
+    {
+      "id": "ahmad-54",
+      "bookNumber": 54,
+      "name": "Anas ibn Malik (RA), part 2",
+      "arabic": "Anas ibn Malik (RA), part 2",
+      "urdu": "Anas ibn Malik (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 12241,
+      "lastHadith": 12540,
+      "urduCount": 285,
+      "englishCount": 300,
+      "chunkFiles": [
+        "chunk-20.json"
+      ]
+    },
+    {
+      "id": "ahmad-55",
+      "bookNumber": 55,
+      "name": "Anas ibn Malik (RA), part 3",
+      "arabic": "Anas ibn Malik (RA), part 3",
+      "urdu": "Anas ibn Malik (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 12541,
+      "lastHadith": 12840,
+      "urduCount": 284,
+      "englishCount": 218,
+      "chunkFiles": [
+        "chunk-20.json",
+        "chunk-21.json"
+      ]
+    },
+    {
+      "id": "ahmad-56",
+      "bookNumber": 56,
+      "name": "Anas ibn Malik (RA), part 4",
+      "arabic": "Anas ibn Malik (RA), part 4",
+      "urdu": "Anas ibn Malik (RA), part 4",
+      "hadithCount": 300,
+      "firstHadith": 12841,
+      "lastHadith": 13140,
+      "urduCount": 286,
+      "englishCount": 44,
+      "chunkFiles": [
+        "chunk-21.json"
+      ]
+    },
+    {
+      "id": "ahmad-57",
+      "bookNumber": 57,
+      "name": "Anas ibn Malik (RA), part 5",
+      "arabic": "Anas ibn Malik (RA), part 5",
+      "urdu": "Anas ibn Malik (RA), part 5",
+      "hadithCount": 300,
+      "firstHadith": 13141,
+      "lastHadith": 13440,
+      "urduCount": 290,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-21.json",
+        "chunk-22.json"
+      ]
+    },
+    {
+      "id": "ahmad-58",
+      "bookNumber": 58,
+      "name": "Anas ibn Malik (RA), part 6",
+      "arabic": "Anas ibn Malik (RA), part 6",
+      "urdu": "Anas ibn Malik (RA), part 6",
+      "hadithCount": 300,
+      "firstHadith": 13441,
+      "lastHadith": 13740,
+      "urduCount": 281,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-22.json"
+      ]
+    },
+    {
+      "id": "ahmad-59",
+      "bookNumber": 59,
+      "name": "Anas ibn Malik (RA), part 7",
+      "arabic": "Anas ibn Malik (RA), part 7",
+      "urdu": "Anas ibn Malik (RA), part 7",
+      "hadithCount": 300,
+      "firstHadith": 13741,
+      "lastHadith": 14040,
+      "urduCount": 273,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-22.json",
+        "chunk-23.json"
+      ]
+    },
+    {
+      "id": "ahmad-60",
+      "bookNumber": 60,
+      "name": "Anas ibn Malik (RA), part 8",
+      "arabic": "Anas ibn Malik (RA), part 8",
+      "urdu": "Anas ibn Malik (RA), part 8",
+      "hadithCount": 71,
+      "firstHadith": 14041,
+      "lastHadith": 14111,
+      "urduCount": 65,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-23.json"
+      ]
+    },
+    {
+      "id": "ahmad-61",
+      "bookNumber": 61,
+      "name": "Jabir ibn Abd (RA), part 1",
+      "arabic": "Jabir ibn Abd (RA), part 1",
+      "urdu": "Jabir ibn Abd (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 14112,
+      "lastHadith": 14411,
+      "urduCount": 286,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-23.json",
+        "chunk-24.json"
+      ]
+    },
+    {
+      "id": "ahmad-62",
+      "bookNumber": 62,
+      "name": "Jabir ibn Abd (RA), part 2",
+      "arabic": "Jabir ibn Abd (RA), part 2",
+      "urdu": "Jabir ibn Abd (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 14412,
+      "lastHadith": 14711,
+      "urduCount": 285,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-24.json"
+      ]
+    },
+    {
+      "id": "ahmad-63",
+      "bookNumber": 63,
+      "name": "Jabir ibn Abd (RA), part 3",
+      "arabic": "Jabir ibn Abd (RA), part 3",
+      "urdu": "Jabir ibn Abd (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 14712,
+      "lastHadith": 15011,
+      "urduCount": 289,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-24.json",
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-64",
+      "bookNumber": 64,
+      "name": "Jabir ibn Abd (RA), part 4",
+      "arabic": "Jabir ibn Abd (RA), part 4",
+      "urdu": "Jabir ibn Abd (RA), part 4",
+      "hadithCount": 288,
+      "firstHadith": 15012,
+      "lastHadith": 15299,
+      "urduCount": 271,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-65",
+      "bookNumber": 65,
+      "name": "Safwan ibn Umayya Ala'ajamy and others",
+      "arabic": "Safwan ibn Umayya Ala'ajamy and others",
+      "urdu": "Safwan ibn Umayya Ala'ajamy and others",
+      "hadithCount": 52,
+      "firstHadith": 15300,
+      "lastHadith": 15351,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-66",
+      "bookNumber": 66,
+      "name": "Abd al-Rahman ibn Abazah al-Khuza'i (RA) and others",
+      "arabic": "Abd al-Rahman ibn Abazah al-Khuza'i (RA) and others",
+      "urdu": "Abd al-Rahman ibn Abazah al-Khuza'i (RA) and others",
+      "hadithCount": 58,
+      "firstHadith": 15352,
+      "lastHadith": 15409,
+      "urduCount": 54,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-67",
+      "bookNumber": 67,
+      "name": "Qudama ibn Abdullah ibn 'amar (RA) and others",
+      "arabic": "Qudama ibn Abdullah ibn 'amar (RA) and others",
+      "urdu": "Qudama ibn Abdullah ibn 'amar (RA) and others",
+      "hadithCount": 56,
+      "firstHadith": 15410,
+      "lastHadith": 15465,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-68",
+      "bookNumber": 68,
+      "name": "Jama' ibn Jaryh (RA) and others",
+      "arabic": "Jama' ibn Jaryh (RA) and others",
+      "urdu": "Jama' ibn Jaryh (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 15466,
+      "lastHadith": 15525,
+      "urduCount": 56,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-69",
+      "bookNumber": 69,
+      "name": "Abu Fatima and others",
+      "arabic": "Abu Fatima and others",
+      "urdu": "Abu Fatima and others",
+      "hadithCount": 59,
+      "firstHadith": 15526,
+      "lastHadith": 15584,
+      "urduCount": 52,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json"
+      ]
+    },
+    {
+      "id": "ahmad-70",
+      "bookNumber": 70,
+      "name": "Aswad ibn Sary' and others",
+      "arabic": "Aswad ibn Sary' and others",
+      "urdu": "Aswad ibn Sary' and others",
+      "hadithCount": 24,
+      "firstHadith": 15585,
+      "lastHadith": 15608,
+      "urduCount": 23,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-25.json",
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-71",
+      "bookNumber": 71,
+      "name": "Mu'adh ibn Anas Juhani and others",
+      "arabic": "Mu'adh ibn Anas Juhani and others",
+      "urdu": "Mu'adh ibn Anas Juhani and others",
+      "hadithCount": 57,
+      "firstHadith": 15609,
+      "lastHadith": 15665,
+      "urduCount": 54,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-72",
+      "bookNumber": 72,
+      "name": "Abdur Rahman ibn Shybal and others",
+      "arabic": "Abdur Rahman ibn Shybal and others",
+      "urdu": "Abdur Rahman ibn Shybal and others",
+      "hadithCount": 49,
+      "firstHadith": 15666,
+      "lastHadith": 15714,
+      "urduCount": 41,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-73",
+      "bookNumber": 73,
+      "name": "Sa'ib ibn Yazid and others",
+      "arabic": "Sa'ib ibn Yazid and others",
+      "urdu": "Sa'ib ibn Yazid and others",
+      "hadithCount": 49,
+      "firstHadith": 15715,
+      "lastHadith": 15763,
+      "urduCount": 46,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-74",
+      "bookNumber": 74,
+      "name": "Ka'b ibn Malik al-Ansari and others",
+      "arabic": "Ka'b ibn Malik al-Ansari and others",
+      "urdu": "Ka'b ibn Malik al-Ansari and others",
+      "hadithCount": 39,
+      "firstHadith": 15764,
+      "lastHadith": 15802,
+      "urduCount": 36,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-75",
+      "bookNumber": 75,
+      "name": "Rafi ibn Khadyj and others",
+      "arabic": "Rafi ibn Khadyj and others",
+      "urdu": "Rafi ibn Khadyj and others",
+      "hadithCount": 57,
+      "firstHadith": 15803,
+      "lastHadith": 15859,
+      "urduCount": 54,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-76",
+      "bookNumber": 76,
+      "name": "Ma'an ibn Yazid Sulami and others",
+      "arabic": "Ma'an ibn Yazid Sulami and others",
+      "urdu": "Ma'an ibn Yazid Sulami and others",
+      "hadithCount": 60,
+      "firstHadith": 15860,
+      "lastHadith": 15919,
+      "urduCount": 56,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-77",
+      "bookNumber": 77,
+      "name": "Amir Muzani and others",
+      "arabic": "Amir Muzani and others",
+      "urdu": "Amir Muzani and others",
+      "hadithCount": 53,
+      "firstHadith": 15920,
+      "lastHadith": 15972,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-78",
+      "bookNumber": 78,
+      "name": "Sahl ibn Hanyf and others",
+      "arabic": "Sahl ibn Hanyf and others",
+      "urdu": "Sahl ibn Hanyf and others",
+      "hadithCount": 60,
+      "firstHadith": 15973,
+      "lastHadith": 16032,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-79",
+      "bookNumber": 79,
+      "name": "Shaddad ibn Had and others",
+      "arabic": "Shaddad ibn Had and others",
+      "urdu": "Shaddad ibn Had and others",
+      "hadithCount": 57,
+      "firstHadith": 16033,
+      "lastHadith": 16089,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-80",
+      "bookNumber": 80,
+      "name": "Sahl ibn Abi Hatamah (RA) and others",
+      "arabic": "Sahl ibn Abi Hatamah (RA) and others",
+      "urdu": "Sahl ibn Abi Hatamah (RA) and others",
+      "hadithCount": 58,
+      "firstHadith": 16090,
+      "lastHadith": 16147,
+      "urduCount": 54,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json"
+      ]
+    },
+    {
+      "id": "ahmad-81",
+      "bookNumber": 81,
+      "name": "Uqba ibn Harith (RA) and others",
+      "arabic": "Uqba ibn Harith (RA) and others",
+      "urdu": "Uqba ibn Harith (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 16148,
+      "lastHadith": 16207,
+      "urduCount": 55,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-26.json",
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-82",
+      "bookNumber": 82,
+      "name": "Abbas ibn Maradas Sulami and others",
+      "arabic": "Abbas ibn Maradas Sulami and others",
+      "urdu": "Abbas ibn Maradas Sulami and others",
+      "hadithCount": 60,
+      "firstHadith": 16208,
+      "lastHadith": 16267,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-83",
+      "bookNumber": 83,
+      "name": "Uthman ibn Abi 'as Thaqafi and others",
+      "arabic": "Uthman ibn Abi 'as Thaqafi and others",
+      "urdu": "Uthman ibn Abi 'as Thaqafi and others",
+      "hadithCount": 36,
+      "firstHadith": 16268,
+      "lastHadith": 16303,
+      "urduCount": 32,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-84",
+      "bookNumber": 84,
+      "name": "Abdullah Mataraf and others",
+      "arabic": "Abdullah Mataraf and others",
+      "urdu": "Abdullah Mataraf and others",
+      "hadithCount": 41,
+      "firstHadith": 16304,
+      "lastHadith": 16344,
+      "urduCount": 40,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-85",
+      "bookNumber": 85,
+      "name": "Abu Zayd Talha ibn Sahl and others",
+      "arabic": "Abu Zayd Talha ibn Sahl and others",
+      "urdu": "Abu Zayd Talha ibn Sahl and others",
+      "hadithCount": 59,
+      "firstHadith": 16345,
+      "lastHadith": 16403,
+      "urduCount": 53,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-86",
+      "bookNumber": 86,
+      "name": "Yusuf ibn Abdullah ibn Salam (RA) and others",
+      "arabic": "Yusuf ibn Abdullah ibn Salam (RA) and others",
+      "urdu": "Yusuf ibn Abdullah ibn Salam (RA) and others",
+      "hadithCount": 26,
+      "firstHadith": 16404,
+      "lastHadith": 16429,
+      "urduCount": 23,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-87",
+      "bookNumber": 87,
+      "name": "Abdullah ibn Zayd ibn Asim Mazany and others",
+      "arabic": "Abdullah ibn Zayd ibn Asim Mazany and others",
+      "urdu": "Abdullah ibn Zayd ibn Asim Mazany and others",
+      "hadithCount": 55,
+      "firstHadith": 16430,
+      "lastHadith": 16484,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-88",
+      "bookNumber": 88,
+      "name": "Abu Burda ibn Nyar and others",
+      "arabic": "Abu Burda ibn Nyar and others",
+      "urdu": "Abu Burda ibn Nyar and others",
+      "hadithCount": 15,
+      "firstHadith": 16485,
+      "lastHadith": 16499,
+      "urduCount": 15,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-89",
+      "bookNumber": 89,
+      "name": "ibn Akw' and others",
+      "arabic": "ibn Akw' and others",
+      "urdu": "ibn Akw' and others",
+      "hadithCount": 57,
+      "firstHadith": 16500,
+      "lastHadith": 16556,
+      "urduCount": 56,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-90",
+      "bookNumber": 90,
+      "name": "Sa'ib ibn Khalad and others",
+      "arabic": "Sa'ib ibn Khalad and others",
+      "urdu": "Sa'ib ibn Khalad and others",
+      "hadithCount": 36,
+      "firstHadith": 16557,
+      "lastHadith": 16592,
+      "urduCount": 36,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-91",
+      "bookNumber": 91,
+      "name": "Musnad of the Medinans",
+      "arabic": "",
+      "urdu": "Musnad of the Medinans",
+      "hadithCount": 1,
+      "firstHadith": 16593,
+      "lastHadith": 16593,
+      "urduCount": 1,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-92",
+      "bookNumber": 92,
+      "name": "Banw Halal and others",
+      "arabic": "Banw Halal and others",
+      "urdu": "Banw Halal and others",
+      "hadithCount": 59,
+      "firstHadith": 16594,
+      "lastHadith": 16652,
+      "urduCount": 56,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-93",
+      "bookNumber": 93,
+      "name": "Asad ibn Kurz and others",
+      "arabic": "Asad ibn Kurz and others",
+      "urdu": "Asad ibn Kurz and others",
+      "hadithCount": 58,
+      "firstHadith": 16653,
+      "lastHadith": 16710,
+      "urduCount": 52,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-94",
+      "bookNumber": 94,
+      "name": "Abu Hasan Mazany and others",
+      "arabic": "Abu Hasan Mazany and others",
+      "urdu": "Abu Hasan Mazany and others",
+      "hadithCount": 20,
+      "firstHadith": 16711,
+      "lastHadith": 16730,
+      "urduCount": 19,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-95",
+      "bookNumber": 95,
+      "name": "Jabyr ibn Mata'am Rad",
+      "arabic": "Jabyr ibn Mata'am Rad",
+      "urdu": "Jabyr ibn Mata'am Rad",
+      "hadithCount": 56,
+      "firstHadith": 16731,
+      "lastHadith": 16786,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json"
+      ]
+    },
+    {
+      "id": "ahmad-96",
+      "bookNumber": 96,
+      "name": "Abdullah ibn Mughaffal Muzani Rad and others",
+      "arabic": "Abdullah ibn Mughaffal Muzani Rad and others",
+      "urdu": "Abdullah ibn Mughaffal Muzani Rad and others",
+      "hadithCount": 25,
+      "firstHadith": 16787,
+      "lastHadith": 16811,
+      "urduCount": 23,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-27.json",
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-97",
+      "bookNumber": 97,
+      "name": "Khalid ibn Alwlyd (RA) and others",
+      "arabic": "Khalid ibn Alwlyd (RA) and others",
+      "urdu": "Khalid ibn Alwlyd (RA) and others",
+      "hadithCount": 16,
+      "firstHadith": 16812,
+      "lastHadith": 16827,
+      "urduCount": 14,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-98",
+      "bookNumber": 98,
+      "name": "Muawiya ibn Abi Sufyan",
+      "arabic": "Muawiya ibn Abi Sufyan",
+      "urdu": "Muawiya ibn Abi Sufyan",
+      "hadithCount": 112,
+      "firstHadith": 16828,
+      "lastHadith": 16939,
+      "urduCount": 106,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-99",
+      "bookNumber": 99,
+      "name": "Tamym Aladary (RA) and others",
+      "arabic": "Tamym Aladary (RA) and others",
+      "urdu": "Tamym Aladary (RA) and others",
+      "hadithCount": 50,
+      "firstHadith": 16940,
+      "lastHadith": 16989,
+      "urduCount": 44,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-100",
+      "bookNumber": 100,
+      "name": "Rwyfa' ibn Thab al-Ansari (RA) and others",
+      "arabic": "Rwyfa' ibn Thab al-Ansari (RA) and others",
+      "urdu": "Rwyfa' ibn Thab al-Ansari (RA) and others",
+      "hadithCount": 41,
+      "firstHadith": 16990,
+      "lastHadith": 17030,
+      "urduCount": 39,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-101",
+      "bookNumber": 101,
+      "name": "Zayd ibn Khaladajahany (RA)",
+      "arabic": "Zayd ibn Khaladajahany (RA)",
+      "urdu": "Zayd ibn Khaladajahany (RA)",
+      "hadithCount": 34,
+      "firstHadith": 17031,
+      "lastHadith": 17064,
+      "urduCount": 32,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-102",
+      "bookNumber": 102,
+      "name": "Abu Masa'wdabadary al-Ansari (RA)",
+      "arabic": "Abu Masa'wdabadary al-Ansari (RA)",
+      "urdu": "Abu Masa'wdabadary al-Ansari (RA)",
+      "hadithCount": 48,
+      "firstHadith": 17065,
+      "lastHadith": 17112,
+      "urduCount": 41,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-103",
+      "bookNumber": 103,
+      "name": "Shaddad ibn Aws (RA) and others",
+      "arabic": "Shaddad ibn Aws (RA) and others",
+      "urdu": "Shaddad ibn Aws (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 17113,
+      "lastHadith": 17172,
+      "urduCount": 53,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-104",
+      "bookNumber": 104,
+      "name": "Maqadam ibn Ma'adykarab (RA) and others",
+      "arabic": "Maqadam ibn Ma'adykarab (RA) and others",
+      "urdu": "Maqadam ibn Ma'adykarab (RA) and others",
+      "hadithCount": 57,
+      "firstHadith": 17173,
+      "lastHadith": 17229,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-105",
+      "bookNumber": 105,
+      "name": "Abu al-Ahwas and others",
+      "arabic": "Abu al-Ahwas and others",
+      "urdu": "Abu al-Ahwas and others",
+      "hadithCount": 28,
+      "firstHadith": 17230,
+      "lastHadith": 17257,
+      "urduCount": 25,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-106",
+      "bookNumber": 106,
+      "name": "Rafi ibn Khadyj (RA)",
+      "arabic": "Rafi ibn Khadyj (RA)",
+      "urdu": "Rafi ibn Khadyj (RA)",
+      "hadithCount": 35,
+      "firstHadith": 17258,
+      "lastHadith": 17292,
+      "urduCount": 33,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json"
+      ]
+    },
+    {
+      "id": "ahmad-107",
+      "bookNumber": 107,
+      "name": "Uqba ibn Amir Juhani (RA)",
+      "arabic": "Uqba ibn Amir Juhani (RA)",
+      "urdu": "Uqba ibn Amir Juhani (RA)",
+      "hadithCount": 171,
+      "firstHadith": 17293,
+      "lastHadith": 17463,
+      "urduCount": 161,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-28.json",
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-108",
+      "bookNumber": 108,
+      "name": "Habib ibn Muslama Fahary (RA) and others",
+      "arabic": "Habib ibn Muslama Fahary (RA) and others",
+      "urdu": "Habib ibn Muslama Fahary (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 17464,
+      "lastHadith": 17523,
+      "urduCount": 52,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-109",
+      "bookNumber": 109,
+      "name": "Kharashah ibn Harith (RA) and others",
+      "arabic": "Kharashah ibn Harith (RA) and others",
+      "urdu": "Kharashah ibn Harith (RA) and others",
+      "hadithCount": 59,
+      "firstHadith": 17524,
+      "lastHadith": 17582,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-110",
+      "bookNumber": 110,
+      "name": "Saraqah ibn Malik ibn Ja'asham (RA) and others",
+      "arabic": "Saraqah ibn Malik ibn Ja'asham (RA) and others",
+      "urdu": "Saraqah ibn Malik ibn Ja'asham (RA) and others",
+      "hadithCount": 57,
+      "firstHadith": 17583,
+      "lastHadith": 17639,
+      "urduCount": 54,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-111",
+      "bookNumber": 111,
+      "name": "Utba ibn Abd Sulami (RA) and others",
+      "arabic": "Utba ibn Abd Sulami (RA) and others",
+      "urdu": "Utba ibn Abd Sulami (RA) and others",
+      "hadithCount": 34,
+      "firstHadith": 17640,
+      "lastHadith": 17673,
+      "urduCount": 29,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-112",
+      "bookNumber": 112,
+      "name": "Abdullah ibn Busr Mazany (RA) and others",
+      "arabic": "Abdullah ibn Busr Mazany (RA) and others",
+      "urdu": "Abdullah ibn Busr Mazany (RA) and others",
+      "hadithCount": 59,
+      "firstHadith": 17674,
+      "lastHadith": 17732,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-113",
+      "bookNumber": 113,
+      "name": "Abu Tha'laba Khashany (RA) and others",
+      "arabic": "Abu Tha'laba Khashany (RA) and others",
+      "urdu": "Abu Tha'laba Khashany (RA) and others",
+      "hadithCount": 59,
+      "firstHadith": 17733,
+      "lastHadith": 17791,
+      "urduCount": 56,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-114",
+      "bookNumber": 114,
+      "name": "Uqba ibn Amir Juhani (RA) and others",
+      "arabic": "Uqba ibn Amir Juhani (RA) and others",
+      "urdu": "Uqba ibn Amir Juhani (RA) and others",
+      "hadithCount": 57,
+      "firstHadith": 17792,
+      "lastHadith": 17848,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-115",
+      "bookNumber": 115,
+      "name": "Aghar Muzani (RA) and others",
+      "arabic": "Aghar Muzani (RA) and others",
+      "urdu": "Aghar Muzani (RA) and others",
+      "hadithCount": 50,
+      "firstHadith": 17849,
+      "lastHadith": 17898,
+      "urduCount": 43,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-116",
+      "bookNumber": 116,
+      "name": "Uthman ibn Abi al-As (RA) and others",
+      "arabic": "Uthman ibn Abi al-As (RA) and others",
+      "urdu": "Uthman ibn Abi al-As (RA) and others",
+      "hadithCount": 48,
+      "firstHadith": 17899,
+      "lastHadith": 17946,
+      "urduCount": 39,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-117",
+      "bookNumber": 117,
+      "name": "Sharyd ibn Suwayd Thaqafi (RA)",
+      "arabic": "Sharyd ibn Suwayd Thaqafi (RA)",
+      "urdu": "Sharyd ibn Suwayd Thaqafi (RA)",
+      "hadithCount": 2,
+      "firstHadith": 17947,
+      "lastHadith": 17948,
+      "urduCount": 2,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-118",
+      "bookNumber": 118,
+      "name": "Khadyjah bint Khwylad Parwsy (RA) and others",
+      "arabic": "Khadyjah bint Khwylad Parwsy (RA) and others",
+      "urdu": "Khadyjah bint Khwylad Parwsy (RA) and others",
+      "hadithCount": 52,
+      "firstHadith": 17949,
+      "lastHadith": 18000,
+      "urduCount": 43,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-29.json"
+      ]
+    },
+    {
+      "id": "ahmad-119",
+      "bookNumber": 119,
+      "name": "Wabasah ibn Ma'bad Asadi (RA) and others",
+      "arabic": "Wabasah ibn Ma'bad Asadi (RA) and others",
+      "urdu": "Wabasah ibn Ma'bad Asadi (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 18001,
+      "lastHadith": 18060,
+      "urduCount": 52,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-120",
+      "bookNumber": 120,
+      "name": "Ka'b ibn Murra Murra ibn Ka'b (RA) and others",
+      "arabic": "Ka'b ibn Murra Murra ibn Ka'b (RA) and others",
+      "urdu": "Ka'b ibn Murra Murra ibn Ka'b (RA) and others",
+      "hadithCount": 30,
+      "firstHadith": 18061,
+      "lastHadith": 18090,
+      "urduCount": 27,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-121",
+      "bookNumber": 121,
+      "name": "Safwan ibn 'asal Marady (RA) and others",
+      "arabic": "Safwan ibn 'asal Marady (RA) and others",
+      "urdu": "Safwan ibn 'asal Marady (RA) and others",
+      "hadithCount": 45,
+      "firstHadith": 18091,
+      "lastHadith": 18135,
+      "urduCount": 32,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-122",
+      "bookNumber": 122,
+      "name": "Maghyrah ibn Sha'abah (RA)",
+      "arabic": "Maghyrah ibn Sha'abah (RA)",
+      "urdu": "Maghyrah ibn Sha'abah (RA)",
+      "hadithCount": 110,
+      "firstHadith": 18136,
+      "lastHadith": 18245,
+      "urduCount": 95,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-123",
+      "bookNumber": 123,
+      "name": "Adi ibn Hatam Tay (RA) and others",
+      "arabic": "Adi ibn Hatam Tay (RA) and others",
+      "urdu": "Adi ibn Hatam Tay (RA) and others",
+      "hadithCount": 56,
+      "firstHadith": 18246,
+      "lastHadith": 18301,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-124",
+      "bookNumber": 124,
+      "name": "Urwa ibn Madaras Tay (RA) and others",
+      "arabic": "Urwa ibn Madaras Tay (RA) and others",
+      "urdu": "Urwa ibn Madaras Tay (RA) and others",
+      "hadithCount": 47,
+      "firstHadith": 18302,
+      "lastHadith": 18348,
+      "urduCount": 41,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-125",
+      "bookNumber": 125,
+      "name": "Nu'man ibn Bashir (RA)",
+      "arabic": "Nu'man ibn Bashir (RA)",
+      "urdu": "Nu'man ibn Bashir (RA)",
+      "hadithCount": 106,
+      "firstHadith": 18349,
+      "lastHadith": 18454,
+      "urduCount": 100,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-126",
+      "bookNumber": 126,
+      "name": "Asamah ibn Sharyk (RA) and others",
+      "arabic": "Asamah ibn Sharyk (RA) and others",
+      "urdu": "Asamah ibn Sharyk (RA) and others",
+      "hadithCount": 15,
+      "firstHadith": 18455,
+      "lastHadith": 18469,
+      "urduCount": 13,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json"
+      ]
+    },
+    {
+      "id": "ahmad-127",
+      "bookNumber": 127,
+      "name": "Bara ibn 'azab (RA)",
+      "arabic": "Bara ibn 'azab (RA)",
+      "urdu": "Bara ibn 'azab (RA)",
+      "hadithCount": 245,
+      "firstHadith": 18470,
+      "lastHadith": 18714,
+      "urduCount": 216,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-30.json",
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-128",
+      "bookNumber": 128,
+      "name": "Abu Alasanabal ibn Ba'akak (RA) and others",
+      "arabic": "Abu Alasanabal ibn Ba'akak (RA) and others",
+      "urdu": "Abu Alasanabal ibn Ba'akak (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 18715,
+      "lastHadith": 18774,
+      "urduCount": 57,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-129",
+      "bookNumber": 129,
+      "name": "Abdur Rahman ibn Y'amar (RA) and others",
+      "arabic": "Abdur Rahman ibn Y'amar (RA) and others",
+      "urdu": "Abdur Rahman ibn Y'amar (RA) and others",
+      "hadithCount": 54,
+      "firstHadith": 18775,
+      "lastHadith": 18828,
+      "urduCount": 49,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-130",
+      "bookNumber": 130,
+      "name": "Tariq ibn Shahab (RA) and others",
+      "arabic": "Tariq ibn Shahab (RA) and others",
+      "urdu": "Tariq ibn Shahab (RA) and others",
+      "hadithCount": 52,
+      "firstHadith": 18829,
+      "lastHadith": 18880,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-131",
+      "bookNumber": 131,
+      "name": "'amaraban Yasar (RA) and others",
+      "arabic": "'amaraban Yasar (RA) and others",
+      "urdu": "'amaraban Yasar (RA) and others",
+      "hadithCount": 52,
+      "firstHadith": 18881,
+      "lastHadith": 18932,
+      "urduCount": 47,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-132",
+      "bookNumber": 132,
+      "name": "Maswr ibn Makharamah Marwan ibn Hakam (RA) and others",
+      "arabic": "Maswr ibn Makharamah Marwan ibn Hakam (RA) and others",
+      "urdu": "Maswr ibn Makharamah Marwan ibn Hakam (RA) and others",
+      "hadithCount": 56,
+      "firstHadith": 18933,
+      "lastHadith": 18988,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-133",
+      "bookNumber": 133,
+      "name": "Ala ibn Hadrami and others",
+      "arabic": "Ala ibn Hadrami and others",
+      "urdu": "Ala ibn Hadrami and others",
+      "hadithCount": 60,
+      "firstHadith": 18989,
+      "lastHadith": 19048,
+      "urduCount": 57,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-134",
+      "bookNumber": 134,
+      "name": "Anas ibn Malik (RA)",
+      "arabic": "Anas ibn Malik (RA)",
+      "urdu": "Anas ibn Malik (RA)",
+      "hadithCount": 2,
+      "firstHadith": 19049,
+      "lastHadith": 19050,
+      "urduCount": 1,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-135",
+      "bookNumber": 135,
+      "name": "'yash ibn Abi Rabi'a (RA) and others",
+      "arabic": "'yash ibn Abi Rabi'a (RA) and others",
+      "urdu": "'yash ibn Abi Rabi'a (RA) and others",
+      "hadithCount": 53,
+      "firstHadith": 19051,
+      "lastHadith": 19103,
+      "urduCount": 44,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-136",
+      "bookNumber": 136,
+      "name": "Abdullah ibn Abi Awfy (RA)",
+      "arabic": "Abdullah ibn Abi Awfy (RA)",
+      "urdu": "Abdullah ibn Abi Awfy (RA)",
+      "hadithCount": 50,
+      "firstHadith": 19104,
+      "lastHadith": 19153,
+      "urduCount": 46,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json"
+      ]
+    },
+    {
+      "id": "ahmad-137",
+      "bookNumber": 137,
+      "name": "Jaryraban Abdullah (RA)",
+      "arabic": "Jaryraban Abdullah (RA)",
+      "urdu": "Jaryraban Abdullah (RA)",
+      "hadithCount": 111,
+      "firstHadith": 19154,
+      "lastHadith": 19264,
+      "urduCount": 95,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-31.json",
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-138",
+      "bookNumber": 138,
+      "name": "Zayd ibn Arqam (RA)",
+      "arabic": "Zayd ibn Arqam (RA)",
+      "urdu": "Zayd ibn Arqam (RA)",
+      "hadithCount": 86,
+      "firstHadith": 19265,
+      "lastHadith": 19350,
+      "urduCount": 75,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-139",
+      "bookNumber": 139,
+      "name": "Nu'man ibn Bashir (RA) and others",
+      "arabic": "Nu'man ibn Bashir (RA) and others",
+      "urdu": "Nu'man ibn Bashir (RA) and others",
+      "hadithCount": 46,
+      "firstHadith": 19351,
+      "lastHadith": 19396,
+      "urduCount": 40,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-140",
+      "bookNumber": 140,
+      "name": "Abdullah ibn Abi Awfy (RA)",
+      "arabic": "Abdullah ibn Abi Awfy (RA)",
+      "urdu": "Abdullah ibn Abi Awfy (RA)",
+      "hadithCount": 23,
+      "firstHadith": 19397,
+      "lastHadith": 19419,
+      "urduCount": 23,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-141",
+      "bookNumber": 141,
+      "name": "Abu Qatada al-Ansari (RA)",
+      "arabic": "Abu Qatada al-Ansari (RA)",
+      "urdu": "Abu Qatada al-Ansari (RA)",
+      "hadithCount": 3,
+      "firstHadith": 19420,
+      "lastHadith": 19422,
+      "urduCount": 3,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-142",
+      "bookNumber": 142,
+      "name": "Atiyya Qarazy (RA) and others",
+      "arabic": "Atiyya Qarazy (RA) and others",
+      "urdu": "Atiyya Qarazy (RA) and others",
+      "hadithCount": 57,
+      "firstHadith": 19423,
+      "lastHadith": 19480,
+      "urduCount": 52,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-143",
+      "bookNumber": 143,
+      "name": "Sakharaghamady (RA)",
+      "arabic": "Sakharaghamady (RA)",
+      "urdu": "Sakharaghamady (RA)",
+      "hadithCount": 6,
+      "firstHadith": 19481,
+      "lastHadith": 19486,
+      "urduCount": 6,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-144",
+      "bookNumber": 144,
+      "name": "Abu Mwsy Ash'ari (RA)",
+      "arabic": "Abu Mwsy Ash'ari (RA)",
+      "urdu": "Abu Mwsy Ash'ari (RA)",
+      "hadithCount": 278,
+      "firstHadith": 19487,
+      "lastHadith": 19764,
+      "urduCount": 256,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json"
+      ]
+    },
+    {
+      "id": "ahmad-145",
+      "bookNumber": 145,
+      "name": "Abu Barazah Aslami (RA)",
+      "arabic": "Abu Barazah Aslami (RA)",
+      "urdu": "Abu Barazah Aslami (RA)",
+      "hadithCount": 52,
+      "firstHadith": 19765,
+      "lastHadith": 19816,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-32.json",
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-146",
+      "bookNumber": 146,
+      "name": "'amaran ibn Husayn (RA)",
+      "arabic": "'amaran ibn Husayn (RA)",
+      "urdu": "'amaran ibn Husayn (RA)",
+      "hadithCount": 196,
+      "firstHadith": 19817,
+      "lastHadith": 20012,
+      "urduCount": 179,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-147",
+      "bookNumber": 147,
+      "name": "Muawiya ibn Hydah (RA) and others",
+      "arabic": "Muawiya ibn Hydah (RA) and others",
+      "urdu": "Muawiya ibn Hydah (RA) and others",
+      "hadithCount": 49,
+      "firstHadith": 20013,
+      "lastHadith": 20061,
+      "urduCount": 43,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-148",
+      "bookNumber": 148,
+      "name": "Salama ibn Mahabaq (RA) and others",
+      "arabic": "Salama ibn Mahabaq (RA) and others",
+      "urdu": "Salama ibn Mahabaq (RA) and others",
+      "hadithCount": 18,
+      "firstHadith": 20062,
+      "lastHadith": 20079,
+      "urduCount": 13,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-149",
+      "bookNumber": 149,
+      "name": "Samura ibn Jundab (RA)",
+      "arabic": "Samura ibn Jundab (RA)",
+      "urdu": "Samura ibn Jundab (RA)",
+      "hadithCount": 191,
+      "firstHadith": 20080,
+      "lastHadith": 20270,
+      "urduCount": 170,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-150",
+      "bookNumber": 150,
+      "name": "Urfuja ibn Asa'ad and others",
+      "arabic": "Urfuja ibn Asa'ad and others",
+      "urdu": "Urfuja ibn Asa'ad and others",
+      "hadithCount": 60,
+      "firstHadith": 20271,
+      "lastHadith": 20330,
+      "urduCount": 49,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-151",
+      "bookNumber": 151,
+      "name": "Banwkhaza'ah Hadyth and others",
+      "arabic": "Banwkhaza'ah Hadyth and others",
+      "urdu": "Banwkhaza'ah Hadyth and others",
+      "hadithCount": 44,
+      "firstHadith": 20331,
+      "lastHadith": 20374,
+      "urduCount": 34,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json"
+      ]
+    },
+    {
+      "id": "ahmad-152",
+      "bookNumber": 152,
+      "name": "Abu Bakarah Nafy' ibn Harith ibn Kaladah",
+      "arabic": "Abu Bakarah Nafy' ibn Harith ibn Kaladah",
+      "urdu": "Abu Bakarah Nafy' ibn Harith ibn Kaladah",
+      "hadithCount": 152,
+      "firstHadith": 20375,
+      "lastHadith": 20526,
+      "urduCount": 139,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-33.json",
+        "chunk-34.json"
+      ]
+    },
+    {
+      "id": "ahmad-153",
+      "bookNumber": 153,
+      "name": "Ala ibn Hadrami and others",
+      "arabic": "Ala ibn Hadrami and others",
+      "urdu": "Ala ibn Hadrami and others",
+      "hadithCount": 54,
+      "firstHadith": 20527,
+      "lastHadith": 20580,
+      "urduCount": 47,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-34.json"
+      ]
+    },
+    {
+      "id": "ahmad-154",
+      "bookNumber": 154,
+      "name": "al-Ansari and others",
+      "arabic": "al-Ansari and others",
+      "urdu": "al-Ansari and others",
+      "hadithCount": 58,
+      "firstHadith": 20581,
+      "lastHadith": 20638,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-34.json"
+      ]
+    },
+    {
+      "id": "ahmad-155",
+      "bookNumber": 155,
+      "name": "'adh ibn Amr (RA) and others",
+      "arabic": "'adh ibn Amr (RA) and others",
+      "urdu": "'adh ibn Amr (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 20639,
+      "lastHadith": 20698,
+      "urduCount": 57,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-34.json"
+      ]
+    },
+    {
+      "id": "ahmad-156",
+      "bookNumber": 156,
+      "name": "Hadith of an Unnamed Companion and others",
+      "arabic": "Hadith of an Unnamed Companion and others",
+      "urdu": "Hadith of an Unnamed Companion and others",
+      "hadithCount": 57,
+      "firstHadith": 20699,
+      "lastHadith": 20755,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-34.json"
+      ]
+    },
+    {
+      "id": "ahmad-157",
+      "bookNumber": 157,
+      "name": "Jarwd Abd Y and others",
+      "arabic": "Jarwd Abd Y and others",
+      "urdu": "Jarwd Abd Y and others",
+      "hadithCount": 48,
+      "firstHadith": 20756,
+      "lastHadith": 20803,
+      "urduCount": 45,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-34.json"
+      ]
+    },
+    {
+      "id": "ahmad-158",
+      "bookNumber": 158,
+      "name": "Jabir ibn Samura (RA)",
+      "arabic": "Jabir ibn Samura (RA)",
+      "urdu": "Jabir ibn Samura (RA)",
+      "hadithCount": 250,
+      "firstHadith": 20804,
+      "lastHadith": 21053,
+      "urduCount": 238,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-34.json",
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-159",
+      "bookNumber": 159,
+      "name": "Khabbab ibn Alarat (RA) and others",
+      "arabic": "Khabbab ibn Alarat (RA) and others",
+      "urdu": "Khabbab ibn Alarat (RA) and others",
+      "hadithCount": 32,
+      "firstHadith": 21054,
+      "lastHadith": 21085,
+      "urduCount": 27,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-160",
+      "bookNumber": 160,
+      "name": "Abu Alamanadhar Ubay ibn Ka'b (RA) and others",
+      "arabic": "Abu Alamanadhar Ubay ibn Ka'b (RA) and others",
+      "urdu": "Abu Alamanadhar Ubay ibn Ka'b (RA) and others",
+      "hadithCount": 52,
+      "firstHadith": 21086,
+      "lastHadith": 21137,
+      "urduCount": 41,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-161",
+      "bookNumber": 161,
+      "name": "Abd al-Rahman ibn Abazy Ubay ibn Ka'b (RA) and others",
+      "arabic": "Abd al-Rahman ibn Abazy Ubay ibn Ka'b (RA) and others",
+      "urdu": "Abd al-Rahman ibn Abazy Ubay ibn Ka'b (RA) and others",
+      "hadithCount": 45,
+      "firstHadith": 21138,
+      "lastHadith": 21182,
+      "urduCount": 30,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-162",
+      "bookNumber": 162,
+      "name": "Zar ibn Habysh Ubay ibn Ka'b (RA) and others",
+      "arabic": "Zar ibn Habysh Ubay ibn Ka'b (RA) and others",
+      "urdu": "Zar ibn Habysh Ubay ibn Ka'b (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 21183,
+      "lastHadith": 21242,
+      "urduCount": 50,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-163",
+      "bookNumber": 163,
+      "name": "Tufayl ibn Ubay ibn Ka'b and others",
+      "arabic": "Tufayl ibn Ubay ibn Ka'b and others",
+      "urdu": "Tufayl ibn Ubay ibn Ka'b and others",
+      "hadithCount": 48,
+      "firstHadith": 21243,
+      "lastHadith": 21290,
+      "urduCount": 38,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-164",
+      "bookNumber": 164,
+      "name": "Abu Dharr Ghifari (RA)",
+      "arabic": "Abu Dharr Ghifari (RA)",
+      "urdu": "Abu Dharr Ghifari (RA)",
+      "hadithCount": 287,
+      "firstHadith": 21291,
+      "lastHadith": 21577,
+      "urduCount": 254,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json"
+      ]
+    },
+    {
+      "id": "ahmad-165",
+      "bookNumber": 165,
+      "name": "Zayd ibn Thabit (RA)",
+      "arabic": "Zayd ibn Thabit (RA)",
+      "urdu": "Zayd ibn Thabit (RA)",
+      "hadithCount": 97,
+      "firstHadith": 21578,
+      "lastHadith": 21674,
+      "urduCount": 88,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-35.json",
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-166",
+      "bookNumber": 166,
+      "name": "Zayd ibn Khalid al-Juhani (RA)",
+      "arabic": "Zayd ibn Khalid al-Juhani (RA)",
+      "urdu": "Zayd ibn Khalid al-Juhani (RA)",
+      "hadithCount": 19,
+      "firstHadith": 21675,
+      "lastHadith": 21693,
+      "urduCount": 19,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-167",
+      "bookNumber": 167,
+      "name": "Abu Darda (RA)",
+      "arabic": "Abu Darda (RA)",
+      "urdu": "Abu Darda (RA)",
+      "hadithCount": 50,
+      "firstHadith": 21694,
+      "lastHadith": 21743,
+      "urduCount": 43,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-168",
+      "bookNumber": 168,
+      "name": "Asamah ibn Zayd Mahabat Bary Hy (RA)",
+      "arabic": "Asamah ibn Zayd Mahabat Bary Hy (RA)",
+      "urdu": "Asamah ibn Zayd Mahabat Bary Hy (RA)",
+      "hadithCount": 93,
+      "firstHadith": 21744,
+      "lastHadith": 21836,
+      "urduCount": 84,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-169",
+      "bookNumber": 169,
+      "name": "Hadiths of Kharajah ibn Alasalat, narrated from Chacha and others",
+      "arabic": "Hadiths of Kharajah ibn Alasalat, narrated from Chacha and others",
+      "urdu": "Hadiths of Kharajah ibn Alasalat, narrated from Chacha and others",
+      "hadithCount": 55,
+      "firstHadith": 21837,
+      "lastHadith": 21891,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-170",
+      "bookNumber": 170,
+      "name": "Narrations of Hazarah and others",
+      "arabic": "Narrations of Hazarah and others",
+      "urdu": "Narrations of Hazarah and others",
+      "hadithCount": 60,
+      "firstHadith": 21892,
+      "lastHadith": 21951,
+      "urduCount": 52,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-171",
+      "bookNumber": 171,
+      "name": "Karam (RA) and others",
+      "arabic": "Karam (RA) and others",
+      "urdu": "Karam (RA) and others",
+      "hadithCount": 36,
+      "firstHadith": 21952,
+      "lastHadith": 21987,
+      "urduCount": 35,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-172",
+      "bookNumber": 172,
+      "name": "Mu'adh ibn Jabal (RA)",
+      "arabic": "Mu'adh ibn Jabal (RA)",
+      "urdu": "Mu'adh ibn Jabal (RA)",
+      "hadithCount": 151,
+      "firstHadith": 21988,
+      "lastHadith": 22138,
+      "urduCount": 135,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json"
+      ]
+    },
+    {
+      "id": "ahmad-173",
+      "bookNumber": 173,
+      "name": "Abu Umm Umm H Bahaly",
+      "arabic": "Abu Umm Umm H Bahaly",
+      "urdu": "Abu Umm Umm H Bahaly",
+      "hadithCount": 185,
+      "firstHadith": 22139,
+      "lastHadith": 22323,
+      "urduCount": 165,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-36.json",
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-174",
+      "bookNumber": 174,
+      "name": "Abu Hanad Aladary (RA) and others",
+      "arabic": "Abu Hanad Aladary (RA) and others",
+      "urdu": "Abu Hanad Aladary (RA) and others",
+      "hadithCount": 40,
+      "firstHadith": 22324,
+      "lastHadith": 22363,
+      "urduCount": 36,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-175",
+      "bookNumber": 175,
+      "name": "Thwban Hy (RA)",
+      "arabic": "Thwban Hy (RA)",
+      "urdu": "Thwban Hy (RA)",
+      "hadithCount": 94,
+      "firstHadith": 22364,
+      "lastHadith": 22457,
+      "urduCount": 88,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-176",
+      "bookNumber": 176,
+      "name": "Sa'd ibn Ubada (RA) and others",
+      "arabic": "Sa'd ibn Ubada (RA) and others",
+      "urdu": "Sa'd ibn Ubada (RA) and others",
+      "hadithCount": 60,
+      "firstHadith": 22458,
+      "lastHadith": 22517,
+      "urduCount": 59,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-177",
+      "bookNumber": 177,
+      "name": "By",
+      "arabic": "By",
+      "urdu": "By",
+      "hadithCount": 1,
+      "firstHadith": 22518,
+      "lastHadith": 22518,
+      "urduCount": 1,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-178",
+      "bookNumber": 178,
+      "name": "Abu Qatada al-Ansari (RA)",
+      "arabic": "Abu Qatada al-Ansari (RA)",
+      "urdu": "Abu Qatada al-Ansari (RA)",
+      "hadithCount": 142,
+      "firstHadith": 22519,
+      "lastHadith": 22660,
+      "urduCount": 123,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-179",
+      "bookNumber": 179,
+      "name": "Atiyya Alaqarazy (RA) and others",
+      "arabic": "Atiyya Alaqarazy (RA) and others",
+      "urdu": "Atiyya Alaqarazy (RA) and others",
+      "hadithCount": 7,
+      "firstHadith": 22661,
+      "lastHadith": 22667,
+      "urduCount": 5,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-180",
+      "bookNumber": 180,
+      "name": "Ubada ibn Samat (RA)",
+      "arabic": "Ubada ibn Samat (RA)",
+      "urdu": "Ubada ibn Samat (RA)",
+      "hadithCount": 129,
+      "firstHadith": 22668,
+      "lastHadith": 22796,
+      "urduCount": 113,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json"
+      ]
+    },
+    {
+      "id": "ahmad-181",
+      "bookNumber": 181,
+      "name": "Abu Malik Sahl ibn Sa'd al-Sa'di (RA)",
+      "arabic": "Abu Malik Sahl ibn Sa'd al-Sa'di (RA)",
+      "urdu": "Abu Malik Sahl ibn Sa'd al-Sa'di (RA)",
+      "hadithCount": 86,
+      "firstHadith": 22797,
+      "lastHadith": 22882,
+      "urduCount": 80,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-37.json",
+        "chunk-38.json"
+      ]
+    },
+    {
+      "id": "ahmad-182",
+      "bookNumber": 182,
+      "name": "Abu Zayd Amr ibn Akhatab (RA) and others",
+      "arabic": "Abu Zayd Amr ibn Akhatab (RA) and others",
+      "urdu": "Abu Zayd Amr ibn Akhatab (RA) and others",
+      "hadithCount": 54,
+      "firstHadith": 22883,
+      "lastHadith": 22936,
+      "urduCount": 47,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-38.json"
+      ]
+    },
+    {
+      "id": "ahmad-183",
+      "bookNumber": 183,
+      "name": "Barydah al-Aslami (RA)",
+      "arabic": "Barydah al-Aslami (RA)",
+      "urdu": "Barydah al-Aslami (RA)",
+      "hadithCount": 127,
+      "firstHadith": 22937,
+      "lastHadith": 23063,
+      "urduCount": 125,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-38.json"
+      ]
+    },
+    {
+      "id": "ahmad-184",
+      "bookNumber": 184,
+      "name": "Maradwn (RA)",
+      "arabic": "Maradwn (RA)",
+      "urdu": "Maradwn (RA)",
+      "hadithCount": 137,
+      "firstHadith": 23064,
+      "lastHadith": 23200,
+      "urduCount": 133,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-38.json"
+      ]
+    },
+    {
+      "id": "ahmad-185",
+      "bookNumber": 185,
+      "name": "Abi al-Hakam al-Ghifari Byty Ahadyth Khada Rady and others",
+      "arabic": "Abi al-Hakam al-Ghifari Byty Ahadyth Khada Rady and others",
+      "urdu": "Abi al-Hakam al-Ghifari Byty Ahadyth Khada Rady and others",
+      "hadithCount": 41,
+      "firstHadith": 23201,
+      "lastHadith": 23241,
+      "urduCount": 40,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-38.json"
+      ]
+    },
+    {
+      "id": "ahmad-186",
+      "bookNumber": 186,
+      "name": "Hudhayfa ibn Alyman (RA)",
+      "arabic": "Hudhayfa ibn Alyman (RA)",
+      "urdu": "Hudhayfa ibn Alyman (RA)",
+      "hadithCount": 225,
+      "firstHadith": 23242,
+      "lastHadith": 23466,
+      "urduCount": 204,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-38.json",
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-187",
+      "bookNumber": 187,
+      "name": "Karam (RA) and others",
+      "arabic": "Karam (RA) and others",
+      "urdu": "Karam (RA) and others",
+      "hadithCount": 33,
+      "firstHadith": 23467,
+      "lastHadith": 23499,
+      "urduCount": 32,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-188",
+      "bookNumber": 188,
+      "name": "Abu Ayyub al-Ansari (RA)",
+      "arabic": "Abu Ayyub al-Ansari (RA)",
+      "urdu": "Abu Ayyub al-Ansari (RA)",
+      "hadithCount": 100,
+      "firstHadith": 23500,
+      "lastHadith": 23599,
+      "urduCount": 90,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-189",
+      "bookNumber": 189,
+      "name": "Abu Hamad al-Sa'di (RA) and others",
+      "arabic": "Abu Hamad al-Sa'di (RA) and others",
+      "urdu": "Abu Hamad al-Sa'di (RA) and others",
+      "hadithCount": 59,
+      "firstHadith": 23600,
+      "lastHadith": 23658,
+      "urduCount": 53,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-190",
+      "bookNumber": 190,
+      "name": "Abdullah ibn Tha'laba ibn Swyr (RA) and others",
+      "arabic": "Abdullah ibn Tha'laba ibn Swyr (RA) and others",
+      "urdu": "Abdullah ibn Tha'laba ibn Swyr (RA) and others",
+      "hadithCount": 46,
+      "firstHadith": 23659,
+      "lastHadith": 23704,
+      "urduCount": 42,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-191",
+      "bookNumber": 191,
+      "name": "Salman Farasy (RA) and others",
+      "arabic": "Salman Farasy (RA) and others",
+      "urdu": "Salman Farasy (RA) and others",
+      "hadithCount": 59,
+      "firstHadith": 23705,
+      "lastHadith": 23763,
+      "urduCount": 55,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-192",
+      "bookNumber": 192,
+      "name": "Muawiya ibn al-Hakam al-Sulami (RA) and others",
+      "arabic": "Muawiya ibn al-Hakam al-Sulami (RA) and others",
+      "urdu": "Muawiya ibn al-Hakam al-Sulami (RA) and others",
+      "hadithCount": 46,
+      "firstHadith": 23764,
+      "lastHadith": 23809,
+      "urduCount": 41,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-193",
+      "bookNumber": 193,
+      "name": "Maqadad ibn Aswad (RA) and others",
+      "arabic": "Maqadad ibn Aswad (RA) and others",
+      "urdu": "Maqadad ibn Aswad (RA) and others",
+      "hadithCount": 47,
+      "firstHadith": 23810,
+      "lastHadith": 23856,
+      "urduCount": 43,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-194",
+      "bookNumber": 194,
+      "name": "Abu Rafi (RA) and others",
+      "arabic": "Abu Rafi (RA) and others",
+      "urdu": "Abu Rafi (RA) and others",
+      "hadithCount": 28,
+      "firstHadith": 23857,
+      "lastHadith": 23884,
+      "urduCount": 20,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-195",
+      "bookNumber": 195,
+      "name": "Balal (RA) and others",
+      "arabic": "Balal (RA) and others",
+      "urdu": "Balal (RA) and others",
+      "hadithCount": 51,
+      "firstHadith": 23885,
+      "lastHadith": 23935,
+      "urduCount": 49,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-196",
+      "bookNumber": 196,
+      "name": "Masanad Fadalah ibn Ubayd al-Ansari",
+      "arabic": "Masanad Fadalah ibn Ubayd al-Ansari",
+      "urdu": "Masanad Fadalah ibn Ubayd al-Ansari",
+      "hadithCount": 36,
+      "firstHadith": 23936,
+      "lastHadith": 23971,
+      "urduCount": 34,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json"
+      ]
+    },
+    {
+      "id": "ahmad-197",
+      "bookNumber": 197,
+      "name": "'wf ibn Malik Ashja'i al-Ansari (RA)",
+      "arabic": "'wf ibn Malik Ashja'i al-Ansari (RA)",
+      "urdu": "'wf ibn Malik Ashja'i al-Ansari (RA)",
+      "hadithCount": 40,
+      "firstHadith": 23972,
+      "lastHadith": 24011,
+      "urduCount": 37,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-39.json",
+        "chunk-40.json"
+      ]
+    },
+    {
+      "id": "ahmad-198",
+      "bookNumber": 198,
+      "name": "'ashah (RA), part 1",
+      "arabic": "'ashah (RA), part 1",
+      "urdu": "'ashah (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 24012,
+      "lastHadith": 24311,
+      "urduCount": 289,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-40.json"
+      ]
+    },
+    {
+      "id": "ahmad-199",
+      "bookNumber": 199,
+      "name": "'ashah (RA), part 2",
+      "arabic": "'ashah (RA), part 2",
+      "urdu": "'ashah (RA), part 2",
+      "hadithCount": 148,
+      "firstHadith": 24312,
+      "lastHadith": 24459,
+      "urduCount": 144,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-40.json"
+      ]
+    },
+    {
+      "id": "ahmad-200",
+      "bookNumber": 200,
+      "name": "Sydah 'ashah Mazyd (RA), part 1",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 1",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 1",
+      "hadithCount": 300,
+      "firstHadith": 24460,
+      "lastHadith": 24759,
+      "urduCount": 291,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-40.json",
+        "chunk-41.json"
+      ]
+    },
+    {
+      "id": "ahmad-201",
+      "bookNumber": 201,
+      "name": "Sydah 'ashah Mazyd (RA), part 2",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 2",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 2",
+      "hadithCount": 300,
+      "firstHadith": 24760,
+      "lastHadith": 25059,
+      "urduCount": 292,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-41.json"
+      ]
+    },
+    {
+      "id": "ahmad-202",
+      "bookNumber": 202,
+      "name": "Sydah 'ashah Mazyd (RA), part 3",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 3",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 3",
+      "hadithCount": 300,
+      "firstHadith": 25060,
+      "lastHadith": 25359,
+      "urduCount": 278,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-41.json",
+        "chunk-42.json"
+      ]
+    },
+    {
+      "id": "ahmad-203",
+      "bookNumber": 203,
+      "name": "Sydah 'ashah Mazyd (RA), part 4",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 4",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 4",
+      "hadithCount": 300,
+      "firstHadith": 25360,
+      "lastHadith": 25659,
+      "urduCount": 283,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-42.json"
+      ]
+    },
+    {
+      "id": "ahmad-204",
+      "bookNumber": 204,
+      "name": "Sydah 'ashah Mazyd (RA), part 5",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 5",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 5",
+      "hadithCount": 300,
+      "firstHadith": 25660,
+      "lastHadith": 25959,
+      "urduCount": 283,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-42.json",
+        "chunk-43.json"
+      ]
+    },
+    {
+      "id": "ahmad-205",
+      "bookNumber": 205,
+      "name": "Sydah 'ashah Mazyd (RA), part 6",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 6",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 6",
+      "hadithCount": 300,
+      "firstHadith": 25960,
+      "lastHadith": 26259,
+      "urduCount": 289,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-43.json"
+      ]
+    },
+    {
+      "id": "ahmad-206",
+      "bookNumber": 206,
+      "name": "Sydah 'ashah Mazyd (RA), part 7",
+      "arabic": "Sydah 'ashah Mazyd (RA), part 7",
+      "urdu": "Sydah 'ashah Mazyd (RA), part 7",
+      "hadithCount": 154,
+      "firstHadith": 26260,
+      "lastHadith": 26413,
+      "urduCount": 147,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-43.json",
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-207",
+      "bookNumber": 207,
+      "name": "Sydah Fatima (RA) and others",
+      "arabic": "Sydah Fatima (RA) and others",
+      "urdu": "Sydah Fatima (RA) and others",
+      "hadithCount": 58,
+      "firstHadith": 26414,
+      "lastHadith": 26471,
+      "urduCount": 55,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-208",
+      "bookNumber": 208,
+      "name": "Umm Salama (RA)",
+      "arabic": "Umm Salama (RA)",
+      "urdu": "Umm Salama (RA)",
+      "hadithCount": 280,
+      "firstHadith": 26472,
+      "lastHadith": 26751,
+      "urduCount": 256,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-209",
+      "bookNumber": 209,
+      "name": "Zynab bint Jahash Naby ﷺُ (RA) and others",
+      "arabic": "Zynab bint Jahash Naby ﷺُ (RA) and others",
+      "urdu": "Zynab bint Jahash Naby ﷺُ (RA) and others",
+      "hadithCount": 44,
+      "firstHadith": 26752,
+      "lastHadith": 26795,
+      "urduCount": 42,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-210",
+      "bookNumber": 210,
+      "name": "Maymuna bint Harith Halalyh",
+      "arabic": "Maymuna bint Harith Halalyh",
+      "urdu": "Maymuna bint Harith Halalyh",
+      "hadithCount": 63,
+      "firstHadith": 26796,
+      "lastHadith": 26858,
+      "urduCount": 59,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-211",
+      "bookNumber": 211,
+      "name": "Umm Alamamanyn Safyh (RA) and others",
+      "arabic": "Umm Alamamanyn Safyh (RA) and others",
+      "urdu": "Umm Alamamanyn Safyh (RA) and others",
+      "hadithCount": 54,
+      "firstHadith": 26859,
+      "lastHadith": 26912,
+      "urduCount": 48,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-212",
+      "bookNumber": 212,
+      "name": "Asama bint Abi Bakar as-Siddiq",
+      "arabic": "Asama bint Abi Bakar as-Siddiq",
+      "urdu": "Asama bint Abi Bakar as-Siddiq",
+      "hadithCount": 84,
+      "firstHadith": 26913,
+      "lastHadith": 26996,
+      "urduCount": 80,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json"
+      ]
+    },
+    {
+      "id": "ahmad-213",
+      "bookNumber": 213,
+      "name": "Umm Qais bint Mahasan and others",
+      "arabic": "Umm Qais bint Mahasan and others",
+      "urdu": "Umm Qais bint Mahasan and others",
+      "hadithCount": 60,
+      "firstHadith": 26997,
+      "lastHadith": 27056,
+      "urduCount": 55,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-44.json",
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-214",
+      "bookNumber": 214,
+      "name": "Umm Khalid bint Khalid ibn Sa'eed and others",
+      "arabic": "Umm Khalid bint Khalid ibn Sa'eed and others",
+      "urdu": "Umm Khalid bint Khalid ibn Sa'eed and others",
+      "hadithCount": 57,
+      "firstHadith": 27057,
+      "lastHadith": 27113,
+      "urduCount": 51,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-215",
+      "bookNumber": 215,
+      "name": "Umm Sulaym and others",
+      "arabic": "Umm Sulaym and others",
+      "urdu": "Umm Sulaym and others",
+      "hadithCount": 40,
+      "firstHadith": 27114,
+      "lastHadith": 27153,
+      "urduCount": 36,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-216",
+      "bookNumber": 216,
+      "name": "ibn Manatafaq and others",
+      "arabic": "ibn Manatafaq and others",
+      "urdu": "ibn Manatafaq and others",
+      "hadithCount": 55,
+      "firstHadith": 27154,
+      "lastHadith": 27208,
+      "urduCount": 49,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-217",
+      "bookNumber": 217,
+      "name": "Tariq ibn Ashym and others",
+      "arabic": "Tariq ibn Ashym and others",
+      "urdu": "Tariq ibn Ashym and others",
+      "hadithCount": 51,
+      "firstHadith": 27209,
+      "lastHadith": 27259,
+      "urduCount": 47,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-218",
+      "bookNumber": 218,
+      "name": "Umm Husayn Ahamasyh and others",
+      "arabic": "Umm Husayn Ahamasyh and others",
+      "urdu": "Umm Husayn Ahamasyh and others",
+      "hadithCount": 60,
+      "firstHadith": 27260,
+      "lastHadith": 27319,
+      "urduCount": 53,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-219",
+      "bookNumber": 219,
+      "name": "Khawla bint Tha'laba",
+      "arabic": "Khawla bint Tha'laba",
+      "urdu": "Khawla bint Tha'laba",
+      "hadithCount": 1,
+      "firstHadith": 27320,
+      "lastHadith": 27320,
+      "urduCount": 1,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-220",
+      "bookNumber": 220,
+      "name": "From the Musnad of the Tribes",
+      "arabic": "",
+      "urdu": "From the Musnad of the Tribes",
+      "hadithCount": 32,
+      "firstHadith": 27321,
+      "lastHadith": 27352,
+      "urduCount": 27,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-221",
+      "bookNumber": 221,
+      "name": "Husayn ibn Mahasan Pahwpahy Sahabah and others",
+      "arabic": "Husayn ibn Mahasan Pahwpahy Sahabah and others",
+      "urdu": "Husayn ibn Mahasan Pahwpahy Sahabah and others",
+      "hadithCount": 11,
+      "firstHadith": 27353,
+      "lastHadith": 27363,
+      "urduCount": 11,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-222",
+      "bookNumber": 222,
+      "name": "From the Musnad of the Tribes",
+      "arabic": "",
+      "urdu": "From the Musnad of the Tribes",
+      "hadithCount": 1,
+      "firstHadith": 27364,
+      "lastHadith": 27364,
+      "urduCount": 1,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-223",
+      "bookNumber": 223,
+      "name": "Umm Yman and others",
+      "arabic": "Umm Yman and others",
+      "urdu": "Umm Yman and others",
+      "hadithCount": 56,
+      "firstHadith": 27365,
+      "lastHadith": 27420,
+      "urduCount": 54,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-224",
+      "bookNumber": 224,
+      "name": "Jwyryh bint Harith and others",
+      "arabic": "Jwyryh bint Harith and others",
+      "urdu": "Jwyryh bint Harith and others",
+      "hadithCount": 58,
+      "firstHadith": 27421,
+      "lastHadith": 27478,
+      "urduCount": 53,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-225",
+      "bookNumber": 225,
+      "name": "Abu Darda",
+      "arabic": "Abu Darda",
+      "urdu": "Abu Darda",
+      "hadithCount": 80,
+      "firstHadith": 27479,
+      "lastHadith": 27558,
+      "urduCount": 71,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json"
+      ]
+    },
+    {
+      "id": "ahmad-226",
+      "bookNumber": 226,
+      "name": "Umm Darda and others",
+      "arabic": "Umm Darda and others",
+      "urdu": "Umm Darda and others",
+      "hadithCount": 59,
+      "firstHadith": 27559,
+      "lastHadith": 27617,
+      "urduCount": 57,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-45.json",
+        "chunk-46.json"
+      ]
+    },
+    {
+      "id": "ahmad-227",
+      "bookNumber": 227,
+      "name": "Sulami and others",
+      "arabic": "Sulami and others",
+      "urdu": "Sulami and others",
+      "hadithCount": 31,
+      "firstHadith": 27618,
+      "lastHadith": 27648,
+      "urduCount": 30,
+      "englishCount": 0,
+      "chunkFiles": [
+        "chunk-46.json"
+      ]
+    }
+  ]
+}

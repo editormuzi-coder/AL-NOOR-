@@ -835,7 +835,7 @@ export function AsmaUlHusnaPage() {
                 {audioStatus === 'loading' ? (
                   <i className="ri-loader-4-line animate-spin text-primary" />
                 ) : audioStatus === 'playing' ? (
-                  <i className="ri-soundwave-line text-primary" />
+                  <i className="ri-rhythm-line text-primary" />
                 ) : (
                   <i className="ri-pause-mini-fill text-muted-foreground" />
                 )}

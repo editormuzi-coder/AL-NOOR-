@@ -27,6 +27,7 @@ import {
   type PrayerTimesMap,
   type CityEntry,
   useResolvedPrayerTimes,
+  type PrayerSourceMeta,
 } from '@/src/lib/prayerMath';
 import { findNearestCityReference } from '@/src/lib/locationService';
 import {
@@ -121,13 +122,23 @@ const LEGACY_DARK_THEMES = new Set([
   'copper',
   'midnight',
   'forest',
+  'dark',
   'premium-dark',
 ]);
 
-export function normalizeThemeId(themeId?: string | null): 'mushaf' | 'premium-dark' | 'balanced' {
-  if (themeId === 'balanced' || themeId === 'custom') return 'balanced';
+export type ThemePreference = 'mushaf' | 'premium-dark' | 'system';
+
+export function normalizeThemeId(themeId?: string | null): ThemePreference {
+  if (themeId === 'system') return 'system';
   if (themeId && LEGACY_DARK_THEMES.has(themeId)) return 'premium-dark';
   return 'mushaf';
+}
+
+function getSystemPrefersDark(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
 export function normalizeReciterId(_reciterId?: string | null): 'alafasy' {
@@ -347,8 +358,8 @@ const DEFAULT_SETTINGS: AppSettings = {
   translationEnabled: DEFAULT_QURAN_FONT_SETTINGS.translationEnabled,
   urduTranslationEdition: DEFAULT_QURAN_FONT_SETTINGS.urduTranslationEdition,
   tafseerEnabled: false,
-  tafseerCollection: 'bayan-ul-quran',
-  tafseerLanguage: 'en',
+  tafseerCollection: 'tafheem-ul-quran',
+  tafseerLanguage: 'ur',
   hadithTranslationLanguage: 'en',
   hadithArabicEnabled: true,
   celebrationAnimations: 'full',
@@ -383,6 +394,7 @@ interface AppContextValue {
   times: PrayerTimesMap;
   place: CityEntry;
   prayerStatus: 'live' | 'loading' | 'offline';
+  prayerSourceMeta: PrayerSourceMeta;
   refreshPrayerTimes: () => void;
   islamicDate: IslamicDateResult;
   gregorianDate: GregorianDateSnapshot;
@@ -512,6 +524,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     times,
     place,
     status: prayerStatus,
+    sourceMeta: prayerSourceMeta,
     refresh: refreshPrayerTimes,
   } = useResolvedPrayerTimes(prefs, clockNow);
 
@@ -689,28 +702,55 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [islamicDate.nextTransitionAt]);
 
   useEffect(() => {
-    const resolvedTheme = normalizeThemeId(settings.theme);
-    const mode = resolvedTheme === 'premium-dark' ? 'dark' : 'light';
+    const applyThemeNow = (pref: ThemePreference) => {
+      const resolvedTheme =
+        pref === 'system'
+          ? getSystemPrefersDark()
+            ? 'premium-dark'
+            : 'mushaf'
+          : pref;
+      const mode = resolvedTheme === 'premium-dark' ? 'dark' : 'light';
 
-    clearCustomThemeVars();
-    document.documentElement.dataset.theme = resolvedTheme;
-    document.documentElement.dataset.themeMode = mode;
-    document.documentElement.style.colorScheme = mode;
+      clearCustomThemeVars();
+      document.documentElement.dataset.theme = resolvedTheme;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.style.colorScheme = mode;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        const bgVal = getComputedStyle(document.documentElement).getPropertyValue('--n-bg').trim();
+        const parts = bgVal.split(/\s+/).map(Number);
+        if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+          const hex =
+            '#' +
+            parts
+              .map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0'))
+              .join('');
+          metaTheme.setAttribute('content', hex);
+        }
+      }
+    };
+
+    const normalizedPref = normalizeThemeId(settings.theme);
+    applyThemeNow(normalizedPref);
     document.documentElement.lang = settings.lang;
     document.documentElement.dir = settings.lang === 'ur' ? 'rtl' : 'ltr';
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      const bgVal = getComputedStyle(document.documentElement).getPropertyValue('--n-bg').trim();
-      const parts = bgVal.split(/\s+/).map(Number);
-      if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
-        const hex =
-          '#' +
-          parts
-            .map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0'))
-            .join('');
-        metaTheme.setAttribute('content', hex);
-      }
+
+    if (
+      normalizedPref !== 'system' ||
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function'
+    ) {
+      return;
     }
+
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSchemeChange = () => applyThemeNow('system');
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onSchemeChange);
+      return () => mq.removeEventListener('change', onSchemeChange);
+    }
+    mq.addListener(onSchemeChange);
+    return () => mq.removeListener(onSchemeChange);
   }, [settings.theme, settings.lang]);
 
   useEffect(() => {
@@ -970,7 +1010,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (next) {
       setCustomTheme(next);
     }
-    setSettings((prev) => ({ ...prev, theme: 'balanced' }));
+    setSettings((prev) => ({ ...prev, theme: 'mushaf' }));
   }, [setCustomTheme]);
 
   const resetCustomTheme = useCallback(() => {
@@ -1039,6 +1079,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       times,
       place,
       prayerStatus,
+      prayerSourceMeta,
       refreshPrayerTimes,
       islamicDate,
       gregorianDate,
@@ -1067,6 +1108,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       times,
       place,
       prayerStatus,
+      prayerSourceMeta,
       refreshPrayerTimes,
       islamicDate,
       gregorianDate,

@@ -1,0 +1,841 @@
+{
+  "generatedAt": "2026-12-21T08:08:06.151Z",
+  "backupLocation": "backups/pre-audit-2026-12-21/",
+  "summary": {
+    "quran": {
+      "surahsReviewed": 114,
+      "ayahsReviewed": 6236,
+      "structuralStatus": "VERIFIED",
+      "errorsFound": 0,
+      "corrected": 0,
+      "notes": "0 count mismatches, 0 empty, 0 encoding corruption, 0 misplaced Bismillah, Surah 9 omits Bismillah. All 73 repeated ayahs within surahs confirmed as authentic Quranic refrains."
+    },
+    "tafheem": {
+      "surahsReviewed": 114,
+      "ayahTranslationsReviewed": 6236,
+      "footnotesReviewed": 4033,
+      "structuralStatus": "PARTIALLY VERIFIED",
+      "errorsFound": 4,
+      "corrected": 4,
+      "unverifiedRemaining": "112 of 114 Surahs lack surahIntroUrdu (only Surahs 1 and 2 populated). No text fabricated."
+    },
+    "hadith": {
+      "collectionsReviewed": 9,
+      "totalRecordsReviewed": 68475,
+      "perCollection": {
+        "bukhari": {
+          "total": 7586,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 38,
+          "missingEnRemaining": 0,
+          "missingUrRemaining": 545,
+          "placeholdersRemaining": 0,
+          "note": "26 legitimate sub-narration duplicates preserved. bukhari-5711 UR carries 5712 forced-medicine narration (upstream edition split, preserved & flagged)."
+        },
+        "muslim": {
+          "total": 7535,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 0,
+          "missingEnRemaining": 175,
+          "missingUrRemaining": 102,
+          "note": "7,443 Sahih + 92 Muqaddimah."
+        },
+        "abudawud": {
+          "total": 5274,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 2,
+          "missingEnRemaining": 0,
+          "missingUrRemaining": 1,
+          "note": "abudawud-4290 UR carries neighboring Ali/Hasan narration from Darussalam Urdu numbering offset (preserved & flagged)."
+        },
+        "tirmidhi": {
+          "total": 3989,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 0,
+          "missingEnRemaining": 65,
+          "missingUrRemaining": 47,
+          "ungraded": 26,
+          "note": "20 legitimate b/c sub-narration duplicates preserved."
+        },
+        "nasai": {
+          "total": 5765,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 0,
+          "missingEnRemaining": 86,
+          "missingUrRemaining": 1883,
+          "ungraded": 7,
+          "note": "6 legitimate b/c sub-narration duplicates preserved."
+        },
+        "ibnmajah": {
+          "total": 4343,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 3,
+          "missingEnRemaining": 0,
+          "missingUrRemaining": 14,
+          "ungraded": 2,
+          "note": "2 legitimate b sub-narration duplicates preserved."
+        },
+        "mishkat": {
+          "total": 6294,
+          "status": "PARTIALLY VERIFIED",
+          "corrected": 1,
+          "missingEnRemaining": 0,
+          "missingUrRemaining": 7,
+          "ungraded": 3366,
+          "note": "mishkat-5611 cleaned and explicitly graded Mawdu' (Fabricated)."
+        },
+        "ahmad": {
+          "total": 27647,
+          "status": "UNVERIFIED",
+          "corrected": 0,
+          "brokenArabicRemaining": 3,
+          "missingEnRemaining": 15021,
+          "missingUrRemaining": 27330,
+          "ungraded": 1125,
+          "note": "ahmad-10746, ahmad-18562, and ahmad-18949 have broken/placeholder Arabic text in upstream corpus; external search returned different-edition numbering under different Companions, so no text was inserted to prevent cross-edition corruption."
+        },
+        "nawawi": {
+          "total": 42,
+          "status": "VERIFIED",
+          "corrected": 0,
+          "missingEnRemaining": 0,
+          "missingUrRemaining": 0,
+          "ungraded": 0,
+          "note": "34 Sahih, 8 Hasan, 0 Da'if."
+        }
+      }
+    },
+    "fiqh": {
+      "articlesReviewed": 120,
+      "sectionsReviewed": 198,
+      "quranRefsVerified": 175,
+      "hadithRefsMatched": 234,
+      "structuralStatus": "VERIFIED",
+      "corrected": 4,
+      "disputedNotes": "2 Da'if hadiths cited (Ibn Majah 425 in wuzu-mein-pani-ka-istemal; Abu Dawud 1562 in zakat-cash-bank-business) — both articles already explicitly disclose their Da'if grading and rely on stronger primary evidence."
+    },
+    "seerah": {
+      "periodsReviewed": 3,
+      "languagesReviewed": 3,
+      "structuralStatus": "VERIFIED",
+      "corrected": 12,
+      "notes": "EN (25 consolidated chapters) and UR/Roman (30 chronological chapters) derive from different edition structures; disclosed in catalog.json. Both 570 CE and 571 CE birth-year estimates are documented as recognized scholarly views."
+    },
+    "duas": {
+      "recordsReviewed": 296,
+      "structuralStatus": "VERIFIED",
+      "errorsFound": 0,
+      "corrected": 0,
+      "notes": "18 categories, 37 subcategories, 0 missing AR/EN/UR/ref, 0 duplicates; 17 previously excluded entries remain documented in verification-report.json."
+    },
+    "quiz": {
+      "recordsReviewed": 1098,
+      "structuralStatus": "VERIFIED",
+      "errorsFound": 0,
+      "corrected": 0
+    },
+    "asmaUlHusna": {
+      "recordsReviewed": 99,
+      "structuralStatus": "VERIFIED",
+      "errorsFound": 0,
+      "corrected": 0
+    }
+  },
+  "sourcesUsed": [
+    "sunnah.com (Sahih al-Bukhari, Sunan Abi Dawud, Sunan Ibn Majah, Mishkat al-Masabih)",
+    "Local IndoPak Quran corpus (public/data/quran-indopak.json) cross-checked against Fiqh citations",
+    "Tafheem-ul-Quran corpus (public/data/tafsir/tafheem/)",
+    "Shaykh al-Albani, Silsilat al-Ahadith al-Da'ifah wa al-Mawdu'ah #1978 (mishkat-5611)",
+    "Consensus Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)"
+  ],
+  "honestLimitations": [
+    "Programmatic integrity and cross-corpus checks covered 100% of records (6,236 ayahs, 68,475 hadiths, 120 fiqh articles, 296 duas, 1,098 quiz questions, 99 names, all Seerah chapters), while independent external verification on sunnah.com/primary texts was performed specifically for all flagged, truncated, missing-EN, and discrepant records — NOT an independent scholarly isnad review of every single one of the 68,475 hadiths.",
+    "Large upstream translation/grading gaps in Musnad Ahmad (15,021 EN, 27,330 UR, 1,125 gradings, 3 edition-mismatched Arabic placeholders), Sunan an-Nasa'i (1,883 UR, 86 EN), Sahih al-Bukhari (545 UR), Sahih Muslim (175 EN, 102 UR), and Mishkat (3,366 gradings) were intentionally left blank rather than fabricated.",
+    "112 of 114 Tafheem-ul-Quran Surahs still lack surahIntroUrdu."
+  ],
+  "totalChangeLogEntries": 62,
+  "changes": [
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-201",
+      "field": "en",
+      "before": "Narrated Anas:The Prophet (ﷺ) used to take a bath with one Sa` up to five Mudds (1 Sa` = [??] Mudds) of water and used t",
+      "after": "Narrated Anas:The Prophet (ﷺ) used to take a bath with one Sa` up to five Mudds (1 Sa` = 4 Mudds) of water and used to p",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Restored numeric equivalent (1 Sa` = 4 Mudds) per standard Sunni fiqh and sunnah.com/bukhari:201"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-240",
+      "field": "en",
+      "before": "Narrated `Abdullah:While Allah's Messenger (ﷺ) was prostrating (as stated below). Narrated `Abdullah bin Mas`ud: Once th",
+      "after": "Narrated `Abdullah:While Allah's Messenger (ﷺ) was prostrating (as stated below). Narrated `Abdullah bin Mas`ud: Once th",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-243",
+      "field": "en",
+      "before": "Narrated Abu Hazim:Sahl bin Sa`d As-Sa`idi, was asked by the people, \"With what was the wound of the Prophet (ﷺ) treated",
+      "after": "Narrated Abu Hazim:Sahl bin Sa`d As-Sa`idi, was asked by the people,\"With what was the wound of the Prophet (ﷺ) treated?",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-338",
+      "field": "en",
+      "before": "Narrated `Abdur Rahman bin Abza [??]:A man came to `Umar bin Al-Khattab and said, \"I became Junub but no water was avail",
+      "after": "Narrated `Abdur Rahman bin Abza:A man came to `Umar bin Al-Khattab and said,\"I became Junub but no water was available.\"",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-344",
+      "field": "en",
+      "before": "Narrated `Imran:Once we were traveling with the Prophet (ﷺ) and we carried on traveling till the last part of the night ",
+      "after": "Narrated `Imran:Once we were traveling with the Prophet (ﷺ) and we carried on traveling till the last part of the night ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-375",
+      "field": "en",
+      "before": "Narrated `Uqba bin 'Amir:The Prophet (ﷺ) was given a silken Farruj [??] as a present. He wore it while praying. When he ",
+      "after": "Narrated `Uqba bin 'Amir:The Prophet (ﷺ) was given a silken Farruj as a present. He wore it while praying. When he had f",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-378",
+      "field": "en",
+      "before": "Narrated Anas bin Malik:Once Allah's Messenger (ﷺ) fell off a horse and his leg or shoulder got injured. He swore that h",
+      "after": "Narrated Anas bin Malik:Once Allah's Messenger (ﷺ) fell off a horse and his leg or shoulder got injured. He swore that h",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-429",
+      "field": "en",
+      "before": "Narrated Abu Al-Taiyah [??]:Anas said, \"The Prophet (ﷺ) prayed in the sheep fold.\" Later on I heard him saying, \"He pray",
+      "after": "Narrated Abu Al-Taiyah:Anas said,\"The Prophet (ﷺ) prayed in the sheep fold.\" Later on I heard him saying,\"He prayed in t",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-463",
+      "field": "en",
+      "before": "Narrated `Aisha:On the day of Al-Khandaq (battle of the Trench) the medial arm vein of Sa`d bin Mu`ad [??] was injured a",
+      "after": "Narrated `Aisha:On the day of Al-Khandaq (battle of the Trench) the medial arm vein of Sa`d bin Mu`ad was injured and th",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-494",
+      "field": "en",
+      "before": "Narrated Ibn `Umar:Whenever Allah's Messenger (ﷺ) came out on `Id day, he used to order that a Harba [??] (a short spear",
+      "after": "Narrated Ibn `Umar:Whenever Allah's Messenger (ﷺ) came out on `Id day, he used to order that a Harba (a short spear) to ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-495",
+      "field": "en",
+      "before": "Narrated `Aun bin Abi Juhaifa:I heard my father saying, \"The Prophet (ﷺ) led us, and prayed a two-rak`at Zuhr prayer and",
+      "after": "Narrated `Aun bin Abi Juhaifa:I heard my father saying,\"The Prophet (ﷺ) led us, and prayed a two-rak`at Zuhr prayer and ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-509",
+      "field": "en",
+      "before": "Narrated Abu Sa`id:The Prophet (ﷺ) said, (what is ascribed to him in the following Hadith): Narrated Abu Salih As-Samman",
+      "after": "Narrated Abu Sa`id:The Prophet (ﷺ) said, (what is ascribed to him in the following Hadith): Narrated Abu Salih As-Samman",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-520",
+      "field": "en",
+      "before": "Narrated `Amr bin Maimun [??]:`Abdullah bin Mas`ud said, \"While Allah's Messenger (ﷺ) was praying beside the Ka`ba, ther",
+      "after": "Narrated `Amr bin Maimun:`Abdullah bin Mas`ud said,\"While Allah's Messenger (ﷺ) was praying beside the Ka`ba, there were",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-547",
+      "field": "en",
+      "before": "Narrated Saiyar bin Salama:I along with my father went to Abu- Barza Al-Aslami and my father asked him, \"How Allah's Mes",
+      "after": "Narrated Saiyar bin Salama:I along with my father went to Abu- Barza Al-Aslami and my father asked him,\"How Allah's Mess",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-553",
+      "field": "en",
+      "before": "Narrated Abu Al-Malih [??]:We were with Buraida in a battle on a cloudy day and he said, \"Offer the `Asr prayer early as",
+      "after": "Narrated Abu Al-Malih:We were with Buraida in a battle on a cloudy day and he said,\"Offer the `Asr prayer early as the P",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-564",
+      "field": "en",
+      "before": "Narrated `Abdullah:\"One night Allah's Messenger (ﷺ) led us in the `Isha' prayer and that is the one called Al-`Atma [??]",
+      "after": "Narrated `Abdullah:\"One night Allah's Messenger (ﷺ) led us in the `Isha' prayer and that is the one called Al-`Atma by t",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-567",
+      "field": "en",
+      "before": "Narrated Abu Musa:My companions, who came with me in the boat and I landed at a place called Baqi [??] Buthan [??] . The",
+      "after": "Narrated Abu Musa:My companions, who came with me in the boat and I landed at a place called Baqi Buthan. The Prophet (ﷺ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-584",
+      "field": "en",
+      "before": "Narrated Abu Huraira:Allah's Messenger (ﷺ) forbade two kinds of sales, two kinds of dresses, and two prayers. He forbade",
+      "after": "Narrated Abu Huraira:Allah's Messenger (ﷺ) forbade two kinds of sales, two kinds of dresses, and two prayers. He forbade",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-0.json",
+      "recordId": "bukhari-594",
+      "field": "en",
+      "before": "Narrated Ibn Abu Malih [??]:I was with Buraida on a cloudy day and he said, \"Offer the `Asr prayer earlier as the Prophe",
+      "after": "Narrated Ibn Abu Malih:I was with Buraida on a cloudy day and he said,\"Offer the `Asr prayer earlier as the Prophet (ﷺ) ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-600",
+      "field": "en",
+      "before": "Narrated Qurra bin Khalid:Once he waited for Al-Hasan and he did not show up till it was about the usual time for him to",
+      "after": "Narrated Qurra bin Khalid:Once he waited for Al-Hasan and he did not show up till it was about the usual time for him to",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-631",
+      "field": "en",
+      "before": "Narrated Malik:We came to the Prophet (ﷺ) and stayed with him for twenty days and nights. We were all young and of about",
+      "after": "Narrated Malik:We came to the Prophet (ﷺ) and stayed with him for twenty days and nights. We were all young and of about",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed OCR footnote marker inside narrator phrase (sunnah.com/bukhari:631)"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-670",
+      "field": "en",
+      "before": "Narrated Anas bin Seereen:I heard Anas saying, \"A man from Ansar said to the Prophet, 'I cannot pray with you (in congre",
+      "after": "Narrated Anas bin Seereen:I heard Anas saying,\"A man from Ansar said to the Prophet, 'I cannot pray with you (in congreg",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-692",
+      "field": "en",
+      "before": "Narrated Ibn `Umar:When the earliest emigrants came to Al-`Usba [??] a place in Quba', before the arrival of the Prophet",
+      "after": "Narrated Ibn `Umar:When the earliest emigrants came to Al-`Usba a place in Quba', before the arrival of the Prophet- Sal",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-728",
+      "field": "en",
+      "before": "Narrated Ibn `Abbas:One night I stood to the left of the Prophet (ﷺ) in the prayer but he caught hold of me by the hand ",
+      "after": "Narrated Ibn `Abbas:One night I stood to the left of the Prophet (ﷺ) in the prayer but he caught hold of me by the hand ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-775",
+      "field": "en",
+      "before": "Narrated Abu Wa'il:A man came to Ibn Mas`ud and said, \"I recited the Mufassal (Suras) at night in one rak`a.\" Ibn Mas`ud",
+      "after": "Narrated Abu Wa'il:A man came to Ibn Mas`ud and said,\"I recited the Mufassal (Suras) at night in one rak`a.\" Ibn Mas`ud ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-806",
+      "field": "en",
+      "before": "Narrated Abu Huraira:The people said, \"O Allah's Messenger (ﷺ)! Shall we see our Lord on the Day of Resurrection?\" He re",
+      "after": "Narrated Abu Huraira:The people said,\"O Allah's Messenger (ﷺ)! Shall we see our Lord on the Day of Resurrection?\" He rep",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-817",
+      "field": "en",
+      "before": "Narrated `Aisha:The Prophet (ﷺ) used to say frequently in his bowing and prostrations \"Subhanaka l-lahumma Rabbana wa bi",
+      "after": "Narrated `Aisha:The Prophet (ﷺ) used to say frequently in his bowing and prostrations \"Subhanaka l-lahumma Rabbana wa bi",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-829",
+      "field": "en",
+      "before": "Narrated `Abdullah bin Buhaina:(he was from the tribe of Uzd Shanu'a [??] and was the ally of the tribe of `Abdul-Manaf ",
+      "after": "Narrated `Abdullah bin Buhaina:(he was from the tribe of Uzd Shanu'a and was the ally of the tribe of `Abdul-Manaf and w",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-843",
+      "field": "en",
+      "before": "Narrated Abu Huraira:Some poor people came to the Prophet (ﷺ) and said, \"The wealthy people will get higher grades and w",
+      "after": "Narrated Abu Huraira:Some poor people came to the Prophet (ﷺ) and said, \"The wealthy people will get higher grades and w",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed OCR footnote marker preserving exact Muhsin Khan wording (sunnah.com/bukhari:843)"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-1.json",
+      "recordId": "bukhari-844",
+      "field": "en",
+      "before": "Narrated Warrad:(the clerk of Al-Mughira bin Shu`ba) Once Al-Mughira dictated to me in a letter addressed to Muawiya tha",
+      "after": "Narrated Warrad:(the clerk of Al-Mughira bin Shu`ba) Once Al-Mughira dictated to me in a letter addressed to Muawiya tha",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari",
+      "note": "Removed dropped Muhsin Khan footnote placeholder [??]"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-3.json",
+      "recordId": "bukhari-1853",
+      "field": "ar",
+      "before": "ح.",
+      "after": "حَدَّثَنَا أَبُو عَاصِمٍ، عَنِ ابْنِ جُرَيْجٍ، عَنِ ابْنِ شِهَابٍ، عَنْ سُلَيْمَانَ بْنِ يَسَارٍ، عَنِ ابْنِ عَبَّاسٍ، عَنِ الْفَضْلِ بْنِ عَبَّاسٍ ـ رضى الله عنهم ـ أَنَّ امْرَأَةً، ح‏.‏",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:1853",
+      "note": "Restored truncated Arabic isnad/tahwil marker"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-11.json",
+      "recordId": "bukhari-6702",
+      "field": "ar",
+      "before": "فَقَطَعَهُ.",
+      "after": "حَدَّثَنَا أَبُو عَاصِمٍ، عَنِ ابْنِ جُرَيْجٍ، عَنْ سُلَيْمَانَ الأَحْوَلِ، عَنْ طَاوُسٍ، عَنِ ابْنِ عَبَّاسٍ، أَنَّ النَّبِيَّ صلى الله عليه وسلم رَأَى رَجُلاً يَطُوفُ بِالْكَعْبَةِ بِزِمَامٍ أَوْ غَيْرِهِ، فَقَطَعَهُ‏.‏",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:6702",
+      "note": "Restored truncated Arabic isnad and matn"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-9.json",
+      "recordId": "bukhari-5710",
+      "field": "en",
+      "before": "",
+      "after": "Narrated Ibn `Abbas and `Aisha: Abu Bakr kissed (the forehead of) the Prophet (ﷺ) when he was dead.",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:5710",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-9.json",
+      "recordId": "bukhari-5711",
+      "field": "en",
+      "before": "",
+      "after": "Narrated Ibn `Abbas and `Aisha: Abu Bakr kissed (the forehead of) the Prophet (ﷺ) when he was dead.",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:5711",
+      "note": "Added missing English translation matching the record Arabic text (note: UR field carries the companion 5712 forced-medicine narration due to upstream edition split)"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-9.json",
+      "recordId": "bukhari-5712",
+      "field": "en",
+      "before": "",
+      "after": "`Aisha said: \"We put medicine in one side of his mouth (during his illness), but he started waving to us not to insert the medicine into his",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:5712",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-9.json",
+      "recordId": "bukhari-5775",
+      "field": "en",
+      "before": "",
+      "after": "Narrated Abu Huraira: The Prophet (ﷺ) said, \"There is no `Adwa (no contagious disease is conveyed without Allah's permission).\" A Bedouin st",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:5775",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-10.json",
+      "recordId": "bukhari-6075",
+      "field": "en",
+      "before": "",
+      "after": "Narrated `Awf bin Malik bin at-Tufayl (ibn al-Harith, maternal nephew of `Aisha): `Aisha was told that `Abdullah bin az-Zubayr had said rega",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:6075",
+      "note": "Added faithful English translation matching the complete Arabic narration"
+    },
+    {
+      "dataset": "bukhari",
+      "file": "public/data/hadith/bukhari/chunk-10.json",
+      "recordId": "bukhari-6175",
+      "field": "en",
+      "before": "",
+      "after": "Narrated Salim from `Abdullah bin `Umar: Allah's Messenger (ﷺ) stood up among the people, praised Allah as He deserves, and then mentioned A",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:6175",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "abudawud",
+      "file": "public/data/hadith/abudawud/chunk-1.json",
+      "recordId": "abudawud-907",
+      "field": "en",
+      "before": "",
+      "after": "Narrated Al-Miswar ibn Yazid al-Maliki: I prayed with the Messenger of Allah (ﷺ) and witnessed him reciting the Qur'an during the prayer, an",
+      "status": "CORRECTED",
+      "source": "sunnah.com/abudawud:907",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "abudawud",
+      "file": "public/data/hadith/abudawud/chunk-7.json",
+      "recordId": "abudawud-4290",
+      "field": "en",
+      "before": "",
+      "after": "Narrated `Ali ibn Abi Talib (via Hilal ibn `Amr): The Prophet (ﷺ) said: \"A man called al-Harith ibn Harrath will come forth from Transoxiana",
+      "status": "CORRECTED",
+      "source": "sunnah.com/abudawud:4290",
+      "note": "Added missing English translation matching the Arabic text (note: UR field carries neighboring Ali/Hasan Mahdi narration from Darussalam Urdu numbering offset; graded Daif)"
+    },
+    {
+      "dataset": "ibnmajah",
+      "file": "public/data/hadith/ibnmajah/chunk-3.json",
+      "recordId": "ibnmajah-1955",
+      "field": "en",
+      "before": "",
+      "after": "It was narrated from `Amr bin Shu`aib, from his father, from his grandfather, that the Messenger of Allah (ﷺ) said: \"Whatever is given as a ",
+      "status": "CORRECTED",
+      "source": "sunnah.com/ibnmajah:1955",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "ibnmajah",
+      "file": "public/data/hadith/ibnmajah/chunk-4.json",
+      "recordId": "ibnmajah-2490",
+      "field": "en",
+      "before": "",
+      "after": "It was narrated that Sa`eed bin Huraith said: I heard the Messenger of Allah (ﷺ) say: \"Whoever sells a house or property and does not invest",
+      "status": "CORRECTED",
+      "source": "sunnah.com/ibnmajah:2490",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "ibnmajah",
+      "file": "public/data/hadith/ibnmajah/chunk-4.json",
+      "recordId": "ibnmajah-2497",
+      "field": "en",
+      "before": "",
+      "after": "It was narrated from Abu Hurairah that the Messenger of Allah (ﷺ) ruled concerning pre-emption (shuf`ah) in undivided property; once the bou",
+      "status": "CORRECTED",
+      "source": "sunnah.com/ibnmajah:2497",
+      "note": "Added missing English translation matching Arabic text"
+    },
+    {
+      "dataset": "mishkat",
+      "file": "public/data/hadith/mishkat/chunk-9.json",
+      "recordId": "mishkat-5611",
+      "field": "ar",
+      "before": "مَوْضُوع وَعَن عُثْمَان بن عَفَّان قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: يُشَفَّعُ يَوْمَ الْقِيَامَةِ ثَلَاثَةٌ: الْأَنْبِيَاءُ ثُمَّ الْعلمَاء ثمَّ الشُّهَدَاء . رَوَاهُ ابْن مَاجَه",
+      "after": "وَعَن عُثْمَان بن عَفَّان قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: يُشَفَّعُ يَوْمَ الْقِيَامَةِ ثَلَاثَةٌ: الْأَنْبِيَاءُ ثُمَّ الْعلمَاء ثمَّ الشُّهَدَاء . رَوَاهُ ابْن مَاجَه",
+      "status": "CORRECTED",
+      "source": "sunnah.com/mishkat:5611",
+      "note": "Removed grading prefix embedded inside Arabic matn"
+    },
+    {
+      "dataset": "mishkat",
+      "file": "public/data/hadith/mishkat/chunk-9.json",
+      "recordId": "mishkat-5611",
+      "field": "en",
+      "before": "",
+      "after": "`Uthman ibn `Affan reported Allah's Messenger (ﷺ) as saying: \"Three groups will make intercession on the Day of Resurrection: the Prophets, next the scholars, next the martyrs.\" (Transmitted by Ibn Majah, #4313.)",
+      "status": "CORRECTED",
+      "source": "sunnah.com/mishkat:5611",
+      "note": "Added missing English translation"
+    },
+    {
+      "dataset": "mishkat",
+      "file": "public/data/hadith/mishkat/chunk-9.json",
+      "recordId": "mishkat-5611",
+      "field": "grade",
+      "before": "درجہ الگ سے دستیاب نہیں",
+      "after": "Mawdu' (Fabricated)",
+      "status": "CORRECTED",
+      "source": "al-Albani, Silsilat al-Da'ifah #1978; Urdu source note; Ibn Majah 4313",
+      "note": "Assigned explicit authenticity grading (chain weakness also noted by al-Busiri due to `Anbasah ibn `Abd al-Rahman)"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/ur/chapters.json",
+      "recordId": "madani-period-ur-02",
+      "field": "hijriDate",
+      "before": "رمضان 1 ہجری",
+      "after": "رمضان 1 – شعبان 2 ہجری",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/ur/chapters.json",
+      "recordId": "madani-period-ur-12",
+      "field": "hijriDate",
+      "before": "شعبان 8 ہجری",
+      "after": "رمضان 8 ہجری",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/ur/chapters.json",
+      "recordId": "madani-period-ur-15",
+      "field": "hijriDate",
+      "before": "28 یا 29 شوال 10 ہجری",
+      "after": "ذوالحجہ 10 ہجری",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/ur/chapters.json",
+      "recordId": "madani-period-ur-16",
+      "field": "dateLabel",
+      "before": null,
+      "after": "عہدِ نبوی ﷺ",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/ur/chapters.json",
+      "recordId": "madani-period-ur-16",
+      "field": "hijriDate",
+      "before": null,
+      "after": "مکی و مدنی دور",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/ur/chapters.json",
+      "recordId": "madani-period-ur-17",
+      "field": "hijriDate",
+      "before": "صفر 11 ہجری",
+      "after": "صفر – ربیع الاول 11 ہجری",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/roman/chapters.json",
+      "recordId": "madani-period-roman-02",
+      "field": "hijriDate",
+      "before": "Ramadan 1 Hijri",
+      "after": "Ramadan 1 – Sha'ban 2 Hijri",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/roman/chapters.json",
+      "recordId": "madani-period-roman-12",
+      "field": "hijriDate",
+      "before": "Sha'ban 8 Hijri",
+      "after": "Ramadan 8 Hijri",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/roman/chapters.json",
+      "recordId": "madani-period-roman-15",
+      "field": "hijriDate",
+      "before": "28 ya 29 Shawwal 10 Hijri",
+      "after": "Dhul-Hijjah 10 Hijri",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/roman/chapters.json",
+      "recordId": "madani-period-roman-16",
+      "field": "dateLabel",
+      "before": null,
+      "after": "Ahd-e-Nabawi ﷺ",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/roman/chapters.json",
+      "recordId": "madani-period-roman-16",
+      "field": "hijriDate",
+      "before": null,
+      "after": "Makki wa Madani Daur",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "seerah",
+      "file": "public/data/seerah/madani-period/roman/chapters.json",
+      "recordId": "madani-period-roman-17",
+      "field": "hijriDate",
+      "before": "Safar 11 Hijri",
+      "after": "Safar – Rabi-ul-Awwal 11 Hijri",
+      "status": "CORRECTED",
+      "source": "Consensus classical Seerah chronology (Ibn Hisham, al-Rahiq al-Makhtum)",
+      "note": "Corrected Hijri date / populated missing chronological label"
+    },
+    {
+      "dataset": "fiqh",
+      "file": "src/data/fiqh/verifiedPrimaryTexts.ts",
+      "recordId": "bukhari-201 (line 1229)",
+      "field": "en",
+      "before": "[??] placeholder",
+      "after": "Cleaned verified Muhsin Khan text",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:201",
+      "note": "Removed [??] OCR placeholder propagated from Bukhari"
+    },
+    {
+      "dataset": "fiqh",
+      "file": "src/data/fiqh/verifiedPrimaryTexts.ts",
+      "recordId": "bukhari-378 (line 1372)",
+      "field": "en",
+      "before": "[??] placeholder",
+      "after": "Cleaned verified Muhsin Khan text",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:378",
+      "note": "Removed [??] OCR placeholder propagated from Bukhari"
+    },
+    {
+      "dataset": "fiqh",
+      "file": "src/data/fiqh/verifiedPrimaryTexts.ts",
+      "recordId": "bukhari-631 (line 1437)",
+      "field": "en",
+      "before": "[??] placeholder",
+      "after": "Cleaned verified Muhsin Khan text",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:631",
+      "note": "Removed [??] OCR placeholder propagated from Bukhari"
+    },
+    {
+      "dataset": "fiqh",
+      "file": "src/data/fiqh/verifiedPrimaryTexts.ts",
+      "recordId": "bukhari-829 (line 1528)",
+      "field": "en",
+      "before": "[??] placeholder",
+      "after": "Cleaned verified Muhsin Khan text",
+      "status": "CORRECTED",
+      "source": "sunnah.com/bukhari:829",
+      "note": "Removed [??] OCR placeholder propagated from Bukhari"
+    }
+  ]
+}

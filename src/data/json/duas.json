@@ -17,13 +17,13 @@
       "id": "inside-salah",
       "name": "Duas Inside Salah",
       "nameUr": "نماز کے اندر کی دعائیں",
-      "icon": "ri-compasses-2-line"
+      "icon": "ri-hand-heart-line"
     },
     {
       "id": "after-salah",
       "name": "After Obligatory Prayers",
       "nameUr": "فرض نمازوں کے بعد کے اذکار",
-      "icon": "ri-check-double-line"
+      "icon": "ri-checkbox-circle-line"
     },
     {
       "id": "morning-adhkar",
@@ -35,13 +35,13 @@
       "id": "evening-adhkar",
       "name": "Evening Adhkar",
       "nameUr": "شام کے اذکار",
-      "icon": "ri-moon-line"
+      "icon": "ri-moon-clear-line"
     },
     {
       "id": "waking-sleeping",
       "name": "Waking Up & Sleeping",
       "nameUr": "بیداری اور نیند کے اذکار",
-      "icon": "ri-zzz-line"
+      "icon": "ri-hotel-bed-line"
     },
     {
       "id": "daily-purification-home",
@@ -53,7 +53,7 @@
       "id": "adhan-mosque",
       "name": "Adhan & Mosque",
       "nameUr": "اذان اور مسجد کی دعائیں",
-      "icon": "ri-community-line"
+      "icon": "ri-ancient-gate-line"
     },
     {
       "id": "food-fasting",
@@ -77,7 +77,7 @@
       "id": "forgiveness-distress-debt",
       "name": "Forgiveness, Distress & Debt",
       "nameUr": "استغفار، غم، قرض اور رزق",
-      "icon": "ri-mental-health-line"
+      "icon": "ri-heart-3-line"
     },
     {
       "id": "illness-death-funeral",
@@ -101,7 +101,7 @@
       "id": "hajj-umrah",
       "name": "Hajj & Umrah",
       "nameUr": "حج اور عمرہ کی دعائیں",
-      "icon": "ri-map-pin-2-line"
+      "icon": "ri-compass-3-line"
     },
     {
       "id": "manners-gatherings",
@@ -113,13 +113,13 @@
       "id": "comprehensive-praise",
       "name": "Comprehensive Duas, Knowledge & Praise",
       "nameUr": "جامع نبوی دعائیں، علم اور تسبیح",
-      "icon": "ri-award-line"
+      "icon": "ri-sparkling-line"
     },
     {
       "id": "quranic-supplications",
       "name": "Quranic Supplications (Rabbana & Rabbi)",
       "nameUr": "قرآنی دعائیں (ربنا اور ربی)",
-      "icon": "ri-book-mark-line"
+      "icon": "ri-book-open-line"
     }
   ],
   "subcategories": [

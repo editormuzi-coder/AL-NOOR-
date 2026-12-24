@@ -222,7 +222,7 @@ export const FARZ_SALAH_ITEMS: FarzSalahItem[] = [
     name: { en: 'Maghrib', ur: 'مغرب' },
     arabic: 'الْمَغْرِب',
     rakahs: 3,
-    icon: 'ri-sunset-line',
+    icon: 'ri-haze-2-line',
     note: { en: '3 Farz · Obligatory sunset prayer', ur: '۳ فرض · غروب آفتاب کی فرض نماز' },
     virtue: {
       arabic: 'حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ',
@@ -405,7 +405,7 @@ export const SUNNAH_PRAYER_ITEMS: SunnahPrayerItem[] = [
     },
     reference: 'Sahih Muslim 728a · Sunan an-Nasa’i 1805',
     grading: 'Sahih',
-    icon: 'ri-sunset-line',
+    icon: 'ri-haze-2-line',
     virtue: {
       arabic: 'مَنْ صَلَّى اثْنَتَىْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بِهِنَّ بَيْتٌ فِي الْجَنَّةِ',
       translation: {
@@ -552,7 +552,7 @@ export const SUNNAH_PRAYER_ITEMS: SunnahPrayerItem[] = [
     },
     reference: 'Jami‘ at-Tirmidhi 586 (note: grading differs)',
     grading: 'Hasan Gharib (disputed)',
-    icon: 'ri-sunrise-line',
+    icon: 'ri-haze-line',
     virtue: {
       translation: {
         en: 'Remembering Allah after Fajr until sunrise and offering two voluntary Rak‘ahs is a widely practiced recommended act.',
@@ -636,7 +636,7 @@ export const AZKAR_CATEGORIES: AzkarCategoryMeta[] = [
     id: 'evening',
     title: { en: 'Evening Azkar', ur: 'شام کے اذکار' },
     subtitle: { en: 'After Asr / Maghrib into evening', ur: 'عصر یا مغرب کے بعد شام میں' },
-    icon: 'ri-sunset-line',
+    icon: 'ri-haze-2-line',
   },
   {
     id: 'after_salah',
@@ -654,7 +654,7 @@ export const AZKAR_CATEGORIES: AzkarCategoryMeta[] = [
     id: 'waking_up',
     title: { en: 'Waking Up', ur: 'جاگنے کے بعد' },
     subtitle: { en: 'Remembrance on waking', ur: 'نیند سے بیدار ہونے پر' },
-    icon: 'ri-sunrise-line',
+    icon: 'ri-haze-line',
   },
   {
     id: 'daily_duas',
@@ -1360,6 +1360,30 @@ export const SADAQAH_EXAMPLES: SadaqahExampleItem[] = [
     description: { en: 'Removing a stone, thorn, or obstacle that could harm others is charity.', ur: 'راستے سے پتھر، کانٹا یا کوئی تکلیف دہ چیز ہٹانا صدقہ ہے۔' },
     reference: 'Sahih Muslim 1007a · Bukhari 2989',
     icon: 'ri-road-map-line',
+  },
+  {
+    id: 'sd_enjoin_good',
+    kind: 'action',
+    title: { en: 'Encouraging What Is Good', ur: 'نیکی کی تلقین کرنا' },
+    description: { en: 'Gently inviting or reminding someone toward goodness is charity.', ur: 'نرمی کے ساتھ کسی کو خیر اور نیکی کی دعوت دینا صدقہ ہے۔' },
+    reference: 'Sahih Muslim 1007a',
+    icon: 'ri-lightbulb-line',
+  },
+  {
+    id: 'sd_forbid_evil',
+    kind: 'action',
+    title: { en: 'Preventing What Is Wrong', ur: 'برائی سے روکنا' },
+    description: { en: 'Wisely discouraging harm or wrongdoing with kindness is charity.', ur: 'حکمت اور خیرخواہی سے برائی یا نقصان سے روکنا صدقہ ہے۔' },
+    reference: 'Sahih Muslim 1007a',
+    icon: 'ri-shield-check-line',
+  },
+  {
+    id: 'sd_walk_masjid',
+    kind: 'action',
+    title: { en: 'Walking to the Mosque for Prayer', ur: 'نماز کے لیے مسجد کی طرف چلنا' },
+    description: { en: 'Every step taken toward the mosque for obligatory prayer is charity.', ur: 'فرض نماز کے لیے مسجد کی جانب اٹھایا جانے والا ہر قدم صدقہ ہے۔' },
+    reference: 'Sahih al-Bukhari 2989 · Sahih Muslim 1009',
+    icon: 'ri-footprint-line',
   },
 ];
 

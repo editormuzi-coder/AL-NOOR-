@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "totalQuestions": 1098,
+  "packs": [
+    {
+      "id": "v1",
+      "url": "/data/quiz/questions.v1.json",
+      "count": 1098
+    }
+  ]
+}

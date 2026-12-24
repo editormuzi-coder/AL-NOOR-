@@ -472,7 +472,7 @@ export function IslamicQuizPage() {
                       id: 'medium' as const,
                       label: lang === 'ur' ? 'درمیانہ' : 'Medium',
                       sub: lang === 'ur' ? 'تفصیلی علم' : 'Deeper study',
-                      icon: 'ri-flame-line',
+                      icon: 'ri-fire-line',
                     },
                     {
                       id: 'mixed' as const,
@@ -904,7 +904,7 @@ export function IslamicQuizPage() {
                 onClick={() => setScreen('home')}
                 className="noor-btn-ghost min-h-[44px] !px-4 !text-xs"
               >
-                <i className="ri-sliders-line" />
+                <i className="ri-equalizer-line" />
                 {lang === 'ur' ? 'کیٹیگری بدلیں' : 'Change Category'}
               </button>
             </div>
@@ -1081,7 +1081,7 @@ export function IslamicQuizPage() {
                   <div className="mt-3 rounded-card border border-border/75 bg-surface/75 p-3 text-xs leading-relaxed text-muted-foreground">
                     <p className="text-foreground">{rev.explanation}</p>
                     <p className="mt-1 text-[11px] font-semibold text-primary">
-                      <i className="ri-book-mark-line mr-1" />
+                      <i className="ri-book-marked-line mr-1" />
                       {lang === 'ur' ? 'حوالہ:' : 'Reference:'} {rev.reference}
                     </p>
                   </div>

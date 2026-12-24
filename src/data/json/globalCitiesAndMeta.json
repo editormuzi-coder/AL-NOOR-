@@ -250,10 +250,10 @@
       "mode": "dark"
     },
     {
-      "id": "balanced",
-      "name": "Balanced Theme",
-      "nameUr": "متوازن تھیم",
-      "mode": "balanced"
+      "id": "system",
+      "name": "System Default",
+      "nameUr": "سسٹم کے مطابق",
+      "mode": "system"
     }
   ],
   "qs": [

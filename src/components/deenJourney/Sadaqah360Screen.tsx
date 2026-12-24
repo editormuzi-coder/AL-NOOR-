@@ -16,7 +16,7 @@ export function Sadaqah360Screen({
   const { lang } = useApp();
   const isUr = lang === 'ur';
 
-  const duhaItem = SADAQAH_EXAMPLES.find((s) => s.id === 'sd_duha')!;
+  const duhaItem = SADAQAH_EXAMPLES.find((s) => s.id === 'sd_duha') ?? SADAQAH_EXAMPLES[0];
   const dhikrItems = SADAQAH_EXAMPLES.filter((s) => s.kind === 'dhikr');
   const actionItems = SADAQAH_EXAMPLES.filter((s) => s.kind === 'action');
   const duhaDone = summary.sadaqah.duhaDone;

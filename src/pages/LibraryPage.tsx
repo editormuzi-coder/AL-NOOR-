@@ -66,7 +66,7 @@ const LIBRARY_CATEGORIES = [
   },
   {
     to: '/library/collection',
-    icon: 'ri-folder-heart-line',
+    icon: 'ri-bookmark-line',
     title: 'Collection',
     titleUr: 'مجموعہ',
     desc: 'Saved verses, hadith, notes & folders',

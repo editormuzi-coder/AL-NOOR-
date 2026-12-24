@@ -4,11 +4,31 @@ import {
   haversineKm,
   type CityEntry,
 } from '@/src/lib/prayerMath';
-
 import { requestAppPermission } from '@/src/lib/androidPermissions';
 import { getAlNoorNativeBridge } from '@/src/lib/runtime';
+import { readStoredJson, writeStoredJson } from '@/src/lib/storage';
 
 export type LocationAccuracyQuality = 'high' | 'medium' | 'low' | 'unknown';
+
+export interface LocationHierarchy {
+  country?: string;
+  state?: string;
+  district?: string;
+  city?: string;
+  town?: string;
+  locality?: string;
+}
+
+export interface SearchedLocation {
+  id: string;
+  coords: { lat: number; lng: number };
+  labelEn: string;
+  labelUr: string;
+  locality: string;
+  hierarchy: LocationHierarchy;
+  source: 'local' | 'nominatim';
+  tzName?: string;
+}
 
 export type LocationDetectResult =
   | {
@@ -22,7 +42,9 @@ export type LocationDetectResult =
       placeLabel: string;
       placeLabelUr: string;
       placeLocality: string;
+      hierarchy?: LocationHierarchy;
       detectedAt: number;
+      isOfflineFallback?: boolean;
     }
   | {
       ok: false;
@@ -32,10 +54,51 @@ export type LocationDetectResult =
         | 'gps_disabled'
         | 'unavailable'
         | 'timeout'
+        | 'offline'
         | 'unsupported';
       messageEn: string;
       messageUr: string;
     };
+
+const REVGEO_CACHE_KEY = 'alnoor:revgeo-cache';
+const REVGEO_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+interface CachedRevGeoEntry {
+  savedAt: number;
+  labelEn: string;
+  labelUr: string;
+  locality: string;
+  hierarchy: LocationHierarchy;
+}
+
+function readRevGeoCache(key: string): CachedRevGeoEntry | null {
+  try {
+    const all = readStoredJson<Record<string, CachedRevGeoEntry>>(REVGEO_CACHE_KEY, {});
+    const hit = all?.[key];
+    if (!hit || typeof hit.savedAt !== 'number') return null;
+    if (Date.now() - hit.savedAt > REVGEO_TTL_MS) return null;
+    return hit;
+  } catch {
+    return null;
+  }
+}
+
+function writeRevGeoCache(key: string, entry: CachedRevGeoEntry): void {
+  try {
+    const all = readStoredJson<Record<string, CachedRevGeoEntry>>(REVGEO_CACHE_KEY, {});
+    const keys = Object.keys(all);
+    if (keys.length > 40) {
+      keys
+        .sort((a, b) => (all[a]?.savedAt ?? 0) - (all[b]?.savedAt ?? 0))
+        .slice(0, keys.length - 35)
+        .forEach((k) => delete all[k]);
+    }
+    all[key] = entry;
+    writeStoredJson(REVGEO_CACHE_KEY, all);
+  } catch {
+    // ignore storage quota errors
+  }
+}
 
 export function formatCoordinates(lat: number, lng: number, precision = 4): string {
   const latDir = lat >= 0 ? 'N' : 'S';
@@ -48,6 +111,65 @@ export function getAccuracyQuality(accuracyMeters?: number): LocationAccuracyQua
   if (accuracyMeters <= 120) return 'high';
   if (accuracyMeters <= 1200) return 'medium';
   return 'low';
+}
+
+function dedupeParts(rawParts: Array<string | undefined>): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of rawParts) {
+    const cleaned = (raw ?? '').trim();
+    if (!cleaned) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+  }
+  return out;
+}
+
+/**
+ * Formats a clean geographical hierarchy:
+ * Country → Province/State → District → City → Town → Locality (or local→broad).
+ */
+export function formatHierarchyDisplay(
+  hierarchy?: LocationHierarchy | null,
+  order: 'broad-to-local' | 'local-to-broad' = 'local-to-broad'
+): string {
+  if (!hierarchy) return '';
+  const ordered =
+    order === 'broad-to-local'
+      ? [
+          hierarchy.country,
+          hierarchy.state,
+          hierarchy.district,
+          hierarchy.city,
+          hierarchy.town,
+          hierarchy.locality,
+        ]
+      : [
+          hierarchy.locality,
+          hierarchy.town,
+          hierarchy.city,
+          hierarchy.district,
+          hierarchy.state,
+          hierarchy.country,
+        ];
+  return dedupeParts(ordered).join(', ');
+}
+
+function buildShortPlaceLabel(hierarchy: LocationHierarchy): string {
+  const specific =
+    hierarchy.locality ||
+    hierarchy.town ||
+    hierarchy.city ||
+    hierarchy.district ||
+    hierarchy.state ||
+    hierarchy.country ||
+    '';
+  const parent = [hierarchy.city, hierarchy.district, hierarchy.state, hierarchy.country]
+    .map((p) => (p ?? '').trim())
+    .find((p) => p && p.toLowerCase() !== specific.toLowerCase());
+  return [specific, parent].filter(Boolean).join(', ');
 }
 
 function initialBearingDeg(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -93,7 +215,6 @@ export function findNearestCityReference(
     };
   }
 
-  // Direction from nearest city toward user's actual coordinates
   const deg = initialBearingDeg(nearest.lat, nearest.lng, lat, lng);
   const idx = Math.round(deg / 45) % 8;
   return {
@@ -104,47 +225,240 @@ export function findNearestCityReference(
   };
 }
 
-interface ReverseGeoPayload {
+interface NominatimAddress {
+  country?: string;
+  state?: string;
+  province?: string;
+  region?: string;
+  state_district?: string;
+  county?: string;
+  district?: string;
+  city?: string;
+  municipality?: string;
+  town?: string;
+  village?: string;
+  suburb?: string;
+  neighbourhood?: string;
+  neighborhood?: string;
+  quarter?: string;
+  residential?: string;
+  hamlet?: string;
+  city_district?: string;
+}
+
+interface NominatimResponse {
+  display_name?: string;
+  lat?: string;
+  lon?: string;
+  name?: string;
+  address?: NominatimAddress;
+}
+
+function parseNominatimAddress(addr?: NominatimAddress): LocationHierarchy {
+  if (!addr) return {};
+  const country = addr.country?.trim() || undefined;
+  const state = (addr.state || addr.province || addr.region)?.trim() || undefined;
+  const district = (addr.state_district || addr.district || addr.county)?.trim() || undefined;
+  const city = (addr.city || addr.municipality)?.trim() || undefined;
+  const town = (addr.town || addr.village || addr.hamlet)?.trim() || undefined;
+  const locality =
+    (
+      addr.neighbourhood ||
+      addr.neighborhood ||
+      addr.quarter ||
+      addr.suburb ||
+      addr.city_district ||
+      addr.residential
+    )?.trim() || undefined;
+
+  return {
+    country,
+    state,
+    district,
+    city,
+    town,
+    locality,
+  };
+}
+
+interface BigDataCloudAdmin {
+  name?: string;
+  adminLevel?: number;
+}
+
+interface BigDataCloudPayload {
   locality?: string;
   city?: string;
   principalSubdivision?: string;
   countryName?: string;
+  localityInfo?: {
+    administrative?: BigDataCloudAdmin[];
+    informative?: Array<{ name?: string }>;
+  };
 }
 
-export async function reverseGeocodeOnline(
-  lat: number,
-  lng: number
-): Promise<{ labelEn: string; labelUr: string; locality: string } | null> {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return null;
-  }
+function parseBigDataCloudPayload(data: BigDataCloudPayload): LocationHierarchy {
+  const admins = Array.isArray(data.localityInfo?.administrative)
+    ? data.localityInfo!.administrative!
+    : [];
+  const districtAdmin = admins.find((a) => a.adminLevel === 5 || a.adminLevel === 6);
+  const city = (data.city || '').trim() || undefined;
+  const rawLoc = (data.locality || '').trim() || undefined;
+  const locality =
+    rawLoc && (!city || rawLoc.toLowerCase() !== city.toLowerCase()) ? rawLoc : undefined;
+  const district =
+    districtAdmin?.name?.trim() &&
+    districtAdmin.name.trim().toLowerCase() !== (data.principalSubdivision || '').toLowerCase()
+      ? districtAdmin.name.trim()
+      : undefined;
+
+  return {
+    country: (data.countryName || '').trim() || undefined,
+    state: (data.principalSubdivision || '').trim() || undefined,
+    district,
+    city,
+    locality,
+  };
+}
+
+async function fetchJsonWithTimeout<T>(url: string, timeoutMs: number): Promise<T | null> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 3500);
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(
-      5
-    )}&longitude=${lng.toFixed(5)}&localityLanguage=en`;
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json',
+      },
+    });
     if (!res.ok) return null;
-    const data = (await res.json()) as ReverseGeoPayload;
-    const primary = (data.locality || data.city || '').trim();
-    const region = (data.city && data.city !== primary ? data.city : data.principalSubdivision || '').trim();
-    const parts = [primary, region, (data.countryName || '').trim()].filter(Boolean);
-    if (parts.length === 0) return null;
-    const shortEn = [primary || region, region && primary !== region ? region : data.countryName]
-      .filter(Boolean)
-      .slice(0, 2)
-      .join(', ');
-    return {
-      labelEn: shortEn || parts[0],
-      labelUr: shortEn || parts[0],
-      locality: parts.join(', '),
-    };
+    return (await res.json()) as T;
   } catch {
     return null;
   } finally {
     window.clearTimeout(timer);
   }
+}
+
+export async function reverseGeocodeOnline(
+  lat: number,
+  lng: number
+): Promise<{
+  labelEn: string;
+  labelUr: string;
+  locality: string;
+  hierarchy: LocationHierarchy;
+} | null> {
+  const cacheKey = `${lat.toFixed(3)},${lng.toFixed(3)}`;
+  const cached = readRevGeoCache(cacheKey);
+  if (cached) {
+    return {
+      labelEn: cached.labelEn,
+      labelUr: cached.labelUr,
+      locality: cached.locality,
+      hierarchy: cached.hierarchy,
+    };
+  }
+
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return null;
+  }
+
+  // Primary provider: OpenStreetMap Nominatim (full locality/town/city/district/province/country detail)
+  const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(
+    5
+  )}&lon=${lng.toFixed(5)}&zoom=18&addressdetails=1&accept-language=en`;
+  const nomData = await fetchJsonWithTimeout<NominatimResponse>(nomUrl, 4500);
+  if (nomData?.address) {
+    const hierarchy = parseNominatimAddress(nomData.address);
+    const full = formatHierarchyDisplay(hierarchy, 'local-to-broad');
+    const shortEn = buildShortPlaceLabel(hierarchy);
+    if (full || shortEn) {
+      const result: CachedRevGeoEntry = {
+        savedAt: Date.now(),
+        labelEn: shortEn || full,
+        labelUr: shortEn || full,
+        locality: full || shortEn,
+        hierarchy,
+      };
+      writeRevGeoCache(cacheKey, result);
+      return {
+        labelEn: result.labelEn,
+        labelUr: result.labelUr,
+        locality: result.locality,
+        hierarchy: result.hierarchy,
+      };
+    }
+  }
+
+  // Fallback provider: BigDataCloud (fast client-side reverse geocode)
+  const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat.toFixed(
+    5
+  )}&longitude=${lng.toFixed(5)}&localityLanguage=en`;
+  const bdcData = await fetchJsonWithTimeout<BigDataCloudPayload>(bdcUrl, 3800);
+  if (bdcData) {
+    const hierarchy = parseBigDataCloudPayload(bdcData);
+    const full = formatHierarchyDisplay(hierarchy, 'local-to-broad');
+    const shortEn = buildShortPlaceLabel(hierarchy);
+    if (full || shortEn) {
+      const result: CachedRevGeoEntry = {
+        savedAt: Date.now(),
+        labelEn: shortEn || full,
+        labelUr: shortEn || full,
+        locality: full || shortEn,
+        hierarchy,
+      };
+      writeRevGeoCache(cacheKey, result);
+      return {
+        labelEn: result.labelEn,
+        labelUr: result.labelUr,
+        locality: result.locality,
+        hierarchy: result.hierarchy,
+      };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Searches any locality, town, district, city, province, or country worldwide
+ * using OpenStreetMap Nominatim. Safe to call when online; returns [] offline.
+ */
+export async function searchLocationsOnline(
+  query: string,
+  limit = 6
+): Promise<SearchedLocation[]> {
+  const trimmed = query.trim();
+  if (trimmed.length < 3) return [];
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return [];
+
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(
+    trimmed
+  )}&addressdetails=1&limit=${limit}&accept-language=en`;
+
+  const rows = await fetchJsonWithTimeout<NominatimResponse[]>(url, 4800);
+  if (!Array.isArray(rows)) return [];
+
+  const results: SearchedLocation[] = [];
+  for (const row of rows) {
+    const lat = Number(row.lat);
+    const lng = Number(row.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const hierarchy = parseNominatimAddress(row.address);
+    const full = formatHierarchyDisplay(hierarchy, 'local-to-broad') || row.display_name || trimmed;
+    const shortEn = buildShortPlaceLabel(hierarchy) || row.name || trimmed;
+    results.push({
+      id: `nom:${lat.toFixed(4)},${lng.toFixed(4)}`,
+      coords: { lat, lng },
+      labelEn: shortEn,
+      labelUr: shortEn,
+      locality: full,
+      hierarchy,
+      source: 'nominatim',
+    });
+  }
+  return results;
 }
 
 function requestSinglePosition(options: PositionOptions): Promise<GeolocationPosition> {
@@ -224,9 +538,9 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
         ok: false,
         reason: 'permanently_denied',
         messageEn:
-          'Location permission is permanently denied. Open App Settings to allow Location, or select a city manually.',
+          'Location permission is permanently denied. Open App Settings to allow Location, or search your location manually.',
         messageUr:
-          'لوکیشن کی اجازت مستقل بند ہے — ایپ سیٹنگز سے اجازت دیں یا دستی شہر منتخب کریں۔',
+          'لوکیشن کی اجازت مستقل بند ہے — ایپ سیٹنگز سے اجازت دیں یا دستی مقام تلاش کریں۔',
       };
     }
     if (perm !== 'granted') {
@@ -234,8 +548,8 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
         ok: false,
         reason: 'denied',
         messageEn:
-          'Location permission denied. Enable location access to detect your Qibla and Prayer location.',
-        messageUr: 'مقام کی اجازت نہیں ملی — اجازت دیں یا دستی شہر منتخب کریں۔',
+          'Location permission denied. Enable location access to detect your exact Prayer and Qibla location.',
+        messageUr: 'مقام کی اجازت نہیں ملی — اجازت دیں یا دستی مقام تلاش کریں۔',
       };
     }
 
@@ -262,7 +576,7 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
       return {
         ok: false,
         reason: 'unsupported',
-        messageEn: 'Geolocation is not supported on this device/browser.',
+        messageEn: 'Geolocation is not supported on this device or browser.',
         messageUr: 'اس ڈیوائس یا براؤزر پر لوکیشن کی سہولت دستیاب نہیں ہے۔',
       };
     }
@@ -281,12 +595,12 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
           ok: false,
           reason: 'denied',
           messageEn:
-            'Location permission denied. Enable location access or select a city manually.',
+            'Location permission denied. Enable location access or search your location manually.',
           messageUr:
-            'مقام کی اجازت نہیں ملی — سیٹنگز سے اجازت دیں یا دستی شہر منتخب کریں۔',
+            'مقام کی اجازت نہیں ملی — سیٹنگز سے اجازت دیں یا دستی مقام تلاش کریں۔',
         };
       }
-      // Retry once with standard/network accuracy in case GPS fix indoors timed out
+      // Retry once with standard/network-assisted accuracy if high-accuracy GPS times out indoors
       try {
         pos = await requestSinglePosition({
           enableHighAccuracy: false,
@@ -300,9 +614,9 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
             ok: false,
             reason: 'denied',
             messageEn:
-              'Location permission denied. Enable location access or select a city manually.',
+              'Location permission denied. Enable location access or search your location manually.',
             messageUr:
-              'مقام کی اجازت نہیں ملی — سیٹنگز سے اجازت دیں یا دستی شہر منتخب کریں۔',
+              'مقام کی اجازت نہیں ملی — سیٹنگز سے اجازت دیں یا دستی مقام تلاش کریں۔',
           };
         }
         if (geoErr2?.code === 3) {
@@ -310,9 +624,18 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
             ok: false,
             reason: 'timeout',
             messageEn:
-              'Location request timed out. Try moving near a window or select your city manually.',
+              'Location request timed out. Move near a window or search your location manually.',
             messageUr:
-              'لوکیشن حاصل کرنے میں وقت زیادہ لگ گیا — دوبارہ کوشش کریں یا شہر منتخب کریں۔',
+              'لوکیشن حاصل کرنے میں وقت زیادہ لگ گیا — دوبارہ کوشش کریں یا مقام تلاش کریں۔',
+          };
+        }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          return {
+            ok: false,
+            reason: 'offline',
+            messageEn:
+              'No internet or GPS fix available right now. Enable GPS outdoors or select a saved city.',
+            messageUr: 'اس وقت انٹرنیٹ یا GPS سگنل دستیاب نہیں — باہر GPS آن کریں یا شہر منتخب کریں۔',
           };
         }
         return {
@@ -332,6 +655,7 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
         ? Math.round(pos.coords.accuracy)
         : undefined;
   }
+
   const accuracyQuality = getAccuracyQuality(accuracyMeters);
   const isLowAccuracy = accuracyQuality === 'low';
   const tzName = getDeviceTimezoneName() || undefined;
@@ -341,13 +665,17 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
   let placeLabel = nearest.labelEn;
   let placeLabelUr = nearest.labelUr;
   let placeLocality = formatCoordinates(lat, lng);
+  let hierarchy: LocationHierarchy | undefined;
+  let isOfflineFallback = true;
 
-  // Best-effort reverse geocode when online so exact town/village appears
+  // Resolve full Country -> Province -> District -> City -> Town -> Locality hierarchy when online
   const reverse = await reverseGeocodeOnline(lat, lng);
   if (reverse) {
     placeLabel = reverse.labelEn;
     placeLabelUr = reverse.labelUr;
     placeLocality = reverse.locality;
+    hierarchy = reverse.hierarchy;
+    isOfflineFallback = false;
   }
 
   return {
@@ -361,6 +689,8 @@ export async function detectCurrentLocation(): Promise<LocationDetectResult> {
     placeLabel,
     placeLabelUr,
     placeLocality,
+    hierarchy,
     detectedAt: Date.now(),
+    isOfflineFallback,
   };
 }

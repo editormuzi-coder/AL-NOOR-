@@ -23,11 +23,11 @@ import {
 import { prefetchRoute } from '@/src/lib/routePrefetch';
 
 const BOTTOM_NAV_ITEMS = [
-  { to: '/', key: 'navHome', icon: 'ri-home-5-line' },
-  { to: '/library', key: 'navBooks', icon: 'ri-book-open-line' },
-  { to: '/tools', key: 'navTools', icon: 'ri-compass-3-line' },
-  { to: '/agent', key: 'navAgent', icon: 'ri-robot-2-line' },
-  { to: '/features', key: 'navFeatures', icon: 'ri-sparkling-2-line' },
+  { to: '/', key: 'navHome', icon: 'ri-home-5-line', activeIcon: 'ri-home-5-fill' },
+  { to: '/library', key: 'navBooks', icon: 'ri-book-open-line', activeIcon: 'ri-book-open-fill' },
+  { to: '/tools', key: 'navTools', icon: 'ri-compass-3-line', activeIcon: 'ri-compass-3-fill' },
+  { to: '/agent', key: 'navAgent', icon: 'ri-chat-smile-3-line', activeIcon: 'ri-chat-smile-3-fill' },
+  { to: '/features', key: 'navFeatures', icon: 'ri-apps-2-line', activeIcon: 'ri-apps-2-fill' },
 ];
 
 export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
@@ -121,8 +121,8 @@ export const Header = memo(function Header() {
           <span className="min-w-0 flex-1">
             <span className="block truncate font-display text-sm font-bold leading-tight tracking-tight text-[rgb(var(--n-nav-fg,var(--n-fg)))] sm:text-base md:text-lg">
               {t('appName')}
-              <span className="mx-1 text-primary">·</span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--n-nav-muted-fg,var(--n-muted-fg)))] sm:tracking-[0.16em] md:text-xs">
+              <span className="mx-1 hidden text-primary min-[380px]:inline">·</span>
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--n-nav-muted-fg,var(--n-muted-fg)))] min-[380px]:inline sm:tracking-[0.16em] md:text-xs">
                 {t('appTagline')}
               </span>
             </span>
@@ -194,7 +194,7 @@ export const BottomNav = memo(function BottomNav() {
                         : 'text-[rgb(var(--n-nav-muted-fg,var(--n-muted-fg)))] group-hover:bg-muted/60 group-hover:text-[rgb(var(--n-nav-fg,var(--n-fg)))]'
                     }`}
                   >
-                    <i className={`${item.icon} text-lg`} />
+                    <i className={`${active ? item.activeIcon : item.icon} text-lg`} />
                   </span>
                   <span
                     className={`w-full truncate text-center text-[10px] font-semibold leading-none transition-colors duration-100 ${
@@ -482,7 +482,9 @@ export function AppShell() {
             : 'mx-auto w-full min-w-0 max-w-6xl flex-1 px-3 pb-[calc(6.75rem+env(safe-area-inset-bottom))] pt-3.5 sm:px-4 sm:pt-4 md:px-6 md:pb-[calc(8rem+env(safe-area-inset-bottom))] md:pt-6'
         }
       >
-        <Outlet />
+        <div key={pathname} className="animate-tab flex min-h-0 flex-1 flex-col">
+          <Outlet />
+        </div>
       </main>
       {(!isAgentRoute || !agentViewport.keyboardOpen) && <BottomNav />}
       <ToastBanner />

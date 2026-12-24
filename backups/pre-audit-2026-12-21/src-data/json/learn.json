@@ -1,0 +1,299 @@
+{
+  "tracks": [
+    {
+      "id": "wudu",
+      "label": "Wudu",
+      "labelUr": "وضو",
+      "icon": "ri-drop-line",
+      "steps": [
+        {
+          "id": "w1",
+          "title": "Niyyah & wash the hands",
+          "titleUr": "نیت اور ہاتھ دھونا",
+          "detail": "Make the intention in your heart, say Bismillah, then wash both hands up to the wrists three times.",
+          "detailUr": "دل میں نیت کریں، بسم اللہ کہیں اور دونوں ہاتھ کلائیوں تک تین بار دھوئیں۔",
+          "ar": "بِسْمِ اللَّهِ",
+          "arUr": "اللہ کے نام سے شروع",
+          "image": "/assets/images/wudu-step-1-hands.jpg",
+          "caution": "Do not skip the spaces between the fingers.",
+          "cautionUr": "انگلیوں کے درمیان خلل نہ چھوڑیں۔"
+        },
+        {
+          "id": "w2",
+          "title": "Rinse the mouth and nose",
+          "titleUr": "کلی اور ناک میں پانی",
+          "detail": "Take water into the mouth three times and rinse, then sniff water gently into the nose three times.",
+          "detailUr": "تین بار کلی کریں، پھر تین بار ناک میں نرمی سے پانی چڑھائیں۔",
+          "image": "/assets/images/wudu-step-2-mouth.jpg",
+          "caution": "While fasting, sniff very gently so water does not reach the throat.",
+          "cautionUr": "روزے کی حالت میں بہت نرمی سے ناک میں پانی ڈالیں۔"
+        },
+        {
+          "id": "w3",
+          "title": "Wash the face and arms",
+          "titleUr": "چہرہ اور بازو دھونا",
+          "detail": "Wash the whole face three times from forehead to chin, then the right arm to the elbow, then the left.",
+          "detailUr": "پیشانی سے ٹھوڑی تک پورا چہرہ تین بار دھوئیں، پھر دایاں بازو کہنی تک، پھر بایاں۔",
+          "image": "/assets/images/wudu-step-3-face.jpg",
+          "caution": "The elbows must be included in the wash.",
+          "cautionUr": "کہنیاں بھی دھونے میں شامل کریں۔"
+        },
+        {
+          "id": "w4",
+          "title": "Masah of the head and wash the feet",
+          "titleUr": "سر کا مسح اور پاؤں دھونا",
+          "detail": "Pass wet hands over the head once, clean the ears, then wash the right foot to the ankle and then the left.",
+          "detailUr": "گیلے ہاتھوں سے ایک بار سر کا مسح کریں، کان صاف کریں، پھر دایاں پاؤں ٹخنے تک اور پھر بایاں دھوئیں۔",
+          "image": "/assets/images/wudu-step-4-feet.jpg",
+          "caution": "Masah is a wipe, not a wash — do not use fresh water for the head.",
+          "cautionUr": "مسح کرنا ہے، دھونا نہیں — سر کے لیے نیا پانی نہ لیں۔"
+        }
+      ]
+    },
+    {
+      "id": "namaz",
+      "label": "Namaz",
+      "labelUr": "نماز",
+      "icon": "ri-user-heart-line",
+      "steps": [
+        {
+          "id": "n1",
+          "title": "Takbeer-e-Tahreema",
+          "titleUr": "تکبیرِ تحریمہ",
+          "detail": "Stand facing the Qibla, raise both hands to the ears and say Allahu Akbar, then place the hands below the navel.",
+          "detailUr": "قبلہ رخ کھڑے ہوں، دونوں ہاتھ کانوں تک اٹھا کر اللہ اکبر کہیں، پھر ہاتھ ناف کے نیچے باندھ لیں۔",
+          "ar": "اللَّهُ أَكْبَرُ",
+          "arUr": "اللہ سب سے بڑا ہے",
+          "image": "/assets/images/namaz-step-1-takbeer.jpg",
+          "caution": "The opening takbeer must be said while standing still.",
+          "cautionUr": "تکبیرِ تحریمہ کھڑے ہو کر کہیں۔"
+        },
+        {
+          "id": "n2",
+          "title": "Qiyam & Thana",
+          "titleUr": "قیام اور ثناء",
+          "detail": "Keep the gaze on the place of prostration and recite the Thana, then Surah al-Fatihah and a short Surah.",
+          "detailUr": "نگاہ سجدے کی جگہ پر رکھیں، ثناء پڑھیں، پھر سورۃ الفاتحہ اور کوئی مختصر سورت۔",
+          "ar": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ",
+          "arUr": "اے اللہ! تو پاک ہے، تیری حمد ہے، تیرا نام بابرکت ہے، تیری شان بلند ہے اور تیرے سوا کوئی معبود نہیں۔",
+          "image": "/assets/images/namaz-step-2-qiyam.jpg",
+          "caution": "Do not move the feet or look around during Qiyam.",
+          "cautionUr": "قیام میں قدموں کو نہ ہلائیں اور ادھر ادھر نہ دیکھیں۔"
+        },
+        {
+          "id": "n3",
+          "title": "Ruku",
+          "titleUr": "رکوع",
+          "detail": "Say Allahu Akbar, bow with the back flat and hands on the knees, then recite the tasbeeh of Ruku three times.",
+          "detailUr": "اللہ اکبر کہہ کر جھکیں، کمر سیدھی رکھیں اور ہاتھ گھٹنوں پر رکھیں، پھر تین بار رکوع کی تسبیح پڑھیں۔",
+          "ar": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+          "arUr": "پاک ہے میرا رب جو بہت عظمت والا ہے",
+          "image": "/assets/images/namaz-step-3-ruku.jpg",
+          "caution": "The back should be level — not raised or lowered.",
+          "cautionUr": "کمر برابر رہے، نہ اونچی نہ نیچی۔"
+        },
+        {
+          "id": "n4",
+          "title": "Sajdah",
+          "titleUr": "سجدہ",
+          "detail": "Say Allahu Akbar and place forehead, nose, both palms, both knees and toes on the ground, then recite the tasbeeh three times.",
+          "detailUr": "اللہ اکبر کہہ کر پیشانی، ناک، دونوں ہتھیلیاں، دونوں گھٹنے اور پنجے زمین پر رکھیں، پھر تین بار تسبیح پڑھیں۔",
+          "ar": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+          "arUr": "پاک ہے میرا رب جو سب سے بلند ہے",
+          "image": "/assets/images/namaz-step-4-sajdah.jpg",
+          "caution": "Seven body parts must touch the ground in every sajdah.",
+          "cautionUr": "ہر سجدے میں سات اعضاء زمین پر ہوں۔"
+        },
+        {
+          "id": "n5",
+          "title": "Tashahhud & Salam",
+          "titleUr": "تشہد اور سلام",
+          "detail": "Sit with the right foot upright, recite the Tashahhud and Durood, then end with Salam to both sides.",
+          "detailUr": "دایاں پاؤں کھڑا رکھ کر بیٹھیں، تشہد اور درود پڑھیں، پھر دونوں طرف سلام پھیریں۔",
+          "ar": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+          "arUr": "تمام زبانی، بدنی اور مالی عبادتیں اللہ کے لیے ہیں",
+          "image": "/assets/images/namaz-step-5-tashahhud.jpg",
+          "caution": "Raise the index finger at 'illallah' and lower it immediately.",
+          "cautionUr": "'الا اللہ' پر انگلی اٹھائیں اور فوراً نیچے کر دیں۔"
+        }
+      ]
+    },
+    {
+      "id": "kalmas",
+      "label": "Kalmas",
+      "labelUr": "کلمے",
+      "icon": "ri-heart-3-line",
+      "steps": [
+        {
+          "id": "k1",
+          "title": "Kalima Tayyabah",
+          "titleUr": "کلمہ طیبہ",
+          "detail": "The first Kalima — the declaration of purity and faith.",
+          "detailUr": "پہلا کلمہ — توحید اور ایمان کا اقرار۔",
+          "ar": "لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
+          "arUr": "اللہ کے سوا کوئی معبود نہیں، محمد ﷺ اللہ کے رسول ہیں"
+        },
+        {
+          "id": "k2",
+          "title": "Kalima Shahadah",
+          "titleUr": "کلمہ شہادت",
+          "detail": "The testimony of faith that every Muslim affirms.",
+          "detailUr": "شہادت کا کلمہ جس کا ہر مسلمان اقرار کرتا ہے۔",
+          "ar": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+          "arUr": "میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور میں گواہی دیتا ہوں کہ محمد ﷺ اس کے بندے اور رسول ہیں"
+        },
+        {
+          "id": "k3",
+          "title": "Kalima Tamjeed",
+          "titleUr": "کلمہ تمجید",
+          "detail": "The Kalima of glorifying Allah and His power.",
+          "detailUr": "اللہ کی بزرگی اور قدرت کا کلمہ۔",
+          "ar": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+          "arUr": "اللہ پاک ہے، سب تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبود نہیں، اللہ سب سے بڑا ہے، اور گناہ سے بچنے اور نیکی کرنے کی طاقت صرف اللہ کی توفیق سے ہے"
+        },
+        {
+          "id": "k4",
+          "title": "Kalima Tawheed",
+          "titleUr": "کلمہ توحید",
+          "detail": "The Kalima of the oneness of Allah.",
+          "detailUr": "اللہ کی وحدانیت کا کلمہ۔",
+          "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "arUr": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اسی کی بادشاہی اور اسی کی تعریف ہے، وہی زندگی اور موت دیتا ہے، وہ ہمیشہ زندہ ہے، وہ ہر چیز پر قادر ہے"
+        },
+        {
+          "id": "k5",
+          "title": "Kalima Istighfar",
+          "titleUr": "کلمہ استغفار",
+          "detail": "The Kalima of seeking forgiveness.",
+          "detailUr": "معافی مانگنے کا کلمہ۔",
+          "ar": "أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ",
+          "arUr": "میں اپنے رب اللہ سے ہر اس گناہ کی معافی مانگتا ہوں جو میں نے جان بوجھ کر یا بھول کر، چھپ کر یا کھلے طور پر کیا، اور میں اس کی طرف رجوع کرتا ہوں"
+        }
+      ]
+    },
+    {
+      "id": "sunnah",
+      "label": "Sunnah",
+      "labelUr": "سنتیں",
+      "icon": "ri-sun-line",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Sunnahs of waking up",
+          "titleUr": "جاگنے کی سنتیں",
+          "detail": "Rub the face with the palms, recite the dua of waking, and use the miswak.",
+          "detailUr": "ہتھیلیوں سے چہرہ صاف کریں، جاگنے کی دعا پڑھیں اور مسواک کریں۔",
+          "ar": "اَلْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+          "arUr": "سب تعریف اللہ کے لیے جو ہمیں موت کے بعد زندگی بخشی اور اسی کی طرف لوٹنا ہے"
+        },
+        {
+          "id": "s2",
+          "title": "Sunnahs of eating",
+          "titleUr": "کھانے کی سنتیں",
+          "detail": "Wash the hands, say Bismillah, eat with the right hand and sit properly.",
+          "detailUr": "ہاتھ دھوئیں، بسم اللہ کہیں، دائیں ہاتھ سے کھائیں اور سنت کے مطابق بیٹھیں۔",
+          "ar": "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
+          "arUr": "اللہ کے نام سے اور اللہ کی برکت پر"
+        },
+        {
+          "id": "s3",
+          "title": "Sunnahs of the masjid",
+          "titleUr": "مسجد میں داخلے کی سنتیں",
+          "detail": "Enter with the right foot, recite the dua of entering, and pray two rakats before sitting.",
+          "detailUr": "دایاں قدم پہلے رکھیں، داخلے کی دعا پڑھیں اور بیٹھنے سے پہلے دو رکعت ادا کریں۔",
+          "ar": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          "arUr": "اے اللہ! میرے لیے اپنی رحمت کے دروازے کھول دے"
+        },
+        {
+          "id": "s4",
+          "title": "Sunnahs before sleeping",
+          "titleUr": "سونے سے پہلے کی سنتیں",
+          "detail": "Perform wudu, dust the bed, recite Ayat al-Kursi and the three Quls, then lie on the right side.",
+          "detailUr": "وضو کریں، بستر جھاڑیں، آیت الکرسی اور تینوں قل پڑھیں، پھر دائیں کروٹ لیٹیں۔",
+          "ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+          "arUr": "اے اللہ! تیرے نام سے میں مرتا ہوں اور جیتا ہوں"
+        }
+      ]
+    }
+  ],
+  "refs": {
+    "w1": [
+      "Sahih Muslim 226 — start wudu with Bismillah",
+      "Sunan Abu Dawood 101 — washing the hands"
+    ],
+    "w2": [
+      "Sahih Muslim 235 — rinsing mouth and nose",
+      "Sahih al-Bukhari 162 — three times each"
+    ],
+    "w3": [
+      "Surah Al-Ma'idah 5:6 — wash the face and arms to the elbows",
+      "Sahih Muslim 246 — the limbs washed three times"
+    ],
+    "w4": [
+      "Surah Al-Ma'idah 5:6 — wipe the head and wash the feet",
+      "Sahih Muslim 234 — dua after wudu"
+    ],
+    "n1": [
+      "Sahih al-Bukhari 6667 — takbeer opens the prayer",
+      "Sunan Abu Dawood 61 — raising the hands to the ears"
+    ],
+    "n2": [
+      "Sahih al-Bukhari 743 — Surah al-Fatihah in every rak'ah",
+      "Sunan an-Nasa'i 906 — the opening supplication"
+    ],
+    "n3": [
+      "Sahih al-Bukhari 828 — the ruku posture",
+      "Sahih Muslim 772 — tasbeeh of ruku"
+    ],
+    "n4": [
+      "Sahih al-Bukhari 812 — seven limbs in sajdah",
+      "Sahih Muslim 771 — tasbeeh of sajdah"
+    ],
+    "n5": [
+      "Sahih al-Bukhari 831 — the tashahhud",
+      "Sahih al-Bukhari 3370 — Durood Ibrahim"
+    ],
+    "k1": [
+      "Sahih al-Bukhari 8 — the testimony of faith",
+      "Sahih Muslim 16 — Islam is built on five"
+    ],
+    "k2": [
+      "Surah Muhammad 47:19 — the shahadah",
+      "Sahih al-Bukhari 128 — sincerity in testimony"
+    ],
+    "k3": [
+      "Sahih Muslim 2691 — the words of tasbeeh",
+      "Sunan at-Tirmidhi 3462 — the weight of dhikr"
+    ],
+    "k4": [
+      "Surah Al-Ikhlas 112:1-4 — the oneness of Allah",
+      "Sahih al-Bukhari 3293 — the best dhikr"
+    ],
+    "k5": [
+      "Sunan Abu Dawood 1516 — seeking forgiveness",
+      "Surah An-Nur 24:31 — repentance"
+    ],
+    "s1": [
+      "Sahih al-Bukhari 6312 — dua when waking",
+      "Sahih al-Bukhari 245 — using the miswak"
+    ],
+    "s2": [
+      "Sahih al-Bukhari 5376 — eating with the right hand",
+      "Sunan Abu Dawood 3767 — Bismillah before eating"
+    ],
+    "s3": [
+      "Sahih Muslim 713 — dua entering the masjid",
+      "Sahih al-Bukhari 1163 — two rak'ahs before sitting"
+    ],
+    "s4": [
+      "Sahih al-Bukhari 6324 — dua before sleeping",
+      "Sahih al-Bukhari 5010 — Ayat al-Kursi and the Quls"
+    ]
+  },
+  "fiqhSources": {
+    "wudu": "Fiqh: al-Hidayah, Kitab al-Taharah",
+    "namaz": "Fiqh: Nur al-Idah, Kitab al-Salah",
+    "kalmas": "Fiqh: Bahar-e-Shariat, Kalima section",
+    "sunnah": "Fiqh: Riyad as-Salihin, chapters on daily sunnah"
+  }
+}

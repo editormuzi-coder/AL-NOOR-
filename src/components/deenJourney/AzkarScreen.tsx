@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '@/src/context/AppContext';
 import {
   AZKAR_CATEGORIES,
@@ -44,9 +45,12 @@ export function AzkarScreen({
     }
   }, [initialCategory]);
 
-  const items = AZKAR_ITEMS.filter((a) => a.category === activeCategory);
-  const catMeta = AZKAR_CATEGORIES.find((c) => c.id === activeCategory)!;
-  const catProgress = summary.azkarByCategory[activeCategory];
+  const safeCategory: AzkarCategoryId = AZKAR_CATEGORIES.some((c) => c.id === activeCategory)
+    ? activeCategory
+    : 'morning';
+  const items = AZKAR_ITEMS.filter((a) => a.category === safeCategory);
+  const catMeta = AZKAR_CATEGORIES.find((c) => c.id === safeCategory) ?? AZKAR_CATEGORIES[0];
+  const catProgress = summary.azkarByCategory[safeCategory];
 
   const handleCopy = async (item: (typeof AZKAR_ITEMS)[number]) => {
     const text = [
@@ -220,6 +224,31 @@ export function AzkarScreen({
           />
         </div>
       </div>
+
+      {/* Direct handoff to existing Smart Tasbeeh Counter (no duplicate counter) */}
+      {safeCategory === 'tasbihat' && (
+        <Link
+          to="/tools/tasbeeh"
+          className="flex items-center justify-between gap-3 rounded-panel border border-primary/35 bg-primary/8 px-4 py-3 text-start transition-colors hover:border-primary/55 hover:bg-primary/12"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <i className="ri-fingerprint-line text-lg" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-xs font-bold text-foreground">
+                {isUr ? 'اسمارٹ تسبیح کاؤنٹر کھولیں' : 'Open Smart Tasbeeh Counter'}
+              </p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {isUr
+                  ? '۱۲ مستند تسبیحات اور مکمل کاؤنٹر ایک جگہ'
+                  : 'Use the full dedicated counter with 12 authentic Tasbihat'}
+              </p>
+            </div>
+          </div>
+          <i className="ri-arrow-right-up-line shrink-0 text-lg text-primary" />
+        </Link>
+      )}
 
       {/* Complete readable Azkar cards */}
       <div className="space-y-3">

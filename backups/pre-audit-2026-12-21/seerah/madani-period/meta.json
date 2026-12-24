@@ -1,0 +1,509 @@
+{
+  "id": "madani-period",
+  "order": 3,
+  "tone": "jade",
+  "arabic": "العهد المدني",
+  "periodBadge": {
+    "en": "622–632 CE · Age 53–63",
+    "ur": "622ء تا 632ء · عمر 53 تا 63 سال",
+    "roman": "622–632 CE · Umar 53–63 saal"
+  },
+  "titles": {
+    "en": "Madani Period",
+    "ur": "مدنی دور",
+    "roman": "Madani Daur"
+  },
+  "subtitles": {
+    "en": "Madinan community, treaties, conquest of Makkah and farewell",
+    "ur": "مدنی معاشرہ، معاہدات، غزوات، فتحِ مکہ اور حجۃ الوداع",
+    "roman": "Madani mu'asharah, mu'ahadaat, ghazwaat, Fath-e-Makkah aur Hajjatul-Wada"
+  },
+  "descriptions": {
+    "en": "Chronicles the ten foundational years in Madinah: Masjid Quba, Masjid an-Nabawi, Brotherhood and the Constitution of Madinah, Badr, Uhud, Khandaq, Treaty of Hudaybiyah, Letters to Kings, Khaybar, the peaceful Conquest of Makkah, Hunayn, Tabuk, the Year of Deputations, the Farewell Pilgrimage, and the passing of the Messenger of Allah ﷺ.",
+    "ur": "دس سالہ مدنی عہدِ نبوت ﷺ کا تفصیلی مطالعہ: مسجدِ قبا و مسجدِ نبوی کی تعمیر، مواخات اور میثاقِ مدینہ، غزواتِ بدر، اُحد اور خندق، صلحِ حدیبیہ، بادشاہوں کے نام خطوط، فتحِ خیبر و فتحِ مکہ، حنین و تبوک، عام الوفود، حجۃ الوداع اور وصالِ نبوی ﷺ۔",
+    "roman": "Das saalah Madani ahd-e-nubuwwat ﷺ ka tafseeli mutala'ah: Masjid-e-Quba o Masjid-e-Nabawi ki ta'meer, Muwakhat aur Misaq-e-Madinah, Ghazwaat-e-Badr, Uhud aur Khandaq, Sulh-e-Hudaybiyah, badshahon ke naam khutoot, Fath-e-Khaybar o Fath-e-Makkah, Hunayn o Tabuk, Aamul-Wufud, Hajjatul-Wada aur Wisaal-e-Nabawi ﷺ."
+  },
+  "languages": {
+    "ur": {
+      "available": true,
+      "chapterCount": 17,
+      "dir": "rtl",
+      "sourceLabel": "رسولِ اسلام محمد ﷺ (IslamHouse) اور مستند زمانی سیرت کارپس"
+    },
+    "en": {
+      "available": true,
+      "chapterCount": 11,
+      "dir": "ltr",
+      "sourceLabel": "The Prophet's Biography (IslamHouse · Educational Public Domain Notice)"
+    },
+    "roman": {
+      "available": true,
+      "chapterCount": 17,
+      "dir": "ltr",
+      "sourceLabel": "Rasul-e-Islam ﷺ (IslamHouse) & Chronological Seerah Corpus (Roman Urdu)"
+    }
+  },
+  "toc": {
+    "ur": [
+      {
+        "id": "madani-period-ur-01",
+        "chapterNumber": 1,
+        "title": "قبا آمد، مسجدِ نبوی، مواخات اور میثاقِ مدینہ (1 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "622–623 CE",
+        "hijriDate": "پیر، 8 ربیع الاول 1 ہجری",
+        "sectionCount": 6,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-ur-02",
+        "chapterNumber": 2,
+        "title": "ابتدائی سرایا، تحویلِ قبلہ اور قتال کی اجازت (1–2 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "623–624 CE",
+        "hijriDate": "رمضان 1 ہجری",
+        "sectionCount": 10,
+        "paragraphCount": 12
+      },
+      {
+        "id": "madani-period-ur-03",
+        "chapterNumber": 3,
+        "title": "غزوۂ بدر الکبریٰ، پہلی عید اور رمضان کے احکام (2 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "624 CE",
+        "hijriDate": "رمضان 2 ہجری",
+        "sectionCount": 6,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-ur-04",
+        "chapterNumber": 4,
+        "title": "بنو قینقاع، غزوۂ سویق اور نکاحِ فاطمہ و علیؓ (2–3 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "624 CE",
+        "hijriDate": "ہفتہ، 15 شوال 2 ہجری، 15 دن کا محاصرہ",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-ur-05",
+        "chapterNumber": 5,
+        "title": "غزوۂ اُحد اور غزوۂ حمراء الاسد (شوال 3 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "625 CE",
+        "hijriDate": "ہفتہ، 7 شوال 3 ہجری",
+        "sectionCount": 5,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-ur-06",
+        "chapterNumber": 6,
+        "title": "سانحۂ رجیع، بئرِ معونہ، بنو نضیر اور بدرِ ثانیہ (4 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "625–626 CE",
+        "hijriDate": "صفر 4 ہجری",
+        "sectionCount": 6,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-ur-07",
+        "chapterNumber": 7,
+        "title": "غزوۂ خندق (احزاب) اور بنو قریظہ (5 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "627 CE",
+        "hijriDate": "شوال - ذوالقعدہ 5 ہجری",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-ur-08",
+        "chapterNumber": 8,
+        "title": "غزوۂ بنو المصطلق اور واقعۂ افک (5–6 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "627–628 CE",
+        "hijriDate": "شعبان 6 ہجری",
+        "sectionCount": 6,
+        "paragraphCount": 8
+      },
+      {
+        "id": "madani-period-ur-09",
+        "chapterNumber": 9,
+        "title": "صلحِ حدیبیہ، بیعتِ رضوان اور بادشاہوں کے نام خطوط (6–7 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "628 CE",
+        "hijriDate": "ذوالقعدہ 6 ہجری",
+        "sectionCount": 4,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-ur-10",
+        "chapterNumber": 10,
+        "title": "فتحِ خیبر، فدک اور مہاجرینِ حبشہ کی واپسی (7 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "628 CE",
+        "hijriDate": "محرم - صفر 7 ہجری",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-ur-11",
+        "chapterNumber": 11,
+        "title": "ذات الرقاع، عمرۃ القضاء اور غزوۂ موتہ (7–8 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "628–629 CE",
+        "hijriDate": "ربیع الاول - شوال 7 ہجری",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-ur-12",
+        "chapterNumber": 12,
+        "title": "فتحِ مکہ مکرمہ اور کعبہ کی تطہیر (رمضان 8 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "629–630 CE",
+        "hijriDate": "شعبان 8 ہجری",
+        "sectionCount": 5,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-ur-13",
+        "chapterNumber": 13,
+        "title": "غزوۂ حنین، محاصرۂ طائف اور تقسیمِ غنائم (8 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "630 CE",
+        "hijriDate": "10 شوال 8 ہجری",
+        "sectionCount": 8,
+        "paragraphCount": 10
+      },
+      {
+        "id": "madani-period-ur-14",
+        "chapterNumber": 14,
+        "title": "عام الوفود اور غزوۂ تبوک (9 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "630–631 CE",
+        "hijriDate": " 9 ہجری - ذوالحجہ 10 ہجری",
+        "sectionCount": 12,
+        "paragraphCount": 13
+      },
+      {
+        "id": "madani-period-ur-15",
+        "chapterNumber": 15,
+        "title": "حجۃ الوداع اور خطبۂ عرفات و یومِ نحر (10 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "632 CE",
+        "hijriDate": "28 یا 29 شوال 10 ہجری",
+        "sectionCount": 6,
+        "paragraphCount": 13
+      },
+      {
+        "id": "madani-period-ur-16",
+        "chapterNumber": 16,
+        "title": "شمائلِ نبوی ﷺ، پیغامِ رسالت اور دلائلِ نبوت",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "",
+        "hijriDate": "",
+        "sectionCount": 4,
+        "paragraphCount": 33
+      },
+      {
+        "id": "madani-period-ur-17",
+        "chapterNumber": 17,
+        "title": "مرضِ وفات، وصالِ نبوی ﷺ اور تدفینِ مبارک (11 ہجری)",
+        "periodLabel": "مدنی دور · 622ء تا 632ء",
+        "dateLabel": "632 CE",
+        "hijriDate": "صفر 11 ہجری",
+        "sectionCount": 6,
+        "paragraphCount": 9
+      }
+    ],
+    "en": [
+      {
+        "id": "madani-period-en-01",
+        "chapterNumber": 1,
+        "title": "Arrival at Quba, Masjid an-Nabawi, Brotherhood & Covenant of Madinah",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "622 – 623 CE",
+        "hijriDate": "1 AH",
+        "sectionCount": 7,
+        "paragraphCount": 30
+      },
+      {
+        "id": "madani-period-en-02",
+        "chapterNumber": 2,
+        "title": "Hypocrisy, Jewish Hostility, Change of Qiblah & Permission to Defend",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "623 – 624 CE",
+        "hijriDate": "1 – 2 AH",
+        "sectionCount": 7,
+        "paragraphCount": 52
+      },
+      {
+        "id": "madani-period-en-03",
+        "chapterNumber": 3,
+        "title": "The Decisive Battle of Badr",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "624 CE",
+        "hijriDate": "17 Ramadan 2 AH",
+        "sectionCount": 2,
+        "paragraphCount": 12
+      },
+      {
+        "id": "madani-period-en-04",
+        "chapterNumber": 4,
+        "title": "The Battle of Uhud, Bi’r Ma‘una & Expulsion of Banu an-Nadir",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "625 – 626 CE",
+        "hijriDate": "3 – 4 AH",
+        "sectionCount": 7,
+        "paragraphCount": 21
+      },
+      {
+        "id": "madani-period-en-05",
+        "chapterNumber": 5,
+        "title": "The Battle of the Trenches (Ahzab), Banu Qurayza & Banu al-Mustaliq",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "627 CE",
+        "hijriDate": "5 AH",
+        "sectionCount": 4,
+        "paragraphCount": 34
+      },
+      {
+        "id": "madani-period-en-06",
+        "chapterNumber": 6,
+        "title": "The Truce of Hudaybiyah & The Pledge of Ridhwan",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "628 CE",
+        "hijriDate": "Dhul-Qa‘dah 6 AH",
+        "sectionCount": 13,
+        "paragraphCount": 58
+      },
+      {
+        "id": "madani-period-en-07",
+        "chapterNumber": 7,
+        "title": "Conquest of Makkah, Hunayn, Ta’if, Tabuk & The Year of Deputations",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "629 – 631 CE",
+        "hijriDate": "8 – 9 AH",
+        "sectionCount": 7,
+        "paragraphCount": 32
+      },
+      {
+        "id": "madani-period-en-08",
+        "chapterNumber": 8,
+        "title": "The Farewell Pilgrimage (Hajjatul-Wada) & Final Addresses",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "632 CE",
+        "hijriDate": "Dhul-Hijjah 10 AH",
+        "sectionCount": 5,
+        "paragraphCount": 48
+      },
+      {
+        "id": "madani-period-en-09",
+        "chapterNumber": 9,
+        "title": "Final Illness, Passing of the Prophet ﷺ & Oath to Abu Bakr (RA)",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "June 632 CE",
+        "hijriDate": "Rabi-ul-Awwal 11 AH",
+        "sectionCount": 17,
+        "paragraphCount": 61
+      },
+      {
+        "id": "madani-period-en-10",
+        "chapterNumber": 10,
+        "title": "Letters to Monarchs (Heraclius, Chosroes, Muqawqis & Negus)",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "628 – 629 CE",
+        "hijriDate": "6 – 7 AH",
+        "sectionCount": 11,
+        "paragraphCount": 86
+      },
+      {
+        "id": "madani-period-en-11",
+        "chapterNumber": 11,
+        "title": "Historic Primary Texts: The Covenant of Madinah & Treaty of Hudaybiyah",
+        "periodLabel": "Madani Period · 622–632 CE",
+        "dateLabel": "1 AH & 6 AH",
+        "hijriDate": "Documentary Appendix",
+        "sectionCount": 3,
+        "paragraphCount": 83
+      }
+    ],
+    "roman": [
+      {
+        "id": "madani-period-roman-01",
+        "chapterNumber": 1,
+        "title": "Quba aamd, Masjid-e-Nabawi, muwakhat aur Misaq-e-Madinah (1 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "622–623 CE",
+        "hijriDate": "Peer, 8 Rabi-ul-Awwal 1 Hijri",
+        "sectionCount": 6,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-roman-02",
+        "chapterNumber": 2,
+        "title": "Ibtidai Saraya, Tahweel-e-Qiblah aur qtal ki ijazat (1–2 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "623–624 CE",
+        "hijriDate": "Ramadan 1 Hijri",
+        "sectionCount": 10,
+        "paragraphCount": 12
+      },
+      {
+        "id": "madani-period-roman-03",
+        "chapterNumber": 3,
+        "title": "Ghazwah-e-Badr alakbree, pehli aeed aur Ramadan ke ahkam (2 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "624 CE",
+        "hijriDate": "Ramadan 2 Hijri",
+        "sectionCount": 6,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-roman-04",
+        "chapterNumber": 4,
+        "title": "Banu Qaynuqa, Ghazwah-e-sweeq aur nikah-e-Fatimah o Ali (RA) (2–3 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "624 CE",
+        "hijriDate": "Haftah, 15 Shawwal 2 Hijri, 15 din ka muhasarah",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-roman-05",
+        "chapterNumber": 5,
+        "title": "Ghazwah-e-Uhud aur Ghazwah-e-hmara' alasd (Shawwal 3 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "625 CE",
+        "hijriDate": "Haftah, 7 Shawwal 3 Hijri",
+        "sectionCount": 5,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-roman-06",
+        "chapterNumber": 6,
+        "title": "Sanhah-e-rjeea, Bi'r-e-Ma'unah, Banu Nadir aur Badr-e-saneeh (4 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "625–626 CE",
+        "hijriDate": "Safar 4 Hijri",
+        "sectionCount": 6,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-roman-07",
+        "chapterNumber": 7,
+        "title": "Ghazwah-e-Khandaq (ahzab) aur Banu Qurayzah (5 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "627 CE",
+        "hijriDate": "Shawwal - Dhul-Qa'dah 5 Hijri",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-roman-08",
+        "chapterNumber": 8,
+        "title": "Ghazwah-e-Banu alamstalq aur waqiah-e-afk (5–6 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "627–628 CE",
+        "hijriDate": "Sha'ban 6 Hijri",
+        "sectionCount": 6,
+        "paragraphCount": 8
+      },
+      {
+        "id": "madani-period-roman-09",
+        "chapterNumber": 9,
+        "title": "Sulh-e-Hudaybiyah, Bai'at-e-Rizwan aur badshahon ke naam khutoot (6–7 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "628 CE",
+        "hijriDate": "Dhul-Qa'dah 6 Hijri",
+        "sectionCount": 4,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-roman-10",
+        "chapterNumber": 10,
+        "title": "Fath-e-Khaybar, fdak aur Muhajirin-e-Habashah ki wapsi (7 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "628 CE",
+        "hijriDate": "Muharram - Safar 7 Hijri",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-roman-11",
+        "chapterNumber": 11,
+        "title": "Zaat alarqaa, Umratul-Qada aur Ghazwah-e-motah (7–8 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "628–629 CE",
+        "hijriDate": "Rabi-ul-Awwal - Shawwal 7 Hijri",
+        "sectionCount": 8,
+        "paragraphCount": 9
+      },
+      {
+        "id": "madani-period-roman-12",
+        "chapterNumber": 12,
+        "title": "Fath-e-Makkah Mukarramah aur Ka'bah ki ttaheer (Ramadan 8 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "629–630 CE",
+        "hijriDate": "Sha'ban 8 Hijri",
+        "sectionCount": 5,
+        "paragraphCount": 7
+      },
+      {
+        "id": "madani-period-roman-13",
+        "chapterNumber": 13,
+        "title": "Ghazwah-e-Hunayn, muhasarah-e-Taif aur tqaseem-e-ghanaim (8 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "630 CE",
+        "hijriDate": "10 Shawwal 8 Hijri",
+        "sectionCount": 8,
+        "paragraphCount": 10
+      },
+      {
+        "id": "madani-period-roman-14",
+        "chapterNumber": 14,
+        "title": "Aamul-Wufud aur Ghazwah-e-Tabuk (9 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "630–631 CE",
+        "hijriDate": "9 Hijri - Dhul-Hijjah 10 Hijri",
+        "sectionCount": 12,
+        "paragraphCount": 13
+      },
+      {
+        "id": "madani-period-roman-15",
+        "chapterNumber": 15,
+        "title": "Hajjatul-Wada aur khutbah-e-arfat o yom-e-nhar (10 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "632 CE",
+        "hijriDate": "28 ya 29 Shawwal 10 Hijri",
+        "sectionCount": 6,
+        "paragraphCount": 13
+      },
+      {
+        "id": "madani-period-roman-16",
+        "chapterNumber": 16,
+        "title": "Shamail-e-nbawi ﷺ, paigham-e-risalat aur dalail-e-nubuwwat",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "",
+        "hijriDate": "",
+        "sectionCount": 4,
+        "paragraphCount": 33
+      },
+      {
+        "id": "madani-period-roman-17",
+        "chapterNumber": 17,
+        "title": "Mraz-e-wafat, wisaal-e-nbawi ﷺ aur tadfeen-e-Mubarak (11 Hijri)",
+        "periodLabel": "Madani Daur · 622–632 CE",
+        "dateLabel": "632 CE",
+        "hijriDate": "Safar 11 Hijri",
+        "sectionCount": 6,
+        "paragraphCount": 9
+      }
+    ]
+  },
+  "licenseSummary": {
+    "en": "Imported exclusively from verified open-licensed and non-copyrighted Islamic educational sources.",
+    "ur": "صرف مصدقہ اوپن لائسنس اور آزاد تعلیمی اسلامی مآخذ سے مرتب کردہ مستند مواد۔",
+    "roman": "Sirf musaddaqah open-license aur azaad taleemi Islami maakhiz se murattab kardah mustanad mawaad."
+  }
+}

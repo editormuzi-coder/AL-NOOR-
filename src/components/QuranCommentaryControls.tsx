@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Lang } from '@/src/data/coreMeta';
 import type {
@@ -9,14 +9,11 @@ import { useBackHandler } from '@/src/lib/backNavigation';
 import {
   AVAILABLE_TAFSEER_LANGUAGES,
   ENGLISH_TRANSLATION_CATALOG,
-  fetchGroupedAyahTafseer,
   getTafseerCollectionsForLanguage,
   getTafseerMeta,
   getTranslationsForLanguage,
   getUrduTranslationMeta,
   URDU_TRANSLATION_CATALOG,
-  type BayanMappedTrack,
-  type TafseerAyahEntry,
   type TafseerCollectionId,
   type TafseerLanguage,
   type TafseerSurahResponse,
@@ -25,17 +22,7 @@ import {
   type VerifiedTranslationLanguage,
 } from '@/src/lib/quranCommentary';
 
-function formatMediaTime(sec: number): string {
-  if (!Number.isFinite(sec) || sec < 0) return '0:00';
-  const total = Math.floor(sec);
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  if (h > 0) {
-    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  }
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
+
 
 export function TafseerSurahHeader({
   surahId,
@@ -45,7 +32,6 @@ export function TafseerSurahHeader({
   tafseerData,
   loading,
   error,
-  bayanTracks,
   onChangeTafseerLang,
   onOpenTafseerModal,
   onRetry,
@@ -57,88 +43,16 @@ export function TafseerSurahHeader({
   tafseerData: TafseerSurahResponse | null;
   loading: boolean;
   error: string | null;
-  bayanTracks: BayanMappedTrack[];
   onChangeTafseerLang: (nextLang: TafseerLanguage) => void;
   onOpenTafseerModal: () => void;
   onRetry?: () => void;
 }) {
   const meta = getTafseerMeta(tafseerCollection);
   const [introOpen, setIntroOpen] = useState(false);
-  const [selectedTrackUrl, setSelectedTrackUrl] = useState<string>('');
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [audioLoading, setAudioLoading] = useState(false);
-  const [audioErr, setAudioErr] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const audioRef = useRef<HTMLAudioElement>(null);
-
-  const audioOptions = useMemo(() => {
-    if (tafseerCollection === 'bayan-ul-quran') {
-      return bayanTracks.map((t) => ({
-        url: t.url,
-        label: t.rangeLabel,
-        title: t.title,
-      }));
-    }
-    if (tafseerCollection === 'aasan-tarjuma-notes' && tafseerData?.audioUrl) {
-      return [
-        {
-          url: tafseerData.audioUrl,
-          label: `Surah ${surahId} Audio Lecture (Jamiat Ulama-i-Hind)`,
-          title: `Mufti Taqi Usmani — Surah ${surahId}`,
-        },
-      ];
-    }
-    return [];
-  }, [tafseerCollection, bayanTracks, tafseerData?.audioUrl, surahId]);
-
-  const activeAudio = useMemo(
-    () => audioOptions.find((o) => o.url === selectedTrackUrl) ?? audioOptions[0] ?? null,
-    [audioOptions, selectedTrackUrl]
-  );
 
   useEffect(() => {
     setIntroOpen(false);
-    setIsPlaying(false);
-    setAudioErr(false);
-    setCurrentTime(0);
-    setDuration(0);
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
-    setSelectedTrackUrl(audioOptions[0]?.url ?? '');
   }, [surahId, tafseerCollection, tafseerLanguage]);
-
-  useEffect(() => {
-    return () => {
-      audioRef.current?.pause();
-    };
-  }, []);
-
-  const togglePlay = async () => {
-    const el = audioRef.current;
-    if (!el || !activeAudio) return;
-    if (isPlaying) {
-      el.pause();
-      setIsPlaying(false);
-      return;
-    }
-    try {
-      setAudioErr(false);
-      setAudioLoading(true);
-      if (el.src !== activeAudio.url) {
-        el.src = activeAudio.url;
-      }
-      await el.play();
-      setIsPlaying(true);
-    } catch {
-      setAudioErr(true);
-      setIsPlaying(false);
-    } finally {
-      setAudioLoading(false);
-    }
-  };
 
   const introParagraphs =
     tafseerLanguage === 'en'
@@ -281,109 +195,6 @@ export function TafseerSurahHeader({
         </div>
       )}
 
-      {audioOptions.length > 0 && activeAudio && (
-        <div className="mt-3 rounded-xl border border-primary/25 bg-surface/85 p-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => void togglePlay()}
-                aria-label={isPlaying ? 'Pause Tafseer Audio' : 'Play Tafseer Audio'}
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft hover:opacity-90"
-              >
-                <i
-                  className={
-                    audioLoading
-                      ? 'ri-loader-4-line animate-spin text-base'
-                      : isPlaying
-                        ? 'ri-pause-fill text-base'
-                        : 'ri-play-fill text-base'
-                  }
-                />
-              </button>
-              <div className="min-w-0">
-                <p className="truncate text-[11px] font-bold text-foreground">
-                  {tafseerCollection === 'bayan-ul-quran'
-                    ? `${tafseerLanguage === 'en' ? 'English' : 'Urdu'} Bayan-ul-Quran Audio · ${activeAudio.label}`
-                    : activeAudio.label}
-                </p>
-                <p className="text-[10px] text-muted-foreground">
-                  {formatMediaTime(currentTime)}
-                  {duration > 0 ? ` / ${formatMediaTime(duration)}` : ''}
-                  {audioErr
-                    ? lang === 'ur'
-                      ? ' · آڈیو لوڈ نہ ہو سکی'
-                      : ' · Stream unavailable'
-                    : ''}
-                </p>
-              </div>
-            </div>
-
-            {audioOptions.length > 1 && (
-              <select
-                value={activeAudio.url}
-                onChange={(e) => {
-                  const nextUrl = e.target.value;
-                  const wasPlaying = isPlaying;
-                  if (audioRef.current) {
-                    audioRef.current.pause();
-                    audioRef.current.currentTime = 0;
-                    audioRef.current.src = nextUrl;
-                  }
-                  setSelectedTrackUrl(nextUrl);
-                  setCurrentTime(0);
-                  setDuration(0);
-                  if (wasPlaying && audioRef.current) {
-                    void audioRef.current.play().catch(() => setIsPlaying(false));
-                  }
-                }}
-                className="w-full min-w-0 max-w-full cursor-pointer truncate rounded-lg border border-border bg-card px-2 py-1 text-[10px] font-medium text-foreground outline-none sm:w-auto sm:max-w-[260px]"
-                aria-label="Select Surah Lecture Segment"
-              >
-                {audioOptions.map((opt) => (
-                  <option key={opt.url} value={opt.url}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            )}
-          </div>
-
-          {duration > 0 && (
-            <input
-              type="range"
-              min={0}
-              max={duration}
-              step={1}
-              value={Math.min(currentTime, duration)}
-              onChange={(e) => {
-                const nextSec = Number(e.target.value);
-                setCurrentTime(nextSec);
-                if (audioRef.current) {
-                  audioRef.current.currentTime = nextSec;
-                }
-              }}
-              className="mt-2 h-1.5 w-full cursor-pointer accent-[rgb(var(--n-primary))]"
-              aria-label="Seek Tafseer Audio"
-            />
-          )}
-
-          <audio
-            ref={audioRef}
-            preload="none"
-            onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime ?? 0)}
-            onLoadedMetadata={() => setDuration(audioRef.current?.duration ?? 0)}
-            onEnded={() => setIsPlaying(false)}
-            onError={() => {
-              setAudioErr(true);
-              setAudioLoading(false);
-              setIsPlaying(false);
-            }}
-          >
-            <track kind="captions" />
-          </audio>
-        </div>
-      )}
     </div>
   );
 }
@@ -407,10 +218,8 @@ export function AyahTafseerBlock({
 }) {
   const meta = getTafseerMeta(tafseerCollection);
   const [expanded, setExpanded] = useState(false);
-  const [groupedEntry, setGroupedEntry] = useState<TafseerAyahEntry | null>(null);
-  const [loadingGrouped, setLoadingGrouped] = useState(false);
 
-  const chapterEntry = useMemo(() => {
+  const effectiveEntry = useMemo(() => {
     if (!tafseerData?.entries?.length) return null;
     return (
       tafseerData.entries.find((e) => ayahNum >= e.startAyah && ayahNum <= e.endAyah) ??
@@ -421,55 +230,10 @@ export function AyahTafseerBlock({
 
   useEffect(() => {
     setExpanded(false);
-    setGroupedEntry(null);
   }, [surahId, ayahNum, tafseerCollection]);
-
-  const effectiveEntry =
-    chapterEntry && chapterEntry.paragraphs.length > 0 ? chapterEntry : groupedEntry;
-
-  const needsGroupedLookup =
-    (tafseerCollection === 'bayan-ul-quran' || tafseerCollection === 'maariful-quran') &&
-    Boolean(chapterEntry) &&
-    chapterEntry!.paragraphs.length === 0 &&
-    !groupedEntry;
-
-  useEffect(() => {
-    if (!needsGroupedLookup) return;
-    let active = true;
-    setLoadingGrouped(true);
-    fetchGroupedAyahTafseer(tafseerCollection, surahId, ayahNum)
-      .then((res) => {
-        if (active && res) setGroupedEntry(res);
-      })
-      .finally(() => {
-        if (active) setLoadingGrouped(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [needsGroupedLookup, tafseerCollection, surahId, ayahNum]);
-
-  if (
-    tafseerCollection === 'aasan-tarjuma-notes' ||
-    tafseerCollection === 'khazain-ul-irfan'
-  ) {
-    return null;
-  }
 
   if (tafseerData && tafseerData.language !== meta.canonicalTextLanguage) {
     return null;
-  }
-
-  if (loadingGrouped) {
-    return (
-      <div className={hasTranslationAbove ? 'mt-3 border-t border-border/60 pt-2.5' : 'mt-3'}>
-        {!hasTranslationAbove && <div className="ornament-divider mb-3" />}
-        <p className="text-[11px] text-muted-foreground">
-          <i className="ri-loader-4-line mr-1 animate-spin text-primary" />
-          {lang === 'ur' ? 'تفسیر لوڈ ہو رہی ہے…' : 'Loading grouped Ayah commentary…'}
-        </p>
-      </div>
-    );
   }
 
   if (!effectiveEntry || effectiveEntry.paragraphs.length === 0) {

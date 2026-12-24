@@ -191,7 +191,7 @@ export function SeerahPage() {
       {seerahLastSeenInfo.active && (
         <LastSeenBanner
           lang={effectiveLang}
-          icon="ri-book-mark-line"
+          icon="ri-book-marked-line"
           label={`${isUr ? 'آخری مطالعہ' : effectiveLang === 'roman' ? 'Akhri Mutalaah' : 'Last Seen'}${
             seerahLastSeenInfo.active.scrollRatio > 0.02
               ? ` · ${Math.round(seerahLastSeenInfo.active.scrollRatio * 100)}%`

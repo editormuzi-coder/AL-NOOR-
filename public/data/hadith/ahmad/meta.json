@@ -9,8 +9,8 @@
   "repeatedCount": 631,
   "totalBooks": 227,
   "arabicCount": 27647,
-  "englishCount": 12626,
-  "urduCount": 317,
+  "englishCount": 14971,
+  "urduCount": 26111,
   "narratorCount": 4,
   "gradedCount": 26522,
   "ungradedCount": 1125,
@@ -25,10 +25,10 @@
   },
   "edition": "Hadith.to + Hadith Knowledge Graph (CC BY 4.0)",
   "sourceUrl": "https://www.hadith.to/musnad-ahmad & https://github.com/emadjumaah/hadith-kg",
-  "translationAttribution": "Hadith.to (Arabic & English) + emadjumaah/hadith-kg CC BY 4.0 (Isnad Gradings)",
-  "lastVerifiedAt": "2026-12-06T16:46:09.450Z",
+  "translationAttribution": "Hadith.to (Arabic & 12,626 English) + emadjumaah/hadith-kg CC BY 4.0 (Isnad Gradings) + HadeethEnc.com Official API (317 Urdu) + Islamic-Content musnad.db (25,333 Arabic-matched Urdu) + IslamicUrduBooks.com (404 Arabic-matched standalone Urdu) + Al Noor Kutub al-Sittah & Mishkat parallel cross-source (2345 EN, 57 UR; exact/near-exact Arabic matn verified). Verify upstream third-party licensing before public redistribution.",
+  "lastVerifiedAt": "2026-12-23T16:07:53.000Z",
   "referenceTargetCount": 27647,
-  "knownLimitations": "Complete 27,648 Arabic narrations across 227 Musnad chapters with 26,515 isnad gradings and 12,626 English translations. Open public Urdu coverage is currently partial (317 verified entries).",
+  "knownLimitations": "Complete 27,647 Arabic records (27,636 full narrations + 11 source cross-ref/placeholder slots) across 227 chapters. English: 14,971 / 27,647 (54.2%) — 12,626 original + 2,345 cross-source parallel translations. Urdu: 26,111 / 27,647 (94.4%) — 317 HadeethEnc + 25,333 musnad.db + 404 IslamicUrduBooks.com + 57 cross-source parallel. Both languages: 14,449 (52.3%). Remaining gaps require licensed complete print edition or scholarly translation review.",
   "source": "Hadith.to + Hadith Knowledge Graph (CC BY 4.0)",
   "chunkFiles": [
     "chunk-0.json",
@@ -89,7 +89,7 @@
       "hadithCount": 81,
       "firstHadith": 1,
       "lastHadith": 81,
-      "urduCount": 0,
+      "urduCount": 79,
       "englishCount": 81,
       "chunkFiles": [
         "chunk-0.json"
@@ -104,7 +104,7 @@
       "hadithCount": 300,
       "firstHadith": 82,
       "lastHadith": 381,
-      "urduCount": 2,
+      "urduCount": 288,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-0.json"
@@ -119,7 +119,7 @@
       "hadithCount": 9,
       "firstHadith": 382,
       "lastHadith": 390,
-      "urduCount": 0,
+      "urduCount": 9,
       "englishCount": 9,
       "chunkFiles": [
         "chunk-0.json"
@@ -134,7 +134,7 @@
       "hadithCount": 8,
       "firstHadith": 391,
       "lastHadith": 398,
-      "urduCount": 0,
+      "urduCount": 8,
       "englishCount": 8,
       "chunkFiles": [
         "chunk-0.json"
@@ -149,7 +149,7 @@
       "hadithCount": 163,
       "firstHadith": 399,
       "lastHadith": 561,
-      "urduCount": 2,
+      "urduCount": 154,
       "englishCount": 163,
       "chunkFiles": [
         "chunk-0.json"
@@ -164,7 +164,7 @@
       "hadithCount": 300,
       "firstHadith": 562,
       "lastHadith": 861,
-      "urduCount": 2,
+      "urduCount": 291,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-0.json",
@@ -180,7 +180,7 @@
       "hadithCount": 300,
       "firstHadith": 862,
       "lastHadith": 1161,
-      "urduCount": 0,
+      "urduCount": 284,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-1.json"
@@ -195,7 +195,7 @@
       "hadithCount": 219,
       "firstHadith": 1162,
       "lastHadith": 1380,
-      "urduCount": 0,
+      "urduCount": 207,
       "englishCount": 219,
       "chunkFiles": [
         "chunk-1.json",
@@ -211,7 +211,7 @@
       "hadithCount": 58,
       "firstHadith": 1381,
       "lastHadith": 1438,
-      "urduCount": 0,
+      "urduCount": 53,
       "englishCount": 58,
       "chunkFiles": [
         "chunk-2.json"
@@ -226,7 +226,7 @@
       "hadithCount": 186,
       "firstHadith": 1439,
       "lastHadith": 1624,
-      "urduCount": 3,
+      "urduCount": 180,
       "englishCount": 186,
       "chunkFiles": [
         "chunk-2.json"
@@ -241,7 +241,7 @@
       "hadithCount": 30,
       "firstHadith": 1625,
       "lastHadith": 1654,
-      "urduCount": 0,
+      "urduCount": 29,
       "englishCount": 30,
       "chunkFiles": [
         "chunk-2.json"
@@ -256,7 +256,7 @@
       "hadithCount": 47,
       "firstHadith": 1655,
       "lastHadith": 1701,
-      "urduCount": 1,
+      "urduCount": 44,
       "englishCount": 47,
       "chunkFiles": [
         "chunk-2.json"
@@ -271,7 +271,7 @@
       "hadithCount": 16,
       "firstHadith": 1702,
       "lastHadith": 1717,
-      "urduCount": 0,
+      "urduCount": 16,
       "englishCount": 16,
       "chunkFiles": [
         "chunk-2.json"
@@ -286,7 +286,7 @@
       "hadithCount": 45,
       "firstHadith": 1718,
       "lastHadith": 1762,
-      "urduCount": 0,
+      "urduCount": 43,
       "englishCount": 45,
       "chunkFiles": [
         "chunk-2.json"
@@ -301,7 +301,7 @@
       "hadithCount": 28,
       "firstHadith": 1763,
       "lastHadith": 1790,
-      "urduCount": 2,
+      "urduCount": 24,
       "englishCount": 28,
       "chunkFiles": [
         "chunk-2.json"
@@ -316,7 +316,7 @@
       "hadithCount": 47,
       "firstHadith": 1791,
       "lastHadith": 1837,
-      "urduCount": 0,
+      "urduCount": 46,
       "englishCount": 47,
       "chunkFiles": [
         "chunk-2.json",
@@ -332,7 +332,7 @@
       "hadithCount": 300,
       "firstHadith": 1838,
       "lastHadith": 2137,
-      "urduCount": 1,
+      "urduCount": 292,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-3.json"
@@ -347,7 +347,7 @@
       "hadithCount": 300,
       "firstHadith": 2138,
       "lastHadith": 2437,
-      "urduCount": 1,
+      "urduCount": 281,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-3.json",
@@ -363,7 +363,7 @@
       "hadithCount": 300,
       "firstHadith": 2438,
       "lastHadith": 2737,
-      "urduCount": 2,
+      "urduCount": 292,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-4.json"
@@ -378,7 +378,7 @@
       "hadithCount": 300,
       "firstHadith": 2738,
       "lastHadith": 3037,
-      "urduCount": 2,
+      "urduCount": 281,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-4.json",
@@ -394,7 +394,7 @@
       "hadithCount": 300,
       "firstHadith": 3038,
       "lastHadith": 3337,
-      "urduCount": 0,
+      "urduCount": 288,
       "englishCount": 299,
       "chunkFiles": [
         "chunk-5.json"
@@ -409,7 +409,7 @@
       "hadithCount": 210,
       "firstHadith": 3338,
       "lastHadith": 3547,
-      "urduCount": 3,
+      "urduCount": 202,
       "englishCount": 209,
       "chunkFiles": [
         "chunk-5.json"
@@ -424,7 +424,7 @@
       "hadithCount": 300,
       "firstHadith": 3548,
       "lastHadith": 3847,
-      "urduCount": 2,
+      "urduCount": 287,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-5.json",
@@ -440,7 +440,7 @@
       "hadithCount": 300,
       "firstHadith": 3848,
       "lastHadith": 4147,
-      "urduCount": 3,
+      "urduCount": 277,
       "englishCount": 299,
       "chunkFiles": [
         "chunk-6.json"
@@ -455,7 +455,7 @@
       "hadithCount": 300,
       "firstHadith": 4148,
       "lastHadith": 4447,
-      "urduCount": 2,
+      "urduCount": 283,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-6.json",
@@ -471,7 +471,7 @@
       "hadithCount": 300,
       "firstHadith": 4448,
       "lastHadith": 4747,
-      "urduCount": 2,
+      "urduCount": 297,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-7.json"
@@ -486,7 +486,7 @@
       "hadithCount": 300,
       "firstHadith": 4748,
       "lastHadith": 5047,
-      "urduCount": 2,
+      "urduCount": 289,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-7.json",
@@ -502,7 +502,7 @@
       "hadithCount": 300,
       "firstHadith": 5048,
       "lastHadith": 5347,
-      "urduCount": 1,
+      "urduCount": 292,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-8.json"
@@ -517,7 +517,7 @@
       "hadithCount": 300,
       "firstHadith": 5348,
       "lastHadith": 5647,
-      "urduCount": 2,
+      "urduCount": 294,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-8.json",
@@ -533,7 +533,7 @@
       "hadithCount": 300,
       "firstHadith": 5648,
       "lastHadith": 5947,
-      "urduCount": 1,
+      "urduCount": 289,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-9.json"
@@ -548,7 +548,7 @@
       "hadithCount": 300,
       "firstHadith": 5948,
       "lastHadith": 6247,
-      "urduCount": 4,
+      "urduCount": 290,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-9.json",
@@ -564,7 +564,7 @@
       "hadithCount": 229,
       "firstHadith": 6248,
       "lastHadith": 6476,
-      "urduCount": 2,
+      "urduCount": 221,
       "englishCount": 229,
       "chunkFiles": [
         "chunk-10.json"
@@ -579,7 +579,7 @@
       "hadithCount": 300,
       "firstHadith": 6477,
       "lastHadith": 6776,
-      "urduCount": 3,
+      "urduCount": 291,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-10.json",
@@ -595,7 +595,7 @@
       "hadithCount": 300,
       "firstHadith": 6777,
       "lastHadith": 7076,
-      "urduCount": 4,
+      "urduCount": 289,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-11.json"
@@ -610,7 +610,7 @@
       "hadithCount": 42,
       "firstHadith": 7077,
       "lastHadith": 7118,
-      "urduCount": 0,
+      "urduCount": 41,
       "englishCount": 42,
       "chunkFiles": [
         "chunk-11.json"
@@ -625,7 +625,7 @@
       "hadithCount": 300,
       "firstHadith": 7119,
       "lastHadith": 7418,
-      "urduCount": 5,
+      "urduCount": 293,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-11.json",
@@ -641,7 +641,7 @@
       "hadithCount": 300,
       "firstHadith": 7419,
       "lastHadith": 7718,
-      "urduCount": 4,
+      "urduCount": 285,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-12.json"
@@ -656,7 +656,7 @@
       "hadithCount": 300,
       "firstHadith": 7719,
       "lastHadith": 8018,
-      "urduCount": 3,
+      "urduCount": 281,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-12.json",
@@ -672,7 +672,7 @@
       "hadithCount": 300,
       "firstHadith": 8019,
       "lastHadith": 8318,
-      "urduCount": 13,
+      "urduCount": 294,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-13.json"
@@ -687,7 +687,7 @@
       "hadithCount": 300,
       "firstHadith": 8319,
       "lastHadith": 8618,
-      "urduCount": 6,
+      "urduCount": 292,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-13.json",
@@ -703,7 +703,7 @@
       "hadithCount": 300,
       "firstHadith": 8619,
       "lastHadith": 8918,
-      "urduCount": 8,
+      "urduCount": 295,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-14.json"
@@ -718,7 +718,7 @@
       "hadithCount": 300,
       "firstHadith": 8919,
       "lastHadith": 9218,
-      "urduCount": 7,
+      "urduCount": 277,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-14.json",
@@ -734,7 +734,7 @@
       "hadithCount": 300,
       "firstHadith": 9219,
       "lastHadith": 9518,
-      "urduCount": 10,
+      "urduCount": 292,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-15.json"
@@ -749,7 +749,7 @@
       "hadithCount": 300,
       "firstHadith": 9519,
       "lastHadith": 9818,
-      "urduCount": 2,
+      "urduCount": 287,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-15.json",
@@ -765,7 +765,7 @@
       "hadithCount": 300,
       "firstHadith": 9819,
       "lastHadith": 10118,
-      "urduCount": 9,
+      "urduCount": 277,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-16.json"
@@ -780,7 +780,7 @@
       "hadithCount": 300,
       "firstHadith": 10119,
       "lastHadith": 10418,
-      "urduCount": 3,
+      "urduCount": 275,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-16.json",
@@ -796,7 +796,7 @@
       "hadithCount": 300,
       "firstHadith": 10419,
       "lastHadith": 10718,
-      "urduCount": 3,
+      "urduCount": 283,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-17.json"
@@ -811,7 +811,7 @@
       "hadithCount": 266,
       "firstHadith": 10719,
       "lastHadith": 10984,
-      "urduCount": 9,
+      "urduCount": 258,
       "englishCount": 265,
       "chunkFiles": [
         "chunk-17.json",
@@ -827,7 +827,7 @@
       "hadithCount": 300,
       "firstHadith": 10985,
       "lastHadith": 11284,
-      "urduCount": 6,
+      "urduCount": 288,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-18.json"
@@ -842,7 +842,7 @@
       "hadithCount": 300,
       "firstHadith": 11285,
       "lastHadith": 11584,
-      "urduCount": 6,
+      "urduCount": 283,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-18.json",
@@ -858,8 +858,8 @@
       "hadithCount": 300,
       "firstHadith": 11585,
       "lastHadith": 11884,
-      "urduCount": 7,
-      "englishCount": 193,
+      "urduCount": 288,
+      "englishCount": 213,
       "chunkFiles": [
         "chunk-19.json"
       ]
@@ -873,8 +873,8 @@
       "hadithCount": 56,
       "firstHadith": 11885,
       "lastHadith": 11940,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 52,
+      "englishCount": 12,
       "chunkFiles": [
         "chunk-19.json"
       ]
@@ -888,8 +888,8 @@
       "hadithCount": 300,
       "firstHadith": 11941,
       "lastHadith": 12240,
-      "urduCount": 3,
-      "englishCount": 291,
+      "urduCount": 293,
+      "englishCount": 294,
       "chunkFiles": [
         "chunk-19.json",
         "chunk-20.json"
@@ -904,7 +904,7 @@
       "hadithCount": 300,
       "firstHadith": 12241,
       "lastHadith": 12540,
-      "urduCount": 3,
+      "urduCount": 288,
       "englishCount": 300,
       "chunkFiles": [
         "chunk-20.json"
@@ -919,8 +919,8 @@
       "hadithCount": 300,
       "firstHadith": 12541,
       "lastHadith": 12840,
-      "urduCount": 6,
-      "englishCount": 218,
+      "urduCount": 294,
+      "englishCount": 232,
       "chunkFiles": [
         "chunk-20.json",
         "chunk-21.json"
@@ -935,8 +935,8 @@
       "hadithCount": 300,
       "firstHadith": 12841,
       "lastHadith": 13140,
-      "urduCount": 3,
-      "englishCount": 44,
+      "urduCount": 289,
+      "englishCount": 75,
       "chunkFiles": [
         "chunk-21.json"
       ]
@@ -950,8 +950,8 @@
       "hadithCount": 300,
       "firstHadith": 13141,
       "lastHadith": 13440,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 294,
+      "englishCount": 45,
       "chunkFiles": [
         "chunk-21.json",
         "chunk-22.json"
@@ -966,8 +966,8 @@
       "hadithCount": 300,
       "firstHadith": 13441,
       "lastHadith": 13740,
-      "urduCount": 5,
-      "englishCount": 0,
+      "urduCount": 287,
+      "englishCount": 48,
       "chunkFiles": [
         "chunk-22.json"
       ]
@@ -981,8 +981,8 @@
       "hadithCount": 300,
       "firstHadith": 13741,
       "lastHadith": 14040,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 285,
+      "englishCount": 50,
       "chunkFiles": [
         "chunk-22.json",
         "chunk-23.json"
@@ -997,8 +997,8 @@
       "hadithCount": 71,
       "firstHadith": 14041,
       "lastHadith": 14111,
-      "urduCount": 4,
-      "englishCount": 0,
+      "urduCount": 68,
+      "englishCount": 14,
       "chunkFiles": [
         "chunk-23.json"
       ]
@@ -1012,8 +1012,8 @@
       "hadithCount": 300,
       "firstHadith": 14112,
       "lastHadith": 14411,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 292,
+      "englishCount": 68,
       "chunkFiles": [
         "chunk-23.json",
         "chunk-24.json"
@@ -1028,8 +1028,8 @@
       "hadithCount": 300,
       "firstHadith": 14412,
       "lastHadith": 14711,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 293,
+      "englishCount": 45,
       "chunkFiles": [
         "chunk-24.json"
       ]
@@ -1043,8 +1043,8 @@
       "hadithCount": 300,
       "firstHadith": 14712,
       "lastHadith": 15011,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 295,
+      "englishCount": 49,
       "chunkFiles": [
         "chunk-24.json",
         "chunk-25.json"
@@ -1059,8 +1059,8 @@
       "hadithCount": 288,
       "firstHadith": 15012,
       "lastHadith": 15299,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 282,
+      "englishCount": 52,
       "chunkFiles": [
         "chunk-25.json"
       ]
@@ -1074,8 +1074,8 @@
       "hadithCount": 52,
       "firstHadith": 15300,
       "lastHadith": 15351,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 12,
       "chunkFiles": [
         "chunk-25.json"
       ]
@@ -1089,8 +1089,8 @@
       "hadithCount": 58,
       "firstHadith": 15352,
       "lastHadith": 15409,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-25.json"
       ]
@@ -1104,8 +1104,8 @@
       "hadithCount": 56,
       "firstHadith": 15410,
       "lastHadith": 15465,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-25.json"
       ]
@@ -1119,8 +1119,8 @@
       "hadithCount": 60,
       "firstHadith": 15466,
       "lastHadith": 15525,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 58,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-25.json"
       ]
@@ -1134,8 +1134,8 @@
       "hadithCount": 59,
       "firstHadith": 15526,
       "lastHadith": 15584,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-25.json"
       ]
@@ -1149,8 +1149,8 @@
       "hadithCount": 24,
       "firstHadith": 15585,
       "lastHadith": 15608,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 23,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-25.json",
         "chunk-26.json"
@@ -1165,8 +1165,8 @@
       "hadithCount": 57,
       "firstHadith": 15609,
       "lastHadith": 15665,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1180,8 +1180,8 @@
       "hadithCount": 49,
       "firstHadith": 15666,
       "lastHadith": 15714,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 43,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1195,8 +1195,8 @@
       "hadithCount": 49,
       "firstHadith": 15715,
       "lastHadith": 15763,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 47,
+      "englishCount": 4,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1210,8 +1210,8 @@
       "hadithCount": 39,
       "firstHadith": 15764,
       "lastHadith": 15802,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 39,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1225,8 +1225,8 @@
       "hadithCount": 57,
       "firstHadith": 15803,
       "lastHadith": 15859,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 56,
+      "englishCount": 12,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1240,8 +1240,8 @@
       "hadithCount": 60,
       "firstHadith": 15860,
       "lastHadith": 15919,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1255,8 +1255,8 @@
       "hadithCount": 53,
       "firstHadith": 15920,
       "lastHadith": 15972,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 51,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1270,8 +1270,8 @@
       "hadithCount": 60,
       "firstHadith": 15973,
       "lastHadith": 16032,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 4,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1285,8 +1285,8 @@
       "hadithCount": 57,
       "firstHadith": 16033,
       "lastHadith": 16089,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 53,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1300,8 +1300,8 @@
       "hadithCount": 58,
       "firstHadith": 16090,
       "lastHadith": 16147,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 56,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-26.json"
       ]
@@ -1315,8 +1315,8 @@
       "hadithCount": 60,
       "firstHadith": 16148,
       "lastHadith": 16207,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-26.json",
         "chunk-27.json"
@@ -1331,8 +1331,8 @@
       "hadithCount": 60,
       "firstHadith": 16208,
       "lastHadith": 16267,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 56,
+      "englishCount": 10,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1346,8 +1346,8 @@
       "hadithCount": 36,
       "firstHadith": 16268,
       "lastHadith": 16303,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 34,
+      "englishCount": 10,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1361,8 +1361,8 @@
       "hadithCount": 41,
       "firstHadith": 16304,
       "lastHadith": 16344,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 40,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1376,8 +1376,8 @@
       "hadithCount": 59,
       "firstHadith": 16345,
       "lastHadith": 16403,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1391,8 +1391,8 @@
       "hadithCount": 26,
       "firstHadith": 16404,
       "lastHadith": 16429,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 24,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1406,8 +1406,8 @@
       "hadithCount": 55,
       "firstHadith": 16430,
       "lastHadith": 16484,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 54,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1421,8 +1421,8 @@
       "hadithCount": 15,
       "firstHadith": 16485,
       "lastHadith": 16499,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 15,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1436,8 +1436,8 @@
       "hadithCount": 57,
       "firstHadith": 16500,
       "lastHadith": 16556,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 56,
+      "englishCount": 11,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1451,8 +1451,8 @@
       "hadithCount": 36,
       "firstHadith": 16557,
       "lastHadith": 16592,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 36,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1466,7 +1466,7 @@
       "hadithCount": 1,
       "firstHadith": 16593,
       "lastHadith": 16593,
-      "urduCount": 0,
+      "urduCount": 1,
       "englishCount": 0,
       "chunkFiles": [
         "chunk-27.json"
@@ -1481,8 +1481,8 @@
       "hadithCount": 59,
       "firstHadith": 16594,
       "lastHadith": 16652,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1496,8 +1496,8 @@
       "hadithCount": 58,
       "firstHadith": 16653,
       "lastHadith": 16710,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1511,8 +1511,8 @@
       "hadithCount": 20,
       "firstHadith": 16711,
       "lastHadith": 16730,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 19,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1526,8 +1526,8 @@
       "hadithCount": 56,
       "firstHadith": 16731,
       "lastHadith": 16786,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 54,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-27.json"
       ]
@@ -1541,8 +1541,8 @@
       "hadithCount": 25,
       "firstHadith": 16787,
       "lastHadith": 16811,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 24,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-27.json",
         "chunk-28.json"
@@ -1557,8 +1557,8 @@
       "hadithCount": 16,
       "firstHadith": 16812,
       "lastHadith": 16827,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 16,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1572,8 +1572,8 @@
       "hadithCount": 112,
       "firstHadith": 16828,
       "lastHadith": 16939,
-      "urduCount": 4,
-      "englishCount": 0,
+      "urduCount": 107,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1587,8 +1587,8 @@
       "hadithCount": 50,
       "firstHadith": 16940,
       "lastHadith": 16989,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 44,
+      "englishCount": 4,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1602,8 +1602,8 @@
       "hadithCount": 41,
       "firstHadith": 16990,
       "lastHadith": 17030,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 39,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1617,8 +1617,8 @@
       "hadithCount": 34,
       "firstHadith": 17031,
       "lastHadith": 17064,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 32,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1632,8 +1632,8 @@
       "hadithCount": 48,
       "firstHadith": 17065,
       "lastHadith": 17112,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 42,
+      "englishCount": 14,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1647,8 +1647,8 @@
       "hadithCount": 60,
       "firstHadith": 17113,
       "lastHadith": 17172,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 53,
+      "englishCount": 20,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1662,8 +1662,8 @@
       "hadithCount": 57,
       "firstHadith": 17173,
       "lastHadith": 17229,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 51,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1677,8 +1677,8 @@
       "hadithCount": 28,
       "firstHadith": 17230,
       "lastHadith": 17257,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 25,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1692,8 +1692,8 @@
       "hadithCount": 35,
       "firstHadith": 17258,
       "lastHadith": 17292,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 33,
+      "englishCount": 11,
       "chunkFiles": [
         "chunk-28.json"
       ]
@@ -1707,8 +1707,8 @@
       "hadithCount": 171,
       "firstHadith": 17293,
       "lastHadith": 17463,
-      "urduCount": 6,
-      "englishCount": 0,
+      "urduCount": 161,
+      "englishCount": 29,
       "chunkFiles": [
         "chunk-28.json",
         "chunk-29.json"
@@ -1723,8 +1723,8 @@
       "hadithCount": 60,
       "firstHadith": 17464,
       "lastHadith": 17523,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 52,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1738,8 +1738,8 @@
       "hadithCount": 59,
       "firstHadith": 17524,
       "lastHadith": 17582,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1753,8 +1753,8 @@
       "hadithCount": 57,
       "firstHadith": 17583,
       "lastHadith": 17639,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 54,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1768,8 +1768,8 @@
       "hadithCount": 34,
       "firstHadith": 17640,
       "lastHadith": 17673,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 30,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1783,8 +1783,8 @@
       "hadithCount": 59,
       "firstHadith": 17674,
       "lastHadith": 17732,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 53,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1798,8 +1798,8 @@
       "hadithCount": 59,
       "firstHadith": 17733,
       "lastHadith": 17791,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1813,8 +1813,8 @@
       "hadithCount": 57,
       "firstHadith": 17792,
       "lastHadith": 17848,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1828,8 +1828,8 @@
       "hadithCount": 50,
       "firstHadith": 17849,
       "lastHadith": 17898,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 47,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1843,8 +1843,8 @@
       "hadithCount": 48,
       "firstHadith": 17899,
       "lastHadith": 17946,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 40,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1858,7 +1858,7 @@
       "hadithCount": 2,
       "firstHadith": 17947,
       "lastHadith": 17948,
-      "urduCount": 0,
+      "urduCount": 2,
       "englishCount": 0,
       "chunkFiles": [
         "chunk-29.json"
@@ -1873,8 +1873,8 @@
       "hadithCount": 52,
       "firstHadith": 17949,
       "lastHadith": 18000,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 44,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-29.json"
       ]
@@ -1888,8 +1888,8 @@
       "hadithCount": 60,
       "firstHadith": 18001,
       "lastHadith": 18060,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 52,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1903,8 +1903,8 @@
       "hadithCount": 30,
       "firstHadith": 18061,
       "lastHadith": 18090,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 27,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1918,8 +1918,8 @@
       "hadithCount": 45,
       "firstHadith": 18091,
       "lastHadith": 18135,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 37,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1933,8 +1933,8 @@
       "hadithCount": 110,
       "firstHadith": 18136,
       "lastHadith": 18245,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 97,
+      "englishCount": 23,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1948,8 +1948,8 @@
       "hadithCount": 56,
       "firstHadith": 18246,
       "lastHadith": 18301,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 11,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1963,8 +1963,8 @@
       "hadithCount": 47,
       "firstHadith": 18302,
       "lastHadith": 18348,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 41,
+      "englishCount": 4,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1978,8 +1978,8 @@
       "hadithCount": 106,
       "firstHadith": 18349,
       "lastHadith": 18454,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 101,
+      "englishCount": 17,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -1993,8 +1993,8 @@
       "hadithCount": 15,
       "firstHadith": 18455,
       "lastHadith": 18469,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 13,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-30.json"
       ]
@@ -2008,8 +2008,8 @@
       "hadithCount": 245,
       "firstHadith": 18470,
       "lastHadith": 18714,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 219,
+      "englishCount": 37,
       "chunkFiles": [
         "chunk-30.json",
         "chunk-31.json"
@@ -2024,8 +2024,8 @@
       "hadithCount": 60,
       "firstHadith": 18715,
       "lastHadith": 18774,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 12,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2039,8 +2039,8 @@
       "hadithCount": 54,
       "firstHadith": 18775,
       "lastHadith": 18828,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 49,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2054,8 +2054,8 @@
       "hadithCount": 52,
       "firstHadith": 18829,
       "lastHadith": 18880,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 49,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2069,8 +2069,8 @@
       "hadithCount": 52,
       "firstHadith": 18881,
       "lastHadith": 18932,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 47,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2084,8 +2084,8 @@
       "hadithCount": 56,
       "firstHadith": 18933,
       "lastHadith": 18988,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 48,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2099,8 +2099,8 @@
       "hadithCount": 60,
       "firstHadith": 18989,
       "lastHadith": 19048,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2114,8 +2114,8 @@
       "hadithCount": 2,
       "firstHadith": 19049,
       "lastHadith": 19050,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 1,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2129,8 +2129,8 @@
       "hadithCount": 53,
       "firstHadith": 19051,
       "lastHadith": 19103,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 45,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2144,8 +2144,8 @@
       "hadithCount": 50,
       "firstHadith": 19104,
       "lastHadith": 19153,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 46,
+      "englishCount": 11,
       "chunkFiles": [
         "chunk-31.json"
       ]
@@ -2159,8 +2159,8 @@
       "hadithCount": 111,
       "firstHadith": 19154,
       "lastHadith": 19264,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 98,
+      "englishCount": 20,
       "chunkFiles": [
         "chunk-31.json",
         "chunk-32.json"
@@ -2175,8 +2175,8 @@
       "hadithCount": 86,
       "firstHadith": 19265,
       "lastHadith": 19350,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 76,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2190,8 +2190,8 @@
       "hadithCount": 46,
       "firstHadith": 19351,
       "lastHadith": 19396,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 41,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2205,8 +2205,8 @@
       "hadithCount": 23,
       "firstHadith": 19397,
       "lastHadith": 19419,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 23,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2220,8 +2220,8 @@
       "hadithCount": 3,
       "firstHadith": 19420,
       "lastHadith": 19422,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 3,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2235,8 +2235,8 @@
       "hadithCount": 57,
       "firstHadith": 19423,
       "lastHadith": 19480,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 53,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2250,8 +2250,8 @@
       "hadithCount": 6,
       "firstHadith": 19481,
       "lastHadith": 19486,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 6,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2265,8 +2265,8 @@
       "hadithCount": 278,
       "firstHadith": 19487,
       "lastHadith": 19764,
-      "urduCount": 10,
-      "englishCount": 0,
+      "urduCount": 260,
+      "englishCount": 61,
       "chunkFiles": [
         "chunk-32.json"
       ]
@@ -2280,8 +2280,8 @@
       "hadithCount": 52,
       "firstHadith": 19765,
       "lastHadith": 19816,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 48,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-32.json",
         "chunk-33.json"
@@ -2296,8 +2296,8 @@
       "hadithCount": 196,
       "firstHadith": 19817,
       "lastHadith": 20012,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 180,
+      "englishCount": 30,
       "chunkFiles": [
         "chunk-33.json"
       ]
@@ -2311,8 +2311,8 @@
       "hadithCount": 49,
       "firstHadith": 20013,
       "lastHadith": 20061,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 44,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-33.json"
       ]
@@ -2326,8 +2326,8 @@
       "hadithCount": 18,
       "firstHadith": 20062,
       "lastHadith": 20079,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 14,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-33.json"
       ]
@@ -2341,8 +2341,8 @@
       "hadithCount": 191,
       "firstHadith": 20080,
       "lastHadith": 20270,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 172,
+      "englishCount": 47,
       "chunkFiles": [
         "chunk-33.json"
       ]
@@ -2356,8 +2356,8 @@
       "hadithCount": 60,
       "firstHadith": 20271,
       "lastHadith": 20330,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-33.json"
       ]
@@ -2371,8 +2371,8 @@
       "hadithCount": 44,
       "firstHadith": 20331,
       "lastHadith": 20374,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 37,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-33.json"
       ]
@@ -2386,8 +2386,8 @@
       "hadithCount": 152,
       "firstHadith": 20375,
       "lastHadith": 20526,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 139,
+      "englishCount": 21,
       "chunkFiles": [
         "chunk-33.json",
         "chunk-34.json"
@@ -2402,8 +2402,8 @@
       "hadithCount": 54,
       "firstHadith": 20527,
       "lastHadith": 20580,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 47,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-34.json"
       ]
@@ -2417,8 +2417,8 @@
       "hadithCount": 58,
       "firstHadith": 20581,
       "lastHadith": 20638,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 48,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-34.json"
       ]
@@ -2432,7 +2432,7 @@
       "hadithCount": 60,
       "firstHadith": 20639,
       "lastHadith": 20698,
-      "urduCount": 0,
+      "urduCount": 57,
       "englishCount": 0,
       "chunkFiles": [
         "chunk-34.json"
@@ -2447,8 +2447,8 @@
       "hadithCount": 57,
       "firstHadith": 20699,
       "lastHadith": 20755,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 49,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-34.json"
       ]
@@ -2462,8 +2462,8 @@
       "hadithCount": 48,
       "firstHadith": 20756,
       "lastHadith": 20803,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 45,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-34.json"
       ]
@@ -2477,8 +2477,8 @@
       "hadithCount": 250,
       "firstHadith": 20804,
       "lastHadith": 21053,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 240,
+      "englishCount": 38,
       "chunkFiles": [
         "chunk-34.json",
         "chunk-35.json"
@@ -2493,8 +2493,8 @@
       "hadithCount": 32,
       "firstHadith": 21054,
       "lastHadith": 21085,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 29,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-35.json"
       ]
@@ -2508,8 +2508,8 @@
       "hadithCount": 52,
       "firstHadith": 21086,
       "lastHadith": 21137,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 42,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-35.json"
       ]
@@ -2523,8 +2523,8 @@
       "hadithCount": 45,
       "firstHadith": 21138,
       "lastHadith": 21182,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 32,
+      "englishCount": 4,
       "chunkFiles": [
         "chunk-35.json"
       ]
@@ -2538,8 +2538,8 @@
       "hadithCount": 60,
       "firstHadith": 21183,
       "lastHadith": 21242,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 50,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-35.json"
       ]
@@ -2553,8 +2553,8 @@
       "hadithCount": 48,
       "firstHadith": 21243,
       "lastHadith": 21290,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 39,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-35.json"
       ]
@@ -2568,8 +2568,8 @@
       "hadithCount": 287,
       "firstHadith": 21291,
       "lastHadith": 21577,
-      "urduCount": 5,
-      "englishCount": 0,
+      "urduCount": 257,
+      "englishCount": 38,
       "chunkFiles": [
         "chunk-35.json"
       ]
@@ -2583,8 +2583,8 @@
       "hadithCount": 97,
       "firstHadith": 21578,
       "lastHadith": 21674,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 88,
+      "englishCount": 18,
       "chunkFiles": [
         "chunk-35.json",
         "chunk-36.json"
@@ -2599,8 +2599,8 @@
       "hadithCount": 19,
       "firstHadith": 21675,
       "lastHadith": 21693,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 19,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2614,8 +2614,8 @@
       "hadithCount": 50,
       "firstHadith": 21694,
       "lastHadith": 21743,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 43,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2629,8 +2629,8 @@
       "hadithCount": 93,
       "firstHadith": 21744,
       "lastHadith": 21836,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 84,
+      "englishCount": 15,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2644,8 +2644,8 @@
       "hadithCount": 55,
       "firstHadith": 21837,
       "lastHadith": 21891,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 51,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2659,8 +2659,8 @@
       "hadithCount": 60,
       "firstHadith": 21892,
       "lastHadith": 21951,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 52,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2674,8 +2674,8 @@
       "hadithCount": 36,
       "firstHadith": 21952,
       "lastHadith": 21987,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 35,
+      "englishCount": 4,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2689,8 +2689,8 @@
       "hadithCount": 151,
       "firstHadith": 21988,
       "lastHadith": 22138,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 135,
+      "englishCount": 15,
       "chunkFiles": [
         "chunk-36.json"
       ]
@@ -2704,8 +2704,8 @@
       "hadithCount": 185,
       "firstHadith": 22139,
       "lastHadith": 22323,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 169,
+      "englishCount": 17,
       "chunkFiles": [
         "chunk-36.json",
         "chunk-37.json"
@@ -2720,8 +2720,8 @@
       "hadithCount": 40,
       "firstHadith": 22324,
       "lastHadith": 22363,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 36,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-37.json"
       ]
@@ -2735,8 +2735,8 @@
       "hadithCount": 94,
       "firstHadith": 22364,
       "lastHadith": 22457,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 89,
+      "englishCount": 28,
       "chunkFiles": [
         "chunk-37.json"
       ]
@@ -2750,8 +2750,8 @@
       "hadithCount": 60,
       "firstHadith": 22458,
       "lastHadith": 22517,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 59,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-37.json"
       ]
@@ -2765,8 +2765,8 @@
       "hadithCount": 1,
       "firstHadith": 22518,
       "lastHadith": 22518,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 1,
+      "englishCount": 1,
       "chunkFiles": [
         "chunk-37.json"
       ]
@@ -2780,8 +2780,8 @@
       "hadithCount": 142,
       "firstHadith": 22519,
       "lastHadith": 22660,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 125,
+      "englishCount": 28,
       "chunkFiles": [
         "chunk-37.json"
       ]
@@ -2795,7 +2795,7 @@
       "hadithCount": 7,
       "firstHadith": 22661,
       "lastHadith": 22667,
-      "urduCount": 0,
+      "urduCount": 5,
       "englishCount": 0,
       "chunkFiles": [
         "chunk-37.json"
@@ -2810,8 +2810,8 @@
       "hadithCount": 129,
       "firstHadith": 22668,
       "lastHadith": 22796,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 113,
+      "englishCount": 17,
       "chunkFiles": [
         "chunk-37.json"
       ]
@@ -2825,8 +2825,8 @@
       "hadithCount": 86,
       "firstHadith": 22797,
       "lastHadith": 22882,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 80,
+      "englishCount": 15,
       "chunkFiles": [
         "chunk-37.json",
         "chunk-38.json"
@@ -2841,8 +2841,8 @@
       "hadithCount": 54,
       "firstHadith": 22883,
       "lastHadith": 22936,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 47,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-38.json"
       ]
@@ -2856,8 +2856,8 @@
       "hadithCount": 127,
       "firstHadith": 22937,
       "lastHadith": 23063,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 126,
+      "englishCount": 27,
       "chunkFiles": [
         "chunk-38.json"
       ]
@@ -2871,8 +2871,8 @@
       "hadithCount": 137,
       "firstHadith": 23064,
       "lastHadith": 23200,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 133,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-38.json"
       ]
@@ -2886,8 +2886,8 @@
       "hadithCount": 41,
       "firstHadith": 23201,
       "lastHadith": 23241,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 40,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-38.json"
       ]
@@ -2901,8 +2901,8 @@
       "hadithCount": 225,
       "firstHadith": 23242,
       "lastHadith": 23466,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 205,
+      "englishCount": 31,
       "chunkFiles": [
         "chunk-38.json",
         "chunk-39.json"
@@ -2917,8 +2917,8 @@
       "hadithCount": 33,
       "firstHadith": 23467,
       "lastHadith": 23499,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 32,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -2932,8 +2932,8 @@
       "hadithCount": 100,
       "firstHadith": 23500,
       "lastHadith": 23599,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 90,
+      "englishCount": 14,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -2947,8 +2947,8 @@
       "hadithCount": 59,
       "firstHadith": 23600,
       "lastHadith": 23658,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 53,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -2962,8 +2962,8 @@
       "hadithCount": 46,
       "firstHadith": 23659,
       "lastHadith": 23704,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 42,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -2977,8 +2977,8 @@
       "hadithCount": 59,
       "firstHadith": 23705,
       "lastHadith": 23763,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -2992,8 +2992,8 @@
       "hadithCount": 46,
       "firstHadith": 23764,
       "lastHadith": 23809,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 41,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -3007,8 +3007,8 @@
       "hadithCount": 47,
       "firstHadith": 23810,
       "lastHadith": 23856,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 43,
+      "englishCount": 10,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -3022,8 +3022,8 @@
       "hadithCount": 28,
       "firstHadith": 23857,
       "lastHadith": 23884,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 24,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -3037,8 +3037,8 @@
       "hadithCount": 51,
       "firstHadith": 23885,
       "lastHadith": 23935,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 49,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -3052,8 +3052,8 @@
       "hadithCount": 36,
       "firstHadith": 23936,
       "lastHadith": 23971,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 34,
+      "englishCount": 3,
       "chunkFiles": [
         "chunk-39.json"
       ]
@@ -3067,8 +3067,8 @@
       "hadithCount": 40,
       "firstHadith": 23972,
       "lastHadith": 24011,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 37,
+      "englishCount": 5,
       "chunkFiles": [
         "chunk-39.json",
         "chunk-40.json"
@@ -3083,8 +3083,8 @@
       "hadithCount": 300,
       "firstHadith": 24012,
       "lastHadith": 24311,
-      "urduCount": 6,
-      "englishCount": 0,
+      "urduCount": 290,
+      "englishCount": 74,
       "chunkFiles": [
         "chunk-40.json"
       ]
@@ -3098,8 +3098,8 @@
       "hadithCount": 148,
       "firstHadith": 24312,
       "lastHadith": 24459,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 144,
+      "englishCount": 21,
       "chunkFiles": [
         "chunk-40.json"
       ]
@@ -3113,8 +3113,8 @@
       "hadithCount": 300,
       "firstHadith": 24460,
       "lastHadith": 24759,
-      "urduCount": 7,
-      "englishCount": 0,
+      "urduCount": 293,
+      "englishCount": 69,
       "chunkFiles": [
         "chunk-40.json",
         "chunk-41.json"
@@ -3129,8 +3129,8 @@
       "hadithCount": 300,
       "firstHadith": 24760,
       "lastHadith": 25059,
-      "urduCount": 5,
-      "englishCount": 0,
+      "urduCount": 292,
+      "englishCount": 50,
       "chunkFiles": [
         "chunk-41.json"
       ]
@@ -3144,8 +3144,8 @@
       "hadithCount": 300,
       "firstHadith": 25060,
       "lastHadith": 25359,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 281,
+      "englishCount": 52,
       "chunkFiles": [
         "chunk-41.json",
         "chunk-42.json"
@@ -3160,8 +3160,8 @@
       "hadithCount": 300,
       "firstHadith": 25360,
       "lastHadith": 25659,
-      "urduCount": 3,
-      "englishCount": 0,
+      "urduCount": 285,
+      "englishCount": 73,
       "chunkFiles": [
         "chunk-42.json"
       ]
@@ -3175,8 +3175,8 @@
       "hadithCount": 300,
       "firstHadith": 25660,
       "lastHadith": 25959,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 283,
+      "englishCount": 53,
       "chunkFiles": [
         "chunk-42.json",
         "chunk-43.json"
@@ -3191,8 +3191,8 @@
       "hadithCount": 300,
       "firstHadith": 25960,
       "lastHadith": 26259,
-      "urduCount": 2,
-      "englishCount": 0,
+      "urduCount": 289,
+      "englishCount": 55,
       "chunkFiles": [
         "chunk-43.json"
       ]
@@ -3206,8 +3206,8 @@
       "hadithCount": 154,
       "firstHadith": 26260,
       "lastHadith": 26413,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 147,
+      "englishCount": 30,
       "chunkFiles": [
         "chunk-43.json",
         "chunk-44.json"
@@ -3222,8 +3222,8 @@
       "hadithCount": 58,
       "firstHadith": 26414,
       "lastHadith": 26471,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 56,
+      "englishCount": 12,
       "chunkFiles": [
         "chunk-44.json"
       ]
@@ -3237,8 +3237,8 @@
       "hadithCount": 280,
       "firstHadith": 26472,
       "lastHadith": 26751,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 256,
+      "englishCount": 53,
       "chunkFiles": [
         "chunk-44.json"
       ]
@@ -3252,8 +3252,8 @@
       "hadithCount": 44,
       "firstHadith": 26752,
       "lastHadith": 26795,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 43,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-44.json"
       ]
@@ -3267,8 +3267,8 @@
       "hadithCount": 63,
       "firstHadith": 26796,
       "lastHadith": 26858,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 59,
+      "englishCount": 13,
       "chunkFiles": [
         "chunk-44.json"
       ]
@@ -3282,8 +3282,8 @@
       "hadithCount": 54,
       "firstHadith": 26859,
       "lastHadith": 26912,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 48,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-44.json"
       ]
@@ -3297,8 +3297,8 @@
       "hadithCount": 84,
       "firstHadith": 26913,
       "lastHadith": 26996,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 80,
+      "englishCount": 13,
       "chunkFiles": [
         "chunk-44.json"
       ]
@@ -3312,8 +3312,8 @@
       "hadithCount": 60,
       "firstHadith": 26997,
       "lastHadith": 27056,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-44.json",
         "chunk-45.json"
@@ -3328,8 +3328,8 @@
       "hadithCount": 57,
       "firstHadith": 27057,
       "lastHadith": 27113,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 52,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3343,8 +3343,8 @@
       "hadithCount": 40,
       "firstHadith": 27114,
       "lastHadith": 27153,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 36,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3358,8 +3358,8 @@
       "hadithCount": 55,
       "firstHadith": 27154,
       "lastHadith": 27208,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 49,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3373,8 +3373,8 @@
       "hadithCount": 51,
       "firstHadith": 27209,
       "lastHadith": 27259,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 48,
+      "englishCount": 9,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3388,8 +3388,8 @@
       "hadithCount": 60,
       "firstHadith": 27260,
       "lastHadith": 27319,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 55,
+      "englishCount": 10,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3403,7 +3403,7 @@
       "hadithCount": 1,
       "firstHadith": 27320,
       "lastHadith": 27320,
-      "urduCount": 0,
+      "urduCount": 1,
       "englishCount": 0,
       "chunkFiles": [
         "chunk-45.json"
@@ -3418,8 +3418,8 @@
       "hadithCount": 32,
       "firstHadith": 27321,
       "lastHadith": 27352,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 28,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3433,8 +3433,8 @@
       "hadithCount": 11,
       "firstHadith": 27353,
       "lastHadith": 27363,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 11,
+      "englishCount": 2,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3448,7 +3448,7 @@
       "hadithCount": 1,
       "firstHadith": 27364,
       "lastHadith": 27364,
-      "urduCount": 0,
+      "urduCount": 1,
       "englishCount": 0,
       "chunkFiles": [
         "chunk-45.json"
@@ -3463,8 +3463,8 @@
       "hadithCount": 56,
       "firstHadith": 27365,
       "lastHadith": 27420,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 54,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3478,8 +3478,8 @@
       "hadithCount": 58,
       "firstHadith": 27421,
       "lastHadith": 27478,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 53,
+      "englishCount": 6,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3493,8 +3493,8 @@
       "hadithCount": 80,
       "firstHadith": 27479,
       "lastHadith": 27558,
-      "urduCount": 1,
-      "englishCount": 0,
+      "urduCount": 72,
+      "englishCount": 13,
       "chunkFiles": [
         "chunk-45.json"
       ]
@@ -3508,8 +3508,8 @@
       "hadithCount": 59,
       "firstHadith": 27559,
       "lastHadith": 27617,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 57,
+      "englishCount": 8,
       "chunkFiles": [
         "chunk-45.json",
         "chunk-46.json"
@@ -3524,8 +3524,8 @@
       "hadithCount": 31,
       "firstHadith": 27618,
       "lastHadith": 27648,
-      "urduCount": 0,
-      "englishCount": 0,
+      "urduCount": 30,
+      "englishCount": 7,
       "chunkFiles": [
         "chunk-46.json"
       ]

@@ -524,7 +524,7 @@ export function CardStudioPage() {
                   className={
                     busyAction === 'save'
                       ? 'ri-loader-4-line animate-spin'
-                      : 'ri-folder-heart-line'
+                      : 'ri-bookmark-line'
                   }
                 />
                 <span>

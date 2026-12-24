@@ -16,6 +16,10 @@ import {
   type SalahMode,
   type WitrTiming,
 } from '@/src/lib/deenJourneyStore';
+import {
+  CONDITIONAL_OBLIGATIONS,
+  SALAH_GUIDE_SECTIONS,
+} from '@/src/lib/deenJourneyGuides';
 import { formatHHMMDisplay } from '@/src/lib/prayerAlarms';
 import { ProgressRing } from './ProgressRing';
 
@@ -24,6 +28,9 @@ interface SalahScreenProps {
   summary: DaySummary;
   onToggleSalah: (id: FarzSalahId) => void;
   onSetSalahMode: (id: FarzSalahId, mode: SalahMode) => void;
+  onSetSalahOnTime: (id: FarzSalahId, onTime: boolean) => void;
+  onSetConditionalApplicable: (id: string, applicable: boolean) => void;
+  onToggleConditionalDone: (id: string) => void;
   onToggleSunnah: (id: string, rakahs?: number) => void;
   onChangeSunnahRakahs: (id: string, rakahs: number) => void;
   onSetWitrTiming: (timing: WitrTiming) => void;
@@ -40,6 +47,9 @@ export function SalahScreen({
   summary,
   onToggleSalah,
   onSetSalahMode,
+  onSetSalahOnTime,
+  onSetConditionalApplicable,
+  onToggleConditionalDone,
   onToggleSunnah,
   onChangeSunnahRakahs,
   onSetWitrTiming,
@@ -51,6 +61,8 @@ export function SalahScreen({
   const { lang, times, place } = useApp();
   const isUr = lang === 'ur';
   const [expandedId, setExpandedId] = useState<FarzSalahId | null>(null);
+  const [tab, setTab] = useState<'tracker' | 'guide'>('tracker');
+  const [conditionalOpen, setConditionalOpen] = useState(false);
   const bardaynHadith = VERIFIED_HADITH_QUOTES.find((q) => q.id === 'hq_bardayn');
 
   const handleToggle = (id: FarzSalahId) => {
@@ -112,6 +124,91 @@ export function SalahScreen({
         />
       </div>
 
+      {/* Sub-view tabs: Tracker vs Dedicated Salah Information Page */}
+      <div className="flex gap-1.5 rounded-btn border border-border bg-surface p-1" role="tablist">
+        {(
+          [
+            { id: 'tracker', en: 'Daily Prayers', ur: 'آج کی نمازیں', icon: 'ri-checkbox-circle-line' },
+            { id: 'guide', en: 'Salah Guide & Virtues', ur: 'نماز کی اہمیت و فضائل', icon: 'ri-book-open-line' },
+          ] as const
+        ).map((item) => {
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(item.id)}
+              className={`flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+                active
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <i className={item.icon} />
+              {isUr ? item.ur : item.en}
+            </button>
+          );
+        })}
+      </div>
+
+      {tab === 'guide' ? (
+        <div className="space-y-3.5">
+          {SALAH_GUIDE_SECTIONS.map((sec) => (
+            <section key={sec.id} className="noor-card space-y-3 p-5">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
+                  <i className={`${sec.icon} text-lg`} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3
+                    className={
+                      isUr
+                        ? 'font-urdu text-base font-bold text-foreground'
+                        : 'font-display text-base font-bold text-foreground'
+                    }
+                  >
+                    {isUr ? sec.title.ur : sec.title.en}
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                    {isUr ? sec.summary.ur : sec.summary.en}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-3 border-t border-border/65 pt-3">
+                {sec.items.map((entry, idx) => (
+                  <div key={idx} className="space-y-1.5">
+                    {entry.arabic && (
+                      <p className="font-arabic text-right text-lg leading-[2.05] text-foreground" dir="rtl">
+                        {entry.arabic}
+                      </p>
+                    )}
+                    <p
+                      className={
+                        isUr
+                          ? 'font-urdu text-sm leading-[1.9] text-foreground/90'
+                          : 'text-sm leading-relaxed text-foreground/90'
+                      }
+                      dir={isUr ? 'rtl' : 'ltr'}
+                    >
+                      {isUr ? entry.text.ur : entry.text.en}
+                    </p>
+                    {entry.note && (
+                      <p className="text-[11px] leading-relaxed text-muted-foreground">
+                        {isUr ? entry.note.ur : entry.note.en}
+                      </p>
+                    )}
+                    <p className="text-[11px] font-semibold text-primary">{entry.source}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <>
       {/* 5 Obligatory Prayers with intelligent context drawers */}
       <div className="space-y-2.5">
         {FARZ_SALAH_ITEMS.map((baseItem) => {
@@ -246,6 +343,36 @@ export function SalahScreen({
                         </button>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Optional on-time tracking */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {isUr ? 'وقت پر ادا کی؟ (اختیاری)' : 'Prayed on time? (optional)'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onSetSalahOnTime(item.id, !Boolean(record.salahOnTime[item.id]))}
+                      aria-pressed={Boolean(record.salahOnTime[item.id])}
+                      className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-btn border px-3 text-xs font-semibold transition-colors ${
+                        record.salahOnTime[item.id]
+                          ? 'border-primary bg-primary/12 text-primary'
+                          : 'border-border bg-surface text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <i
+                        className={
+                          record.salahOnTime[item.id] ? 'ri-time-fill' : 'ri-time-line'
+                        }
+                      />
+                      {record.salahOnTime[item.id]
+                        ? isUr
+                          ? 'جی ہاں، وقت پر'
+                          : 'Yes, on time'
+                        : isUr
+                          ? 'نشان لگائیں'
+                          : 'Mark on time'}
+                    </button>
                   </div>
 
                   {/* Prayer-specific associated Sunnahs */}
@@ -455,7 +582,7 @@ export function SalahScreen({
                           onClick={() => onOpenAzkar('evening')}
                           className="noor-btn-ghost min-h-[40px] !px-3 !text-xs"
                         >
-                          <i className="ri-sunset-line text-accent" />
+                          <i className="ri-haze-2-line text-accent" />
                           {isUr ? 'شام کے اذکار' : 'Evening Azkar'}
                         </button>
                       )}
@@ -508,6 +635,94 @@ export function SalahScreen({
         </button>
       </div>
 
+      {/* Conditional Obligatory Responsibilities (opt-in, never affects core 5/5 score) */}
+      <section className="noor-card overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setConditionalOpen((v) => !v)}
+          aria-expanded={conditionalOpen}
+          className="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-start transition-colors hover:bg-surface/60"
+        >
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-foreground">
+              {isUr
+                ? 'دیگر مشروط فرائض (زکوٰۃ، رمضان، امانت)'
+                : 'Conditional Obligations (when applicable)'}
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
+              {isUr
+                ? 'صرف لاگو ہونے پر فعال کریں — روزانہ نماز کے اسکور پر اثر نہیں ڈالتا۔'
+                : 'Enable only when a duty applies to you — never reduces your 5/5 Salah score.'}
+            </p>
+          </div>
+          <i className={`ri-arrow-${conditionalOpen ? 'up' : 'down'}-s-line text-lg text-muted-foreground`} />
+        </button>
+
+        {conditionalOpen && (
+          <div className="animate-panel divide-y divide-border/60 border-t border-border/70 px-4 pb-4 pt-2">
+            {CONDITIONAL_OBLIGATIONS.map((cond) => {
+              const isApplicable = Boolean(record.conditionalApplicable[cond.id]);
+              const isDone = Boolean(record.conditionalDone[cond.id]);
+              return (
+                <div key={cond.id} className="space-y-2 py-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <i className={cond.icon} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-foreground">
+                          {isUr ? cond.title.ur : cond.title.en}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-muted-foreground">
+                          {isUr ? cond.conditionNote.ur : cond.conditionNote.en}
+                        </p>
+                        <p className="mt-1 text-[10px] font-medium text-primary">{cond.reference}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onSetConditionalApplicable(cond.id, !isApplicable)}
+                        aria-pressed={isApplicable}
+                        className={`min-h-[36px] cursor-pointer rounded-btn border px-2.5 text-[11px] font-semibold ${
+                          isApplicable
+                            ? 'border-accent/50 bg-accent/12 text-accent'
+                            : 'border-border bg-surface text-muted-foreground'
+                        }`}
+                      >
+                        {isApplicable
+                          ? isUr
+                            ? 'لاگو ہے'
+                            : 'Applies'
+                          : isUr
+                            ? 'غیر لاگو'
+                            : 'N/A'}
+                      </button>
+                      {isApplicable && (
+                        <button
+                          type="button"
+                          onClick={() => onToggleConditionalDone(cond.id)}
+                          aria-pressed={isDone}
+                          className={`min-h-[36px] cursor-pointer rounded-btn border px-2.5 text-[11px] font-semibold ${
+                            isDone
+                              ? 'border-primary bg-primary text-primary-foreground'
+                              : 'border-border bg-card text-foreground'
+                          }`}
+                        >
+                          {isDone ? (isUr ? 'مکمل' : 'Done') : isUr ? 'نشان' : 'Mark'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       {bardaynHadith && (
         <div className="noor-card p-5">
           <p className="text-xs font-semibold text-primary">
@@ -519,13 +734,15 @@ export function SalahScreen({
           <p
             className={
               isUr
-                ? 'font-urdu mt-2 text-sm leading-relaxed text-muted-foreground'
+                ? 'font-urdu mt-2 text-sm leading-[1.9] text-muted-foreground'
                 : 'mt-2 text-sm leading-relaxed text-muted-foreground'
             }
           >
             {isUr ? bardaynHadith.translation.ur : bardaynHadith.translation.en}
           </p>
         </div>
+      )}
+        </>
       )}
     </div>
   );

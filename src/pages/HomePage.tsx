@@ -24,9 +24,18 @@ import { useStoredState } from '@/src/lib/storage';
 import {
   computeDaySummary,
   toLocalDateKey,
+  toggleFarzSalah,
+  toggleSpecialWorship,
+  toggleSunnahPrayer,
   useDeenJourneyStore,
 } from '@/src/lib/deenJourneyStore';
-import { getSmartPendingReminders } from '@/src/lib/deenJourneyReminders';
+import type { FarzSalahId } from '@/src/lib/deenJourneyData';
+import {
+  getCurrentPrayerPeriodPanel,
+  getSmartPendingReminders,
+  type PrayerPeriodActionItem,
+} from '@/src/lib/deenJourneyReminders';
+import { formatHHMMDisplay } from '@/src/lib/prayerAlarms';
 
 const QUICK_ACTION_CATALOG = [
   { id: 'tasbeeh', to: '/tools/tasbeeh', icon: 'ri-fingerprint-line', label: 'Tasbeeh', labelUr: 'تسبیح' },
@@ -289,34 +298,82 @@ const NextPrayerCard = memo(function NextPrayerCard() {
 });
 
 const DailyTrackerHomeCard = memo(function DailyTrackerHomeCard() {
-  const { lang, gregorianDate, times } = useApp();
-  const [journeyState] = useDeenJourneyStore();
-  const todayKey = toLocalDateKey();
+  const { lang, gregorianDate, times, place, showToast } = useApp();
+  const [journeyState, setJourneyState] = useDeenJourneyStore();
+  const [nowTick, setNowTick] = useState(() => new Date());
+
+  // Refresh active prayer window every minute so sunrise/prayer boundaries flip automatically
+  useEffect(() => {
+    const id = window.setInterval(() => setNowTick(new Date()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const periodPanel = useMemo(
+    () =>
+      getCurrentPrayerPeriodPanel(journeyState, times, nowTick, {
+        tz: place.tz,
+        tzName: place.tzName,
+      }),
+    [journeyState, times, nowTick, place.tz, place.tzName]
+  );
+
+  const todayKey = periodPanel.dateKey || toLocalDateKey(nowTick);
   const summary = useMemo(
     () => computeDaySummary(journeyState, todayKey),
     [journeyState, todayKey]
   );
   const topReminder = useMemo(() => {
-    const list = getSmartPendingReminders(journeyState, times, new Date());
+    const list = getSmartPendingReminders(journeyState, times, nowTick);
     return list[0] ?? null;
-  }, [journeyState, times]);
+  }, [journeyState, times, nowTick]);
+
+  const handleActionToggle = useCallback(
+    (action: PrayerPeriodActionItem) => {
+      const wasDone = action.done;
+      if (action.kind === 'salah') {
+        const res = toggleFarzSalah(journeyState, todayKey, action.targetId as FarzSalahId);
+        setJourneyState(res.nextState);
+      } else if (action.kind === 'sunnah') {
+        const res = toggleSunnahPrayer(journeyState, todayKey, action.targetId, action.rakahs);
+        setJourneyState(res.nextState);
+      } else if (action.kind === 'special') {
+        const res = toggleSpecialWorship(journeyState, todayKey, action.targetId);
+        setJourneyState(res.nextState);
+      }
+      if (!wasDone) {
+        showToast(
+          lang === 'ur'
+            ? `الحمد للہ! ${action.labelUr} مکمل۔`
+            : `Alhamdulillah! ${action.labelEn} logged.`
+        );
+      }
+    },
+    [journeyState, todayKey, setJourneyState, showToast, lang]
+  );
+
+  const nextTimeFormatted = periodPanel.nextTime
+    ? formatHHMMDisplay(periodPanel.nextTime, lang)
+    : '';
 
   return (
     <section aria-label={lang === 'ur' ? 'میرا دینی سفر' : 'My Deen Journey'}>
-      <div className="noor-card space-y-3 p-4">
+      <div className="noor-card space-y-3.5 p-4">
         <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary">
-                  <i className="ri-compass-3-line text-lg" />
+                  <i className={`${periodPanel.icon} text-lg`} />
                 </span>
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                    {lang === 'ur' ? 'میرا دینی سفر' : 'My Deen Journey'}
+                    {lang === 'ur' ? periodPanel.labelUr : periodPanel.labelEn}
                   </p>
-                  <p className="text-xs font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground tabular-nums">
                     {gregorianDate.weekday} · {gregorianDate.day} {gregorianDate.month}
+                    {nextTimeFormatted
+                      ? ` · ${lang === 'ur' ? `اگلا: ${periodPanel.nextLabelUr}` : `Next: ${periodPanel.nextLabelEn}`} ${nextTimeFormatted}`
+                      : ''}
                   </p>
                 </div>
               </div>
@@ -342,13 +399,9 @@ const DailyTrackerHomeCard = memo(function DailyTrackerHomeCard() {
                   ? lang === 'ur'
                     ? 'آج کے تمام فرائض مکمل ✓'
                     : 'All Faraiz complete today ✓'
-                  : summary.isFriday
-                    ? lang === 'ur'
-                      ? 'فرائض (جمعہ سمیت) · سنن اور نوافل الگ'
-                      : 'Faraiz (incl. Jumu‘ah) · Sunnah & Nawafil separate'
-                    : lang === 'ur'
-                      ? 'فرائض، سنن اور نوافل الگ الگ شمار ہوتے ہیں'
-                      : 'Faraiz, Sunnah & Nawafil tracked separately'}
+                  : lang === 'ur'
+                    ? periodPanel.subtitleUr
+                    : periodPanel.subtitleEn}
               </span>
               <span className="text-[11px]">
                 {lang === 'ur'
@@ -369,11 +422,102 @@ const DailyTrackerHomeCard = memo(function DailyTrackerHomeCard() {
           </Link>
         </div>
 
+        {/* Prayer-Time-Based Interactive Daily Actions (live-synced with My Deen Journey) */}
+        <div className="grid grid-cols-1 gap-2 border-t border-border/60 pt-3 sm:grid-cols-3">
+          {periodPanel.actions.slice(0, 3).map((action) => {
+            const classLabel =
+              action.classification === 'fard'
+                ? lang === 'ur'
+                  ? 'فرض'
+                  : 'Fard'
+                : action.classification === 'sunnah'
+                  ? lang === 'ur'
+                    ? 'سنت'
+                    : 'Sunnah'
+                  : lang === 'ur'
+                    ? 'نفل'
+                    : 'Nafl';
+
+            if (action.kind === 'azkar_cat') {
+              return (
+                <Link
+                  key={action.id}
+                  to={`/features/deen-journey?view=azkar&cat=${action.targetId}`}
+                  onPointerEnter={() => prefetchRoute('/features/deen-journey')}
+                  className={`flex min-h-[48px] items-center justify-between gap-2 rounded-card border px-3 py-2 text-start transition-colors ${
+                    action.done
+                      ? 'border-primary/45 bg-primary/10'
+                      : 'border-border/80 bg-surface/65 hover:border-primary/45'
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                        action.done
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-card text-accent'
+                      }`}
+                    >
+                      <i className={`${action.done ? 'ri-check-line' : action.icon} text-sm`} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-semibold text-foreground">
+                        {lang === 'ur' ? action.labelUr : action.labelEn}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">{classLabel}</p>
+                    </div>
+                  </div>
+                  <i className="ri-arrow-right-s-line shrink-0 text-sm text-muted-foreground rtl:rotate-180" />
+                </Link>
+              );
+            }
+
+            return (
+              <button
+                key={action.id}
+                type="button"
+                onClick={() => handleActionToggle(action)}
+                aria-pressed={action.done}
+                className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-card border px-3 py-2 text-start transition-all active:scale-[0.98] ${
+                  action.done
+                    ? 'border-primary/45 bg-primary/10'
+                    : 'border-border/80 bg-surface/65 hover:border-primary/45'
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                      action.done
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-card text-primary'
+                    }`}
+                  >
+                    <i className={`${action.done ? 'ri-check-line' : action.icon} text-sm`} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-foreground">
+                      {lang === 'ur' ? action.labelUr : action.labelEn}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground">{classLabel}</p>
+                  </div>
+                </div>
+                <span
+                  className={`shrink-0 text-[10px] font-bold ${
+                    action.done ? 'text-primary' : 'text-muted-foreground'
+                  }`}
+                >
+                  {action.done ? (lang === 'ur' ? 'مکمل' : 'Done') : lang === 'ur' ? 'نشان' : 'Mark'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {topReminder && (
           <Link
             to={`/features/deen-journey?view=${topReminder.targetView}${topReminder.targetAzkarCat ? `&cat=${topReminder.targetAzkarCat}` : ''}`}
             onPointerEnter={() => prefetchRoute('/features/deen-journey')}
-            className="flex min-h-[48px] items-center justify-between gap-3 rounded-card border border-accent/35 bg-accent/8 px-3.5 py-2 text-xs transition-colors hover:border-primary/45 hover:bg-primary/8"
+            className="flex min-h-[44px] items-center justify-between gap-3 rounded-card border border-accent/30 bg-accent/8 px-3.5 py-2 text-xs transition-colors hover:border-primary/45 hover:bg-primary/8"
           >
             <div className="flex min-w-0 items-center gap-2.5">
               <i className={`${topReminder.icon} shrink-0 text-base text-accent`} />

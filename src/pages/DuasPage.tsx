@@ -11,6 +11,12 @@ import {
   useBackHandler,
 } from '@/src/lib/backNavigation';
 import { getSyncBundledDuasDataset, loadMasnoonDuasDataset } from '@/src/lib/duasData';
+import { resolveDuaHadithContext } from '@/src/lib/duaHadithContext';
+import {
+  getDuaCategoryIcon,
+  getDuaItemIcon,
+  getDuaSubcategoryIcon,
+} from '@/src/lib/duaIcons';
 import { buildDuaCardPayload } from '@/src/lib/cardStudioLibraryHelpers';
 import { persistCardStudioSessionPayload } from '@/src/lib/cardStudioTypes';
 import { useStoredState } from '@/src/lib/storage';
@@ -184,8 +190,12 @@ export function DuasPage() {
 
   const rawHeadingSetting = duasSettings.headingLang ?? duasSettings.uiLang;
   const headingLang: 'en' | 'ur' = rawHeadingSetting === 'ur' ? 'ur' : 'en';
+  const isHeadingUr = headingLang === 'ur';
+  const headingDir: 'rtl' | 'ltr' = isHeadingUr ? 'rtl' : 'ltr';
   const appUiLang: 'en' | 'ur' = lang === 'ur' ? 'ur' : 'en';
   const translationLang: 'en' | 'ur' = duasSettings.translationLang === 'ur' ? 'ur' : 'en';
+  const isTransUr = translationLang === 'ur';
+  const transDir: 'rtl' | 'ltr' = isTransUr ? 'rtl' : 'ltr';
   const arabicSize = Math.min(46, Math.max(18, Number(duasSettings.arabicSize) || 26));
   const translationSize = Math.min(28, Math.max(12, Number(duasSettings.translationSize) || 16));
 
@@ -452,24 +462,25 @@ export function DuasPage() {
       )}
 
       {!isSearching && !activeCategory ? (
-        <section aria-label={headingLang === 'ur' ? 'مسنون دعاؤں کے زمرے' : 'Masnoon Dua Categories'} className="space-y-3">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <section aria-label={isHeadingUr ? 'مسنون دعاؤں کے زمرے' : 'Masnoon Dua Categories'} className="space-y-3">
+          <div className="grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2">
             {dataset.categories.map((cat) => {
               const count = categoryCounts.get(cat.id) ?? 0;
               const subCount = (subcategoriesByCat.get(cat.id) ?? []).length;
-              const catLabel = headingLang === 'ur' ? (cat.nameUr || cat.name) : (cat.name || cat.nameUr);
-              const countLabel =
-                appUiLang === 'ur'
-                  ? subCount > 0
-                    ? `${subCount} ذیلی زمرے · ${count} ${count === 1 ? 'دعا' : 'دعائیں'}`
-                    : `${count} ${count === 1 ? 'دعا' : 'دعائیں'}`
-                  : subCount > 0
-                    ? `${subCount} sections · ${count} ${count === 1 ? 'dua' : 'duas'}`
-                    : `${count} ${count === 1 ? 'dua' : 'duas'}`;
+              const catLabel = isHeadingUr ? (cat.nameUr || cat.name) : (cat.name || cat.nameUr);
+              const catIcon = getDuaCategoryIcon(cat);
+              const countLabel = isHeadingUr
+                ? subCount > 0
+                  ? `${subCount} ذیلی زمرے · ${count} ${count === 1 ? 'دعا' : 'دعائیں'}`
+                  : `${count} ${count === 1 ? 'دعا' : 'دعائیں'}`
+                : subCount > 0
+                  ? `${subCount} sections · ${count} ${count === 1 ? 'dua' : 'duas'}`
+                  : `${count} ${count === 1 ? 'dua' : 'duas'}`;
               return (
                 <button
                   key={cat.id}
                   type="button"
+                  dir={headingDir}
                   onClick={() => {
                     saveSubViewScroll('duas:root');
                     setSelectedCategoryId(cat.id);
@@ -477,94 +488,126 @@ export function DuasPage() {
                     setExpanded(null);
                     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
                   }}
-                  className="noor-card group flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden p-3 text-left transition-colors hover:border-primary/45 sm:p-3.5 rtl:text-right"
+                  className="noor-card group flex h-full min-h-[72px] w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden px-3.5 py-3 text-start transition-colors hover:border-primary/45 sm:px-4 sm:py-3.5"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary transition-transform group-hover:scale-105">
-                    <i className={`${cat.icon || 'ri-book-open-line'} text-lg`} />
+                  <span className="inline-flex h-10 w-10 aspect-square shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary leading-none transition-transform group-hover:scale-105">
+                    <i className={`${catIcon} text-[19px] leading-none`} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span
-                      dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
-                      className={`block break-words text-sm font-semibold text-foreground ${
-                        headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                      className={`block text-foreground ${
+                        isHeadingUr
+                          ? 'font-urdu py-0.5 text-[15px] font-semibold leading-[2.05]'
+                          : 'text-sm font-semibold leading-snug'
                       }`}
                     >
                       {catLabel}
                     </span>
-                    <span className="mt-0.5 block text-[11px] font-medium text-muted-foreground tabular-nums">
+                    <span
+                      className={`mt-0.5 block text-muted-foreground tabular-nums ${
+                        isHeadingUr
+                          ? 'font-urdu text-[11px] leading-[1.85]'
+                          : 'text-[11px] font-medium leading-tight'
+                      }`}
+                    >
                       {countLabel}
                     </span>
                   </span>
-                  <i className="ri-arrow-right-s-line shrink-0 text-lg text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                  <i
+                    aria-hidden="true"
+                    className={`${
+                      isHeadingUr ? 'ri-arrow-left-s-line group-hover:-translate-x-0.5' : 'ri-arrow-right-s-line group-hover:translate-x-0.5'
+                    } shrink-0 text-lg leading-none text-muted-foreground transition-transform`}
+                  />
                 </button>
               );
             })}
           </div>
         </section>
       ) : showingSubcategoryHub && activeCategory ? (
-        <section aria-label={headingLang === 'ur' ? activeCategory.nameUr : activeCategory.name} className="space-y-3">
-          <div className="noor-card flex min-w-0 items-center gap-3 overflow-hidden p-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-              <i className={`${activeCategory.icon || 'ri-book-open-line'} text-lg`} />
+        <section aria-label={isHeadingUr ? activeCategory.nameUr : activeCategory.name} className="space-y-3">
+          <div dir={headingDir} className="noor-card flex min-w-0 items-center gap-3 overflow-hidden p-3.5 sm:p-4">
+            <span className="inline-flex h-10 w-10 aspect-square shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary leading-none">
+              <i className={`${getDuaCategoryIcon(activeCategory)} text-[19px] leading-none`} aria-hidden="true" />
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 text-start">
               <h1
-                dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
-                className={`break-words text-base font-bold text-foreground ${
-                  headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                className={`text-foreground ${
+                  isHeadingUr
+                    ? 'font-urdu py-0.5 text-lg font-bold leading-[2.1]'
+                    : 'text-base font-bold leading-snug'
                 }`}
               >
-                {headingLang === 'ur'
+                {isHeadingUr
                   ? activeCategory.nameUr || activeCategory.name
                   : activeCategory.name || activeCategory.nameUr}
               </h1>
-              <p className="text-[11px] font-medium text-muted-foreground tabular-nums">
-                {appUiLang === 'ur'
+              <p
+                className={`text-muted-foreground tabular-nums ${
+                  isHeadingUr
+                    ? 'font-urdu text-[11px] leading-[1.85]'
+                    : 'mt-0.5 text-[11px] font-medium leading-tight'
+                }`}
+              >
+                {isHeadingUr
                   ? `${activeCategorySubcategories.length} ذیلی زمرے · ${categoryCounts.get(activeCategory.id) ?? 0} مصدقہ دعائیں`
                   : `${activeCategorySubcategories.length} sections · ${categoryCounts.get(activeCategory.id) ?? 0} verified duas`}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2">
             {activeCategorySubcategories.map((sub, idx) => {
               const subId = String(sub.id);
               const subDuaCount = subcategoryCounts.get(subId) ?? 0;
               const seqNumber = String(idx + 1).padStart(2, '0');
-              const subLabel = headingLang === 'ur' ? (sub.nameUr || sub.name) : (sub.name || sub.nameUr);
-              const subCountLabel =
-                appUiLang === 'ur'
-                  ? `${subDuaCount} ${subDuaCount === 1 ? 'مصدقہ دعا' : 'مصدقہ دعائیں'}`
-                  : `${subDuaCount} ${subDuaCount === 1 ? 'verified dua' : 'verified duas'}`;
+              const subLabel = isHeadingUr ? (sub.nameUr || sub.name) : (sub.name || sub.nameUr);
+              const subIcon = getDuaSubcategoryIcon(sub, activeCategory.id);
+              const subCountLabel = isHeadingUr
+                ? `${seqNumber} · ${subDuaCount} ${subDuaCount === 1 ? 'مصدقہ دعا' : 'مصدقہ دعائیں'}`
+                : `${seqNumber} · ${subDuaCount} ${subDuaCount === 1 ? 'verified dua' : 'verified duas'}`;
               return (
                 <button
                   key={subId}
                   type="button"
+                  dir={headingDir}
                   onClick={() => {
                     if (activeCategory) saveSubViewScroll(`duas:cat:${activeCategory.id}`);
                     setSelectedSubcategoryId(subId);
                     setExpanded(null);
                     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
                   }}
-                  className="noor-card group flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden p-3 text-left transition-colors hover:border-primary/45 sm:p-3.5 rtl:text-right"
+                  className="noor-card group flex h-full min-h-[72px] w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden px-3.5 py-3 text-start transition-colors hover:border-primary/45 sm:px-4 sm:py-3.5"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-xs font-bold text-primary tabular-nums">
-                    {seqNumber}
+                  <span className="inline-flex h-10 w-10 aspect-square shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary leading-none transition-transform group-hover:scale-105">
+                    <i className={`${subIcon} text-[19px] leading-none`} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span
-                      dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
-                      className={`block break-words text-sm font-semibold text-foreground ${
-                        headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                      className={`block text-foreground ${
+                        isHeadingUr
+                          ? 'font-urdu py-0.5 text-[15px] font-semibold leading-[2.05]'
+                          : 'text-sm font-semibold leading-snug'
                       }`}
                     >
                       {subLabel}
                     </span>
-                    <span className="mt-0.5 block text-[11px] font-medium text-muted-foreground tabular-nums">
+                    <span
+                      className={`mt-0.5 block text-muted-foreground tabular-nums ${
+                        isHeadingUr
+                          ? 'font-urdu text-[11px] leading-[1.85]'
+                          : 'text-[11px] font-medium leading-tight'
+                      }`}
+                    >
                       {subCountLabel}
                     </span>
                   </span>
-                  <i className="ri-arrow-right-s-line shrink-0 text-lg text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                  <i
+                    aria-hidden="true"
+                    className={`${
+                      isHeadingUr ? 'ri-arrow-left-s-line group-hover:-translate-x-0.5' : 'ri-arrow-right-s-line group-hover:translate-x-0.5'
+                    } shrink-0 text-lg leading-none text-muted-foreground transition-transform`}
+                  />
                 </button>
               );
             })}
@@ -573,30 +616,44 @@ export function DuasPage() {
       ) : (
         <div className="space-y-2.5">
           {!isSearching && activeCategory && (
-            <div className="noor-card flex min-w-0 items-center gap-3 overflow-hidden p-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-                <i className={`${activeCategory.icon || 'ri-book-open-line'} text-lg`} />
+            <div dir={headingDir} className="noor-card flex min-w-0 items-center gap-3 overflow-hidden p-3.5 sm:p-4">
+              <span className="inline-flex h-10 w-10 aspect-square shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary leading-none">
+                <i
+                  className={`${
+                    activeSubcategory
+                      ? getDuaSubcategoryIcon(activeSubcategory, activeCategory.id)
+                      : getDuaCategoryIcon(activeCategory)
+                  } text-[19px] leading-none`}
+                  aria-hidden="true"
+                />
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 text-start">
                 <h1
-                  dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
-                  className={`break-words text-base font-bold text-foreground ${
-                    headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                  className={`text-foreground ${
+                    isHeadingUr
+                      ? 'font-urdu py-0.5 text-lg font-bold leading-[2.1]'
+                      : 'text-base font-bold leading-snug'
                   }`}
                 >
                   {activeSubcategory
-                    ? headingLang === 'ur'
+                    ? isHeadingUr
                       ? activeSubcategory.nameUr || activeSubcategory.name
                       : activeSubcategory.name || activeSubcategory.nameUr
-                    : headingLang === 'ur'
+                    : isHeadingUr
                       ? activeCategory.nameUr || activeCategory.name
                       : activeCategory.name || activeCategory.nameUr}
                 </h1>
-                <p className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                <p
+                  className={`text-muted-foreground tabular-nums ${
+                    isHeadingUr
+                      ? 'font-urdu text-[11px] leading-[1.85]'
+                      : 'mt-0.5 text-[11px] font-medium leading-tight'
+                  }`}
+                >
                   {activeSubcategory
-                    ? `${headingLang === 'ur' ? activeCategory.nameUr : activeCategory.name} · `
+                    ? `${isHeadingUr ? activeCategory.nameUr : activeCategory.name} · `
                     : ''}
-                  {appUiLang === 'ur'
+                  {isHeadingUr
                     ? `${filtered.length} ${filtered.length === 1 ? 'مصدقہ دعا' : 'مصدقہ دعائیں'}`
                     : `${filtered.length} ${filtered.length === 1 ? 'verified dua' : 'verified duas'}`}
                 </p>
@@ -615,7 +672,8 @@ export function DuasPage() {
             const saved = isItemSaved(`dua:${dua.id}`);
             const seqNumber = String(index + 1).padStart(2, '0');
             const displayTitle =
-              headingLang === 'ur' ? (dua.titleUr || dua.title) : (dua.title || dua.titleUr);
+              isHeadingUr ? (dua.titleUr || dua.title) : (dua.title || dua.titleUr);
+            const duaIcon = getDuaItemIcon(dua, selectedCategoryId, selectedSubcategoryId);
             const activePlacement = !isSearching
               ? dua.placements?.find(
                   (p) =>
@@ -624,31 +682,55 @@ export function DuasPage() {
                 ) ??
                 dua.placements?.find((p) => selectedCategoryId && p.categoryId === selectedCategoryId)
               : undefined;
-            const rawRefSource =
-              appUiLang === 'ur'
-                ? (activePlacement?.refUr || activePlacement?.ref || dua.refUr || dua.ref || dua.refAr || '')
-                : (activePlacement?.ref || dua.ref || dua.refUr || dua.refAr || '');
+
+            // Header reference matches Heading Language for balanced RTL/LTR cards
+            const headerRefSource = isHeadingUr
+              ? (activePlacement?.refUr || dua.refUr || activePlacement?.ref || dua.ref || dua.refAr || '')
+              : (activePlacement?.ref || dua.ref || activePlacement?.refUr || dua.refUr || dua.refAr || '');
+            const headerRefRaw = headerRefSource ? toEnglishDigits(headerRefSource) : '';
+            const headerRefText = headerRefRaw || labels.pendingRef;
+            const headerRefIsRtl = /[\u0600-\u06FF]/.test(headerRefText);
+
+            // Body reference follows Translation Language cleanly
+            const rawRefSource = isTransUr
+              ? (activePlacement?.refUr || dua.refUr || activePlacement?.ref || dua.ref || dua.refAr || '')
+              : (activePlacement?.ref || dua.ref || activePlacement?.refUr || dua.refUr || dua.refAr || '');
             const rawRef = rawRefSource ? toEnglishDigits(rawRefSource) : '';
             const displayRef = rawRef || labels.pendingRef;
+            const bodyRefIsRtl = /[\u0600-\u06FF]/.test(displayRef);
+
             const displayAuth = activePlacement?.authenticity || dua.authenticity;
             const displayReps = activePlacement?.repetitions || dua.repetitions;
             const displayVariant =
-              appUiLang === 'ur'
+              isTransUr
                 ? (dua.variantLabelUr || dua.variantLabel)
                 : (dua.variantLabel || dua.variantLabelUr);
 
             const primaryArabic = dua.ar.trim().length > 0 ? dua.ar : (dua.introAr ?? '');
             const hasArabic = primaryArabic.trim().length > 0;
-            const selectedTranslation =
-              translationLang === 'ur'
-                ? (dua.ur.trim().length > 0 ? dua.ur : (dua.introUr ?? ''))
-                : (dua.en.trim().length > 0 ? dua.en : (dua.introEn ?? ''));
-            const placementContext =
-              translationLang === 'ur' ? activePlacement?.contextUr : activePlacement?.contextEn;
-            const contextIntro =
-              dua.ar.trim().length > 0
-                ? (placementContext || (translationLang === 'ur' ? dua.introUr : dua.introEn))
-                : undefined;
+            const selectedTranslation = isTransUr
+              ? (dua.ur.trim().length > 0 ? dua.ur : (dua.introUr ?? ''))
+              : (dua.en.trim().length > 0 ? dua.en : (dua.introEn ?? ''));
+            const hadithContext = resolveDuaHadithContext(dua, activePlacement, translationLang);
+            const contextHeading = hadithContext
+              ? isTransUr
+                ? hadithContext.kind === 'quran'
+                  ? 'قرآنی پسِ منظر'
+                  : hadithContext.kind === 'note'
+                    ? 'تحقیقی وضاحت'
+                    : 'حدیث کا پسِ منظر'
+                : hadithContext.kind === 'quran'
+                  ? 'Quranic Context'
+                  : hadithContext.kind === 'note'
+                    ? 'Authenticity Note'
+                    : 'Hadith Context'
+              : '';
+            const contextIcon =
+              hadithContext?.kind === 'quran'
+                ? 'ri-book-open-line'
+                : hadithContext?.kind === 'note'
+                  ? 'ri-information-line'
+                  : 'ri-chat-quote-line';
 
             return (
               <article
@@ -658,46 +740,96 @@ export function DuasPage() {
               >
                 <button
                   type="button"
+                  dir={headingDir}
                   onClick={() => setExpanded(isOpen ? null : dua.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full min-w-0 cursor-pointer items-center gap-3 p-3 sm:p-3.5"
+                  className="flex w-full min-w-0 cursor-pointer items-center gap-3 px-3.5 py-3 text-start sm:px-4 sm:py-3.5"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-xs font-bold text-primary tabular-nums">
-                    {seqNumber}
+                  <span className="inline-flex h-10 w-10 aspect-square shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary leading-none">
+                    <i className={`${duaIcon} text-[19px] leading-none`} aria-hidden="true" />
                   </span>
-                  <span className="min-w-0 flex-1 text-left rtl:text-right">
+                  <span className="min-w-0 flex-1">
                     <span
-                      dir={headingLang === 'ur' ? 'rtl' : 'ltr'}
-                      className={`block break-words text-sm font-semibold text-foreground ${
-                        headingLang === 'ur' ? 'font-urdu leading-relaxed' : 'leading-snug'
+                      className={`block text-foreground ${
+                        isHeadingUr
+                          ? 'font-urdu py-0.5 text-[15px] font-semibold leading-[2.05]'
+                          : 'text-sm font-semibold leading-snug'
                       }`}
                     >
                       {displayTitle}
                     </span>
-                    <span className="mt-0.5 block truncate text-[10px] text-muted-foreground tabular-nums">
-                      {displayRef}
+                    <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-muted-foreground tabular-nums">
+                      <span className="shrink-0 text-[10px] font-bold text-primary/80">
+                        {seqNumber}
+                      </span>
+                      <span aria-hidden="true" className="shrink-0 text-[10px] opacity-60">
+                        ·
+                      </span>
+                      <span
+                        dir={headerRefIsRtl ? 'rtl' : 'ltr'}
+                        className={`min-w-0 truncate ${
+                          headerRefIsRtl
+                            ? 'font-urdu text-[11px] leading-[1.7]'
+                            : 'text-[10.5px] leading-tight'
+                        }`}
+                      >
+                        {headerRefText}
+                      </span>
                     </span>
                   </span>
                   <i
+                    aria-hidden="true"
                     className={`${
                       isOpen ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'
-                    } shrink-0 text-lg text-muted-foreground`}
+                    } shrink-0 text-lg leading-none text-muted-foreground`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="animate-pop min-w-0 border-t border-border/60 px-3 pb-3.5 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
-                    {contextIntro && (
-                      <p
-                        dir={translationLang === 'ur' ? 'rtl' : 'ltr'}
-                        className={`mb-2 break-words text-xs text-muted-foreground ${
-                          translationLang === 'ur' ? 'font-urdu urdu-line' : 'leading-relaxed'
-                        }`}
+                  <div className="animate-pop min-w-0 border-t border-border/60 px-3.5 pb-4 pt-3 sm:px-4 sm:pb-4 sm:pt-3.5">
+                    {/* 1. Hadith Context */}
+                    {hadithContext && (
+                      <div
+                        dir={transDir}
+                        className="mb-3.5 min-w-0 rounded-xl border border-primary/20 bg-primary/[0.045] px-3.5 py-3 text-start dark:bg-primary/[0.08]"
                       >
-                        {contextIntro}
-                      </p>
+                        <div className="mb-1 flex items-center gap-1.5 text-primary">
+                          <i className={`${contextIcon} shrink-0 text-sm leading-none`} aria-hidden="true" />
+                          <span
+                            className={
+                              isTransUr
+                                ? 'font-urdu text-[12px] font-bold leading-[1.8]'
+                                : 'text-[10.5px] font-bold uppercase tracking-wider'
+                            }
+                          >
+                            {contextHeading}
+                          </span>
+                        </div>
+                        <p
+                          className={`text-foreground/90 ${
+                            isTransUr
+                              ? 'font-urdu py-0.5 text-[14px] leading-[2.25]'
+                              : 'text-[12.5px] leading-relaxed'
+                          }`}
+                        >
+                          {hadithContext.text}
+                        </p>
+                        {hadithContext.ref && (
+                          <p
+                            dir={/[\u0600-\u06FF]/.test(hadithContext.ref) ? 'rtl' : 'ltr'}
+                            className={`mt-1.5 text-muted-foreground tabular-nums ${
+                              /[\u0600-\u06FF]/.test(hadithContext.ref)
+                                ? 'font-urdu text-[11px] leading-[1.75]'
+                                : 'text-[10.5px] font-medium'
+                            }`}
+                          >
+                            {hadithContext.ref}
+                          </p>
+                        )}
+                      </div>
                     )}
 
+                    {/* 2. Arabic Dua */}
                     {hasArabic && (
                       <>
                         <p
@@ -707,133 +839,154 @@ export function DuasPage() {
                         >
                           {primaryArabic}
                         </p>
-                        <div className="ornament-divider my-3" />
+                        <div className="ornament-divider my-3.5" />
                       </>
                     )}
 
+                    {/* 3. Translation */}
                     {selectedTranslation && (
                       <p
-                        className={`break-words text-muted-foreground ${
-                          translationLang === 'ur'
-                            ? 'font-urdu urdu-line'
-                            : 'leading-relaxed'
+                        className={`text-muted-foreground ${
+                          isTransUr
+                            ? 'font-urdu urdu-line text-right'
+                            : 'text-left leading-relaxed'
                         }`}
                         style={{ fontSize: `${translationSize}px` }}
-                        dir={translationLang === 'ur' ? 'rtl' : 'ltr'}
+                        dir={transDir}
                       >
                         {selectedTranslation}
                       </p>
                     )}
 
-                    <div className="mt-3 min-w-0 rounded-xl border border-border/70 bg-surface/65 px-3 py-2 text-[11px] text-muted-foreground">
+                    {/* 4. Existing Hadith Reference & Metadata */}
+                    <div
+                      dir={transDir}
+                      className="mt-3.5 min-w-0 rounded-xl border border-border/70 bg-surface/65 px-3 py-2.5 text-[11px] text-muted-foreground"
+                    >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="min-w-0 break-words font-semibold text-foreground tabular-nums">
+                        <span
+                          dir={bodyRefIsRtl ? 'rtl' : 'ltr'}
+                          className={`min-w-0 font-semibold text-foreground tabular-nums ${
+                            bodyRefIsRtl ? 'font-urdu text-[12px] leading-[1.9]' : 'break-words'
+                          }`}
+                        >
                           {displayRef}
                         </span>
                         <div className="flex flex-wrap items-center gap-1.5">
                           {displayReps && (
-                            <span className="shrink-0 rounded-md border border-border bg-card px-1.5 py-0.5 text-[10px] font-semibold text-foreground tabular-nums">
+                            <span
+                              dir="ltr"
+                              className="shrink-0 rounded-md border border-border bg-card px-1.5 py-0.5 text-[10px] font-semibold text-foreground tabular-nums"
+                            >
                               {displayReps}
                             </span>
                           )}
                           {displayAuth && (
-                            <span className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+                            <span
+                              dir="ltr"
+                              className="shrink-0 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary"
+                            >
                               {displayAuth}
                             </span>
                           )}
                         </div>
                       </div>
                       {(displayVariant || activePlacement?.inBookRef || dua.inBookRef || dua.gradingDetail) && (
-                        <p className="mt-1 break-words text-[10px] text-muted-foreground tabular-nums">
+                        <p className="mt-1 break-words text-[10.5px] leading-relaxed text-muted-foreground tabular-nums">
                           {[displayVariant, activePlacement?.inBookRef || dua.inBookRef, dua.gradingDetail]
                             .filter(Boolean)
                             .join(' · ')}
                         </p>
                       )}
                       {Array.isArray(dua.altRefs) && dua.altRefs.length > 0 && (
-                        <p className="mt-0.5 break-words text-[10px] text-muted-foreground tabular-nums">
-                          {appUiLang === 'ur' ? 'دیگر حوالے: ' : 'Also in: '}
-                          {dua.altRefs.join(' · ')}
+                        <p className="mt-0.5 break-words text-[10.5px] leading-relaxed text-muted-foreground tabular-nums">
+                          {isTransUr ? 'دیگر حوالے: ' : 'Also in: '}
+                          <span dir="ltr">{dua.altRefs.join(' · ')}</span>
                         </p>
                       )}
                       {dua.needsReferenceVerification && (
-                        <p className="mt-0.5 text-[10px] text-amber-600 dark:text-amber-400">
+                        <p
+                          className={`mt-0.5 text-amber-600 dark:text-amber-400 ${
+                            isTransUr ? 'font-urdu text-[11px] leading-[1.8]' : 'text-[10px]'
+                          }`}
+                        >
                           {labels.pendingRefDetail}
                         </p>
                       )}
                     </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openSaveModal({
-                          canonicalKey: `dua:${dua.id}`,
-                          kind: 'dua',
-                          title: dua.title || dua.titleUr,
-                          titleUr: dua.titleUr || dua.title,
-                          subtitle: displayRef,
-                          arabicText: primaryArabic || undefined,
-                          urduText: dua.ur.trim() || dua.introUr || undefined,
-                          englishText: dua.en.trim() || dua.introEn || undefined,
-                          reference: rawRef || undefined,
-                          href: `/library/duas?id=${encodeURIComponent(dua.id)}`,
-                        })
-                      }
-                      className={`noor-btn !px-3 !py-1.5 !text-[11px] ${
-                        saved
-                          ? 'noor-btn-selected'
-                          : 'border border-border bg-surface/60'
-                      }`}
-                    >
-                      <i className={saved ? 'ri-bookmark-fill' : 'ri-bookmark-line'} />{' '}
-                      {saved ? labels.saved : labels.save}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        try {
-                          const parts = [
-                            primaryArabic,
-                            selectedTranslation,
-                            rawRef ? `— ${rawRef}` : '',
-                          ].filter(Boolean);
-                          await navigator.clipboard.writeText(parts.join('\n'));
-                        } catch {
-                          // ignore
+                    {/* Actions */}
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openSaveModal({
+                            canonicalKey: `dua:${dua.id}`,
+                            kind: 'dua',
+                            title: dua.title || dua.titleUr,
+                            titleUr: dua.titleUr || dua.title,
+                            subtitle: displayRef,
+                            arabicText: primaryArabic || undefined,
+                            urduText: dua.ur.trim() || dua.introUr || undefined,
+                            englishText: dua.en.trim() || dua.introEn || undefined,
+                            reference: rawRef || undefined,
+                            href: `/library/duas?id=${encodeURIComponent(dua.id)}`,
+                          })
                         }
-                        showToast(labels.copied);
-                      }}
-                      className="noor-btn-ghost !px-3 !py-1.5 !text-[11px]"
-                    >
-                      <i className="ri-file-copy-line" /> {labels.copy}
-                    </button>
+                        className={`noor-btn min-h-[36px] !px-3 !py-1.5 !text-[11px] ${
+                          saved
+                            ? 'noor-btn-selected'
+                            : 'border border-border bg-surface/60'
+                        }`}
+                      >
+                        <i className={saved ? 'ri-bookmark-fill' : 'ri-bookmark-line'} aria-hidden="true" />{' '}
+                        {saved ? labels.saved : labels.save}
+                      </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const payload = buildDuaCardPayload({
-                          dua,
-                          categories: dataset.categories,
-                          subcategories: dataset.subcategories,
-                          translationLang,
-                        });
-                        persistCardStudioSessionPayload(payload);
-                        navigate('/features/card-studio', {
-                          state: { cardPayload: payload },
-                        });
-                      }}
-                      className="noor-btn-ghost !px-3 !py-1.5 !text-[11px] text-primary"
-                    >
-                      <i className="ri-gallery-line" /> {labels.createCard}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const parts = [
+                              primaryArabic,
+                              selectedTranslation,
+                              rawRef ? `— ${rawRef}` : '',
+                            ].filter(Boolean);
+                            await navigator.clipboard.writeText(parts.join('\n'));
+                          } catch {
+                            // ignore
+                          }
+                          showToast(labels.copied);
+                        }}
+                        className="noor-btn-ghost min-h-[36px] !px-3 !py-1.5 !text-[11px]"
+                      >
+                        <i className="ri-file-copy-line" aria-hidden="true" /> {labels.copy}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const payload = buildDuaCardPayload({
+                            dua,
+                            categories: dataset.categories,
+                            subcategories: dataset.subcategories,
+                            translationLang,
+                          });
+                          persistCardStudioSessionPayload(payload);
+                          navigate('/features/card-studio', {
+                            state: { cardPayload: payload },
+                          });
+                        }}
+                        className="noor-btn-ghost min-h-[36px] !px-3 !py-1.5 !text-[11px] text-primary"
+                      >
+                        <i className="ri-gallery-line" aria-hidden="true" /> {labels.createCard}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </article>
-          );
-        })}
+                )}
+              </article>
+            );
+          })}
 
         {filtered.length > visibleLimit && (
           <div className="pt-1 text-center">
@@ -888,15 +1041,15 @@ export function DuasPage() {
               </div>
 
               <div className="space-y-3">
-                {/* 1. Heading Language (controls ONLY Dua headings) */}
+                {/* 1. Heading Language (controls Dua headings & heading RTL orientation) */}
                 <div>
                   <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     {labels.headingLanguage}
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
                     {([
-                      { id: 'en' as const, label: 'English' },
-                      { id: 'ur' as const, label: 'اردو (Urdu)' },
+                      { id: 'en' as const, label: 'English', isUr: false },
+                      { id: 'ur' as const, label: 'اردو (Urdu)', isUr: true },
                     ]).map((opt) => {
                       const active = headingLang === opt.id;
                       return (
@@ -909,7 +1062,9 @@ export function DuasPage() {
                               headingLang: opt.id,
                             }))
                           }
-                          className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                          className={`flex min-h-[42px] cursor-pointer items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                            opt.isUr ? 'font-urdu leading-[1.9]' : ''
+                          } ${
                             active
                               ? 'border-primary bg-primary text-primary-foreground'
                               : 'border-border bg-surface/70 text-foreground hover:border-primary/40'
@@ -922,15 +1077,15 @@ export function DuasPage() {
                   </div>
                 </div>
 
-                {/* 2. Dua Translation Language (independent of uiLang) */}
+                {/* 2. Dua Translation & Hadith Context Language (independent of Heading & App UI) */}
                 <div>
                   <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     {labels.transLanguage}
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
                     {([
-                      { id: 'en' as const, label: 'English' },
-                      { id: 'ur' as const, label: 'اردو (Urdu)' },
+                      { id: 'en' as const, label: 'English', isUr: false },
+                      { id: 'ur' as const, label: 'اردو (Urdu)', isUr: true },
                     ]).map((opt) => {
                       const active = translationLang === opt.id;
                       return (
@@ -943,7 +1098,9 @@ export function DuasPage() {
                               translationLang: opt.id,
                             }))
                           }
-                          className={`cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                          className={`flex min-h-[42px] cursor-pointer items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                            opt.isUr ? 'font-urdu leading-[1.9]' : ''
+                          } ${
                             active
                               ? 'border-primary bg-primary text-primary-foreground'
                               : 'border-border bg-surface/70 text-foreground hover:border-primary/40'

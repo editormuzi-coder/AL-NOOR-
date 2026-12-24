@@ -1,0 +1,299 @@
+{
+  "id": "makki-period",
+  "order": 2,
+  "tone": "gold",
+  "arabic": "العهد المكي",
+  "periodBadge": {
+    "en": "610–622 CE · Age 40–53",
+    "ur": "610ء تا 622ء · عمر 40 تا 53 سال",
+    "roman": "610–622 CE · Umar 40–53 saal"
+  },
+  "titles": {
+    "en": "Makki Period",
+    "ur": "مکی دور",
+    "roman": "Makki Daur"
+  },
+  "subtitles": {
+    "en": "Revelation, the call in Makkah, hardships and Hijrah",
+    "ur": "نزولِ وحی، مکہ میں دعوتِ اسلام، مصائب اور ہجرتِ مدینہ",
+    "roman": "Nuzul-e-Wahi, Makkah mein dawat-e-Islam, masaaib aur Hijrat-e-Madinah"
+  },
+  "descriptions": {
+    "en": "Covers the thirteen years of Prophethood in Makkah: the first revelation in Cave Hira, early believers in Dar al-Arqam, open call at Mount Safa, persecution by Quraysh, migrations to Abyssinia, conversion of Hamza and Umar (RA), the three-year boycott in Shi‘b Abi Talib, the Year of Grief, journey to Ta’if, Al-Isra wal-Mi‘raj, the Pledges of ‘Aqabah, and the Hijrah to Madinah.",
+    "ur": "تیرہ سالہ مکی دور کا مکمل بیان: غارِ حرا میں پہلی وحی، خفیہ و اعلانیہ دعوت، قریش کے مظالم، ہجرتِ حبشہ، حضرت حمزہؓ و عمرؓ کا قبولِ اسلام، شعبِ ابی طالب کا محاصرہ، عام الحزن، سفرِ طائف، معجزۂ اسراء و معراج، بیعتِ عقبہ اولیٰ و ثانیہ اور ہجرتِ مدینہ منورہ۔",
+    "roman": "Terah saalah Makki daur ka mukammal bayan: Ghar-e-Hira mein pehli wahi, khufiyah o elaniyah dawat, Quraysh ke mazalim, Hijrat-e-Habashah, Hazrat Hamzah o Umar (RA) ka qubool-e-Islam, Shi'b Abi Talib ka muhasarah, Aamul-Huzn, Safar-e-Taif, Mu'jizah-e-Isra o Mi'raj, Bai'at-e-Aqabah aur Hijrat-e-Madinah Munawwarah."
+  },
+  "languages": {
+    "ur": {
+      "available": true,
+      "chapterCount": 8,
+      "dir": "rtl",
+      "sourceLabel": "رسولِ اسلام محمد ﷺ (IslamHouse) اور مستند زمانی سیرت کارپس"
+    },
+    "en": {
+      "available": true,
+      "chapterCount": 8,
+      "dir": "ltr",
+      "sourceLabel": "The Prophet's Biography (IslamHouse · Educational Public Domain Notice)"
+    },
+    "roman": {
+      "available": true,
+      "chapterCount": 8,
+      "dir": "ltr",
+      "sourceLabel": "Rasul-e-Islam ﷺ (IslamHouse) & Chronological Seerah Corpus (Roman Urdu)"
+    }
+  },
+  "toc": {
+    "ur": [
+      {
+        "id": "makki-period-ur-01",
+        "chapterNumber": 1,
+        "title": "غارِ حرا میں پہلی وحی اور دعوت کا آغاز (610ء)",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "610 CE",
+        "hijriDate": "21 رمضان 13 قبل ہجرت",
+        "sectionCount": 5,
+        "paragraphCount": 11
+      },
+      {
+        "id": "makki-period-ur-02",
+        "chapterNumber": 2,
+        "title": "اعلانیہ دعوت، قریش کی مخالفت اور دارِ ارقم",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "612–613 CE",
+        "hijriDate": "محرم 10 قبل ہجرت (نبوت کا 4واں سال)",
+        "sectionCount": 5,
+        "paragraphCount": 8
+      },
+      {
+        "id": "makki-period-ur-03",
+        "chapterNumber": 3,
+        "title": "ہجرتِ حبشہ اولیٰ، سورۂ نجم اور دربارِ نجاشی",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "614 CE",
+        "hijriDate": "رجب 9 قبل ہجرت (نبوت کا 5واں سال)",
+        "sectionCount": 5,
+        "paragraphCount": 7
+      },
+      {
+        "id": "makki-period-ur-04",
+        "chapterNumber": 4,
+        "title": "حضرت حمزہؓ اور حضرت عمرؓ کا قبولِ اسلام",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "614–615 CE",
+        "hijriDate": "8 قبل ہجرت (نبوت کا 6واں سال)",
+        "sectionCount": 4,
+        "paragraphCount": 4
+      },
+      {
+        "id": "makki-period-ur-05",
+        "chapterNumber": 5,
+        "title": "شعبِ ابی طالب میں تین سالہ محاصرہ و بائیکاٹ",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "615–618 CE",
+        "hijriDate": "ذوالحجہ 8 قبل ہجرت (نبوت کا 6واں سال)",
+        "sectionCount": 3,
+        "paragraphCount": 4
+      },
+      {
+        "id": "makki-period-ur-06",
+        "chapterNumber": 6,
+        "title": "عام الحزن، سفرِ طائف اور جنات کا قرآن سننا",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "619 CE",
+        "hijriDate": "رجب 4 قبل ہجرت (نبوت کا 10واں سال)",
+        "sectionCount": 6,
+        "paragraphCount": 13
+      },
+      {
+        "id": "makki-period-ur-07",
+        "chapterNumber": 7,
+        "title": "قبائل کو دعوت، بیعتِ عقبہ اولیٰ اور اسراء و معراج",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "619–621 CE",
+        "hijriDate": "ذوالقعدہ 4 قبل ہجرت (نبوت کا 10واں سال)",
+        "sectionCount": 7,
+        "paragraphCount": 9
+      },
+      {
+        "id": "makki-period-ur-08",
+        "chapterNumber": 8,
+        "title": "بیعتِ عقبہ ثانیہ، دارالندوہ کی سازش اور ہجرتِ مدینہ (622ء)",
+        "periodLabel": "مکی دور · 610ء تا 622ء",
+        "dateLabel": "622 CE",
+        "hijriDate": "12 ذوالحجہ 1 قبل ہجرت (نبوت کا 13واں سال)",
+        "sectionCount": 7,
+        "paragraphCount": 13
+      }
+    ],
+    "en": [
+      {
+        "id": "makki-period-en-01",
+        "chapterNumber": 1,
+        "title": "In the Cave of Hira: The Advent of Prophecy & First Revelation",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "610 CE",
+        "hijriDate": "Age 40 · Ramadan",
+        "sectionCount": 4,
+        "paragraphCount": 17
+      },
+      {
+        "id": "makki-period-en-02",
+        "chapterNumber": 2,
+        "title": "The First Muslims & Open Call on Mount Safa",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "610 – 613 CE",
+        "hijriDate": "Years 1–3 of Prophethood",
+        "sectionCount": 5,
+        "paragraphCount": 16
+      },
+      {
+        "id": "makki-period-en-03",
+        "chapterNumber": 3,
+        "title": "Opposition & Persecution by Quraysh; Hamza (RA) Accepts Islam",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "613 – 615 CE",
+        "hijriDate": "Years 4–5 of Prophethood",
+        "sectionCount": 9,
+        "paragraphCount": 32
+      },
+      {
+        "id": "makki-period-en-04",
+        "chapterNumber": 4,
+        "title": "Migration to Abyssinia & Address of Ja‘far (RA) Before Negus",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "615 CE",
+        "hijriDate": "Year 5 of Prophethood",
+        "sectionCount": 4,
+        "paragraphCount": 15
+      },
+      {
+        "id": "makki-period-en-05",
+        "chapterNumber": 5,
+        "title": "Umar (RA) Embraces Islam & The Boycott in Shi‘b Abi Talib",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "616 – 619 CE",
+        "hijriDate": "Years 6–10 of Prophethood",
+        "sectionCount": 4,
+        "paragraphCount": 35
+      },
+      {
+        "id": "makki-period-en-06",
+        "chapterNumber": 6,
+        "title": "The Year of Grief, Journey to Ta’if & Al-Isra wal-Mi‘raj",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "619 – 621 CE",
+        "hijriDate": "Years 10–11 of Prophethood",
+        "sectionCount": 8,
+        "paragraphCount": 37
+      },
+      {
+        "id": "makki-period-en-07",
+        "chapterNumber": 7,
+        "title": "The Pledges of ‘Aqabah & Spread of Islam in Madinah",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "620 – 622 CE",
+        "hijriDate": "Years 11–13 of Prophethood",
+        "sectionCount": 8,
+        "paragraphCount": 81
+      },
+      {
+        "id": "makki-period-en-08",
+        "chapterNumber": 8,
+        "title": "The Emigration (Al-Hijrah) to Madinah & The People of Yathrib",
+        "periodLabel": "Makki Period · 610–622 CE",
+        "dateLabel": "622 CE",
+        "hijriDate": "1 AH / Safar–Rabi-ul-Awwal",
+        "sectionCount": 17,
+        "paragraphCount": 105
+      }
+    ],
+    "roman": [
+      {
+        "id": "makki-period-roman-01",
+        "chapterNumber": 1,
+        "title": "Ghar-e-Hira mein pehli wahi aur dawat ka aaghaz (610 CE)",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "610 CE",
+        "hijriDate": "21 Ramadan 13 Qabl-e-Hijrat",
+        "sectionCount": 5,
+        "paragraphCount": 11
+      },
+      {
+        "id": "makki-period-roman-02",
+        "chapterNumber": 2,
+        "title": "Elaniyah dawat, Quraysh ki mukhalifat aur Dar-e-Arqam",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "612–613 CE",
+        "hijriDate": "Muharram 10 Qabl-e-Hijrat (nubuwwat ka 4waan saal)",
+        "sectionCount": 5,
+        "paragraphCount": 8
+      },
+      {
+        "id": "makki-period-roman-03",
+        "chapterNumber": 3,
+        "title": "Hijrat-e-Habashah aolee, Surah-e-njam aur drabar-e-Najashi",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "614 CE",
+        "hijriDate": "Rajab 9 Qabl-e-Hijrat (nubuwwat ka 5waan saal)",
+        "sectionCount": 5,
+        "paragraphCount": 7
+      },
+      {
+        "id": "makki-period-roman-04",
+        "chapterNumber": 4,
+        "title": "Hazrat Hamzah (RA) aur Hazrat Umar (RA) ka qubool-e-Islam",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "614–615 CE",
+        "hijriDate": "8 Qabl-e-Hijrat (nubuwwat ka 6waan saal)",
+        "sectionCount": 4,
+        "paragraphCount": 4
+      },
+      {
+        "id": "makki-period-roman-05",
+        "chapterNumber": 5,
+        "title": "Shi'b Abi Talib mein teen salah muhasarah o boycott",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "615–618 CE",
+        "hijriDate": "Dhul-Hijjah 8 Qabl-e-Hijrat (nubuwwat ka 6waan saal)",
+        "sectionCount": 3,
+        "paragraphCount": 4
+      },
+      {
+        "id": "makki-period-roman-06",
+        "chapterNumber": 6,
+        "title": "Aamul-Huzn, safar-e-Taif aur jnat ka Quran snana",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "619 CE",
+        "hijriDate": "Rajab 4 Qabl-e-Hijrat (nubuwwat ka 10awaan saal)",
+        "sectionCount": 6,
+        "paragraphCount": 13
+      },
+      {
+        "id": "makki-period-roman-07",
+        "chapterNumber": 7,
+        "title": "Qabail ko dawat, Bai'at-e-Aqabah Ula aur Isra o Mi'raj",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "619–621 CE",
+        "hijriDate": "Dhul-Qa'dah 4 Qabl-e-Hijrat (nubuwwat ka 10awaan saal)",
+        "sectionCount": 7,
+        "paragraphCount": 9
+      },
+      {
+        "id": "makki-period-roman-08",
+        "chapterNumber": 8,
+        "title": "Bai'at-e-Aqabah Thaniyah, Dar-un-Nadwah ki sazish aur hijrat-e-Madinah (622 CE)",
+        "periodLabel": "Makki Daur · 610–622 CE",
+        "dateLabel": "622 CE",
+        "hijriDate": "12 Dhul-Hijjah 1 Qabl-e-Hijrat (nubuwwat ka 13awaan saal)",
+        "sectionCount": 7,
+        "paragraphCount": 13
+      }
+    ]
+  },
+  "licenseSummary": {
+    "en": "Imported exclusively from verified open-licensed and non-copyrighted Islamic educational sources.",
+    "ur": "صرف مصدقہ اوپن لائسنس اور آزاد تعلیمی اسلامی مآخذ سے مرتب کردہ مستند مواد۔",
+    "roman": "Sirf musaddaqah open-license aur azaad taleemi Islami maakhiz se murattab kardah mustanad mawaad."
+  }
+}
